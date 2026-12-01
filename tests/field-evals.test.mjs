@@ -122,9 +122,7 @@ test('the booking grader replays the base observation and rejects a changed answ
 
 for (const row of sectors) {
   for (const [variant, expectedUnit] of [['exact', 'seat'], ['paraphrase', 'seat'], ['opposite', 'usage']]) {
-    // Known fault (27 Nov 2026, also on live): 'Every administrator needs a paid seat' reads as unclear, not seat. Kept as a todo so it stays visible until the classifier is fixed.
-    const knownFault = row.sector === 'SaaS' && variant === 'paraphrase' ? {todo: 'paid seat paraphrase reads as unclear; classifier fix pending'} : {};
-    test(row.sector + ' billing contract, ' + variant, knownFault, async () => {
+    test(row.sector + ' billing contract, ' + variant, async () => {
       const r = await call('segment_and_seat_cut_check', segmentInput(row, row[variant]));
       assert.ok(!r.isError);
       const [segment] = r.structuredContent.segments;
@@ -135,6 +133,33 @@ for (const row of sectors) {
     });
   }
 }
+
+test('paid-seat wording separates negated, alternative and combined units without guessing a price', async () => {
+  const row = sectors.find(row => row.sector === 'SaaS');
+  const cases = [
+    [row.paraphrase, 'seat', 78],
+    ['A paid seat is not required.', 'unclear', null],
+    ['Administrators do not need paid seats. We bill per transaction.', 'usage', 88],
+    ['Each administrator needs a paid seat, or we bill per API call.', 'unclear', null],
+    ['Each administrator needs a paid seat plus a fee per API call.', 'hybrid', null],
+  ];
+  for (const [contract, expectedUnit, expectedGross] of cases) {
+    const input = segmentInput(row, contract);
+    delete input.segments[0].seats_per_account;
+    const r = await call('segment_and_seat_cut_check', input);
+    assert.ok(!r.isError);
+    const [segment] = r.structuredContent.segments;
+    assert.equal(segment.pricing_unit.read_as, expectedUnit, contract);
+    assert.equal(segment.seat_cut.gross_retention_after_percent, expectedGross, contract);
+    assert.equal(segment.seat_cut.price_per_seat, null, contract);
+  }
+
+  const input = segmentInput(row, row.paraphrase);
+  input.segments[0].pricing_unit = 'usage';
+  const result = await call('segment_and_seat_cut_check', input);
+  assert.equal(result.structuredContent.segments[0].pricing_unit.read_as, 'usage');
+  assert.match(answerText(result), /you chose usage as the pricing unit, but your sentence reads as seats/);
+});
 
 for (const metrics of ['LTV: INR 2 lakh; CAC: INR 40000', 'LTV: INR 1 crore; CAC: INR 2000000',
   'LTV: USD 100000; CAC: INR 20000']) {
