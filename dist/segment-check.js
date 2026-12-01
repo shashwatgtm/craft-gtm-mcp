@@ -75,9 +75,9 @@ const BILLING = /\b(?:pay|pays|paid|charge|charges|charged|bill|bills|billed|bil
 const SEAT_WORDS = new RegExp("\\b" + LEAD + "[- ](?:named[- ])?" + SEAT_NOUN + "\\b" + NOT_WORK + "|\\bpaid[- ]seats?\\b" + NOT_WORK + "|\\b(?:seat|user|headcount)[- ](?:based|pricing|billing|fees?|count)\\b", "i");
 const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE_NOUN + "\\b|\\b" + USAGE_NOUN + "[- ](?:based|volume)\\b|\\b(?:volume|outcome)[- ]based\\b", "i");
 const NEGATORS = /\b(?:not|no|never|neither|nor|nobody|none|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
-const COMPETITOR_SUBJECT = /(?:(?:at|according to)\s+)?(?:(?:a|the|our|one|some)\s+)?(?:competitors?|rivals?|(?:other|competing) (?:vendors?|providers?|suppliers?))\b/;
+const COMPETITOR_SUBJECT = /(?:(?:at|according to)\s+)?(?:(?:a|the|our|one|some)\s+)?(?:competitors?|rivals?|(?:another|other|different|competing) (?:vendors?|providers?|suppliers?))\b/;
 const COMPETITOR_CLAUSE = new RegExp(`^\\s*${COMPETITOR_SUBJECT.source}`, "i");
-const SELLER_SUBJECT = /^\s*(?:(?:now|today)\s+)?(?:we|i|our (?:own )?(?:pricing|billing|plans?|contracts?|customers?|clients?|subscriptions?|fees?|rates?))\b/i;
+const SELLER_SUBJECT = /^\s*(?:(?:now|today|instead)\s+)?(?:we|i|for us|our (?:own )?(?:prices?|pricing|billing|plans?|contracts?|customers?|clients?|subscriptions?|fees?|rates?|terms|models?))\b/i;
 const CLAUSE_BOUNDARY = new RegExp(/(?<!\d)[.;:]|[.;:](?!\d)|,(?!\s*or\b)|[()]|\b(?:but|only|just|however|though|with|while|whereas|unlike|versus|yet)\b|\band(?=\s+(?:now|we|our|they|instead|then|it|customers|clients|each|every|bill|charge|price|pay|sell|moved|switched|include|includes|provide|manage|no|not|unlimited)\b)/.source
     + `|\\band(?=\\s+${COMPETITOR_SUBJECT.source})`, "i");
 /** A conservative current billing reader. Mentions, questions and future plans are not a pricing contract. */
