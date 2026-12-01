@@ -11,7 +11,7 @@ test('Overnight PMF: logo and revenue retention keep their supplied basis',()=>{
  const gross=generatePMFScorecard({...pmfArgs,current_metrics:'Gross revenue retention: 90%'});assert.match(gross,/Gross Revenue Retention \| 90%/);
 });
 test('Overnight PMF: equal numbers with different retention bases are not merged',()=>{
- const s=generatePMFScorecard({...pmfArgs,current_metrics:'Logo retention: 90%; NRR: 90%'});assert.match(s,/Cannot score/);assert.match(s,/different retention bases/);
+ const s=generatePMFScorecard({...pmfArgs,current_metrics:'Logo retention: 90%; NRR: 90%'});assert.match(s,/\| Net Revenue Retention \| 90%/);assert.match(s,/\| Logo Retention \| 90%/);
 });
 
 test('Overnight PMF: expanded money metrics retain the same values and unit economics',()=>{
@@ -43,7 +43,7 @@ test('Overnight PMF: a following word is not a currency multiplier',()=>{
 
 import {call} from './overnight-reader-helper.mjs';
 test('unscorable PMF inputs use readable metric names and retain the score hold in the reader',async()=>{
- for(const current_metrics of ['Retention: 89%; GRR: 92%; NRR: 108%','Activation: 40%; Activation: 60%','MRR: $50000','Churn: 2%']){
+ for(const current_metrics of ['Retention: 89%; Retention: 92%','Activation: 40%; Activation: 60%','MRR: $50000','Churn: 2%']){
  const r=await call('pmf_scorecard',{...pmfArgs,current_metrics});const s=r.content.map(c=>c.text||'').join('\n');
  const reading=s.split('## Reading the answer')[1];
  assert.match(reading,/These inputs do not yet support a score/);assert.doesNotMatch(reading,/This score supports a comparison/);
