@@ -139,7 +139,7 @@ export function retentionPointsLost(arrShareCutting: number, seatCutShare: numbe
   return arrShareCutting * seatCutShare * seatShare * 100;
 }
 
-// ---------- reading the pricing unit from the buyer's own sentence ----------
+// ---------- reading the pricing unit from the seller's own sentence ----------
 
 // People a customer pays for, and units of work or volume a customer pays for. Lists of plain nouns, no company names.
 const SEAT_NOUN = "(?:user|agent|licen[cs]e|login|head|employee|rep|analyst|operator|member|person|people|advisor|dispatcher|recruiter|developer|engineer|practitioner|stylist|teacher|seat)s?";
@@ -150,6 +150,14 @@ const BILLING = /\b(?:pay|pays|paid|charge|charges|charged|bill|bills|billed|bil
 const SEAT_WORDS = new RegExp("\\b" + LEAD + "[- ](?:named[- ])?" + SEAT_NOUN + "\\b" + NOT_WORK + "|\\bpaid[- ]seats?\\b" + NOT_WORK + "|\\b(?:seat|user|headcount)[- ](?:based|pricing|billing|fees?|count)\\b", "i");
 const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE_NOUN + "\\b|\\b" + USAGE_NOUN + "[- ](?:based|volume)\\b|\\b(?:volume|outcome)[- ]based\\b", "i");
 const NEGATORS = /\b(?:not|no|never|neither|nor|nobody|none|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
+const COMPETITOR_SUBJECT = /(?:(?:at|according to)\s+)?(?:(?:a|the|our|one|some)\s+)?(?:competitors?|rivals?|(?:other|competing) (?:vendors?|providers?|suppliers?))\b/;
+const COMPETITOR_CLAUSE = new RegExp(`^\\s*${COMPETITOR_SUBJECT.source}`, "i");
+const SELLER_SUBJECT = /^\s*(?:(?:now|today)\s+)?(?:we|i|our (?:own )?(?:pricing|billing|plans?|contracts?|customers?|clients?|subscriptions?|fees?|rates?))\b/i;
+const CLAUSE_BOUNDARY = new RegExp(
+  /(?<!\d)[.;:]|[.;:](?!\d)|,(?!\s*or\b)|[()]|\b(?:but|only|just|however|though|with|while|whereas|unlike|versus|yet)\b|\band(?=\s+(?:now|we|our|they|instead|then|it|customers|clients|each|every|bill|charge|price|pay|sell|moved|switched|include|includes|provide|manage|no|not|unlimited)\b)/.source
+    + `|\\band(?=\\s+${COMPETITOR_SUBJECT.source})`,
+  "i",
+);
 
 /** A conservative current billing reader. Mentions, questions and future plans are not a pricing contract. */
 export function readPricingUnit(sentence: string | undefined): PricingUnit {
@@ -161,9 +169,14 @@ export function readPricingUnit(sentence: string | undefined): PricingUnit {
   plain = plain.replace(/\b(?:we )?(?:switched|moved|changed) (?:our pricing )?from .+? to /gi, "We bill on ");
   if (/\b(?:(?:moving|switching|transitioning) from|reverted|reverting)\b/i.test(plain)) return "unclear";
   plain = plain.replace(/\bnot only\b/gi, "");
-  const clauses = plain.split(/(?<!\d)[.;:]|[.;:](?!\d)|,(?!\s*or\b)|[()]|\bbut\b|\bonly\b|\bjust\b|\bhowever\b|\bthough\b|\bwith\b|\band(?=\s+(?:now|we|they|instead|then|it|customers|clients|each|every|bill|charge|price|pay|sell|moved|switched|include|includes|provide|manage|no|not|unlimited)\b)/i);
+  const clauses = plain.split(CLAUSE_BOUNDARY);
   let seat = false, usage = false, fixed = false;
+  let competitorPricing = false;
   for (const clause of clauses) {
+    // Continuations of a comparison describe the competitor until the seller resumes their own terms.
+    if (COMPETITOR_CLAUSE.test(clause)) competitorPricing = true;
+    else if (SELLER_SUBJECT.test(clause)) competitorPricing = false;
+    if (competitorPricing) continue;
     if (/\b(?:will|would|may|might|could|plan|planning|next year|next quarter|used to|previously|formerly|last year|last quarter)\b/i.test(clause)) continue;
     // A statement denying an entire price, including a denial after its unit, is not evidence for it.
     if (NEGATORS.test(clause) || /\b(?:free|included|waived|not used|not charged)\b/i.test(clause)) continue;

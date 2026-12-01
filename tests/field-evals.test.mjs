@@ -161,6 +161,30 @@ test('paid-seat wording separates negated, alternative and combined units withou
   assert.match(answerText(result), /you chose usage as the pricing unit, but your sentence reads as seats/);
 });
 
+test('competitor pricing stays out of the seller’s seat cut projection', async () => {
+  const row = sectors.find(row => row.sector === 'SaaS');
+  const sellerUsage = 'We bill per API call';
+  const sellerSeats = 'Our customers need a paid seat for every administrator.';
+  const cases = [
+    [`A competitor requires paid seats for every administrator. ${sellerUsage}.`, sellerUsage, 'usage'],
+    [`Our competitors charge an annual subscription and every administrator needs a paid seat. ${sellerUsage}.`, sellerUsage, 'usage'],
+    [`${sellerUsage} while other vendors require paid seats.`, sellerUsage, 'usage'],
+    [`${sellerUsage} and competitors charge per seat.`, sellerUsage, 'usage'],
+    ['Unlike a competitor that bills per API call, ' + sellerSeats, sellerSeats, 'seat'],
+    ['A rival bills per API call. ' + sellerSeats, sellerSeats, 'seat'],
+    ['Competitors require paid seats for every administrator.', undefined, 'unclear'],
+    ['We bill per API call for teams migrating from a competitor.', sellerUsage, 'usage'],
+  ];
+  for (const [contract, sellerContract, unit] of cases) {
+    const result = await call('segment_and_seat_cut_check', segmentInput(row, contract));
+    const sellerOnly = await call('segment_and_seat_cut_check', segmentInput(row, sellerContract));
+    assert.ok(!result.isError && !sellerOnly.isError, contract);
+    const [segment] = result.structuredContent.segments;
+    assert.equal(segment.pricing_unit.read_as, unit, contract);
+    assert.deepEqual(segment.seat_cut, sellerOnly.structuredContent.segments[0].seat_cut, contract);
+  }
+});
+
 for (const metrics of ['LTV: INR 2 lakh; CAC: INR 40000', 'LTV: INR 1 crore; CAC: INR 2000000',
   'LTV: USD 100000; CAC: INR 20000']) {
   test('PMF holds an unnormalised LTV to CAC ratio for ' + metrics, async () => {
