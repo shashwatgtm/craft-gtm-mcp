@@ -7,18 +7,17 @@ import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
+import { resultsViewUri as URI, withAdditionalResultsViews } from './results-view-contract.mjs';
 
 const TOOL = 'pmf_scorecard';
-const URI = 'ui://helix/results/v1.html';
 const ARGS = {"product":"Sample product: a spend management platform for mid market finance teams","target_market":"fintech","current_metrics":"MRR: $45K, Churn: 2%, NPS: 34, CAC: $900, LTV: $6500, Retention: 81%, Activation: 56%","time_in_market":"6_12_months","customer_feedback":"Customers like the setup speed; they struggle with reporting exports","your_sector":"fintech"};
 const BAD = {"product":"Sample product","target_market":"not_a_market","current_metrics":"MRR: $10K"};
 const newTools = new Set(['competitive_intel', ...(BUILD_PROFILE.profile === 'wave' ? [] : ['launch_commander'])]);
-const widgetTools = new Set([TOOL, ...newTools]);
 const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result.tools;
 const examples = JSON.parse(readFileSync(new URL('./fixtures/round5-reader-cases.json', import.meta.url), 'utf8'));
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
-async function rpc(method, params = {}) {
+async function rpc(method, params) {
   const response = await handler(new Request('https://local.invalid/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params }) }));
   const message = await response.json();
   assert.ok(!message.error, JSON.stringify(message.error));
@@ -28,16 +27,11 @@ const text = (result) => result.content.filter((c) => c.type === 'text').map((c)
 
 test('selected tools link to the shared result view without changing their live definitions', async () => {
   const { tools } = await rpc('tools/list');
-  for (const tool of tools) {
-    if (widgetTools.has(tool.name)) {
-      const liveTool = liveTools.find(t => t.name === tool.name);
-      const existing = liveTool._meta;
-      const _meta = { ...existing, ui: { ...existing?.ui, resourceUri: URI }, 'openai/outputTemplate': URI };
-      assert.deepEqual(tool, { ...liveTool, _meta });
-    } else {
-      assert.notEqual(tool._meta?.ui?.resourceUri, URI);
-    }
-  }
+  assert.deepEqual(tools, withAdditionalResultsViews(liveTools, BUILD_PROFILE.profile));
+  assert.deepEqual(
+    tools.filter(tool => tool._meta?.ui?.resourceUri === URI).map(tool => tool.name).sort(),
+    [TOOL, ...newTools].sort(),
+  );
 });
 
 test('the view resource is listed once with Helix host metadata and a strict CSP whose hashes match the inline code', async () => {
@@ -64,6 +58,17 @@ test('the view resource is listed once with Helix host metadata and a strict CSP
   const hash = (s) => createHash('sha256').update(s, 'utf8').digest('base64');
   const script = /<script>([\s\S]*)<\/script>/.exec(html)[1], style = /<style>([\s\S]*?)<\/style>/.exec(html)[1];
   assert.match(html, new RegExp(`default-src 'none'; script-src 'sha256-${hash(script).replace(/[+/]/g, '\\$&')}'; style-src 'sha256-${hash(style).replace(/[+/]/g, '\\$&')}'`));
+});
+
+test('resource discovery lists no templates and keeps the fixed results view available', async () => {
+  // The view has a fixed URI and no variables, so template discovery has zero entries.
+  assert.deepEqual(await rpc('resources/templates/list'), { resourceTemplates: [] });
+  // An explicitly empty parameter object is the same request.
+  assert.deepEqual(await rpc('resources/templates/list', {}), { resourceTemplates: [] });
+  // Listing again after a fixed-resource read still exposes no template.
+  const widget = await rpc('resources/read', { uri: URI });
+  assert.equal(widget.contents[0].uri, URI);
+  assert.deepEqual(await rpc('resources/templates/list'), { resourceTemplates: [] });
 });
 
 test('a successful answer keeps its text and gains a deterministic view that carries the text once', async () => {

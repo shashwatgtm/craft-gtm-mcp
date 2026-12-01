@@ -2,12 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
+import {withAdditionalResultsViews} from './results-view-contract.mjs';
 const live=JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json',import.meta.url),'utf8')).result;
 const alpha=existsSync(new URL('../netlify/functions/mcp-sse.js',import.meta.url));
-// The selected tools gain resource links. All other fields follow the pinned contract.
-const widgetTools = new Set(['pmf_scorecard', 'launch_commander', 'competitive_intel']);
-const uri = 'ui://helix/results/v1.html';
-const expected=JSON.stringify({...live,tools:live.tools.map(t=>widgetTools.has(t.name)?{...t,_meta:{...t._meta,ui:{...t._meta?.ui,resourceUri:uri},'openai/outputTemplate':uri}}:t)});
+const expected=JSON.stringify({...live,tools:withAdditionalResultsViews(live.tools)});
 test('complete tools/list bytes equal the pinned reviewed production contract over HTTP',async()=>{
  const {default:handler}=await import(new URL(alpha?'../netlify/functions/mcp-sse.js':'../netlify/functions/mcp.mjs',import.meta.url));
  for(let id=1;id<=3;id++){
@@ -23,5 +21,6 @@ test('complete tools/list bytes equal the pinned reviewed production contract ov
  try{
   await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'release-contract',version:'1.0'}});child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
   for(let i=0;i<3;i++)assert.equal(JSON.stringify(await rpc('tools/list')),expected);
+  assert.deepEqual(await rpc('resources/templates/list'),{resourceTemplates:[]});
  }finally{child.kill();}
 });

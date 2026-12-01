@@ -14,6 +14,7 @@ test('metadata and resources over local MCP preserve current and wave widgets', 
   try {
     const { tools } = await client.listTools();
     const { resources } = await client.listResources();
+    assert.deepEqual(await client.listResourceTemplates(), {resourceTemplates: []});
     const waveNames = BUILD_PROFILE.profile === 'wave' ? Object.keys(WIDGETS) : [];
     const sharedNames = ['pmf_scorecard', 'competitive_intel'];
     if (BUILD_PROFILE.profile !== 'wave') sharedNames.push('launch_commander');

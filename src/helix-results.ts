@@ -6,7 +6,7 @@
 // and their successful answers also get _meta.helixResults. The server answer stays intact.
 // Presentation only. Original server text and calculations remain authoritative.
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
-import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
+import { ListResourceTemplatesRequestSchema, McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
 import { BUILD_PROFILE } from "./build-profile.js";
 
@@ -62,6 +62,9 @@ export function attachHelixResults(server: Server, domain?: string): void {
  if (!listTools || !callTool) throw new Error("Register tools before the results view.");
  const listResources = handlers.get("resources/list"), readResource = handlers.get("resources/read");
  server.registerCapabilities({ resources: {} });
+ if (!handlers.has("resources/templates/list")) {
+  server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+ }
  handlers.set("tools/list", async (request, extra) => {
   const result = await listTools(request, extra);
   return { ...result, tools: result.tools.map((tool: any) => Object.prototype.hasOwnProperty.call(names, tool.name) ? { ...tool, _meta: toolMetadata(tool._meta) } : tool) };
