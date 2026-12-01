@@ -7,6 +7,7 @@ import {regionNotes,NO_REGION_SUFFIX} from '../dist/region-reader.js';
 import {explainSector} from '../dist/verticals.js';
 import {seedCases,verticalCases,regionCases,rpc,caseArgs,sellerFields} from './p1-regions-cases.mjs';
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/p1-regions-no-region-baseline.json',import.meta.url),'utf8'));
+const {intended_fixture_changes}=JSON.parse(readFileSync(new URL('./fixtures/backlog-output-baseline.json',import.meta.url),'utf8'));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const text=r=>r.content.filter(x=>x.type==='text').map(x=>x.text).join('\n');
 const stripSuffix=v=>typeof v==='string'?(v.endsWith(NO_REGION_SUFFIX)?v.slice(0,-NO_REGION_SUFFIX.length):v):Array.isArray(v)?v.map(stripSuffix):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,stripSuffix(x)])):v;
@@ -14,7 +15,9 @@ const removeQuestion=r=>stripSuffix({...r,content:r.content});
 const suffix=t=>t.includes('## Region and industry context')?t.slice(t.indexOf('## Region and industry context')):'';
 test('All tool names descriptions schemas annotations and lists stay unchanged',async()=>assert.deepEqual(await rpc(handler,'tools/list'),baseline.tool_list));
 for(const row of baseline.rows)test('No region byte parity and three runs: '+row.tool+' '+row.vertical,async()=>{
- for(let i=0;i<3;i++){const result=await rpc(handler,'tools/call',{name:row.tool,arguments:row.args});assert.ok(text(result).endsWith(NO_REGION_SUFFIX));assert.equal(hash(removeQuestion(result)),row.sha256);}
+ // Approved backlog wording and PMF action order have their own exact hashes.
+ const expected=intended_fixture_changes[row.sha256] ?? row.sha256;
+ for(let i=0;i<3;i++){const result=await rpc(handler,'tools/call',{name:row.tool,arguments:row.args});assert.ok(text(result).endsWith(NO_REGION_SUFFIX));assert.equal(hash(removeQuestion(result)),expected);}
 });
 for(const [vertical,product]of verticalCases)for(const [region,alias]of regionCases)test('Regional exact same meaning opposite and three runs: '+vertical+' '+region,async()=>{
  assert.equal(explainSector({seller:[product]}).vertical?.id,vertical);

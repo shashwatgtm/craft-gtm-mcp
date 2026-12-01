@@ -98,11 +98,12 @@ test('all eighteen fixtures retain main figures with only W2/W3 verdict changes'
 });
 test('the other eight tools preserve full main response bytes for absent, affirmative and denied regions',async()=>{
  const cases=fixture('main-ec13f3f-other-tools.json');
+ const {intended_fixture_changes}=JSON.parse(readFileSync(new URL('./fixtures/backlog-output-baseline.json',import.meta.url),'utf8'));
  assert.equal(new Set(cases.map(c=>c.tool)).size,8);
  const handler=createServer()._requestHandlers.get('tools/call');
  for(const c of cases){
   const result=await handler({method:'tools/call',params:{name:c.tool,arguments:c.args}});
-  assert.equal(createHash('sha256').update(JSON.stringify(result)).digest('hex'),c.sha256,c.tool);
+  assert.equal(createHash('sha256').update(JSON.stringify(result)).digest('hex'),intended_fixture_changes[c.sha256] ?? c.sha256,c.tool);
  }
 });
 

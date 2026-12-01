@@ -1617,6 +1617,22 @@ const TEAMS = {
 };
 const STOP_STEMS = new Set(['incid', 'issue', 'probl', 'crisi', 'custo', 'servi', 'syste', 'major', 'secur', 'breac', 'cause', 'which', 'their', 'there', 'about', 'after', 'until', 'while', 'every', 'other', 'under', 'where', 'would', 'could', 'large', 'larg', 'small', 'again', 'since', 'being', 'moves', 'leave', 'compa', 'quart', 'next', 'moving']);
 const stems = (t) => (t.toLowerCase().match(/[a-z]{5,}/g) ?? []).map((w) => w.slice(0, 5)).filter((w) => !STOP_STEMS.has(w));
+/** A comma can introduce where or when an incident happened, while newlines and semicolons explicitly separate incidents. */
+function crisisList(text) {
+    const items = typedList(text);
+    if (!text || /[\n;]/.test(text))
+        return items;
+    const crises = [];
+    for (const item of items) {
+        if (crises.length && /^(?:after|at|before|during|from|in|on|since|until|within)\b/i.test(item)) {
+            crises[crises.length - 1] += `, ${item}`;
+        }
+        else {
+            crises.push(item);
+        }
+    }
+    return crises;
+}
 export function writeCrisisPlan(args) {
     const companySize = args.company_size || 'scaleup_50_200';
     const base = args.customer_base;
@@ -1652,7 +1668,7 @@ export function writeCrisisPlan(args) {
     const enterprise = base === 'b2b_enterprise';
     const consumers = base === 'b2c_consumer' || base === 'mixed';
     // crises: the ones typed, else the default set for the sector
-    const typed = typedList(args.potential_crises);
+    const typed = crisisList(args.potential_crises);
     let crises;
     if (typed.length)
         crises = typed;
@@ -1683,7 +1699,14 @@ export function writeCrisisPlan(args) {
     const toCustomers = enterprise ? 'A call from the account owner, then a written note' : consumers ? 'Email, the status page and in-product notice' : 'Email and the status page';
     const heading = (kind, name) => {
         const shown = name.trim().replace(/\bpr\b/gi, 'PR');
-        return shown.toLowerCase() === kind.toLowerCase() || (kind.startsWith('PR ') && shown === 'PR incident') ? kind : `${kind}: ${shown}`;
+        const kindLower = kind.toLowerCase();
+        const shownLower = shown.toLowerCase();
+        if (shownLower === kindLower || (kind.startsWith('PR ') && shown === 'PR incident'))
+            return kind;
+        const detail = shown.slice(kind.length);
+        if (shownLower.startsWith(kindLower) && /^[\s:,.!?\-\u2013\u2014]/.test(detail))
+            return kind + detail;
+        return `${kind}: ${shown}`;
     };
     const seenRows = new Set();
     const audiences = (rows) => {
@@ -1716,7 +1739,7 @@ ${rows.map((l) => `| ${l.join(' | ')} |`).join('\n')}
 |-------|--------|---------|
 | 15 minutes | Share confirmed impact and unknowns. Use "Identified" only after the incident lead verifies the cause | ${enterprise ? 'Status page, and a direct update from the account owner' : 'Status page'} |
 | 30 minutes | Say what is being investigated or fixed and when the next update is due. Do not imply a fix has started unless it has | ${consumers ? 'Status page and social channels' : 'Status page, and a direct update from the account owner'} |
-| 60 minutes | Progress, or a revised time | Status page and an email to the affected |
+| 60 minutes | Progress, or a revised time | Status page and an email to affected customers |
 | Every 30 minutes | A further update until it is resolved | Status page |
 `;
     const slaRecovery = () => `**What counts as a breach:** read the service-level clauses of each affected contract first; the credits and the notice duties differ by contract.
@@ -2013,7 +2036,7 @@ ${audiences([[enterprise ? 'Technology or service owners at customers' : 'Custom
     const brief = [];
     brief.push(`${N === 'your company' ? 'This plan is for your company' : `This plan is for ${N}`}, ${aAn(industryName)} ${industryName} company with ${readableChoice(base)} customers, ${readableChoice(sensitivity)} data sensitivity and a ${readableChoice(companySize)} team${args.company_size ? '' : ' (assumed)'}.`);
     if (prod.desc)
-        brief.push(`You describe the company as ${quoted(prod.desc.length >= 200 ? prod.desc.slice(0, 180).replace(/\s+\S*$/, '') + ' (excerpt only; review the complete description and its limits)' : prod.desc)}.`);
+        brief.push(`You describe the company as ${quoted(prod.desc)}.`);
     brief.push(typed.length
         ? `It covers the ${crisesAsked.length} ${plural(crisesAsked.length, 'crisis', 'crises')} you named: ${andList(crisesAsked.map((c) => quoted(spaced(c))))}.`
         : `You named no crises, so it covers a default set for ${industryName}, not ranked by likelihood: ${andList(crisesAsked.map((c) => spaced(c).replace(/\bsla\b/gi, 'SLA').replace(/\bpr\b/gi, 'PR').replace(/\bai\b/gi, 'AI')))}.`);

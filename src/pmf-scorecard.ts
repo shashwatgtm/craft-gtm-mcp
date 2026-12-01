@@ -162,6 +162,9 @@ export function generatePMFScorecard(args: {
   let suggestsCounts = false; // true when a recommendation suggests a count (needs the suggestion footer)
   const contract = ctx.model === 'services' || ctx.model === 'connectivity' || ctx.model === 'investment';
   const owns = (m: BusinessModel | null): string => (m === 'investment' ? 'an investment mandate' : m === 'connectivity' ? 'a connectivity contract' : 'a services contract');
+  if (retentionScore.label === 'CRITICAL' || retentionScore.label === 'DEVELOPING') {
+    recommendations.push('RETENTION: Check the cohort and period, investigate lost customers or revenue, and assign an owner to the recovery plan. Confirm renewal evidence before scaling.');
+  }
   // Host review 29 Oct 2026 (W6 eval): a missing churn or retention figure is a priority action, so the list never says "focus on scaling" without them.
   if (churnScore.label === 'MISSING') {
     recommendations.push(`CHURN: ${metrics.churn !== undefined ? 'period not supplied, so the figure is not scored. Confirm the measurement period.' : 'not given, so it is not scored.'} ${contract ? 'Count the contracts not renewed in the period, divided by the contracts up for renewal' : 'Read it from your billing records: customers lost in a month divided by customers at the start of that month'}.`);
@@ -179,9 +182,6 @@ export function generatePMFScorecard(args: {
   }
   if (retentionScore.label === 'MISSING') {
     recommendations.push(`RETENTION: not given, so it is not scored. ${contract ? 'Give the share of contract value renewed over the last twelve months' : 'Give the share of customers (or of revenue) still with you after twelve months, and say which one it is'}.`);
-  }
-  if (retentionScore.label === 'CRITICAL' || retentionScore.label === 'DEVELOPING') {
-    recommendations.push('RETENTION: Check the cohort and period, investigate lost customers or revenue, and assign an owner to the recovery plan. Confirm renewal evidence before scaling.');
   }
   const acvNote = metrics.acv !== undefined ? ` You gave an annual contract value of ${money('acv', metrics.acv)}: LTV is that value times your gross margin times the years a contract lasts, and CAC is your sales and marketing cost divided by the contracts won in the same period.` : '';
   if (ltvCacScore.label === 'MISSING') {
