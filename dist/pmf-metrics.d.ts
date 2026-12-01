@@ -4,9 +4,15 @@ export interface MetricReading {
     currencies: Record<string, string>;
     evidence: string[];
     issues: string[];
-    retentionIsNet: boolean;
-    retentionBasis?: 'logo' | 'gross_revenue' | 'net_revenue' | 'unspecified';
+    unread: string[];
+    segments: {
+        name: string;
+        grr: number;
+    }[];
+    customerCount?: number;
     churnMonths?: number;
+    retentionMonths?: number;
 }
 export declare function readPMFMetrics(rawInput: string): MetricReading;
+export declare function retentionConflict(reading: MetricReading, preLaunch: boolean): string | undefined;
 //# sourceMappingURL=pmf-metrics.d.ts.map

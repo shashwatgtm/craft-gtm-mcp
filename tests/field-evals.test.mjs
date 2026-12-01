@@ -136,12 +136,20 @@ for (const row of sectors) {
   }
 }
 
-for (const metrics of ['LTV: INR 2 lakh; CAC: INR 40000', 'LTV: INR 1 crore; CAC: INR 2000000',
-  'LTV: USD 100000; CAC: INR 20000']) {
-  test('PMF holds an unnormalised LTV to CAC ratio for ' + metrics, async () => {
+for (const [metrics, comparable] of [
+  ['LTV: INR 2 lakh; CAC: INR 40000', true],
+  ['LTV: INR 1 crore; CAC: INR 2000000', true],
+  ['LTV: USD 100000; CAC: INR 20000', false],
+]) {
+  test('PMF checks comparable LTV and CAC for ' + metrics, async () => {
     const r = await call('pmf_scorecard', {...samples.get('pmf_scorecard'), current_metrics: metrics});
     const text = answerText(r);
-    assert.match(text, /cannot score|cannot compare|different currenc|same currenc/i);
-    assert.doesNotMatch(text, /(?:5\.0x|0\.0x)\s*(?:[|)]|LTV)/i);
+    if (comparable) {
+      assert.match(text, /LTV:CAC Ratio \| 5\.0x/);
+      assert.doesNotMatch(text, /Cannot score these metrics/);
+    } else {
+      assert.match(text, /cannot score|cannot compare|different currenc|same currenc/i);
+      assert.doesNotMatch(text, /(?:5\.0x|0\.0x)\s*(?:[|)]|LTV)/i);
+    }
   });
 }

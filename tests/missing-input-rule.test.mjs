@@ -122,7 +122,7 @@ test('missing fields preserve the supplied gross and net retention and customer 
   }));
   assert.match(text, /Customer count supplied: 15/);
   assert.match(text, /Gross Revenue Retention \| 89%/);
-  assert.match(text, /Net revenue retention you gave: 96%/);
+  assert.match(text, /Net Revenue Retention \| 96%[^\n]+BELOW 100%/);
   assert.doesNotMatch(text, /MISSING: retention rate/);
   assert.match(text, /MISSING: NPS/);
 });

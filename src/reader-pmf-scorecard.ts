@@ -7,7 +7,7 @@ export function case_pmf_scorecard(args: Record<string,unknown>): ReaderCase {
   const market = fact(args, "target_market", "the selected market");
   const model = fact(args, "business_model", "the charging model");
   const reading = readPMFMetrics(String(args.current_metrics || ''));
-  const canCompare = !reading.issues.length && (['nps','retentionRate','activationRate'].some(key=>reading.values[key] !== undefined) || reading.values.churn !== undefined && !!reading.churnMonths || reading.values.ltv !== undefined && reading.values.cac > 0);
+  const canCompare = !reading.issues.length && (['nps','retentionRate','grr','nrr','activationRate','ltvCacRatio'].some(key=>reading.values[key] !== undefined) || reading.values.churn !== undefined && !!reading.churnMonths || reading.values.ltv !== undefined && reading.values.cac > 0);
   return {
     meaning: `${canCompare ? `This score supports a comparison of ${metrics} with example benchmark rules.` : `These inputs do not yet support a score. Resolve conflicting values or missing measures and periods in ${metrics} before comparing them with example benchmark rules.`} It does not establish fit beyond the sample. Any assumed time in market is not evidence of product maturity.`,
     change: `verified cohort size, retention period, acquisition cost or a more comparable benchmark changes the comparison`,

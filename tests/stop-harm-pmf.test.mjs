@@ -4,7 +4,7 @@ import { generatePMFScorecard } from '../dist/pmf-scorecard.js';
 const base = {product: 'B2B subscription product', target_market: 'enterprise_saas', time_in_market: '1_2_years'};
 const pmf = (metrics, args = {}) => generatePMFScorecard({...base, current_metrics: metrics, ...args});
 const status = text => {
-  const m = text.match(/\| \*\*[^\n]+\*\* \| \*\*[^\n]+\/10\*\* \| ([^|]+) \|/);
+  const m = text.match(/^## (.+)\n\n\*\*Rule that fired:/m);
   assert.ok(m, 'Verdict row must be present'); return m[1].trim();
 };
 for (const metrics of ['NPS 60', 'NRR 112%', 'annual churn 2.5%', 'NRR 118%', 'NRR 92%', 'annual churn 4%', 'NPS 65', '52% very disappointed']) {
@@ -22,14 +22,14 @@ test('S3 T7-T9: the full 35-45 survey band has one verdict and a borderline labe
   const verdicts = new Set();
   for (let pct = 35; pct <= 45; pct++) {
     const text = pmf(strong+`, ${pct}% very disappointed`);
-    assert.match(text, /BORDERLINE/); verdicts.add(status(text));
+    assert.match(text, /borderline band/); verdicts.add(status(text));
   }
-  assert.equal(verdicts.size, 1); assert.ok(!verdicts.has('No'));
+  assert.equal(verdicts.size, 1); assert.ok(!verdicts.has('Do not scale yet'));
 });
 test('S4 T1-T2: contradictory churn and annual retention prevent a verdict', () => {
   for (const [monthly, annual, loss] of [[2,95,'21.5'],[3,90,'30.6']]) {
     const text = pmf(`monthly churn ${monthly}%, annual retention ${annual}%`);
-    assert.match(text, /These two facts disagree/); assert.equal(status(text), 'No verdict');
+    assert.match(text, /These two facts disagree/); assert.equal(status(text), 'These two facts disagree');
     assert.ok(text.includes(loss+'%'));
   }
 });
