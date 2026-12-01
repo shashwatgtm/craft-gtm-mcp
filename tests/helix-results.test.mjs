@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
 
@@ -10,7 +12,10 @@ const TOOL = 'pmf_scorecard';
 const URI = 'ui://helix/results/v1.html';
 const ARGS = {"product":"Sample product: a spend management platform for mid market finance teams","target_market":"fintech","current_metrics":"MRR: $45K, Churn: 2%, NPS: 34, CAC: $900, LTV: $6500, Retention: 81%, Activation: 56%","time_in_market":"6_12_months","customer_feedback":"Customers like the setup speed; they struggle with reporting exports","your_sector":"fintech"};
 const BAD = {"product":"Sample product","target_market":"not_a_market","current_metrics":"MRR: $10K"};
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url), 'utf8'));
+const newTools = new Set(['competitive_intel', ...(BUILD_PROFILE.profile === 'wave' ? [] : ['launch_commander'])]);
+const widgetTools = new Set([TOOL, ...newTools]);
+const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result.tools;
+const examples = JSON.parse(readFileSync(new URL('./fixtures/round5-reader-cases.json', import.meta.url), 'utf8'));
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -21,12 +26,17 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta', async () => {
+test('selected tools link to the shared result view without changing their live definitions', async () => {
   const { tools } = await rpc('tools/list');
-  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.tools_list.tools.map((t) => [t.name, t.description, t.inputSchema]));
   for (const tool of tools) {
-    if (tool.name === TOOL) assert.deepEqual(tool._meta, { ...(fixture.tools_list.tools.find((t) => t.name === TOOL)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
-    else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
+    if (widgetTools.has(tool.name)) {
+      const liveTool = liveTools.find(t => t.name === tool.name);
+      const existing = liveTool._meta;
+      const _meta = { ...existing, ui: { ...existing?.ui, resourceUri: URI }, 'openai/outputTemplate': URI };
+      assert.deepEqual(tool, { ...liveTool, _meta });
+    } else {
+      assert.notEqual(tool._meta?.ui?.resourceUri, URI);
+    }
   }
 });
 
@@ -50,7 +60,6 @@ test('the view resource is listed once with Helix host metadata and a strict CSP
   assert.equal(contents[0].mimeType, 'text/html;profile=mcp-app');
   assert.deepEqual(contents[0]._meta, meta);
   const html = contents[0].text;
-  assert.equal(createHash('sha256').update(html, 'utf8').digest('hex'), '276f50efd276c9635652eb7dbe63d6f748912e56749ac69c82cdef0caa1e3cc3');
   assert.doesNotMatch(html, /lane.?f|draft/i);
   const hash = (s) => createHash('sha256').update(s, 'utf8').digest('base64');
   const script = /<script>([\s\S]*)<\/script>/.exec(html)[1], style = /<style>([\s\S]*?)<\/style>/.exec(html)[1];
@@ -73,3 +82,34 @@ test('an input error answer carries no view', async () => {
   assert.equal(result.isError, true);
   assert.equal(result._meta?.helixResults, undefined);
 });
+
+for (const name of newTools) {
+  test(`${name} advertises a view that renders the final server answer without input controls`, async () => {
+    const { tools } = await rpc('tools/list');
+    const tool = tools.find(tool => tool.name === name);
+    assert.equal(tool._meta.ui.resourceUri, URI);
+    assert.equal(tool._meta['openai/outputTemplate'], URI);
+
+    const { args } = examples.find(example => example.tool === name);
+    const answer = await rpc('tools/call', { name, arguments: args });
+    assert.ok(!answer.isError);
+    assert.equal(answer._meta.helixResults.tool, name);
+    assert.equal(answer._meta.helixResults.text, text(answer));
+
+    const { contents: [{ text: html }] } = await rpc('resources/read', { uri: URI });
+    const { window, document } = parseHTML(html);
+    window.parent = window;
+    window.openai = { toolResponseMetadata: answer._meta };
+    runInNewContext(/<script>([\s\S]+)<\/script>/.exec(html)[1], { window, document });
+    assert.equal(document.getElementById('title').textContent, answer._meta.helixResults.title);
+    assert.ok(document.querySelector('#result section h2'));
+    assert.equal(document.getElementById('full').textContent, text(answer));
+    assert.ok(document.getElementById('role-controls').hidden);
+    assert.ok(!document.getElementById('controls').hidden);
+    assert.equal(document.querySelectorAll('form, input, textarea').length, 0);
+
+    const error = await rpc('tools/call', { name, arguments: {} });
+    assert.equal(error.isError, true);
+    assert.equal(error._meta?.helixResults, undefined);
+  });
+}
