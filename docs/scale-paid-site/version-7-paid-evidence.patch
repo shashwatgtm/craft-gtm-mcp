@@ -1,0 +1,254 @@
+diff --git a/app.mjs b/app.mjs
+index 8c4e1ab..3ec3217 100644
+--- a/app.mjs
++++ b/app.mjs
+@@ -1,20 +1,20 @@
+-import { readCustomerFile, customersFromSheets, parseCSV, privacyProblem } from './upload.mjs';
++import { readCustomerUpload, privacyProblem } from './upload.mjs';
+ // The payback-only check measures cost against yearly revenue and margin. It never sees who leaves, so its Hold lines speak to cost and revenue only.
+ const PAYBACK_HOLD={founder:'Hold the paid increase. Payback after margin is longer than your line. Bring the cost of each new customer down, or yearly revenue per customer up, before approving more spend.',cmo:'Keep more paid budget on hold. Find the channel or segment where a new customer costs least, and test there within your payback line.',performance:'Hold the paid increase. Lower the cost of each new customer, for example with tighter targeting, before running another test.',finance:'Hold the additional paid budget. Recheck the cost per new customer, yearly revenue per customer and gross margin before the next review.'};
+-const PAYBACK_TEST={cmo:'Keep the test to one segment. Judge it on the cost of each new customer against the agreed budget cap.',performance:'Set the spend cap before starting. Count new customers won and stop at the agreed limit.'};
+-const PAYBACK_HOLD_NO_MARGIN={...PAYBACK_HOLD,founder:'Hold the paid increase. Payback before margin is already longer than your line. Bring the cost of each new customer down, or yearly revenue per customer up, before approving more spend.'};
+-// Money and month boxes take what buyers type: 42000, $42k, ₹3.5 lakh, 1.2 crore, £24k, 80%.
++// Money and month boxes accept inputs such as 42000, $42k, ₹3.5 lakh, 1.2 crore, £24k and 80%.
+ const SCALE={k:1e3,thousand:1e3,l:1e5,lac:1e5,lacs:1e5,lakh:1e5,lakhs:1e5,cr:1e7,crore:1e7,crores:1e7,m:1e6,mn:1e6,million:1e6,bn:1e9,billion:1e9};
+ function readAmount(raw){const s=String(raw).trim().toLowerCase().replace(/\s+/g,' ');const m=s.match(/^(₹|rs\.?|inr|\$|usd|us\$|£|gbp|€|eur|aed)?\s?(\d{1,3}(?:,\d{2,3})+|\d+)?(\.\d+)?\s?(k|thousand|lakhs?|lacs?|l|crores?|cr|m|mn|million|bn|billion)?\s?(%|percent|months?|mos?)?$/);if(!m||(!m[2]&&!m[3]))return null;const value=Number((m[2]||'0').replaceAll(',','')+(m[3]||''))*(SCALE[m[4]||'']||1);const c=m[1]||'';const code=/₹|rs|inr/.test(c)?'INR':/\$|usd/.test(c)?'USD':/£|gbp/.test(c)?'GBP':/€|eur/.test(c)?'EUR':/aed/.test(c)?'AED':'';return Number.isFinite(value)?{value,code}:null;}
+ for(const name of ['payback_line_months','paid_cac','average_arr','margin_percent','keep_percent','required_ratio','test_cap','floor_percent','target_percent']){const el=document.querySelector(`[name=${name}]`);if(el){el.type='text';el.inputMode='decimal';el.removeAttribute('min');el.removeAttribute('max');el.removeAttribute('step');}}
+ const $ = s => document.querySelector(s), form = $('#check');
+ const el = (tag,text,cls) => { const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e; };
+-const num = (n,d=1) => n == null ? 'Not supplied' : Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
++const num = (n,d=1) => n == null ? 'MISSING' : Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+ const money = n => num(n,0), pct = n => `${num(n*100)}%`;
+ const labels = {SCALE:'Scale',CAPPED_TEST:'Small capped test',HOLD:'Hold',NO_VERDICT:'Not enough data yet',PASS:'Keep test passes',NOT_ENOUGH_HISTORY:'Not enough data yet'};
+-let customers=null, result=null, uploadRevision=0, requestRevision=0;
++let upload=null, result=null, uploadRevision=0, requestRevision=0;
+ const measure = () => form.elements.measure.value;
+ const sharedNames = ['paid_cac','average_arr','margin_percent','payback_line_months'];
++const verification = {paid_cac:'paid_cac_verified', margin_percent:'gross_margin_verified'};
++function clearVerification(){for(const name of Object.values(verification))form.elements[name].checked=false;}
+ function syncCustomerInputs(){for(const name of sharedNames)$(`[data-input="${name}"]`).value=form.elements[name].value;}
+ for(const input of document.querySelectorAll('[data-input]')){input.type='text';input.inputMode='decimal';for(const attribute of ['min','max','step'])input.removeAttribute(attribute);}
+ function invalidate() {
+@@ -37,6 +37,8 @@ function updateMeasure() {
+ }
+ form.addEventListener('input',e=>{
+   if(e.target.closest('#answer, #booking'))return;
++  const flag=verification[e.target.dataset.input || e.target.name];
++  if(flag)form.elements[flag].checked=false;
+   if(e.target.dataset.input)form.elements[e.target.dataset.input].value=e.target.value;
+   if(sharedNames.includes(e.target.name))syncCustomerInputs();
+   if(e.target.name!=='measure')invalidate();
+@@ -45,29 +47,36 @@ form.addEventListener('change',e=>{if(e.target.name==='measure'){updateMeasure()
+ form.elements.measure[0].addEventListener('click',()=>$('#quick-check').focus());
+ form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=file]):not([type=radio]):not([type=checkbox])')){e.preventDefault();form.requestSubmit(e.target.closest('#quick-check')?$('#run'):$('#customer-run'));}});
+ async function loadFile(file) {
+-  const revision=++uploadRevision; invalidate(); customers=null;
++  const revision=++uploadRevision; invalidate(); clearVerification(); upload=null;
+   $('#file-status').textContent='Checking the file in this browser. Nothing has been sent.';
+-  try { const rows=await readCustomerFile(file); if(revision!==uploadRevision)return; customers=rows; $('#file-status').textContent=`${rows.length} rows ready. No emails or phone numbers found. Nothing has been sent yet.`; }
++  try { const parsed=await readCustomerUpload(file); if(revision!==uploadRevision)return; upload=parsed; $('#file-status').textContent=`${parsed.customers.length} rows ready. No emails or phone numbers found. Nothing has been sent yet.`; }
+   catch(e) { if(revision!==uploadRevision)return; $('#file-status').textContent=e.message; $('#file').value=''; }
+ }
+ $('#file').addEventListener('change',e=>{if(e.target.files[0])void loadFile(e.target.files[0]);});
+ const zone=$('#drop-zone');
+ for(const event of ['dragover','dragenter'])zone.addEventListener(event,e=>{e.preventDefault();zone.classList.add('over');});
+ zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+-zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');if(e.dataTransfer.files.length===1)void loadFile(e.dataTransfer.files[0]);else $('#file-status').textContent='Choose one customer file.';});
++zone.addEventListener('drop',e=>{
++  e.preventDefault();zone.classList.remove('over');
++  if(e.dataTransfer.files.length===1){void loadFile(e.dataTransfer.files[0]);return;}
++  uploadRevision++;invalidate();clearVerification();upload=null;$('#file').value='';
++  $('#file-status').textContent='Choose one customer file.';
++});
+ $('#sample').addEventListener('click',async()=>{
+-  const revision=++uploadRevision; invalidate(); customers=null;
++  const revision=++uploadRevision; invalidate(); clearVerification(); upload=null;
++  $('#file').value='';
+   try {
+     const response=await fetch('/assets/scale-paid-sample-customer-list.csv',{cache:'no-store'});if(!response.ok)throw new Error('The sample could not load. Download it and choose the file.');
+-    const rows=customersFromSheets([{name:'Customers',rows:parseCSV(await response.text())}]);if(revision!==uploadRevision)return;
+-    customers=rows;
++    const parsed=await readCustomerUpload(new File([await response.blob()],'sample.csv'));if(revision!==uploadRevision)return;
++    upload=parsed;
+     const sample={as_of:'2026-09-30',billing_term:'monthly',paid_cac:'35000',average_arr:'36000',margin_percent:'70',test_cap:'60000',floor_percent:'15',target_percent:'28',product:'Frontline hiring service from accepted offer to first shift',churn_reasons:'Hiring volume is seasonal, recruiters return to chasing documents by phone, the background check provider is not connected'};
+     for(const [key,value]of Object.entries(sample))form.elements[key].value=value;
++    clearVerification();
+     syncCustomerInputs();
+-    $('#file-status').textContent=`${rows.length} sample rows ready. All accounts and money inputs are illustrative. Set your own decision lines before running.`;
+-  } catch(e){$('#file-status').textContent=e.message;}
++    $('#file-status').textContent=`${parsed.customers.length} sample rows ready. All accounts and money inputs are illustrative. Set your own decision lines before running.`;
++  } catch(e){if(revision===uploadRevision)$('#file-status').textContent=e.message;}
+ });
+-function clearInputs(){uploadRevision++;form.reset();syncCustomerInputs();customers=null;$('#file-status').textContent='No file selected.';$('#booking-reason').value='';$('#booking-status').textContent='';updateMeasure();}
++function clearInputs(){uploadRevision++;form.reset();syncCustomerInputs();upload=null;$('#file-status').textContent='No file selected.';$('#booking-reason').value='';$('#booking-status').textContent='';updateMeasure();}
+ $('#clear').addEventListener('click',clearInputs);
+ $('#customer-clear').addEventListener('click',clearInputs);
+ function paragraph(parent,text,cls){parent.append(el('p',text,cls));}
+@@ -96,13 +105,10 @@ function render(r){
+     if(r.pending_customers.length||r.paused_customers.length){const d=details(root,'Pending stops and returns');paragraph(d,`${r.pending_customers.length} stops under 90 days old still count as paying. ${r.paused_customers.length} customers returned after a stop.`);}
+   }
+   root.append(el('h3',r.measure==='payback'?'Does payback fit your line?':'The whole list'));
+-  if(r.measure==='payback'){
+-    badge(root,r.verdict);paragraph(root,r.line_pass?'Payback fits your line. Customer staying power is still untested.':'Payback exceeds your line. Hold the paid increase.');
+-  } else {
+-    const base=r.stop_rule.base_verdict;
+-    if(r.measure==='value'){badge(root,r.value[0].verdict);}else badge(root,base==='PASS'?'CAPPED_TEST':base==='HOLD'?'HOLD':'NO_VERDICT');
++  badge(root,r.verdict);
++  paragraph(root,r.verdict_note);
++  if(r.measure!=='payback'){
+     paragraph(root,`${r.window.kept} of ${r.window.base} customers in the 12 month window still pay${r.window.base?` (${pct(r.window.kept_share)})`:''}.`);
+-    paragraph(root,base==='HOLD'?'The base fails the keep test. Do not increase paid spend across the whole list.':base==='NOT_ENOUGH_HISTORY'?'Fewer than two signing quarters have reached month 12. Any group gets at most a Small capped test.':'The two latest mature signing quarters pass the keep test. Read each group before approving any budget.');
+   }
+   root.append(el('h3','CAC and ARR payback'));
+   if(r.payback.before_margin_months!=null){const line=r.payback.line_months,mo=v=>{if(v>line&&Number(num(v,2))<=line)return 'Just over '+num(line,2)+' months';if(v<line&&Number(num(v,2))>=line)return 'Just under '+num(line,2)+' months';const d=v!==line&&Number(num(v))===Number(num(line))?2:1;return Number(v).toLocaleString('en-US',{maximumFractionDigits:d})+(Number(num(v,d))===1?' month':' months');};paragraph(root,`${mo(r.payback.before_margin_months)} before margin, against your ${num(line,2)} month line.`);if(r.payback.after_margin_months!=null)paragraph(root,`${mo(r.payback.after_margin_months)} after margin.`);else paragraph(root,'Gross margin was not supplied. Payback before margin does not show when acquisition cost is recovered from gross profit.');}
+@@ -111,15 +117,15 @@ function render(r){
+     root.append(el('h3','Read each segment and tag'));
+     for(const [index,g]of r.groups.entries()){
+       const box=el('div',null,'verdict');box.append(el('h3',`${g.name} · ${g.kind==='tag'?'Activity tag':'Segment'}`));
+-      const v=r.measure==='value'?r.value[index+1].verdict:g.verdict;badge(box,v);
++      const v=g.verdict;badge(box,v);paragraph(box,g.verdict_note);
+       paragraph(box,g.base?`${g.kept} of ${g.base} still paying (${pct(g.kept_share)}), against the ${pct(r.keep_line)} keep line.`:'No customers in this window.');
+       if(g.lead_not_proof)paragraph(box,`A lead, not proof. ${g.losses_to_fail} more losses would fail the group. A pass with fewer than 15 customers cannot earn Scale.`);
+       if(g.too_few_customers)paragraph(box,'Fewer than five customers in this group. Too few customers to read.');
+       if(g.loses_more_than_share)paragraph(box,`This group loses more than its share: ${pct(g.share_of_losses)} of losses from ${pct(g.share_of_base)} of customers.`);
+-      const m=r.money.by_group[g.name];
++      const m=r.group_money[index];
+       if(m){if(m.payback_months!=null)paragraph(box,`Payback from starting recurring fees after margin: ${num(m.payback_months)} months. Required paid cost to meet your line: ${money(m.required_paid_cac)}.`);if(m.go_count!=null)paragraph(box,`${m.go_count} or more accepted opportunities: run a second capped quarter. ${m.stop_count} or fewer: stop. In between: fix the list or message and repeat once.`);}
+       const cp=r.payback_checkpoints.find(c=>c.name===g.name&&c.kind===g.kind);if(cp?.months!=null)paragraph(box,`At payback month ${cp.months}: ${cp.kept} of ${cp.reached} customers whose checkpoint has been reached still pay${cp.share!=null?` (${pct(cp.share)})`:''}. Younger customers are left out of this checkpoint.`);
+-      if(r.measure==='value'){const val=r.value[index+1];paragraph(box,`Capped lifetime value per customer: ${money(val.total_value)}. Value to paid cost: ${num(val.ratio,2)}, against your ratio of ${num(val.required_ratio,2)}.`);}
++      if(r.measure==='value'){const val=r.value[index+1];paragraph(box,`Value used for the decision: ${money(val.decision_value)} per customer. Value to paid cost: ${num(val.decision_ratio,2)}, against your ratio of ${num(val.required_ratio,2)}.`);}
+       const roleLabel=el('label','What this means for you'),select=el('select');for(const [key,label]of [['founder','Founder or CEO'],['cmo','CMO'],['performance','Performance marketing head'],['finance','Finance head']]){const option=el('option',label);option.value=key;select.append(option);}roleLabel.append(select);const action=el('p',r.roles[v].founder);select.addEventListener('change',()=>action.textContent=r.roles[v][select.value]);box.append(roleLabel,action);resultLinks(box);root.append(box);
+     }
+     const cohorts=details(root,'Cohort table and keep checks');
+@@ -127,9 +133,9 @@ function render(r){
+     paragraph(cohorts,r.stop_rule.shape_test_skipped?'Annual billing: losses land at renewal. Read month 12 as the first renewal. The loss shape check does not apply.':'The keep test also checks whether monthly customer losses in months 7 to 12 catch up with or exceed losses in months 1 to 6.');
+     for(const c of r.stop_rule.evaluated_cohorts)paragraph(cohorts,`${c.quarter}: ${c.k12} of ${c.n} kept at month 12. ${c.lost_1_6} lost in months 1 to 6 and ${c.lost_7_12} in months 7 to 12. One customer moves this cohort ${num(c.one_customer_points)} points.`);
+     const split=details(root,'Segment split and losses');table(split,['Group','Kind','Base','Lost','Kept','Share of losses','Share of base'],r.groups.map(g=>[g.name,g.kind,g.base,g.lost,g.kept,pct(g.share_of_losses),pct(g.share_of_base)]));
+-    if(r.measure==='value'){const v=details(root,'How lifetime value was calculated');table(v,['Group','Starting capped value','Expansion scenario','One time fees after margin','Total value','Value to cost'],r.value.map(v=>[v.name,money(v.starting_capped_value),money(v.expansion_value),money(v.one_time_fee_margin),money(v.total_value),num(v.ratio,2)]));paragraph(v,'One time fees and expansion use the same window base as the keep test. One time fees are averaged per customer and multiplied by gross margin. Current recurring fees use the same capped horizon as starting fees. No expansion timing is inferred.');}
++    if(r.measure==='value'){const v=details(root,'How lifetime value was calculated');table(v,['Group','Starting capped value','One time fees after margin','Value used for decision','Decision value to cost','Current fee scenario value','Scenario value to cost'],r.value.map(v=>[v.name,money(v.starting_capped_value),money(v.one_time_fee_margin),money(v.decision_value),num(v.decision_ratio,2),money(v.total_value),num(v.ratio,2)]));paragraph(v,'One time fees and expansion use the same window base as the keep test. One time fees are averaged per customer and multiplied by gross margin. Current recurring fees use the same capped horizon as starting fees. No expansion timing is inferred.');}
+   }else{
+-    const label=el('label','What this means for you'),select=el('select');for(const [key,name]of [['founder','Founder or CEO'],['cmo','CMO'],['performance','Performance marketing head'],['finance','Finance head']]){const o=el('option',name);o.value=key;select.append(o);}label.append(select);const roleText=r.measure==='payback'&&r.verdict==='HOLD'?(r.payback?.after_margin_months==null?PAYBACK_HOLD_NO_MARGIN:PAYBACK_HOLD):r.measure==='payback'&&r.verdict==='CAPPED_TEST'?{...r.roles,...PAYBACK_TEST}:r.roles;const text=el('p',roleText.founder);select.addEventListener('change',()=>text.textContent=roleText[select.value]);root.append(label,text);
++    const label=el('label','What this means for you'),select=el('select');for(const [key,name]of [['founder','Founder or CEO'],['cmo','CMO'],['performance','Performance marketing head'],['finance','Finance head']]){const o=el('option',name);o.value=key;select.append(o);}label.append(select);const roleText=r.verdict==='HOLD'?PAYBACK_HOLD:r.roles;const text=el('p',roleText.founder);select.addEventListener('change',()=>text.textContent=roleText[select.value]);root.append(label,text);
+   }
+   paragraph(root,r.scope,'scope');resultLinks(root);
+   root.after($('#booking'));root.hidden=false;root.focus();
+@@ -149,12 +155,15 @@ form.addEventListener('submit',async e=>{
+     if(m==='payback'&&(!input.paid_cac||!input.average_arr))throw new Error('Give paid acquisition cost and average ARR.');
+     if(m==='value'&&(!input.paid_cac||!input.gross_margin||!input.required_ratio))throw new Error('Give paid cost, gross margin and the ratio you require.');
+     if(m!=='payback'){
+-      if(!customers)throw new Error('Choose a customer file or use the sample first.');
++      if(!upload)throw new Error('Choose a customer file or use the sample first.');
++      input.worksheet_count=upload.worksheetCount;
++      input.paid_cac_verified=input.paid_cac!=null&&form.elements.paid_cac_verified.checked;
++      input.gross_margin_verified=input.gross_margin!=null&&form.elements.gross_margin_verified.checked;
+       input.as_of=form.elements.as_of.value;if(!input.as_of)throw new Error('Give the date the list was pulled.');
+       input.billing_term=form.elements.billing_term.value;
+       input.product=form.elements.product.value.trim()||'Product description not supplied';input.churn_reasons=form.elements.churn_reasons.value.trim()||'Reasons not yet known';
+       for(const text of [input.product,input.churn_reasons]){const p=privacyProblem(text);if(p)throw new Error('Remove emails and phone numbers from the text fields before running.');}
+-      input.business_model='saas_subscription';input.customers=customers.map(row=>{if(m==='value')return row;const {one_time_fee,current_monthly_fee,...base}=row;return base;});
++      input.business_model='saas_subscription';input.customers=upload.customers.map(row=>{if(m==='value')return row;const {one_time_fee,current_monthly_fee,...base}=row;return base;});
+       const supplied=[input.test_cap,input.win_rate_floor,input.win_rate_target].filter(v=>v!=null).length;if(supplied!==0&&supplied!==3)throw new Error('Give the test budget and both win rates together, or leave all three blank.');
+     }
+     $('#status').textContent='Calculating on the server. Your inputs are not stored.';
+@@ -166,8 +175,8 @@ form.addEventListener('submit',async e=>{
+ });
+ function bookingSummary(r){
+   if(r.measure==='payback')return `Whole list: ${labels[r.verdict]}. No customer rows used.`;
+-  const list=[`Rows received: ${r.echo.rows_received}. Used: ${r.echo.rows_used}. Rejected: ${r.echo.rows_rejected}.`,`Whole list: ${r.measure==='value'?labels[r.value[0].verdict]:r.stop_rule.base_verdict==='HOLD'?'Hold':r.stop_rule.base_verdict==='PASS'?'Small capped test':'Not enough data yet'}. ${r.window.kept} of ${r.window.base} kept.`];
+-  r.groups.forEach((g,i)=>list.push(`Group ${i+1}: ${labels[r.measure==='value'?r.value[i+1].verdict:g.verdict]}. ${g.kept} of ${g.base} kept.`));return list.join('\n');
++  const list=[`Rows received: ${r.echo.rows_received}. Used: ${r.echo.rows_used}. Rejected: ${r.echo.rows_rejected}.`,`Whole list: ${labels[r.verdict]}. ${r.window.kept} of ${r.window.base} kept.`];
++  r.groups.forEach((g,i)=>list.push(`Group ${i+1}: ${labels[g.verdict]}. ${g.kept} of ${g.base} kept.`));return list.join('\n');
+ }
+ $('#booking-reason').addEventListener('change',()=>{$('#booking-copy').hidden=true;$('#booking-note').value='';});
+ $('#attach').addEventListener('change',()=>{$('#booking-copy').hidden=true;$('#booking-note').value='';});
+diff --git a/index.html b/index.html
+index 2af0438..3ce662d 100644
+--- a/index.html
++++ b/index.html
+@@ -36,7 +36,7 @@
+ <p class="privacy">Your browser reads the file. When you run the check, it sends the required rows and your inputs to the server to calculate your result.</p>
+ <label class="drop" id="drop-zone">Choose or drop an Excel or CSV file<input id="file" type="file" accept=".xlsx,.csv"></label>
+ <button type="button" class="secondary" id="sample">Use the sample</button><p id="file-status" role="status" aria-live="polite">No file selected.</p>
+-<details><summary>What should the sheet contain?</summary><p>One row per customer, up to 2,000 rows. Use the sample headers. Include an account code, signing date, segment and monthly fee at signing. Add stop and return dates if the customer left or paused. For annual billing, use the annual fee divided by 12.</p><p>Dates must be real calendar dates in year, month, day order. Optional monthly activity columns let the check compare seasonal and steady customers.</p><p data-value-only hidden>For this measure you can add the one time fee and the current monthly fee after expansion. Blank one time fees count as zero. A blank current fee uses the starting fee.</p><p>Every sheet and cell is checked for emails and phone numbers in this browser before any rows are sent. A file that contains either is refused. Names cannot be identified reliably, so remove them yourself.</p></details>
++<details><summary>What should the sheet contain?</summary><p>Use one worksheet or one CSV with the full customer list. Include one row per customer, up to 2,000 rows, with an account code, signing date, segment and monthly fee at signing. Add stop and return dates if the customer left or paused. For annual billing, use the annual fee divided by 12.</p><p>For a spending decision, use your complete paid customer list and include an acquisition_channel column. Record the paid source for every customer. Accepted values are paid, paid ads, paid search, paid social and PPC.</p><p>Dates must be real calendar dates in year, month, day order. Optional monthly activity columns let the check compare seasonal and steady customers.</p><p data-value-only hidden>For this measure you can add the one time fee and the current monthly fee after expansion. Blank one time fees count as zero. A blank current fee uses the starting fee.</p><p>The browser checks each cell for emails and phone numbers before sending customer rows. A file that contains either is refused. Remove names yourself.</p></details>
+ <div class="fields"><label>List pulled on<input type="date" name="as_of" required></label><label>Billing term<select name="billing_term"><option value="monthly">Monthly</option><option value="annual">Annual</option></select></label></div>
+ <details><summary>Describe the product and why customers leave</summary><label>Product in one sentence<textarea name="product" maxlength="6000" placeholder="What does the customer pay you to do?"></textarea></label><label>Reasons customers leave<textarea name="churn_reasons" maxlength="6000" placeholder="Use the words your customers gave you. If you do not know, say so."></textarea></label></details>
+ </section>
+@@ -50,7 +50,11 @@
+ <label id="customer-arr-label">Average ARR per new customer<input data-input="average_arr" type="number" min="0.01" step="any" placeholder="Example: 36000"></label>
+ <label>Gross margin, %<input data-input="margin_percent" type="number" min="0.01" max="100" step="any" placeholder="Optional"><small id="customer-margin-hint">Adds payback after margin.</small></label></div>
+ <details data-upload-only hidden><summary>Optional fixed test budget and win rates</summary><p>These give the opportunity counts to continue, repeat once or stop a capped test. Use all three together.</p><div class="fields"><label>All in test budget<input name="test_cap" type="number" min="0.01" step="any"></label><label>Floor win rate, %<input name="floor_percent" type="number" min="0.01" max="100" step="any"></label><label>Target win rate, %<input name="target_percent" type="number" min="0.01" max="100" step="any"></label></div></details>
+-<p data-upload-only hidden>Without verified paid cost and margin, a passing group can earn a Small capped test, never Scale.</p>
++<fieldset data-upload-only hidden><legend>Verify the money inputs</legend>
++<p>Check both figures against records for the paid customers in this file. Leave either box clear if you have not verified that figure.</p>
++<label class="tick"><input type="checkbox" name="paid_cac_verified"><span>I verified paid acquisition cost for these customers.</span></label>
++<label class="tick"><input type="checkbox" name="gross_margin_verified"><span>I verified gross margin for these customers.</span></label>
++<p>The check needs both verified figures to suggest a paid increase or a capped test.</p></fieldset>
+ <p class="privacy">The check uses fixed server rules. It does not use a model to calculate your answer.</p>
+ <button type="submit" id="customer-run">Check who stays</button><button type="button" class="secondary" id="customer-clear">Clear my inputs</button>
+ <div id="customer-status"></div></section><div id="customer-result"></div></div>
+diff --git a/upload.mjs b/upload.mjs
+index 14012cd..6e75d71 100644
+--- a/upload.mjs
++++ b/upload.mjs
+@@ -57,13 +57,15 @@ export function parseCSV(text) {
+ }
+ const normalize = s => String(s ?? '').trim().toLowerCase().replace(/[\s-]+/g,'_');
+ const ALIASES = { account_name:'id', account_code:'id', account_id:'id', signing_date:'signed', monthly_fee_at_signing:'monthly_fee', stop_date:'stopped', return_date:'resumed', one_time_installation_fee:'one_time_fee' };
++const WORKSHEET_ERROR = 'Use an Excel workbook with one worksheet, or save the complete customer list as one CSV file.';
+ export function customersFromSheets(sheets) {
++  if (sheets.length !== 1) throw new Error(WORKSHEET_ERROR);
+   inspectSheets(sheets);
+   const isHeader = row => { const names = row.map(v => ALIASES[normalize(v)] ?? normalize(v)); return ['id','signed','segment','monthly_fee'].every(h => names.includes(h)); };
+-  const sheet = sheets.find(s => s.rows.some(isHeader));
+-  if (!sheet) throw new Error('No customer sheet was found. Use the sample headers.');
++  const [sheet] = sheets;
+   const nonempty = sheet.rows.filter(r => r.some(v => String(v ?? '').trim()));
+   const headerIndex = nonempty.findIndex(isHeader);
++  if (headerIndex < 0) throw new Error('No customer sheet was found. Use the sample headers.');
+   const headers = nonempty[headerIndex].map(v => ALIASES[normalize(v)] ?? normalize(v));
+   if (new Set(headers.filter(Boolean)).size !== headers.filter(Boolean).length) throw new Error('Two columns have the same header. Give each column one name.');
+   if (!['id','signed','segment','monthly_fee'].every(h => headers.includes(h))) throw new Error('The sheet needs account code, signing date, segment and starting monthly fee columns. Use the sample headers.');
+@@ -72,7 +74,7 @@ export function customersFromSheets(sheets) {
+   return data.map(r => {
+     const obj = Object.fromEntries(headers.map((h,i) => [h,cellText(r[i]).trim()]));
+     const row = { id: obj.id, signed: obj.signed, segment: obj.segment, monthly_fee: Number(obj.monthly_fee || NaN) };
+-    for (const key of ['stopped','resumed']) if (obj[key]) row[key] = obj[key];
++    for (const key of ['stopped','resumed','acquisition_channel']) if (obj[key]) row[key] = obj[key];
+     for (const key of ['one_time_fee','current_monthly_fee']) if (obj[key]) row[key] = Number(obj[key]);
+     const activity = Array.from({length:12},(_,i) => obj[`activity_m${i+1}`] ?? '');
+     if (activity.some(Boolean)) {
+@@ -82,9 +84,12 @@ export function customersFromSheets(sheets) {
+     return row;
+   });
+ }
+-export async function readCustomerFile(file) {
++export async function readCustomerUpload(file) {
+   if (file.size > 4_000_000) throw new Error('Use a file under 4 MB with up to 2,000 customer rows.');
+-  if (/\.csv$/i.test(file.name)) return customersFromSheets([{ name:'Customers', rows:parseCSV(await file.text()) }]);
++  if (/\.csv$/i.test(file.name)) {
++    const sheets = [{name:'Customers', rows:parseCSV(await file.text())}];
++    return {customers:customersFromSheets(sheets), worksheetCount:sheets.length};
++  }
+   if (!/\.xlsx$/i.test(file.name)) throw new Error('Choose an Excel workbook ending in .xlsx or a CSV file.');
+   if (!globalThis.ExcelJS) await new Promise((resolve,reject) => {
+     const script = document.createElement('script'); script.src='/vendor/exceljs.min.js';
+@@ -92,6 +97,7 @@ export async function readCustomerFile(file) {
+   });
+   const workbook = new globalThis.ExcelJS.Workbook();
+   try { await workbook.xlsx.load(await file.arrayBuffer()); } catch { throw new Error('This workbook could not be read. Save it as .xlsx or use a CSV file.'); }
++  if (workbook.worksheets.length !== 1) throw new Error(WORKSHEET_ERROR);
+   const sheets = [];
+   workbook.eachSheet(sheet => {
+     if (sheet.rowCount > 10000 || sheet.columnCount > 200) throw new Error('Use a smaller workbook with the sample layout.');
+@@ -106,5 +112,9 @@ export async function readCustomerFile(file) {
+       }); rows.push(cells);
+     }); sheets.push({name:sheet.name,rows});
+   });
+-  return customersFromSheets(sheets);
++  return {customers:customersFromSheets(sheets), worksheetCount:sheets.length};
++}
++
++export async function readCustomerFile(file) {
++  return (await readCustomerUpload(file)).customers;
+ }
