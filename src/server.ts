@@ -1,3 +1,4 @@
+import { isMissing, missingInput, requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import {regionNotes} from './region-reader.ts';
 import { withReadingGuide } from './reader-actions.js';
@@ -119,14 +120,8 @@ function checkRequiredInputs(
   if (!tool) {
     return `Unknown tool: ${escapeText(String(name))}. Available tools: ${tools.map((t) => t.name).join(", ")}.`;
   }
-  const required = ((tool.inputSchema as { required?: string[] }).required ?? []) as string[];
-  // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
-  const props = ((tool.inputSchema as { properties?: Record<string, { type?: string; enum?: unknown[] }> }).properties ?? {});
-  const blankText = (key: string) => typeof args?.[key] === "string" && (args[key] as string).trim() === "" && props[key]?.type === "string" && !Array.isArray(props[key]?.enum);
-  const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
-  if (missing.length > 0) {
-    return `Missing required input for ${readerLabel(name)}: ${missing.map(readerLabel).join(", ")}. Provide ${missing.length === 1 ? "it" : "them"} and call the tool again.`;
-  }
+  const missing = requiredInputMessages(args, tool.inputSchema);
+  if (missing.length) return missing.join('\n\n');
   // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
   const problems: string[] = [];
   if (args) {
@@ -198,6 +193,18 @@ export function createServer(): Server {
       }
       const advice = softwareAdvice(typed);
       if (advice) return { content: [{ type: "text", text: advice }] };
+      const decision = typed as Record<string, unknown> | undefined;
+      const limits = {
+        stop_line: 'the minimum share of customers that must still be paying after twelve months',
+        payback_line_months: 'the longest acceptable paid acquisition payback in months',
+      };
+      const missingLimits = Object.entries(limits).filter(([field]) => isMissing(decision?.[field]));
+      if (missingLimits.length) {
+        return {
+          content: [{ type: 'text', text: missingLimits.map(([field, instruction]) => missingInput(field, instruction)).join('\n\n') }],
+          isError: true,
+        };
+      }
       try {
         const spcResult = generateScalePaidCheck(escapeDeep(typed) as unknown as Parameters<typeof generateScalePaidCheck>[0]);
         return {
