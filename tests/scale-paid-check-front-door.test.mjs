@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generateScalePaidCheck} from '../dist/scale-paid-check.js';
 import {createServer} from '../dist/server.js';
+import {withoutAdditionalResultsProjection} from './results-view-contract.mjs';
 const fixture = file => JSON.parse(readFileSync(new URL('./fixtures/scale-paid-check/'+file,import.meta.url)));
 const base = changes => ({product:'Dispatch planning software',business_model:'saas_subscription',billing_term:'monthly',as_of:'2026-09-30',customers:rows(40),churn_reasons:'dispatchers return to spreadsheets',interview_persona:'Head of dispatch',stop_line:0.8,payback_line_months:12,gross_margin:0.8,paid_cac:4000,...changes});
 function rows(n, segment='Dispatch teams') { return Array.from({length:n},(_,i)=>({id:`C${i+1}`,signed:i%2?'2025-04-10':'2025-07-10',segment,monthly_fee:2000})); }
@@ -96,15 +97,53 @@ test('all eighteen fixtures retain main figures with only W2/W3 verdict changes'
   assert.deepEqual(stable(actual),stable(expected),file);
  }
 });
-test('the other eight tools preserve full main response bytes for absent, affirmative and denied regions',async()=>{
+test('all 24 front-door fixtures preserve the original response bytes apart from the two approved results views',async()=>{
  const cases=fixture('main-ec13f3f-other-tools.json');
+ assert.equal(cases.length,24);
  assert.equal(new Set(cases.map(c=>c.tool)).size,8);
  const handler=createServer()._requestHandlers.get('tools/call');
  for(const c of cases){
   const result=await handler({method:'tools/call',params:{name:c.tool,arguments:c.args}});
-  assert.equal(createHash('sha256').update(JSON.stringify(result)).digest('hex'),c.sha256,c.tool);
+  const original=withoutAdditionalResultsProjection(c.tool,result);
+  assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),c.sha256,c.tool);
  }
 });
+
+const viewCases = [
+ {name:'launch_commander', regionField:'product_feature'},
+ {name:'competitive_intel', regionField:'your_product'},
+];
+for (const {name,regionField} of viewCases) {
+ const original=fixture('main-ec13f3f-other-tools.json').find(item=>item.tool===name);
+ const invoke=args=>createServer()._requestHandlers.get('tools/call')({method:'tools/call',params:{name,arguments:args}});
+
+ test(`${name} front door carries the complete no-region answer in its view`,async()=>{
+  // The reported input has every required field and no region. The answer retains its region question.
+  // The view uses the tool's own heading and the same full text, and its removal gives the pinned bytes.
+  const response=await invoke(original.args);
+  assert.equal(response.isError,undefined);
+  assert.match(response.content[0].text,/Which region applies/);
+  const originalResponse=withoutAdditionalResultsProjection(name,response);
+  assert.equal(createHash('sha256').update(JSON.stringify(originalResponse)).digest('hex'),original.sha256);
+ });
+
+ test(`${name} front door includes the requested region's notes in its view`,async()=>{
+  // The explicit seller region Germany replaces the question with regional notes.
+  // The projection must include these notes because it follows the region reader.
+  const response=await invoke({...original.args,[regionField]:original.args[regionField]+' We sell in Germany.'});
+  assert.equal(response.isError,undefined);
+  assert.match(response.content[0].text,/## Region and industry context[\s\S]*Germany/);
+  assert.doesNotMatch(response.content[0].text,/Which region applies/);
+  withoutAdditionalResultsProjection(name,response);
+ });
+
+ test(`${name} front door returns a missing-input error without a view`,async()=>{
+  // No required fields were supplied, so there is only the original error answer.
+  const response=await invoke({});
+  assert.equal(response.isError,true);
+  assert.equal(withoutAdditionalResultsProjection(name,response),response);
+ });
+}
 
 test('readable labels replace code words in exact, equivalent and failing buyer inputs',()=>{
  for (const changes of [{}, {customers:rows(8),stop_line:0.6}, {customers:rows(40).map((r,i)=>({...r,...(i<20?{stopped:'2026-02-01'}:{})}))}]) {

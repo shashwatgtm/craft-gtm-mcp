@@ -2,22 +2,29 @@
 // Source: shashwatgtm/gtmhelix-tools-hub branch feat/widgets-names-20261105, commit 413e3fc48cef8579b5c8e6e7f3afcf7765e32ac4,
 // lane-f/widgets/src/projection.mjs (git blob 365d5186976b0e61793efb5d72fb0579a694135d). names, URI, RESOURCE_NAME, MIME,
 // project, attachWidget, resourceMetadata and toolMetadata keep that file's logic; only TypeScript types were added.
-// registerResource(server, html, domain) is replaced by attachHelixResults(server, domain) below, because this server uses
-// the low level Server, not McpServer. It is additive: tool names, descriptions and input schemas are untouched, the one
-// widget tool gains _meta (the link to the view), and its successful answer gains _meta.helixResults. Text is never changed.
+// attachHelixResults adapts the view to the low level Server. Selected tools get the resource link
+// and their successful answers also get _meta.helixResults. The server answer stays intact.
 // Presentation only. Original server text and calculations remain authoritative.
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
-import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
+import { ListResourceTemplatesRequestSchema, McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
+import { BUILD_PROFILE } from "./build-profile.js";
 
 type Response = { content?: Array<{ type: string; text?: string }>; structuredContent?: any; isError?: boolean; _meta?: Record<string, unknown>; [key: string]: unknown };
 
-export const names: Record<string, string> = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names: Record<string, string> = {
+ account_prioritization: 'Account Prioritization',
+ pmf_scorecard: 'Product Market Fit Scorecard',
+ content_repurposer: 'Content Repurposer',
+ competitive_intel: 'Competitive Intel',
+ // The wave build already supplies a separate Launch Commander view.
+ ...(BUILD_PROFILE.profile === 'wave' ? {} : { launch_commander: 'Launch Commander' }),
+};
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';
 export function project(name: string, response: Response | undefined) {
- if (!names[name] || response?.isError) return null;
+ if (!Object.hasOwn(names, name) || response?.isError) return null;
  const text = response?.content?.filter(x => x.type === 'text').map(x => x.text).join('\n');
  if (typeof text !== 'string' || !text.trim()) return null;
  const s = response!.structuredContent;
@@ -55,6 +62,9 @@ export function attachHelixResults(server: Server, domain?: string): void {
  if (!listTools || !callTool) throw new Error("Register tools before the results view.");
  const listResources = handlers.get("resources/list"), readResource = handlers.get("resources/read");
  server.registerCapabilities({ resources: {} });
+ if (!handlers.has("resources/templates/list")) {
+  server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+ }
  handlers.set("tools/list", async (request, extra) => {
   const result = await listTools(request, extra);
   return { ...result, tools: result.tools.map((tool: any) => Object.prototype.hasOwnProperty.call(names, tool.name) ? { ...tool, _meta: toolMetadata(tool._meta) } : tool) };

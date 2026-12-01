@@ -319,7 +319,7 @@ export function createServer(): Server {
     }
   });
 
-  // Result widget for the PMF Scorecard: last, after every safety, reader and widget wrapper (adds _meta only).
+  // Attach the results view after the safety, reader and widget wrappers.
   // The widget domain follows the same build switch as the existing widget layer.
   attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
   return server;
