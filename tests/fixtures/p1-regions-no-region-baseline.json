@@ -1299,10 +1299,11 @@
       "args": {
         "product": "Logistics dispatch planning software",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "8f987f4639c32df5dcd2292eb1673ab4bdb5c92f5aac4448246e2ae6a3c88020"
+      "sha256": "bee6732f98a5829100d732dd0dc9a0f9743169f0e403e100922e7bd035307da7"
     },
     {
       "tool": "pmf_scorecard",
@@ -1310,10 +1311,11 @@
       "args": {
         "product": "Fintech payment reconciliation",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "16c7bf22ce1c6f5bb37239e5f92e99aca39888800b7c3299b987a5f8d7848a62"
+      "sha256": "917e2210046ad7b8dd5a208f8894146fbae8771573535d1b7973f01633f1da0f"
     },
     {
       "tool": "pmf_scorecard",
@@ -1321,10 +1323,11 @@
       "args": {
         "product": "SaaS subscription management platform",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "3ab5f1fc2668450ab6e856a9a2d6b73ba030d832a3f7f6881e497e6dcfae7643"
+      "sha256": "3a494aea5ef398c8ca344583e9c389bb7fe6d41b07e28a96c3ffa9c5e05d8b84"
     },
     {
       "tool": "pmf_scorecard",
@@ -1332,10 +1335,11 @@
       "args": {
         "product": "Vertical SaaS retail execution software",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "2129ca9007c20e48c58cbad4e3b4c18b2ba619f52ffa924fa5b52b4e7c4189b8"
+      "sha256": "ac7dc91ae7a1d30a1ca0283e963f783a3d06c4e512af09b47858dd1505b04f85"
     },
     {
       "tool": "pmf_scorecard",
@@ -1343,10 +1347,11 @@
       "args": {
         "product": "AI native document review agents",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "6fa9083d69646dff6ab2585ea0f968f55a2fbead97433e0a1f58799c0e3b3a58"
+      "sha256": "522bebaa1787b34f1750ec5a50024b93aa3be61a293b339e2c8e1e22f7d86957"
     },
     {
       "tool": "pmf_scorecard",
@@ -1354,10 +1359,11 @@
       "args": {
         "product": "ITeS business process outsourcing services",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "b941e28da13478f5b7b16f00081d892c51a0c347f30847870ea773d570c2f8f2"
+      "sha256": "cb409013b54aa8aecc34e45d79eaa0dc230c21508f1ac3f23b6a305b665aecf1"
     },
     {
       "tool": "pmf_scorecard",
@@ -1365,10 +1371,11 @@
       "args": {
         "product": "Telecom network connectivity services",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "79e56c6786f414e5183fa33e6194c449e17e58da7331ce881077a7388c386c40"
+      "sha256": "7f9fb1384db2015bb7bc25d121b9aa50a7fbba470b67ce3e237e5aeba4aed7ee"
     },
     {
       "tool": "pmf_scorecard",
@@ -1376,10 +1383,11 @@
       "args": {
         "product": "API testing and monitoring tool for backend developers",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "0856c7cc19c5508f3bb5607aa026498519b9ab5d65479bdb3004eaf8e3c0456c"
+      "sha256": "f1609ac6886fb1fc23fc4809bb6708d2f966f5b438d06ec2e97f7899574c0998"
     },
     {
       "tool": "pmf_scorecard",
@@ -1387,10 +1395,11 @@
       "args": {
         "product": "Cybersecurity threat detection software",
         "target_market": "enterprise_saas",
-        "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
-        "business_model": "saas"
+        "current_metrics": "Assessment date: 2026-11-16; MRR: $50000; ACV: $24000; Observed monthly logo churn: 2%; NPS: 35 from 34 replies; CAC: $18000; LTV: $72000; Activation rate: 60%; Annual logo retention: 78%",
+        "business_model": "saas",
+        "time_in_market": "1_2_years"
       },
-      "sha256": "e3bdf1bc583775d9dfd30a2616b9185acc3151f27e47de577dec21bf3ac40aec"
+      "sha256": "396eb6c1f890c8b7c64cd63cbe98e60db834e3365b12f644c998d0dddc482fc2"
     },
     {
       "tool": "launch_commander",
