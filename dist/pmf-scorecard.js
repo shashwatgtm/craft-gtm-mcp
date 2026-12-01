@@ -2,7 +2,8 @@ import { satisfactionEvidence } from './satisfaction-evidence.js';
 import { suppliedAssessmentDate } from './supplied-date.js';
 import { explainSector } from './verticals.js';
 import { pmfBenchmarkNotice, frictionReading, readSignal } from './text-signals.js';
-import { readPMFMetrics } from './pmf-metrics.js';
+import { PMF_RULES, pmfCall, surveyIsBorderline, yearlyLoss } from './pmf-rules.js';
+import { readPMFMetrics, retentionConflict } from './pmf-metrics.js';
 import { parseMetrics, pct, scoreMetric, describeChoice, readableChoice, cap, unscoredFigures, EXAMPLE_FIGURES, SUGGESTION_FOOTER } from './utils.js';
 import { readContext, sectorNotes, answerFor, splitItems, q, andList, capEcho, lcFirst } from './context.js';
 import { MODEL_MEASURES } from './sector-playbooks.js';
@@ -11,15 +12,27 @@ export function generatePMFScorecard(args) {
     const metrics = parseMetrics(args.current_metrics);
     const reading = readPMFMetrics(args.current_metrics);
     const scoringEvidence = reading.evidence.filter(line => !/^(?:mrr|monthly recurring revenue|arr|annual recurring revenue|acv|annual contract value|average contract value):/i.test(line));
-    const metricNames = { churn: 'Churn', nps: 'NPS', ltv: 'Lifetime value', cac: 'Customer acquisition cost', mrr: 'Monthly recurring revenue', arr: 'Annual recurring revenue', acv: 'Annual contract value', retentionRate: 'Retention', activationRate: 'Activation', ltvCacRatio: 'Lifetime value to acquisition cost ratio' };
-    if (reading.issues.length)
-        return benchmarkNotice + '# Cannot score these metrics\n\n' + reading.issues.map(x => '- ' + x.replace(/^([A-Za-z]+):/, (_match, key) => `${metricNames[key] || key}:`)).join('\n') + '\n\nConfirm the observed figures and their periods before a fit decision.';
+    const metricNames = {
+        churn: 'Churn', nps: 'NPS', ltv: 'Lifetime value', cac: 'Customer acquisition cost',
+        mrr: 'Monthly recurring revenue', arr: 'Annual recurring revenue', acv: 'Annual contract value',
+        retentionRate: 'Retention', grr: 'Gross revenue retention', nrr: 'Net revenue retention',
+        activationRate: 'Activation', ltvCacRatio: 'Lifetime value to acquisition cost ratio',
+    };
     for (const key of ['churn', 'nps', 'ltv', 'cac', 'mrr', 'arr', 'acv', 'retentionRate', 'activationRate', 'ltvCacRatio'])
         delete metrics[key];
     Object.assign(metrics, reading.values);
-    metrics.retentionIsNet = reading.retentionIsNet;
-    if (metrics.ltv !== undefined && metrics.cac !== undefined && metrics.cac > 0)
-        metrics.ltvCacRatio = metrics.ltv / metrics.cac;
+    const { grr, nrr, paidShare } = reading.values;
+    const comparablePayback = reading.currencies.cac === reading.currencies.arr
+        && reading.customerCount !== undefined && reading.customerCount > 0;
+    const calculatedPayback = comparablePayback && metrics.cac !== undefined && metrics.arr !== undefined && metrics.arr > 0
+        ? metrics.cac / (metrics.arr / reading.customerCount) * 12 : undefined;
+    const payback = reading.values.payback ?? calculatedPayback;
+    const r = PMF_RULES;
+    const riskLine = [
+        `CAC payback ${payback === undefined ? 'not given' : pct(payback) + ' months'}${reading.values.payback === undefined && calculatedPayback !== undefined ? ' (CAC divided by monthly recurring revenue per paying customer)' : ''}${payback !== undefined && payback > r.paybackRisk ? ` (risk above ${r.paybackRisk} months)` : ''}`,
+        `growth ${metrics.revenueGrowth === undefined ? 'not given' : pct(metrics.revenueGrowth) + '%'}`,
+        `paid channel share of new ARR ${paidShare === undefined ? 'not given' : pct(paidShare) + '%'}${paidShare !== undefined && paidShare > r.paidShareRisk ? ` (risk above ${r.paidShareRisk}%)` : ''}`,
+    ].join('. ') + '.';
     const money = (key, value) => {
         const amount = value.toLocaleString('en-US'), currency = reading.currencies[key];
         return currency === '$' ? '$' + amount : currency ? currency + ' ' + amount : amount + ' (currency not supplied)';
@@ -84,12 +97,20 @@ export function generatePMFScorecard(args) {
     const hint = HINT[marketType] ?? (/\bmrr\b/i.test(args.current_metrics) ? 'saas' : null);
     const ctx = readContext({ model: args.business_model, hintModel: hint, vertical: marketType, sector: args.your_sector }, { seller: [args.product], context: [args.current_metrics, args.customer_feedback] });
     // Activation measures the first use of a software subscription: it is not scored for services, connectivity or investment.
-    const activationApplies = !(ctx.model === 'services' || ctx.model === 'connectivity' || ctx.model === 'investment');
+    const activationModel = !args.business_model && (marketType === 'ites' || marketType === 'telecom') ? hint : ctx.model;
+    const activationApplies = !(activationModel === 'services' || activationModel === 'connectivity' || activationModel === 'investment');
     const satisfaction = satisfactionEvidence(args.current_metrics);
-    if (satisfaction.issue)
-        return benchmarkNotice + "# Cannot score these metrics\n\n" + satisfaction.issue;
-    const disappointmentScore = satisfaction.share === undefined ? null : { score: satisfaction.share >= 40 ? 7 : 3, label: satisfaction.share >= 40 ? "MEETS 40% LINE" : "CRITICAL", analysis: `${satisfaction.share}% very disappointed ${satisfaction.share >= 40 ? "meets" : "is below"} the 40% comparison line. This survey signal alone does not prove fit.` };
-    const dimensionCount = (activationApplies ? 5 : 4) + (disappointmentScore ? 1 : 0);
+    const conflict = retentionConflict(reading, args.time_in_market === 'pre_launch' || readSignal(args.current_metrics, /\bpre[ -]?launch\b/i).state === 'affirmed');
+    const readerIssues = [...reading.issues, ...(satisfaction.issue ? [satisfaction.issue] : [])];
+    if (readerIssues.length && !conflict) {
+        const disagreement = readerIssues.find(issue => /conflicting|different retention bases|given as both/i.test(issue));
+        const verdict = disagreement ? 'These two facts disagree' : 'Too early to call';
+        const issues = readerIssues.map(issue => '- ' + issue.replace(/^([A-Za-z]+):/, (_match, key) => `${metricNames[key] || key}:`)).join('\n');
+        return `# ${verdict}\n\n**Rule that fired:** ${disagreement ? 'Some of the supplied facts conflict. Confirm the value, unit and period.' : 'Confirm the unread figures before using them to make a decision.'}\n\n**Risk line:** ${riskLine}\n\n### Cannot score these metrics\n\n**Unread inputs**\n\n${issues}`;
+    }
+    const survey = satisfaction.issue ? undefined : satisfaction.share;
+    const borderlineSurvey = survey !== undefined && surveyIsBorderline(survey);
+    const surveyComparison = survey !== undefined && survey >= r.surveyLine ? 'meets' : 'is below';
     // Score each dimension
     const months = reading.churnMonths;
     const churnLabel = months === 12 ? 'Annual Churn' : months === 3 ? 'Quarterly Churn' : months === 1 ? 'Monthly Churn' : 'Churn (period not supplied)';
@@ -97,64 +118,59 @@ export function generatePMFScorecard(args) {
     const monthlyChurn = metrics.churn === undefined || !months ? undefined
         : months === 1 ? metrics.churn : (1 - (1 - metrics.churn / 100) ** (1 / months)) * 100;
     const monthlyShown = monthlyChurn === undefined ? '' : Number(monthlyChurn.toFixed(2)).toString();
+    const annualChurn = metrics.churn !== undefined && months ? yearlyLoss(metrics.churn, months) : undefined;
     const churnScore = scoreMetric(monthlyChurn, churnRange, false);
+    if (annualChurn !== undefined && annualChurn > r.maxYearlyChurn && churnScore.label === 'EXCELLENT') {
+        churnScore.label = 'GOOD';
+        churnScore.score = 7;
+        churnScore.analysis = `Yearly logo churn is above ${r.maxYearlyChurn}%, so the score is capped at Good.`;
+    }
+    const yearlyWorking = annualChurn !== undefined && months && months < 12
+        ? ` ${pct(metrics.churn)}% ${months === 1 ? 'monthly' : 'quarterly'} churn gives about ${pct(annualChurn)}% lost in a year, or ${pct(100 - annualChurn)}% retained. Working in percent: (1 minus (1 minus ${pct(metrics.churn)} / 100)^${12 / months}) × 100 = ${pct(annualChurn)}%.`
+        : '';
     const churnPeriodNote = metrics.churn !== undefined && !months
         ? 'Period not supplied. This churn figure is listed but not scored; confirm whether it is monthly, quarterly or annual.'
         : metrics.churn !== undefined && months && months > 1 ? `Your ${months === 12 ? 'annual' : 'quarterly'} churn remains ${pct(metrics.churn)}%. Monthly equivalent: (1 − (1 − ${pct(metrics.churn)} / 100)^(1/${months})) × 100 = ${monthlyShown}%. This assumes a constant monthly loss rate. The monthly equivalent is compared with the existing monthly example range: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%.` : '';
-    const earlyNPS = metrics.nps !== undefined && satisfaction.sample !== undefined && satisfaction.sample < 30;
-    const npsScore = earlyNPS ? { score: 0, label: "EARLY SIGNAL", analysis: `NPS ${metrics.nps} from ${satisfaction.sample} ${satisfaction.sampleBasis}. Below 30 responses, treat this as an early signal, not a status. It is not scored and is excluded from the fit average. Confirm the response count, cohort and collection period.` } : scoreMetric(metrics.nps, b.nps, true);
+    const earlyNPS = metrics.nps !== undefined && satisfaction.sample !== undefined && satisfaction.sample < r.minNpsResponses;
+    const npsScore = earlyNPS ? { score: 0, label: "EARLY SIGNAL", analysis: `NPS ${metrics.nps} from ${satisfaction.sample} ${satisfaction.sampleBasis}. Below ${r.minNpsResponses} responses, treat this as an early signal, not a status. It is not scored and is excluded from the fit average. Confirm the response count, cohort and collection period.` } : scoreMetric(metrics.nps, b.nps, true);
     const ltvCacScore = scoreMetric(metrics.ltvCacRatio, b.ltvCac, true, metrics.ltvCacRatio?.toFixed(1), 'x');
-    const retentionLabel = reading.retentionBasis === 'logo' ? 'Logo Retention' : reading.retentionBasis === 'gross_revenue' ? 'Gross Revenue Retention' : metrics.retentionIsNet ? 'Net Revenue Retention' : 'Retention Rate';
-    const retentionScore = scoreMetric(metrics.retentionRate, b.retention, true, undefined, '%');
+    const generalRetention = metrics.retentionRate;
+    const logoLabel = reading.evidence.some(line => /^(?:annual\s+|yearly\s+)?(?:logo|customer) retention/i.test(line)) ? 'Logo Retention' : 'Retention Rate';
+    const scoreRetention = (label, value) => {
+        if (label === 'Net Revenue Retention' && value !== undefined && value < r.minNrr) {
+            return { score: Math.min(5, scoreMetric(value, b.retention, true).score), label: `BELOW ${r.minNrr}%`, analysis: `Net revenue retention of ${pct(value)}% is below ${r.minNrr}%. Existing customer revenue is shrinking.` };
+        }
+        return scoreMetric(value, b.retention, true, undefined, '%');
+    };
+    const retentionRows = [
+        { label: 'Gross Revenue Retention', value: grr },
+        { label: 'Net Revenue Retention', value: nrr },
+        { label: logoLabel, value: generalRetention },
+    ].filter(row => row.value !== undefined).map(row => ({ ...row, rating: scoreRetention(row.label, row.value) }));
+    const retentionLabel = retentionRows[0]?.label || 'Retention Rate';
+    const retentionScore = retentionRows[0]?.rating || scoreRetention(retentionLabel, undefined);
     const activationScore = scoreMetric(metrics.activationRate, b.activation, true, undefined, '%');
-    // Calculate overall PMF score
-    const scoredDimensions = [churnScore, npsScore, ltvCacScore, retentionScore, ...(activationApplies ? [activationScore] : []), ...(disappointmentScore ? [disappointmentScore] : [])]
-        .filter(s => s.label !== 'MISSING' && s.label !== 'EARLY SIGNAL');
-    const overallScore = scoredDimensions.length > 0
-        ? Math.round(scoredDimensions.reduce((sum, s) => sum + s.score, 0) / scoredDimensions.length * 10) / 10
+    const scoredDimensions = [churnScore, npsScore, ltvCacScore, ...retentionRows.map(row => row.rating), ...(activationApplies ? [activationScore] : [])]
+        .filter(score => score.label !== 'MISSING' && score.label !== 'EARLY SIGNAL');
+    const overallScore = scoredDimensions.length
+        ? Math.round(scoredDimensions.reduce((sum, row) => sum + row.score, 0) / scoredDimensions.length * 10) / 10
         : 0;
-    // Determine PMF stage
-    let pmfStage = 'Pre-PMF';
-    let pmfAnalysis = '';
-    // Host review 29 Oct 2026: a high score says the supplied figures meet the example benchmarks, never that fit is proven,
-    // and it does not advise scaling while a dimension is missing.
-    if (overallScore >= 8) {
-        pmfStage = 'Strong PMF';
-        pmfAnalysis = scoredDimensions.length < dimensionCount
-            ? 'The figures you gave score strongly against the example benchmarks. Fill the missing data below before treating this as a reason to scale.'
-            : 'The figures you gave score strongly against the example benchmarks. Check them against your own history and customer evidence before you scale.';
-    }
-    else if (overallScore >= 6) {
-        pmfStage = 'Emerging PMF';
-        pmfAnalysis = 'Good foundation but gaps to address before aggressive scaling.';
-    }
-    else if (overallScore >= 4) {
-        pmfStage = 'Searching for PMF';
-        pmfAnalysis = 'Significant gaps remain. Focus on product-market alignment.';
-    }
-    else {
-        pmfAnalysis = 'Early stage: more data is needed, or a pivot if the numbers you have are weak.';
-    }
-    const criticalRows = [churnScore, npsScore, ltvCacScore, retentionScore, ...(activationApplies ? [activationScore] : []), ...(disappointmentScore ? [disappointmentScore] : [])].filter(s => s.label === 'CRITICAL');
-    if (criticalRows.length) {
-        pmfStage = 'Searching for PMF';
-        pmfAnalysis = 'A CRITICAL dimension blocks a fit verdict. Resolve the priority actions before treating the average as evidence to scale.';
-    }
-    // Run 12 (R12-21): say how many dimensions the score rests on; with fewer than 3, the stage sentence becomes a caveat.
-    // The stage name, the score and the thresholds above are unchanged.
+    const call = pmfCall({
+        dimensions: scoredDimensions.length + Number(reading.segments.length > 0 && grr === undefined),
+        customers: reading.customerCount, conflict, segments: reading.segments, grr, nrr, churn: annualChurn, payback, survey,
+    });
+    const dimensionCount = (activationApplies ? 4 : 3) + Math.max(1, retentionRows.length);
     const basis = `Based on ${scoredDimensions.length} of ${dimensionCount} dimensions${activationApplies ? '' : ' (Activation is not applicable to this business model and is left out)'}.`;
-    if (scoredDimensions.length === 0) {
-        pmfAnalysis = 'Not scored yet: none of your metrics matched. Add the missing ones listed below.';
-    }
-    else if (scoredDimensions.length < 3) {
-        pmfAnalysis = 'Too few metrics to judge fit yet: add the missing ones listed below.';
-    }
+    const segmentRows = reading.segments.map(({ name, grr: rate }) => {
+        const score = scoreRetention('Gross Revenue Retention', rate);
+        return `| ${name} | ${pct(rate)}% | ${score.score}/10 | ${score.label} |`;
+    });
     // Build actionable recommendations (Run 20: each one is written from the figures and the feedback you gave, and from the business model)
     const recommendations = [];
     let suggestsCounts = false; // true when a recommendation suggests a count (needs the suggestion footer)
     const contract = ctx.model === 'services' || ctx.model === 'connectivity' || ctx.model === 'investment';
     const owns = (m) => (m === 'investment' ? 'an investment mandate' : m === 'connectivity' ? 'a connectivity contract' : 'a services contract');
-    if (retentionScore.label === 'CRITICAL' || retentionScore.label === 'DEVELOPING') {
+    if (call.verdict === 'Fix retention first' || retentionRows.some(row => (row.label === 'Gross Revenue Retention' ? row.value < r.minGrr : ['CRITICAL', 'DEVELOPING', `BELOW ${r.minNrr}%`].includes(row.rating.label)))) {
         recommendations.push('RETENTION: Check the cohort and period, investigate lost customers or revenue, and assign an owner to the recovery plan. Confirm renewal evidence before scaling.');
     }
     // Host review 29 Oct 2026 (W6 eval): a missing churn or retention figure is a priority action, so the list never says "focus on scaling" without them.
@@ -167,9 +183,7 @@ export function generatePMFScorecard(args) {
             : 'CHURN: Interview the customers who left in the period, group their reasons, and fix the biggest reason first before building anything predictive');
     }
     if (earlyNPS)
-        recommendations.push('NPS: collect at least 30 responses from the defined customer cohort before assigning a satisfaction status. Keep the current result as an early signal.');
-    if (disappointmentScore)
-        recommendations.push(disappointmentScore.analysis + ' Confirm the survey question, response count and cohort before acting.');
+        recommendations.push(`NPS: collect at least ${r.minNpsResponses} responses from the defined customer cohort before assigning a satisfaction status. Keep the current result as an early signal.`);
     if (npsScore.label === 'MISSING') {
         recommendations.push(`NPS: not given, so it is not scored. ${contract ? 'Ask the sponsor and the day-to-day contact of each account the same two questions (how likely to recommend, and why) after each service review' : 'Survey the people who use the product with the same two questions (how likely to recommend, and why)'}.`);
     }
@@ -190,7 +204,7 @@ export function generatePMFScorecard(args) {
     }
     if (!activationApplies) {
         const own = ctx.model && MODEL_MEASURES[ctx.model] ? MODEL_MEASURES[ctx.model] : ctx.v ? ctx.v.metrics.slice(0, 3) : [];
-        recommendations.push(`ADOPTION: Activation is a software sign-up measure and does not apply to ${owns(ctx.model)}. Track how much of the contracted service the customer uses and how fast it goes live.${own.length ? ` Usual measures for this kind of business include ${andList(own.slice(0, 4))}.` : ''}`);
+        recommendations.push(`ADOPTION: Activation is a software sign-up measure and does not apply to ${owns(activationModel)}. Track how much of the contracted service the customer uses and how fast it goes live.${own.length ? ` Usual measures for this kind of business include ${andList(own.slice(0, 4))}.` : ''}`);
     }
     else if (activationScore.label === 'MISSING') {
         recommendations.push('ACTIVATION: Define and track the first action that shows a customer got value (your activation event)');
@@ -258,12 +272,21 @@ export function generatePMFScorecard(args) {
         recommendations.push(`FEEDBACK: fix the friction you named first: ${q(capEcho(frictionItems[0], 140).short)}`);
     if (proofItems.length)
         recommendations.push(`PROOF: you gave ${proofItems.length === 1 ? 'one customer result' : proofItems.length + ' customer results or recognitions'}. Check each is yours to quote and put the strongest in your sales story${ctx.v ? `; the form of proof that lands in ${ctx.v.name} is ${lcFirst(ctx.v.proofShape)}` : ''}`);
-    const unscored = unscoredFigures(args.current_metrics).filter(item => satisfaction.share === undefined || !/very\s+disappointed/i.test(item));
+    const unscored = [...new Set([...reading.unread, ...unscoredFigures(args.current_metrics).filter(item => !/very\s+disappointed|payback|paid(?:[ -]channel| search)|\b(?:n|customers?)\s*=|\b(?:customers?|accounts?)\b|\bgrr\b/i.test(item)
+                && !(reading.values.churn !== undefined && /^\d[\d.]*%\s+a month/i.test(item))
+                && !reading.segments.some(segment => item.toLowerCase().includes(segment.name.toLowerCase())))])];
     const productHead = capEcho(args.product, 120);
     // Every benchmark below is an example figure: the column header carries the block label.
     const dimensionHeader = `| Metric | Your Value | Score | Benchmark (${EXAMPLE_FIGURES.replace(/\.$/, '')}) | Status |`;
-    return benchmarkNotice + `# Product-Market Fit Scorecard
-## ${productHead.short}
+    return `# Product Market Fit Scorecard
+
+## ${call.verdict}
+
+**Rule that fired:** ${call.rule}
+
+**Risk line:** ${riskLine}
+
+${benchmarkNotice}## ${productHead.short}
 
 ${productHead.capped ? `**Product (as you wrote it):** ${args.product.trim()}\n\n` : ''}**Market Segment:** ${cap(readableChoice(marketType))}
 **Time in Market:** ${describeChoice(args.time_in_market, maturity)}
@@ -275,15 +298,14 @@ ${ctx.line}
 
 ## Overall PMF Assessment
 
-| Stage | Score | Status |
-|-------|-------|--------|
-| **${pmfStage}** | **${overallScore}/10** | ${criticalRows.length ? 'No' : overallScore >= 7 ? 'Yes' : overallScore >= 5 ? 'Note' : 'No'} |
+| Benchmark comparison | Score |
+|----------------------|-------|
+| Supplied figures | ${scoredDimensions.length ? `**${overallScore}/10**` : 'Not scored'} |
 
 ${basis}
-${pmfAnalysis}
 The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.
-It is a rule score from the figures you supplied, not proof of product-market fit.
-
+It is a rule score from the figures you supplied, not proof of product market fit.
+${scoredDimensions.length && (call.verdict === 'Fix retention first' || overallScore < 4) ? 'Scale supported by the supplied figures: No.\n' : ''}
 **Figures read for the scores:** ${scoringEvidence.length ? scoringEvidence.join('; ') + '.' : 'No confirmed values were read for the scoring dimensions.'}
 
 ---
@@ -295,29 +317,23 @@ Each score and status compares your value with an example benchmark. ${rangeNote
 ### 1. Customer Retention (Churn)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : '') : 'NOT PROVIDED'} | ${churnScore.score}/10 | ${months ? `Monthly example: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%` : 'Period needed before comparison'} | ${churnScore.label} |
+| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : annualChurn !== undefined ? ` (about ${pct(annualChurn)}% a year)` : '') : 'NOT PROVIDED'} | ${monthlyChurn === undefined ? 'Not scored' : churnScore.score + '/10'} | ${months ? `Monthly example: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%` : 'Period needed before comparison'} | ${churnScore.label} |
 
-**Analysis:** ${churnPeriodNote || churnScore.analysis}
+**Analysis:** ${churnPeriodNote || churnScore.analysis}${yearlyWorking}
 
 ---
 
 ### 2. Customer Satisfaction (NPS)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| NPS Score | ${metrics.nps !== undefined ? metrics.nps : 'NOT PROVIDED'} | ${earlyNPS ? 'Not scored' : npsScore.score + '/10'} | ${earlyNPS ? 'At least 30 responses needed before a status' : `healthy from ${b.nps.medium}, excellent from ${b.nps.high}`} | ${npsScore.label} |
+| NPS Score | ${metrics.nps !== undefined ? metrics.nps : 'NOT PROVIDED'} | ${earlyNPS ? 'Not scored' : npsScore.score + '/10'} | ${earlyNPS ? `At least ${r.minNpsResponses} responses needed before a status` : `healthy from ${b.nps.medium}, excellent from ${b.nps.high}`} | ${npsScore.label} |
 
 **Analysis:** ${npsScore.analysis}
-${disappointmentScore ? `
+${survey !== undefined ? `
 ### Very disappointed survey
 
-| Share | Comparison line | Score | Reading |
-| :--- | :--- | :--- | :--- |
-| ${satisfaction.share}% | 40% | ${disappointmentScore.score}/10 | ${disappointmentScore.label} |
-
-${disappointmentScore.analysis}
-The 40% line is a survey heuristic, not a fit verdict. Confirm the sample and survey wording.
+${pct(survey)}% very disappointed ${surveyComparison} the ${r.surveyLine}% comparison line.${borderlineSurvey ? ` It falls in the borderline band from ${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%.` : ''} Confirm the sample and survey wording. The survey alone does not establish fit.
 ` : ""}
-
 ---
 
 ### 3. Unit Economics (LTV:CAC)
@@ -334,11 +350,19 @@ ${dimensionHeader}
 ### 4. ${retentionLabel}
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| ${retentionLabel} | ${metrics.retentionRate !== undefined ? pct(metrics.retentionRate) + '%' : 'NOT PROVIDED'} | ${retentionScore.score}/10 | healthy from ${b.retention.medium}%, excellent from ${b.retention.high}% | ${retentionScore.label} |
+${retentionRows.length ? retentionRows.map(row => `| ${row.label} | ${pct(row.value)}% | ${row.rating.score}/10 | ${row.label === 'Net Revenue Retention' ? `at least ${r.minNrr}% to avoid shrinking` : `healthy from ${b.retention.medium}%, excellent from ${b.retention.high}%`} | ${row.rating.label} |`).join('\n')
+        : '| Retention Rate | NOT PROVIDED | Not scored | Confirm the period and basis | Not given |'}
 
-**Analysis:** ${retentionScore.analysis}
+**Analysis:** ${retentionRows.map(row => row.rating.analysis).join(' ') || retentionScore.analysis}
 
-This comparison uses the selected market's example retention ranges. Confirm a matching cohort, measurement period and ${reading.retentionBasis === 'logo' ? 'logo' : reading.retentionBasis === 'gross_revenue' ? 'gross revenue' : reading.retentionBasis === 'net_revenue' ? 'net revenue' : 'retention'} basis before treating the comparison as decision evidence.
+Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
+
+${segmentRows.length ? `### Retention by segment
+
+| Segment | Gross revenue retention | Score | Status |
+|---------|-------------------------|-------|--------|
+${segmentRows.join('\n')}
+` : ''}
 
 ---
 
@@ -355,7 +379,7 @@ ${activationApplies ? `${dimensionHeader}
 
 ${(() => { const rows = `${metrics.mrr !== undefined ? `| MRR | ${money('mrr', metrics.mrr)} | Monthly Recurring Revenue |\n` : ''}${metrics.arr !== undefined ? `| ARR | ${money('arr', metrics.arr)} | Annual Recurring Revenue |\n` : ''}${metrics.acv !== undefined ? `| ACV | ${money('acv', metrics.acv)} | Annual contract value (your figure; not scored, shown for reference) |\n` : ''}${metrics.dau !== undefined ? `| DAU | ${metrics.dau.toLocaleString('en-US')} | Daily Active Users |\n` : ''}${metrics.mau !== undefined ? `| MAU | ${metrics.mau.toLocaleString('en-US')} | Monthly Active Users |\n` : ''}${metrics.dauMauRatio !== undefined ? `| DAU/MAU | ${pct(metrics.dauMauRatio * 100)}% | Stickiness ratio |\n` : ''}${metrics.trialConversion !== undefined ? `| Trial Conversion | ${pct(metrics.trialConversion)}% | Trial to paid rate |\n` : ''}${metrics.revenueGrowth !== undefined ? `| Revenue Growth | ${pct(metrics.revenueGrowth)}% | MoM or YoY growth |\n` : ''}`; return rows.trim() ? `| Metric | Value | Notes |\n|--------|-------|-------|\n${rows}` : 'None found in your text (MRR, ARR, ACV, DAU, MAU, trial conversion or revenue growth).\n'; })()}
 
-${unscored.length ? `Not scored (no rule reads these figures): ${unscored.map((x) => q(x)).join('; ')}. This scorecard scores ${andList(['churn', 'NPS', 'LTV:CAC', 'retention', ...(activationApplies ? ['activation'] : []), ...(disappointmentScore ? ['very disappointed survey'] : [])])} only: compare these figures with your own targets.\n` : ''}
+${unscored.length ? `Unread figures (not scored): ${unscored.map((x) => q(x)).join('. ')}. Check each figure, its unit and its period.\n` : ''}
 ${feedbackAnalysis ? `---\n\n## Customer Feedback You Gave\n\n${feedbackAnalysis}\n` : ''}
 ---
 
@@ -372,7 +396,7 @@ ${[
         metrics.nps === undefined ? '- [ ] NPS score (survey customers)' : null,
         metrics.ltv === undefined ? '- [ ] Customer LTV calculation' : null,
         metrics.cac === undefined ? '- [ ] Customer Acquisition Cost' : null,
-        metrics.retentionRate === undefined ? '- [ ] Retention/renewal rate' : null,
+        grr === undefined && nrr === undefined && generalRetention === undefined ? '- [ ] Retention or renewal rate' : null,
         activationApplies && metrics.activationRate === undefined ? '- [ ] Activation rate (the first action that shows a customer got value)' : null
     ].filter(Boolean).join('\n') || 'All scored metrics were provided. Their source and periods still need confirmation.'}
 
