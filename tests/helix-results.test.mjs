@@ -25,9 +25,16 @@ async function rpc(method, params) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('selected tools link to the shared result view without changing their live definitions', async () => {
+test('the live inventory and the shared result view links follow the build profile', async () => {
   const { tools } = await rpc('tools/list');
-  assert.deepEqual(tools, withAdditionalResultsViews(liveTools, BUILD_PROFILE.profile));
+  const expected = withAdditionalResultsViews(liveTools, BUILD_PROFILE.profile);
+  if (BUILD_PROFILE.profile === 'wave') {
+    // The wave contract test checks its additional views. Compare the complete shared definitions here.
+    const shared = tool => [TOOL, ...newTools].includes(tool.name);
+    assert.deepEqual(tools.filter(shared), expected.filter(shared));
+  } else {
+    assert.deepEqual(tools, expected);
+  }
   assert.deepEqual(
     tools.filter(tool => tool._meta?.ui?.resourceUri === URI).map(tool => tool.name).sort(),
     [TOOL, ...newTools].sort(),
