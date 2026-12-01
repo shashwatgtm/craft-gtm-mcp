@@ -105,7 +105,7 @@ test("missing inputs are named once at the end, with what each would change", as
   assert.equal(count(tail, /\(it would change/g) >= 3, true);
 });
 
-test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE }, async () => {
+test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const pool = await poolArgs("retention_playbook", POOL_IDS);
   assert.ok(pool.length >= 30);
   for (const { id, args } of pool) {

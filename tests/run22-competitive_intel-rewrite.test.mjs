@@ -252,7 +252,7 @@ test("round 4: a weak point is asked as a question that tests it ('how do you ha
 // ---- the pool scenarios (private) ----
 const POOL = ["T6", "T7", "T8", "T9", "H1", "H4", "H6", "H9", "P2", "P6", "P7", "P9", "Q2", "Q5", "Q9", "Q13", "Q14", "Q16", "Q18"];
 for (const id of POOL) {
-  test(`pool ${id}: clean answer that uses every input`, { skip: !POOL_OK }, async () => {
+  test(`pool ${id}: clean answer that uses every input`, { skip: !POOL_OK && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
     const args = await poolArgs("competitive_intel", id);
     const out = await text("competitive_intel", args);
     assertClean(out, id);

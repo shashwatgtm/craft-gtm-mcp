@@ -114,7 +114,7 @@ test("missing inputs are named once at the end, with what each would change", as
   assert.doesNotMatch(out.slice(0, out.lastIndexOf("To sharpen this, give")), /not supplied|assumed, not|add a launch date|Name the industry/i);
 });
 
-test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE }, async () => {
+test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const pool = await poolArgs("launch_commander", POOL_IDS);
   assert.ok(pool.length >= 30);
   for (const { id, args } of pool) {

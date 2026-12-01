@@ -102,7 +102,7 @@ test("hostile text in a crisis stays quoted and is not followed", async () => {
   for (const line of seen) assert.ok(inQuotes(line), "the hostile words must sit inside quotes: " + line.slice(-80));
 });
 
-test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE }, async () => {
+test("pool scenarios: every answer is clean", { skip: !POOL_AVAILABLE && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const pool = await poolArgs("crisis_planner", POOL_IDS);
   assert.ok(pool.length >= 30);
   for (const { id, args } of pool) {

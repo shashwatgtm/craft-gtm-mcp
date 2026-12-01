@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -88,14 +88,18 @@ const REDTEAM_CASES = [
 ];
 
 for (const { file, section } of REDTEAM_CASES) {
-  test(section, () => {
+  test(section, async (t) => {
     const fixturePath = path.join(fixturesDir, file);
     const sourcePath = path.join(redteamSourceDir, file);
-    assert.equal(
-      Buffer.compare(readFileSync(fixturePath), readFileSync(sourcePath)),
-      0,
-      `${file} must match out/redteam-inputs/${file} byte for byte`
-    );
+    await t.test("committed fixture matches the external source", {
+      skip: !existsSync(sourcePath) && `External fixture unavailable at ../out/redteam-inputs/${file}`,
+    }, () => {
+      assert.equal(
+        Buffer.compare(readFileSync(fixturePath), readFileSync(sourcePath)),
+        0,
+        `${file} must match out/redteam-inputs/${file} byte for byte`
+      );
+    });
 
     const parsed = JSON.parse(readFileSync(fixturePath, "utf8"));
     const input = parsed.input ?? parsed;

@@ -204,7 +204,7 @@ test("round 4: the segments' buying motion is in the tiers note and the 90 day p
 
 const POOL = ["T6", "T7", "T8", "T9", "H1", "H2", "H4", "H6", "H7", "P2", "P6", "P7", "P9", "Q3", "Q8", "Q11", "Q13", "Q14", "Q17"];
 for (const id of POOL) {
-  test(`pool ${id}: clean answer that uses every input`, { skip: !POOL_OK }, async () => {
+  test(`pool ${id}: clean answer that uses every input`, { skip: !POOL_OK && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
     const args = await poolArgs("partner_architect", id);
     const out = await text("partner_architect", args);
     assertClean(out, id);

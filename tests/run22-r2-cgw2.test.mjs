@@ -148,7 +148,7 @@ test("crisis: an AI product is not told that an outage stops scoring and review 
   assert.doesNotMatch(out, /scoring|review queues/);
 });
 
-test("pool: the pairs the round 1 judges named", { skip: !POOL_AVAILABLE }, async () => {
+test("pool: the pairs the round 1 judges named", { skip: !POOL_AVAILABLE && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const get = async (tool, id) => { const [x] = await poolArgs(tool, [id]); return { args: x.args, out: await call(tool, x.args) }; };
   const q2 = await get("retention_playbook", "Q2");
   assert.doesNotMatch(q2.out, /per FTE|people-delivered|offshore|key people/i);

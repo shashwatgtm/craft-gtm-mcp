@@ -146,7 +146,7 @@ test("crisis: an AI company gets a model provider outage and permission leakage"
   assert.doesNotMatch(plain, /model provider|permission leakage/i);
 });
 
-test("pool: the pairs the round 2 judge named", { skip: !POOL_AVAILABLE }, async () => {
+test("pool: the pairs the round 2 judge named", { skip: !POOL_AVAILABLE && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const get = async (tool, id) => { const [x] = await poolArgs(tool, [id]); return await call(tool, x.args); };
   const p2 = await get("launch_commander", "P2");
   assert.match(p2, /the SVP Product signs/);
