@@ -145,7 +145,7 @@ function keptPercent(share, line) {
     return Math.round(percent) === line * 100 && Math.abs(percent - line * 100) > 1e-9
         ? percent.toFixed(1) : String(Math.round(percent));
 }
-export function generateScalePaidCheck(input) {
+export function generateScalePaidCheck(input, readGroupMoney) {
     const rawCustomers = Array.isArray(input?.customers) ? input.customers : [];
     const rowsReceived = rawCustomers.length;
     if (rowsReceived > 2000) {
@@ -567,6 +567,8 @@ export function generateScalePaidCheck(input) {
         const shareOfBasePct = wholeBase > 0 ? Math.round(shareOfBase * 100) : 0;
         const losesMoreThanShare = wholeLost > 0 && (shareOfLosses - shareOfBase) * 100 >= 10 - 1e-9;
         const money = computeMoneyForMembers(def.name, baseMembers);
+        // A segment and an activity tag can share a name. The Site reads both in order.
+        readGroupMoney?.(money);
         groupMoneyMap[def.name] = money;
         const tooFew = base < 5;
         let linePass = null;

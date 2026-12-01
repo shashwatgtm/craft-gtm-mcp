@@ -14,17 +14,26 @@ test('payback hand calculations: sample, same direction, opposite side of the ch
     const r=run('payback',{paid_cac:cac,average_arr:arr,gross_margin:margin,payback_line_months:12,customers:undefined});
     assert.ok(Math.abs(r.payback.before_margin_months-before)<1e-10);assert.ok(Math.abs(r.payback.after_margin_months-after)<1e-10);assert.equal(r.line_pass,pass);assert.notEqual(r.verdict,'SCALE');
   }
-  assert.equal(run('payback',{gross_margin:undefined}).payback.before_margin_months.toFixed(1),'11.7');
+  const beforeOnly=run('payback',{gross_margin:undefined});
+  assert.equal(beforeOnly.payback.before_margin_months.toFixed(1),'11.7');
+  assert.equal(beforeOnly.line_pass,null);
+  assert.equal(beforeOnly.verdict,'NO_VERDICT');
+  assert.equal(run('payback',{paid_cac:6000,average_arr:24000,gross_margin:.75}).verdict,'NO_VERDICT');
 });
-test('route preserves the connector row checks, counts, cohorts, verdicts and money byte for byte',async()=>{
+test('route preserves connector evidence and applies distinct Site decision rules',async()=>{
   const direct=generateScalePaidCheck(sample).structuredContent;
   const connector=await createServer()._requestHandlers.get('tools/call')({method:'tools/call',params:{name:'scale_paid_check',arguments:sample}});
   const response=await handler(request({measure:'stay',input:{...sample,average_arr:36000}}));assert.equal(response.status,200);
   assert.equal(response.headers.get('Cache-Control'),'no-store');
   const {result:r}=await response.json();
-  for(const key of ['echo','rejected_rows','pending_customers','paused_customers','cohorts','stop_rule','window','groups','money']){
+  for(const key of ['echo','rejected_rows','pending_customers','paused_customers','cohorts','stop_rule','window']){
     assert.deepEqual(r[key],direct[key],key);assert.deepEqual(r[key],connector.structuredContent[key],key);
   }
+  const withoutDecision=({verdict,verdict_note,...group})=>group;
+  assert.deepEqual(r.groups.map(withoutDecision),direct.groups.map(withoutDecision));
+  const withoutOpportunityLines=({go_count,stop_count,...money})=>money;
+  assert.deepEqual(withoutOpportunityLines(r.money.whole_base),withoutOpportunityLines(direct.money.whole_base));
+  assert.equal(r.money.whole_base.go_count,null);
   assert.equal(JSON.stringify(r),JSON.stringify(run('stay')));
 });
 test('the same row checks reject bad rows and leave them out of expansion too',()=>{
@@ -64,6 +73,90 @@ test('HTTP boundary handles exact JSON, equivalent content type and opposite mal
   for(const body of ['{',null,[],{measure:'other'}, {measure:'stay',input:{...sample,as_of:'2025-02-30'}}])assert.equal((await handler(request(body))).status,422);
   assert.equal((await handler(request({},'GET'))).status,405);assert.equal((await handler(request({},'POST','text/plain'))).status,415);
   assert.equal((await handler(request(' '.repeat(MAX_BYTES+1)))).status,413);
+});
+
+const cohortRows=(segment,fee,channel='Paid')=>Array.from({length:24},(_,i)=>({
+  id:`${segment}${i+1}`,signed:i<12?'2025-01-10':'2025-04-10',segment,monthly_fee:fee,acquisition_channel:channel,
+}));
+const paidExample={as_of:'2026-10-01',billing_term:'annual',customers:cohortRows('Paid cohort',1000),
+  paid_cac:4000,gross_margin:.5,payback_line_months:12,stop_line:.8,paid_cac_verified:true,gross_margin_verified:true,
+  test_cap:1000,win_rate_floor:.25,win_rate_target:.5,worksheet_count:1};
+
+test('HTTP rejects multiple worksheets and directs raw workbooks to the upload form',async()=>{
+  for(const worksheet_count of [2,0,'1',null]){
+    const response=await handler(request({measure:'stay',input:{...sample,...paidExample,worksheet_count}}));
+    assert.equal(response.status,422);
+    assert.match((await response.json()).error,/one worksheet/);
+  }
+  const upload=await handler(request('workbook','POST','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
+  assert.equal(upload.status,415);
+  assert.match((await upload.json()).error,/upload form.*one worksheet/);
+  const valid=await handler(request({measure:'stay',input:{...sample,...paidExample}}));
+  assert.equal(valid.status,200);
+  assert.equal((await valid.json()).result.groups[0].verdict,'SCALE');
+});
+
+test('Scale requires separately verified CAC and margin and a complete paid channel column',()=>{
+  assert.equal(run('stay',paidExample).groups[0].verdict,'SCALE');
+  for(const flags of [{paid_cac_verified:undefined},{gross_margin_verified:false},{paid_cac_verified:'true'}]){
+    assert.equal(run('stay',{...paidExample,...flags}).groups[0].verdict,'NO_VERDICT');
+  }
+  for(const row of [{acquisition_channel:undefined},{acquisition_channel:' '},{acquisition_channel:'Partner'}]){
+    const r=run('stay',{...paidExample,customers:paidExample.customers.map((customer,index)=>index===0?{...customer,...row}:customer)});
+    assert.equal(r.groups[0].verdict,'NO_VERDICT');
+    assert.equal(r.group_money[0].go_count,null);
+  }
+  const dropped=run('stay',{...paidExample,customers:paidExample.customers.map(({acquisition_channel,...row})=>row)});
+  assert.equal(dropped.channel.missing_rows,24);
+  assert.equal(dropped.groups[0].verdict,'NO_VERDICT');
+  const mixed=run('stay',{...paidExample,customers:[...paidExample.customers,...cohortRows('Partners',1000,'Partner')]});
+  assert.equal(mixed.verdict,'NO_VERDICT');
+  assert.equal(mixed.groups.find(g=>g.name==='Partners').verdict,'NO_VERDICT');
+});
+
+test('unknown or failing payback and failing current retention suppress spending steps',()=>{
+  for(const [changes,verdict] of [[{gross_margin:undefined},'NO_VERDICT'],[{paid_cac:8000},'HOLD']]){
+    const r=run('stay',{...paidExample,...changes});
+    assert.equal(r.verdict,verdict);
+    assert.equal(r.groups[0].verdict,verdict);
+    for(const money of [r.money.whole_base,r.group_money[0]]) assert.equal(money?.go_count??null,null);
+    assert.doesNotMatch(JSON.stringify(r.roles),/approve|budget|capped test/i);
+  }
+  const stopped=paidExample.customers.map((row,i)=>({...row,stopped:i<12?'2026-02-20':'2026-05-20'}));
+  const r=run('stay',{...paidExample,customers:stopped});
+  assert.equal(r.stop_rule.base_verdict,'PASS');
+  assert.equal(r.window.kept,0);
+  assert.equal(r.verdict,'HOLD');
+  assert.equal(r.groups[0].verdict,'HOLD');
+});
+
+test('positive or negative expansion cannot reverse the starting value decision',()=>{
+  const input={...paidExample,required_ratio:3,paid_cac:4000,
+    customers:cohortRows('Services',1000).map(row=>({...row,one_time_fee:1000,current_monthly_fee:2000}))};
+  const projection=run('value',input).value[1];
+  assert.ok(projection.ratio>3);
+  assert.ok(projection.decision_ratio<3);
+  assert.equal(projection.verdict,'HOLD');
+  const passing=run('value',{...input,required_ratio:2,customers:input.customers.map(row=>({...row,current_monthly_fee:100}))}).value[1];
+  assert.ok(passing.ratio<2);
+  assert.ok(passing.decision_ratio>2);
+  assert.equal(passing.verdict,'SCALE');
+});
+
+test('each group uses its own after margin checkpoint, including a segment with the name of an activity tag',()=>{
+  const customers=[...cohortRows('steady',1000).map(row=>({...row,monthly_starts:[1,10]})),
+    ...cohortRows('Larger',2000).map(row=>({...row,monthly_starts:[10,10]})),
+    {id:'new',signed:'2026-09-10',segment:'Larger',monthly_fee:2000,monthly_starts:[10,10],acquisition_channel:'Paid'}];
+  const r=run('stay',{...paidExample,customers,average_arr:4800});
+  const find=(name,kind)=>r.payback_checkpoints.find(row=>row.name===name&&row.kind===kind);
+  assert.equal(r.payback.after_margin_months,20);
+  assert.equal(find('steady','segment').months,8);
+  assert.equal(find('steady','tag').months,4);
+  assert.equal(find('steady','tag').reached,24);
+  assert.equal(find('steady','tag').censored,1);
+  assert.equal(find('steady','tag').kept,24);
+  const unknown=run('stay',{...paidExample,average_arr:4800,gross_margin:undefined});
+  assert.equal(unknown.payback_checkpoints[1].months,null);
 });
 
 // The nine seller verticals used by the existing owner suite. Text is evidence,

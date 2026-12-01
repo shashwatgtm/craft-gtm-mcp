@@ -161,7 +161,7 @@ export declare function toDayNumber(d: string): number;
 export declare function daysBetween(a: string, b: string): number;
 /** Adds whole days to a YYYY-MM-DD string using pure calendar arithmetic. */
 export declare function addDays(d: string, deltaDays: number): string;
-export declare function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidCheckResult;
+export declare function generateScalePaidCheck(input: ScalePaidCheckInput, readGroupMoney?: (money: MoneySummary | null) => void): ScalePaidCheckResult;
 export declare const scalePaidCheck: typeof generateScalePaidCheck;
 export declare const scale_paid_check: typeof generateScalePaidCheck;
 export default generateScalePaidCheck;
