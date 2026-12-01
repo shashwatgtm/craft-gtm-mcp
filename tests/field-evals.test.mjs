@@ -187,6 +187,59 @@ test('competitor pricing stays out of the seller’s seat cut projection', async
   }
 });
 
+const competitorScopeCases = [
+  {
+    label: 'qualified competitor before the seller',
+    contract: 'Our main competitor requires paid seats for every administrator. We bill per API call.',
+    // Only API calls are billed by the seller. Zero seat share means no loss from 88% gross or 104% net retention.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'qualified rival in a comparison after the seller',
+    contract: 'We bill per transaction compared with our largest regional rival, which requires paid seats.',
+    // The transaction fee has no seat share. The rival’s fee is excluded, so 88% gross and 104% net stay level.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'qualified competitor with no seller terms',
+    contract: 'One of our long-established competitors requires paid seats and bills per API call.',
+    // Both fees belong to a third party. The seller’s seat share is missing, so no retention projection is supported.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'seller returns to their own seats after a rival usage clause',
+    contract: 'An established regional rival bills per API call; our customers need a paid seat for every administrator.',
+    // All of the seller’s price is seat-based. 20% of 50% of ARR is 10 points, leaving 78% gross and 94% net.
+    unit: 'seat', lost: 10, gross: 78, net: 94,
+  },
+  {
+    label: 'rival mentioned as the source of the seller’s new customers',
+    contract: 'Our billing is per API call for customers replacing an established regional rival.',
+    // Only API calls are charged. Replacing a rival adds no seat charge, so retention stays at 88% and 104%.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'seller usage and a different provider’s seat fees in one sentence',
+    contract: 'We bill per API call and another regional provider requires paid seats.',
+    // The paid seats belong to the other provider. The seller has zero seat revenue at risk, leaving 88% gross and 104% net.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+];
+
+for (const {label, contract, unit, lost, gross, net} of competitorScopeCases) {
+  test('seller pricing scope: ' + label, async () => {
+    const row = sectors.find(row => row.sector === 'SaaS');
+    const result = await call('segment_and_seat_cut_check', segmentInput(row, contract));
+    assert.ok(!result.isError);
+    const [segment] = result.structuredContent.segments;
+    assert.equal(segment.pricing_unit.read_as, unit);
+    assert.equal(segment.seat_cut.retention_points_lost, lost);
+    assert.equal(segment.seat_cut.gross_retention_after_percent, gross);
+    assert.equal(segment.seat_cut.net_retention_after_percent, net);
+    if (lost === null) assert.match(answerText(result), /Gross retention after the cut \| Missing:/i);
+  });
+}
+
 for (const metrics of ['LTV: INR 2 lakh; CAC: INR 40000', 'LTV: INR 1 crore; CAC: INR 2000000',
   'LTV: USD 100000; CAC: INR 20000']) {
   test('PMF holds an unnormalised LTV to CAC ratio for ' + metrics, async () => {
