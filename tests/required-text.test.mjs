@@ -44,7 +44,7 @@ for (const t of withText) {
       });
     }
     test(`${t.name}: ${field} with real text inside spaces is not refused as missing`, async () => {
-      const r = await rpc("tools/call", { name: t.name, arguments: { ...base, [field]: "  Example text  " } });
+      const r = await rpc("tools/call", { name: t.name, arguments: { ...base, [field]: field === "current_metrics" ? " Observed monthly churn: 1%. " : "  Example text  " } });
       const text = r.content.map((c) => c.text).join("\n");
       assert.ok(!text.split('\n').includes('MISSING: ' + field.replace(/_/g, ' ')), text.slice(0, 200));
     });

@@ -75,9 +75,21 @@ test('the sweep PMF call has no score or stage when no measured dimension qualif
 });
 
 test('an omitted payback line does not decide whether to scale', async () => {
-  const { payback_line_months, ...args } = cases.find(entry => entry.tool === 'scale_paid_check').args;
-  const result = await call('scale_paid_check', args);
-  assert.match(answer(result), /^MISSING: payback line months$/m);
-  assert.doesNotMatch(answer(result), /example line: 12 month payback/);
-  assert.ok(!result.structuredContent?.groups?.some(group => group.verdict === 'SCALE'));
+  const seed = cases.find(entry => entry.tool === 'scale_paid_check').args;
+  const customers = Array.from({ length: 40 }, (_, index) => ({
+    id: 'Customer' + index, signed: index % 2 ? '2025-04-01' : '2025-01-01',
+    segment: 'subscription vendors', monthly_fee: 3000,
+  }));
+  const complete = { ...seed, customers };
+  assert.ok((await call('scale_paid_check', complete)).structuredContent.groups.some(group => group.verdict === 'SCALE'));
+  for (const field of ['payback_line_months', 'stop_line']) {
+    const incomplete = { ...complete };
+    delete incomplete[field];
+    const result = await call('scale_paid_check', incomplete);
+    assert.ok(answer(result).split('\n').includes('MISSING: ' + field.replace(/_/g, ' ')));
+    assert.doesNotMatch(answer(result), /uses an example line/);
+    assert.equal(result.structuredContent[field], null);
+    assert.equal(result.structuredContent.echo.rows_used, customers.length);
+    assert.ok(result.structuredContent.groups.every(group => group.verdict !== 'SCALE'));
+  }
 });

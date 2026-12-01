@@ -1,4 +1,4 @@
-import { isMissing, missingInput, requiredInputMessages } from './missing-input.js';
+import { requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { regionNotes } from "./region-reader.js";
 import { withReadingGuide } from './reader-actions.js';
@@ -186,20 +186,8 @@ export function createServer() {
             const advice = softwareAdvice(typed);
             if (advice)
                 return { content: [{ type: "text", text: advice }] };
-            const decision = typed;
-            const limits = {
-                stop_line: 'the minimum share of customers that must still be paying after twelve months',
-                payback_line_months: 'the longest acceptable paid acquisition payback in months',
-            };
-            const missingLimits = Object.entries(limits).filter(([field]) => isMissing(decision?.[field]));
-            if (missingLimits.length) {
-                return {
-                    content: [{ type: 'text', text: missingLimits.map(([field, instruction]) => missingInput(field, instruction)).join('\n\n') }],
-                    isError: true,
-                };
-            }
             try {
-                const spcResult = generateScalePaidCheck(escapeDeep(typed));
+                const spcResult = generateScalePaidCheck(escapeDeep(typed), { useExampleLines: false });
                 return {
                     content: [{ type: "text", text: inputEvidence.notice + (inputEvidence.notice ? "\n\n" : "") + spcResult.text }],
                     structuredContent: spcResult.structuredContent,
