@@ -10,7 +10,7 @@ Apply [version-7-paid-evidence.patch](version-7-paid-evidence.patch) to the Site
 | `index.html` | `3dc27890c9f8156049d68d3719c5fa1e79714faf439e75d16682b6477a011c49` |
 | `upload.mjs` | `97e89e0a65bf9dcf5e2bd1787b0dbd278590cb803fbc5eb182ae14952aee65c8` |
 
-From the Site source checkout, run `git apply --check` and `git apply` with the patch path. The form submits the parsed worksheet count, row acquisition channels and separate confirmations for paid acquisition cost and gross margin. It clears confirmations when the file or verified amount changes. It displays the route's decisions in the result and in the booking note.
+From the Site source checkout, run `git apply --check` and `git apply` with the patch path. The form submits the parsed worksheet count, row acquisition channels and separate confirmations for paid acquisition cost and gross margin. It clears confirmations when the file or verified amount changes. It displays the route's decisions in the result and in the booking note. The route withholds spending guidance if any customer row is rejected. Blank decision lines appear as MISSING and the result retains the measured figures that can be calculated from the supplied inputs.
 
 From this CRAFT checkout, run the browser check against the patched Site source after building the current profile.
 
@@ -21,4 +21,10 @@ node scripts/check-scale-paid-site-client.mjs /path/to/patched-site
 
 The check uses Playwright with local fixtures and the real CRAFT route. Set `PLAYWRIGHT_MODULE` or `CHROMIUM_PATH` when using a separately installed Playwright or Chromium. The Site checkout needs its ExcelJS browser bundle under `node_modules` or `vendor`.
 
-Release the patched form and shared route in the same Site Worker. Recheck the pair after CI #18 and after reconciling #17's overlapping Scale Paid files and #19 and #21's build fingerprint. Use the current Site version as the rollback for the form and route together.
+For the combined check, use the build in [Tools Hub #9](https://github.com/shashwatgtm/gtmhelix-tools-hub/pull/9). Place that checkout alongside `craft-gtm-mcp`, overlay the patched Site assets in its `scale-paid-site-20261110/site` directory, and build there with the locked dependencies. Pass the Worker build directory as the second argument to verify the actual served form and ExcelJS digest before running the browser cases.
+
+```sh
+node scripts/check-scale-paid-site-client.mjs /path/to/patched-site /path/to/hub/scale-paid-site-20261110/site/dist
+```
+
+Release the patched form, shared route and rebuilt ExcelJS in the same Site Worker after CI #18 and reconciliation with #17. Rebuild the fingerprint after any combined #19 or #21 changes. Use the current Site version as the rollback for the form and route together.

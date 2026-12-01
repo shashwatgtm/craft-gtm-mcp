@@ -1,5 +1,5 @@
 diff --git a/app.mjs b/app.mjs
-index 8c4e1ab..3ec3217 100644
+index 8c4e1ab..f57d56f 100644
 --- a/app.mjs
 +++ b/app.mjs
 @@ -1,20 +1,20 @@
@@ -84,7 +84,7 @@ index 8c4e1ab..3ec3217 100644
  $('#clear').addEventListener('click',clearInputs);
  $('#customer-clear').addEventListener('click',clearInputs);
  function paragraph(parent,text,cls){parent.append(el('p',text,cls));}
-@@ -96,13 +105,10 @@ function render(r){
+@@ -96,30 +105,28 @@ function render(r){
      if(r.pending_customers.length||r.paused_customers.length){const d=details(root,'Pending stops and returns');paragraph(d,`${r.pending_customers.length} stops under 90 days old still count as paying. ${r.paused_customers.length} customers returned after a stop.`);}
    }
    root.append(el('h3',r.measure==='payback'?'Does payback fit your line?':'The whole list'));
@@ -100,27 +100,32 @@ index 8c4e1ab..3ec3217 100644
 -    paragraph(root,base==='HOLD'?'The base fails the keep test. Do not increase paid spend across the whole list.':base==='NOT_ENOUGH_HISTORY'?'Fewer than two signing quarters have reached month 12. Any group gets at most a Small capped test.':'The two latest mature signing quarters pass the keep test. Read each group before approving any budget.');
    }
    root.append(el('h3','CAC and ARR payback'));
-   if(r.payback.before_margin_months!=null){const line=r.payback.line_months,mo=v=>{if(v>line&&Number(num(v,2))<=line)return 'Just over '+num(line,2)+' months';if(v<line&&Number(num(v,2))>=line)return 'Just under '+num(line,2)+' months';const d=v!==line&&Number(num(v))===Number(num(line))?2:1;return Number(v).toLocaleString('en-US',{maximumFractionDigits:d})+(Number(num(v,d))===1?' month':' months');};paragraph(root,`${mo(r.payback.before_margin_months)} before margin, against your ${num(line,2)} month line.`);if(r.payback.after_margin_months!=null)paragraph(root,`${mo(r.payback.after_margin_months)} after margin.`);else paragraph(root,'Gross margin was not supplied. Payback before margin does not show when acquisition cost is recovered from gross profit.');}
-@@ -111,15 +117,15 @@ function render(r){
+-  if(r.payback.before_margin_months!=null){const line=r.payback.line_months,mo=v=>{if(v>line&&Number(num(v,2))<=line)return 'Just over '+num(line,2)+' months';if(v<line&&Number(num(v,2))>=line)return 'Just under '+num(line,2)+' months';const d=v!==line&&Number(num(v))===Number(num(line))?2:1;return Number(v).toLocaleString('en-US',{maximumFractionDigits:d})+(Number(num(v,d))===1?' month':' months');};paragraph(root,`${mo(r.payback.before_margin_months)} before margin, against your ${num(line,2)} month line.`);if(r.payback.after_margin_months!=null)paragraph(root,`${mo(r.payback.after_margin_months)} after margin.`);else paragraph(root,'Gross margin was not supplied. Payback before margin does not show when acquisition cost is recovered from gross profit.');}
++  if(r.payback.before_margin_months!=null){const line=r.payback.line_months,mo=v=>{if(line!==null&&v>line&&Number(num(v,2))<=line)return 'Just over '+num(line,2)+' months';if(line!==null&&v<line&&Number(num(v,2))>=line)return 'Just under '+num(line,2)+' months';const d=line!==null&&v!==line&&Number(num(v))===Number(num(line))?2:1;return Number(v).toLocaleString('en-US',{maximumFractionDigits:d})+(Number(num(v,d))===1?' month':' months');};const comparison=line===null?'':`, against your ${num(line,2)} month line`;paragraph(root,`${mo(r.payback.before_margin_months)} before margin${comparison}.`);if(r.payback.after_margin_months!=null)paragraph(root,`${mo(r.payback.after_margin_months)} after margin.`);else paragraph(root,'Gross margin was not supplied. Payback before margin does not show when acquisition cost is recovered from gross profit.');}
+   else paragraph(root,r.measure==='value'?'Payback by group uses the recurring fees in your list and the margin supplied.':'Supply paid cost and average ARR to see payback. Without money inputs, this check cannot approve Scale.');
+   if(r.groups){
      root.append(el('h3','Read each segment and tag'));
      for(const [index,g]of r.groups.entries()){
        const box=el('div',null,'verdict');box.append(el('h3',`${g.name} · ${g.kind==='tag'?'Activity tag':'Segment'}`));
 -      const v=r.measure==='value'?r.value[index+1].verdict:g.verdict;badge(box,v);
+-      paragraph(box,g.base?`${g.kept} of ${g.base} still paying (${pct(g.kept_share)}), against the ${pct(r.keep_line)} keep line.`:'No customers in this window.');
 +      const v=g.verdict;badge(box,v);paragraph(box,g.verdict_note);
-       paragraph(box,g.base?`${g.kept} of ${g.base} still paying (${pct(g.kept_share)}), against the ${pct(r.keep_line)} keep line.`:'No customers in this window.');
++      const keepComparison=r.keep_line===null?'':`, against the ${pct(r.keep_line)} keep line`;
++      paragraph(box,g.base?`${g.kept} of ${g.base} still paying (${pct(g.kept_share)})${keepComparison}.`:'No customers in this window.');
        if(g.lead_not_proof)paragraph(box,`A lead, not proof. ${g.losses_to_fail} more losses would fail the group. A pass with fewer than 15 customers cannot earn Scale.`);
        if(g.too_few_customers)paragraph(box,'Fewer than five customers in this group. Too few customers to read.');
        if(g.loses_more_than_share)paragraph(box,`This group loses more than its share: ${pct(g.share_of_losses)} of losses from ${pct(g.share_of_base)} of customers.`);
 -      const m=r.money.by_group[g.name];
+-      if(m){if(m.payback_months!=null)paragraph(box,`Payback from starting recurring fees after margin: ${num(m.payback_months)} months. Required paid cost to meet your line: ${money(m.required_paid_cac)}.`);if(m.go_count!=null)paragraph(box,`${m.go_count} or more accepted opportunities: run a second capped quarter. ${m.stop_count} or fewer: stop. In between: fix the list or message and repeat once.`);}
 +      const m=r.group_money[index];
-       if(m){if(m.payback_months!=null)paragraph(box,`Payback from starting recurring fees after margin: ${num(m.payback_months)} months. Required paid cost to meet your line: ${money(m.required_paid_cac)}.`);if(m.go_count!=null)paragraph(box,`${m.go_count} or more accepted opportunities: run a second capped quarter. ${m.stop_count} or fewer: stop. In between: fix the list or message and repeat once.`);}
++      if(m){if(m.payback_months!=null)paragraph(box,`Payback from starting recurring fees after margin: ${num(m.payback_months)} months.${m.required_paid_cac===null?'':` Required paid cost to meet your line: ${money(m.required_paid_cac)}.`}`);if(m.go_count!=null)paragraph(box,`${m.go_count} or more accepted opportunities: run a second capped quarter. ${m.stop_count} or fewer: stop. In between: fix the list or message and repeat once.`);}
        const cp=r.payback_checkpoints.find(c=>c.name===g.name&&c.kind===g.kind);if(cp?.months!=null)paragraph(box,`At payback month ${cp.months}: ${cp.kept} of ${cp.reached} customers whose checkpoint has been reached still pay${cp.share!=null?` (${pct(cp.share)})`:''}. Younger customers are left out of this checkpoint.`);
 -      if(r.measure==='value'){const val=r.value[index+1];paragraph(box,`Capped lifetime value per customer: ${money(val.total_value)}. Value to paid cost: ${num(val.ratio,2)}, against your ratio of ${num(val.required_ratio,2)}.`);}
 +      if(r.measure==='value'){const val=r.value[index+1];paragraph(box,`Value used for the decision: ${money(val.decision_value)} per customer. Value to paid cost: ${num(val.decision_ratio,2)}, against your ratio of ${num(val.required_ratio,2)}.`);}
        const roleLabel=el('label','What this means for you'),select=el('select');for(const [key,label]of [['founder','Founder or CEO'],['cmo','CMO'],['performance','Performance marketing head'],['finance','Finance head']]){const option=el('option',label);option.value=key;select.append(option);}roleLabel.append(select);const action=el('p',r.roles[v].founder);select.addEventListener('change',()=>action.textContent=r.roles[v][select.value]);box.append(roleLabel,action);resultLinks(box);root.append(box);
      }
      const cohorts=details(root,'Cohort table and keep checks');
-@@ -127,9 +133,9 @@ function render(r){
+@@ -127,9 +134,9 @@ function render(r){
      paragraph(cohorts,r.stop_rule.shape_test_skipped?'Annual billing: losses land at renewal. Read month 12 as the first renewal. The loss shape check does not apply.':'The keep test also checks whether monthly customer losses in months 7 to 12 catch up with or exceed losses in months 1 to 6.');
      for(const c of r.stop_rule.evaluated_cohorts)paragraph(cohorts,`${c.quarter}: ${c.k12} of ${c.n} kept at month 12. ${c.lost_1_6} lost in months 1 to 6 and ${c.lost_7_12} in months 7 to 12. One customer moves this cohort ${num(c.one_customer_points)} points.`);
      const split=details(root,'Segment split and losses');table(split,['Group','Kind','Base','Lost','Kept','Share of losses','Share of base'],r.groups.map(g=>[g.name,g.kind,g.base,g.lost,g.kept,pct(g.share_of_losses),pct(g.share_of_base)]));
@@ -132,7 +137,7 @@ index 8c4e1ab..3ec3217 100644
    }
    paragraph(root,r.scope,'scope');resultLinks(root);
    root.after($('#booking'));root.hidden=false;root.focus();
-@@ -149,12 +155,15 @@ form.addEventListener('submit',async e=>{
+@@ -149,12 +156,15 @@ form.addEventListener('submit',async e=>{
      if(m==='payback'&&(!input.paid_cac||!input.average_arr))throw new Error('Give paid acquisition cost and average ARR.');
      if(m==='value'&&(!input.paid_cac||!input.gross_margin||!input.required_ratio))throw new Error('Give paid cost, gross margin and the ratio you require.');
      if(m!=='payback'){
@@ -150,7 +155,7 @@ index 8c4e1ab..3ec3217 100644
        const supplied=[input.test_cap,input.win_rate_floor,input.win_rate_target].filter(v=>v!=null).length;if(supplied!==0&&supplied!==3)throw new Error('Give the test budget and both win rates together, or leave all three blank.');
      }
      $('#status').textContent='Calculating on the server. Your inputs are not stored.';
-@@ -166,8 +175,8 @@ form.addEventListener('submit',async e=>{
+@@ -166,8 +176,8 @@ form.addEventListener('submit',async e=>{
  });
  function bookingSummary(r){
    if(r.measure==='payback')return `Whole list: ${labels[r.verdict]}. No customer rows used.`;
@@ -162,10 +167,19 @@ index 8c4e1ab..3ec3217 100644
  $('#booking-reason').addEventListener('change',()=>{$('#booking-copy').hidden=true;$('#booking-note').value='';});
  $('#attach').addEventListener('change',()=>{$('#booking-copy').hidden=true;$('#booking-note').value='';});
 diff --git a/index.html b/index.html
-index 2af0438..3ce662d 100644
+index 2af0438..4abd481 100644
 --- a/index.html
 +++ b/index.html
-@@ -36,7 +36,7 @@
+@@ -19,7 +19,7 @@
+ <div class="fields"><label>Paid acquisition cost per customer<input name="paid_cac" type="number" min="0.01" step="any" placeholder="Example: 35000"></label>
+ <label id="arr-label">Average ARR per new customer<input name="average_arr" type="number" min="0.01" step="any" placeholder="Example: 36000"></label>
+ </div>
+-<details><summary>Add margin or set a payback limit</summary><div class="fields"><label>Gross margin, %<input name="margin_percent" type="number" min="0.01" max="100" step="any" placeholder="Optional"><small id="margin-hint">Adds payback after margin.</small></label><label>Longest acceptable payback, in months<input name="payback_line_months" type="number" min="0.1" step="any" placeholder="Example: 12"><small>Blank uses Shashwat's example of 12 months.</small></label></div></details>
++<details><summary>Add margin or set a payback limit</summary><div class="fields"><label>Gross margin, %<input name="margin_percent" type="number" min="0.01" max="100" step="any" placeholder="Optional"><small id="margin-hint">Adds payback after margin.</small></label><label>Longest acceptable payback, in months<input name="payback_line_months" type="number" min="0.1" step="any"><small>Supply your maximum payback to compare the result.</small></label></div></details>
+ <button type="submit" id="run">Check paid payback</button><button type="button" class="secondary" id="clear">Clear my inputs</button>
+ <div id="quick-result"></div></section>
+
+@@ -36,21 +36,25 @@
  <p class="privacy">Your browser reads the file. When you run the check, it sends the required rows and your inputs to the server to calculate your result.</p>
  <label class="drop" id="drop-zone">Choose or drop an Excel or CSV file<input id="file" type="file" accept=".xlsx,.csv"></label>
  <button type="button" class="secondary" id="sample">Use the sample</button><p id="file-status" role="status" aria-live="polite">No file selected.</p>
@@ -174,7 +188,16 @@ index 2af0438..3ce662d 100644
  <div class="fields"><label>List pulled on<input type="date" name="as_of" required></label><label>Billing term<select name="billing_term"><option value="monthly">Monthly</option><option value="annual">Annual</option></select></label></div>
  <details><summary>Describe the product and why customers leave</summary><label>Product in one sentence<textarea name="product" maxlength="6000" placeholder="What does the customer pay you to do?"></textarea></label><label>Reasons customers leave<textarea name="churn_reasons" maxlength="6000" placeholder="Use the words your customers gave you. If you do not know, say so."></textarea></label></details>
  </section>
-@@ -50,7 +50,11 @@
+ <section class="panel"><h2><span class="step">03</span> Set your lines first</h2><p>Choose what you will accept before reading the answer.</p>
+-<div class="fields"><label>Longest acceptable payback, in months<input data-input="payback_line_months" type="number" min="0.1" step="any" placeholder="Example: 12"><small>Blank uses Shashwat's example of 12 months.</small></label>
+-<label data-stay-only hidden>Customers who must still pay at month 12, %<input name="keep_percent" type="number" min="0.1" max="100" step="any" placeholder="Example: 80"><small>Blank uses Shashwat's example of 80%.</small></label>
++<div class="fields"><label>Longest acceptable payback, in months<input data-input="payback_line_months" type="number" min="0.1" step="any"><small>Supply your maximum payback to compare the result.</small></label>
++<label>Customers who must still pay at month 12, %<input name="keep_percent" type="number" min="0.1" max="100" step="any"><small>Supply the minimum share you need to keep.</small></label>
+ <label data-value-only hidden>Lowest value to cost ratio you accept<input name="required_ratio" type="number" min="0.01" step="any" placeholder="Set your own ratio"><small>No example ratio or benchmark is applied.</small></label></div>
+-<p class="hint">The example lines are examples, not benchmarks. Set your own before making a budget decision.</p></section>
++<p class="hint">Set both lines before making a budget decision.</p></section>
+ <section class="panel"><h2><span class="step">04</span> Add the money inputs</h2><p>Use one currency for every amount. CAC means the cost to win one customer through paid acquisition. ARR means average annual recurring revenue per new customer.</p>
+ <div class="fields"><label>Paid acquisition cost per customer<input data-input="paid_cac" type="number" min="0.01" step="any" placeholder="Example: 35000"></label>
  <label id="customer-arr-label">Average ARR per new customer<input data-input="average_arr" type="number" min="0.01" step="any" placeholder="Example: 36000"></label>
  <label>Gross margin, %<input data-input="margin_percent" type="number" min="0.01" max="100" step="any" placeholder="Optional"><small id="customer-margin-hint">Adds payback after margin.</small></label></div>
  <details data-upload-only hidden><summary>Optional fixed test budget and win rates</summary><p>These give the opportunity counts to continue, repeat once or stop a capped test. Use all three together.</p><div class="fields"><label>All in test budget<input name="test_cap" type="number" min="0.01" step="any"></label><label>Floor win rate, %<input name="floor_percent" type="number" min="0.01" max="100" step="any"></label><label>Target win rate, %<input name="target_percent" type="number" min="0.01" max="100" step="any"></label></div></details>

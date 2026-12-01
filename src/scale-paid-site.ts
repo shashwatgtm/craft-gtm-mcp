@@ -43,8 +43,7 @@ type CohortRead = {
   rejected_rows: { index: number }[];
   pending_customers: unknown[];
   paused_customers: unknown[];
-  stop_line: number;
-  stop_line_is_default: boolean;
+  stop_line: number | null;
   stop_rule: { base_verdict: BaseVerdict };
   cohorts: unknown[];
   window: { start: string; base: number; kept_share: number };
@@ -66,20 +65,21 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
   const measure = String(raw.measure);
   const input = (raw.input ?? {}) as SiteInput;
   if (input.worksheet_count !== undefined && input.worksheet_count !== 1) throw new Error(WORKSHEET_ERROR);
-  const line = input.payback_line_months == null ? 12 : positive(input.payback_line_months, 'your payback line');
+  const line = input.payback_line_months == null ? null : positive(input.payback_line_months, 'your payback line');
   const cac = input.paid_cac == null ? null : positive(input.paid_cac, 'paid acquisition cost');
   const arr = input.average_arr == null ? null : positive(input.average_arr, 'average annual recurring revenue');
   const margin = input.gross_margin == null ? null : positive(input.gross_margin, 'gross margin', 1);
   const payback = { paid_cac: cac, average_arr: arr, before_margin_months: cac && arr ? cac / (arr / 12) : null,
     after_margin_months: cac && arr && margin ? cac / (arr / 12 * margin) : null, line_months: line };
   const notes: string[] = [];
-  if (input.payback_line_months == null) notes.push("Using Shashwat's example payback line of 12 months. This is an example, not a benchmark. Set your own line and run again.");
+  if (line === null) notes.push('MISSING: payback line. Supply the longest acceptable paid acquisition payback in months.');
   if (measure === 'payback') {
     if (!cac || !arr) throw new Error('Give paid acquisition cost and average annual recurring revenue.');
     const months = payback.after_margin_months;
-    const linePass = months === null ? null : Number.isFinite(months) && months <= line;
+    const linePass = months === null || line === null ? null : Number.isFinite(months) && months <= line;
     const verdict = linePass === false ? 'HOLD' : 'NO_VERDICT';
-    const verdict_note = linePass === null ? 'Add gross margin to see when paid acquisition cost is recovered.'
+    const verdict_note = months === null ? 'Add gross margin to see when paid acquisition cost is recovered.'
+      : linePass === null ? 'Set your payback line to evaluate the result.'
       : linePass ? 'Payback after margin fits your line on these inputs. Check a verified paid customer list for a spending decision.'
       : 'Payback after margin exceeds your line. Keep paid spend on hold.';
     return { measure, notes, payback, verdict, verdict_note, line_pass: linePass, roles: ROLE_TEXT[verdict],
@@ -100,10 +100,10 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
   }
   const startingMoney: (MoneySummary | null)[] = [];
   const connectorInput = { ...input, interview_persona: 'Marketing operations head' as const };
-  const calculated = generateScalePaidCheck(connectorInput, money => startingMoney.push(money));
+  const calculated = generateScalePaidCheck(connectorInput, { useExampleLines: false, readGroupMoney: money => startingMoney.push(money) });
   if (calculated.isError) throw new Error(calculated.text);
   const c = calculated.structuredContent as unknown as CohortRead;
-  if (c.stop_line_is_default) notes.push("Using Shashwat's example keep line of 80% at month 12. This is an example, not a benchmark. Set your own line and run again.");
+  if (c.stop_line === null) notes.push('MISSING: keep line. Supply the minimum share of customers that must still be paying after twelve months.');
   const rejected = new Set(c.rejected_rows.map(r => r.index));
   const rows = input.customers.filter((_, index) => !rejected.has(index)).map(row => ({
     ...row,
@@ -142,8 +142,10 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
   const decisionFor = (money: MoneySummary | null, keepPassed: boolean | null,
     canScale: boolean, decisionRatio?: number | null): Decision => {
     if (keepPassed === false || c.stop_rule.base_verdict === 'HOLD') return { verdict: 'HOLD', verdict_note: 'The customer keep check fails.' };
-    if (money?.payback_months != null && money.payback_months > line) return { verdict: 'HOLD', verdict_note: 'Payback after margin exceeds your line.' };
+    if (line !== null && money?.payback_months != null && money.payback_months > line) return { verdict: 'HOLD', verdict_note: 'Payback after margin exceeds your line.' };
     if (decisionRatio != null && decisionRatio < input.required_ratio!) return { verdict: 'HOLD', verdict_note: 'Value at starting fees plus one time fees falls below your ratio.' };
+    if (rejected.size > 0) return { verdict: 'NO_VERDICT', verdict_note: 'Correct the rejected rows and run the complete paid customer list again before adding spend.' };
+    if (c.stop_line === null || line === null) return { verdict: 'NO_VERDICT', verdict_note: 'Set your keep and payback lines before adding spend.' };
     if (keepPassed === null || c.stop_rule.base_verdict !== 'PASS') return { verdict: 'NO_VERDICT', verdict_note: 'More customer history is needed for the keep check.' };
     if (money?.payback_months == null || !Number.isFinite(money.payback_months)) return { verdict: 'NO_VERDICT', verdict_note: 'Payback after margin is unknown for these customers.' };
     if (!verified) return { verdict: 'NO_VERDICT', verdict_note: 'Verify paid acquisition cost and gross margin against the records for these customers.' };
@@ -155,7 +157,7 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
   const expansionMoney: (MoneySummary | null)[] = [];
   const expanded = measure === 'value' ? generateScalePaidCheck({ ...connectorInput,
     customers: rows.map(row => ({ ...row, monthly_fee: row.current_monthly_fee ?? row.monthly_fee })),
-  }, money => expansionMoney.push(money)).structuredContent as unknown as CohortRead : null;
+  }, { useExampleLines: false, readGroupMoney: money => expansionMoney.push(money) }).structuredContent as unknown as CohortRead : null;
   const valueFor = (name: string, kind: string, scopeRows: SiteRow[], starting: MoneySummary | null, scenario: MoneySummary | null) => {
     const base = scopeRows.filter(row => row.signed <= c.window.start && paying(row, c.window.start));
     const fees = base.length ? base.reduce((sum, row) => sum + (row.one_time_fee ?? 0), 0) / base.length * margin! : 0;
@@ -176,7 +178,7 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
     return { group: { ...group, ...decision }, money, value: value && { ...value, ...decision },
       checkpoint: checkpoint(group.name, group.kind, scopeRows, money?.payback_months ?? null) };
   });
-  const windowPass = c.window.base === 0 ? null : c.window.kept_share >= c.stop_line - 1e-12;
+  const windowPass = c.window.base === 0 || c.stop_line === null ? null : c.window.kept_share >= c.stop_line - 1e-12;
   let whole = decisionFor(wholeMoney, windowPass, false, wholeValue?.decision_ratio);
   if (canSpend(whole.verdict) && !groupResults.some(row => canSpend(row.group.verdict))) {
     whole = { verdict: 'NO_VERDICT', verdict_note: 'No group meets the checks for a spending decision.' };

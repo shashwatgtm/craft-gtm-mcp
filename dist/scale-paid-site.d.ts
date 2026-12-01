@@ -10,7 +10,7 @@ export declare function calculateScalePaidSite(raw: Record<string, unknown>): {
         average_arr: number | null;
         before_margin_months: number | null;
         after_margin_months: number | null;
-        line_months: number;
+        line_months: number | null;
     };
     verdict: string;
     verdict_note: string;
@@ -82,7 +82,7 @@ export declare function calculateScalePaidSite(raw: Record<string, unknown>): {
             [k: string]: MoneySummary | null;
         };
     };
-    keep_line: number;
+    keep_line: number | null;
     roles: {
         [k: string]: Record<string, string>;
     };
@@ -114,7 +114,7 @@ export declare function calculateScalePaidSite(raw: Record<string, unknown>): {
         average_arr: number | null;
         before_margin_months: number | null;
         after_margin_months: number | null;
-        line_months: number;
+        line_months: number | null;
     };
     line_pass?: undefined;
 };

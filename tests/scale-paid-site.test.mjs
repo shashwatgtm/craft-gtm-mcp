@@ -5,7 +5,7 @@ import { calculateScalePaidSite, ROLE_TEXT } from '../dist/scale-paid-site.js';
 import { generateScalePaidCheck } from '../dist/scale-paid-check.js';
 import { createServer } from '../dist/server.js';
 import handler, { MAX_BYTES } from '../netlify/functions/scale-paid-site.mjs';
-const sample=JSON.parse(readFileSync(new URL('./fixtures/scale-paid-site/sample.json',import.meta.url)));
+const sample={...JSON.parse(readFileSync(new URL('./fixtures/scale-paid-site/sample.json',import.meta.url))),stop_line:.8,payback_line_months:12};
 const run=(measure,changes={})=>calculateScalePaidSite({measure,input:{...structuredClone(sample),average_arr:36000,...changes}});
 const request=(body,method='POST',type='application/json')=>new Request('https://review.invalid/api/scale-paid-check',{method,headers:{'Content-Type':type},...(method==='GET'?{}:{body:typeof body==='string'?body:JSON.stringify(body)})});
 
@@ -57,8 +57,8 @@ test('payback checkpoint uses whole billing months and excludes unreached custom
   assert.equal(r.payback_checkpoints[0].months,12);assert.equal(r.payback_checkpoints[0].reached,56);
   const s=run('stay',{paid_cac:75000,average_arr:36000,gross_margin:undefined});assert.equal(s.payback_checkpoints[0].months,25);assert.equal(s.payback_checkpoints[0].reached,0);assert.equal(s.payback_checkpoints[0].share,null);
 });
-test('missing money never yields Scale and example lines stay explicit',()=>{
-  const r=run('stay',{gross_margin:undefined,paid_cac:undefined,average_arr:undefined});assert.equal(r.money.enabled,false);assert.ok(r.groups.every(g=>g.verdict!=='SCALE'));assert.equal(r.notes.length,2);
+test('missing money never yields Scale',()=>{
+  const r=run('stay',{gross_margin:undefined,paid_cac:undefined,average_arr:undefined});assert.equal(r.money.enabled,false);assert.ok(r.groups.every(g=>g.verdict!=='SCALE'));
   assert.equal(run('stay',{stop_line:.75,payback_line_months:18}).notes.length,0);
 });
 test('exactly four fixed role lines for every verdict; no model or user prose in role text',()=>{
@@ -81,6 +81,31 @@ const cohortRows=(segment,fee,channel='Paid')=>Array.from({length:24},(_,i)=>({
 const paidExample={as_of:'2026-10-01',billing_term:'annual',customers:cohortRows('Paid cohort',1000),
   paid_cac:4000,gross_margin:.5,payback_line_months:12,stop_line:.8,paid_cac_verified:true,gross_margin_verified:true,
   test_cap:1000,win_rate_floor:.25,win_rate_target:.5,worksheet_count:1};
+
+test('omitted decision lines preserve measured results without substituting examples', () => {
+  // With 24 retained of 24 and 4000 / (1000 × .5) = 8 months, both metrics
+  // are known. Each blank line prevents its corresponding comparison.
+  for (const [stop_line, payback_line_months] of [[undefined, 12], [.8, undefined], [undefined, undefined]]) {
+    const r = run('stay', { ...paidExample, stop_line, payback_line_months });
+    assert.equal(r.keep_line, stop_line ?? null);
+    assert.equal(r.payback.line_months, payback_line_months ?? null);
+    assert.equal(r.groups[0].kept, 24);
+    assert.equal(r.group_money[0].payback_months, 8);
+    assert.equal(r.groups[0].line_pass, stop_line === undefined ? null : true);
+    assert.equal(r.group_money[0].required_paid_cac, payback_line_months === undefined ? null : 6000);
+    assert.equal(r.verdict, 'NO_VERDICT');
+    assert.ok(r.groups.every(group => group.verdict === 'NO_VERDICT'));
+    assert.ok(r.notes.every(note => note.startsWith('MISSING:')));
+    assert.equal(r.notes.length, Number(stop_line === undefined) + Number(payback_line_months === undefined));
+  }
+  // 12000 annual revenue yields 1000 monthly. At half margin a 4000 cost
+  // takes 8 months to recover, but a blank payback line gives no comparison.
+  const quick = run('payback', { paid_cac: 4000, average_arr: 12000, gross_margin: .5, payback_line_months: undefined });
+  assert.equal(quick.payback.after_margin_months, 8);
+  assert.equal(quick.payback.line_months, null);
+  assert.equal(quick.line_pass, null);
+  assert.match(quick.notes[0], /^MISSING: payback line/);
+});
 
 test('HTTP rejects multiple worksheets and directs raw workbooks to the upload form',async()=>{
   for(const worksheet_count of [2,0,'1',null]){
@@ -112,6 +137,41 @@ test('Scale requires separately verified CAC and margin and a complete paid chan
   const mixed=run('stay',{...paidExample,customers:[...paidExample.customers,...cohortRows('Partners',1000,'Partner')]});
   assert.equal(mixed.verdict,'NO_VERDICT');
   assert.ok(mixed.groups.every(g=>g.verdict==='NO_VERDICT'));
+});
+
+test('rejected rows with paid labels block spend through the Site route', async t => {
+  const customers = paidExample.customers;
+  const additionalRow = { ...customers[0], id: 'additional' };
+  const cases = [
+    // 24 retained of 24 accepted and 4000 / (1000 × .5) = 8 months both pass.
+    // The zero fee rejects row 25, so the paid list is incomplete.
+    { name: 'zero starting fee', measure: 'stay', row: { ...additionalRow, monthly_fee: 0 }, changes: {}, completeVerdict: 'SCALE' },
+    // February has no day 30. The 24 accepted rows give 20 months × 500 = 10000
+    // at starting fees and no churn. 10000 / 4000 = 2.5 clears a ratio of 2.
+    // Paid search is a paid channel. The rejected date still blocks spending.
+    { name: 'paid search row with impossible date', measure: 'value', row: { ...additionalRow, signed: '2025-02-30', acquisition_channel: 'Paid search' }, changes: { required_ratio: 2 }, completeVerdict: 'SCALE' },
+    // Repeating the first ID adds no accepted customer. 24 / 24 clears 98%,
+    // but one loss gives 23 / 24 ≈ 95.8%. Even a capped test needs the complete list.
+    { name: 'duplicate paid ID and one loss of headroom', measure: 'stay', row: customers[0], changes: { stop_line: .98 }, completeVerdict: 'CAPPED_TEST' },
+  ];
+  for (const { name, measure, row, changes, completeVerdict } of cases) {
+    await t.test(name, async () => {
+      const input = { ...sample, ...paidExample, ...changes };
+      const complete = calculateScalePaidSite({ measure, input });
+      assert.equal(complete.groups[0].verdict, completeVerdict);
+      const response = await handler(request({ measure, input: { ...input, customers: [...customers, row] } }));
+      assert.equal(response.status, 200);
+      const { result } = await response.json();
+      assert.equal(result.echo.rows_used, 24);
+      assert.deepEqual(result.rejected_rows.map(rejected => rejected.index), [24]);
+      assert.equal(result.verdict, 'NO_VERDICT');
+      assert.match(result.verdict_note, /Correct the rejected rows/);
+      assert.ok(result.groups.every(group => group.verdict === 'NO_VERDICT'));
+      assert.ok(result.group_money.every(money => money.go_count === null && money.stop_count === null));
+      assert.deepEqual(Object.keys(result.roles), ['NO_VERDICT']);
+      if (measure === 'value') assert.ok(result.value.every(value => value.verdict === 'NO_VERDICT'));
+    });
+  }
 });
 
 test('unknown or failing payback and failing current retention suppress spending steps',()=>{

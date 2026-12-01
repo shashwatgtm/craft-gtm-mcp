@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import handler from '../netlify/functions/scale-paid-site.mjs';
 
-const [source] = process.argv.slice(2);
+const [source, workerBuild] = process.argv.slice(2);
 assert.ok(source, 'Pass the path to the patched Scale Paid Site checkout.');
 const root = resolve(source);
+const worker = workerBuild && (await import(pathToFileURL(resolve(workerBuild, 'server/index.js')))).default;
+if (worker) {
+  const provenance = JSON.parse(await readFile(resolve(workerBuild, 'PROVENANCE.json'), 'utf8'));
+  const vendor = await worker.fetch(new Request(`https://scale-paid.test${provenance.browser_exceljs.path}`));
+  assert.equal(vendor.status, 200);
+  const hash = createHash('sha256').update(Buffer.from(await vendor.arrayBuffer())).digest('hex');
+  assert.equal(hash, provenance.browser_exceljs.sha256);
+  for (const [route, file] of [['/', 'index.html'], ['/app.mjs', 'app.mjs'], ['/upload.mjs', 'upload.mjs']]) {
+    const response = await worker.fetch(new Request(`https://scale-paid.test${route}`));
+    assert.equal(response.status, 200);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(resolve(root, file)));
+  }
+  console.log(`PASS Worker serves the patched form and recorded ExcelJS digest ${hash}.`);
+}
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -36,12 +52,17 @@ try {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin !== origin) return route.abort();
+    const body = request.postData();
+    const incoming = new Request(url, { method: request.method(), headers: request.headers(), body });
     if (url.pathname === '/api/scale-paid-check') {
-      const body = request.postData();
-      const response = await handler(new Request(url, { method: request.method(), headers: request.headers(), body }));
+      const response = worker ? await worker.fetch(incoming) : await handler(incoming);
       const result = await response.json();
       records.push({ ...JSON.parse(body), result: result.result });
       return route.fulfill({ status: response.status, json: result });
+    }
+    if (worker) {
+      const response = await worker.fetch(incoming);
+      return route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
     }
     const file = files.get(url.pathname);
     if (!file) return route.fulfill({ status: 404 });
@@ -72,6 +93,8 @@ try {
   await cac.fill('4000');
   await margin.fill('50');
   await page.locator('[data-input="payback_line_months"]').fill('12');
+  const keep = page.locator('[name="keep_percent"]');
+  await keep.fill('80');
 
   let record = await submit();
   assert.equal(record.input.worksheet_count, 1);
@@ -94,6 +117,14 @@ try {
   assert.equal(record.input.gross_margin_verified, true);
   assert.equal(record.result.groups[0].verdict, 'SCALE');
   assert.equal(await page.locator('#answer .verdict .badge').textContent(), 'Scale');
+
+  await keep.fill('');
+  record = await submit();
+  assert.equal(record.result.keep_line, null);
+  assert.equal(record.result.groups[0].verdict, 'NO_VERDICT');
+  assert.equal(await page.getByText(/^MISSING: keep line/).count(), 1);
+  assert.doesNotMatch(await page.locator('#answer').textContent(), /against the 80% keep line/);
+  await keep.fill('80');
 
   await cac.fill('4100');
   assert.equal(await checkedCAC.isChecked(), false);
@@ -119,6 +150,20 @@ try {
       buffer: Buffer.from(bytes),
     });
   }
+
+  // The 24 accepted rows keep 100% and recover 4100 / (1000 × .5) = 8.2
+  // months. The zero-fee 25th row keeps the upload from qualifying for spend.
+  await uploadWorkbook([...paidRows, ['TEST25', '2025-01-10', 'Example segment', 0, 'Paid search', 1000, 2000]]);
+  await page.getByText(/^25 rows ready/).waitFor();
+  await checkedCAC.check();
+  await checkedMargin.check();
+  record = await submit();
+  assert.equal(record.result.echo.rows_used, 24);
+  assert.deepEqual(record.result.rejected_rows.map(row => row.index), [24]);
+  assert.equal(record.result.groups[0].verdict, 'NO_VERDICT');
+  assert.equal(await page.getByText(/^Correct the rejected rows/).count(), 2);
+  assert.doesNotMatch(await page.locator('#answer').textContent(), /Approve more paid budget|run a second capped quarter/);
+  console.log('PASS The paid workbook with a rejected row withholds spend throughout the result.');
 
   await uploadWorkbook(paidRows.map((row, i) => i === 0 ? [...row.slice(0, 4), 'Partner', ...row.slice(5)] : row));
   await page.getByText(/^24 rows ready/).waitFor();
