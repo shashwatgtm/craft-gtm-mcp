@@ -36,7 +36,8 @@
         "product": "Invoice approval software for enterprise finance teams",
         "target_market": "enterprise_saas",
         "business_model": "saas",
-        "current_metrics": "Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 98%, activation: 90%"
+        "current_metrics": "Assessment date: 2026-11-16; Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 98%, activation: 90%",
+        "time_in_market": "1_2_years"
       }
     },
     {
@@ -56,7 +57,8 @@
         "product": "Invoice approval software for enterprise finance teams",
         "target_market": "enterprise_saas",
         "business_model": "saas",
-        "current_metrics": "Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 82%, activation: 90%"
+        "current_metrics": "Assessment date: 2026-11-16; Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 82%, activation: 90%",
+        "time_in_market": "1_2_years"
       }
     }
   ],
@@ -106,21 +108,20 @@
     "craft_gtm_analyzer/telecom": "b1bf35d40bdd4391ea20e7f13201f1eb28c03f136dd1b6678a4008f0b6c1a08b",
     "craft_gtm_analyzer/software": "c33e252683f33fbd83665886e805b5b0140f7a08e53719db306517ee00c252b4",
     "craft_gtm_analyzer/cybersecurity": "71d7c3615f8cb4638cec6518b5eadc3d3adc4260a3ef8966289626bb65dca5a1",
-    "scale_paid_check/logistics-tech": "e58514bedc29d6897b1d8442bbb798bb3ecd721dbde3bc9c5f45f2dda9e53035",
-    "scale_paid_check/fintech": "e6ec03422f9e17585a35435afc6639139a0c688cb597f33a2bc3112b37920aca",
-    "scale_paid_check/saas": "752d8245f271a8edb9e0b04ef3a9efa5763453147f089427bc33617b515079f6",
-    "scale_paid_check/vertical-saas": "0cfe0ca9a06030990efff3b18c3554513f0fb299d80cffcbc6a4fef4b90f0591",
-    "scale_paid_check/ai-native": "cb0641d007ed8d85b1b8a831dc115b8c4fef2420d22293f9adf39967a444bc21",
-    "scale_paid_check/ites": "f48e90a54928d16b6eb501f07db32576e155bd493200a99ba86bb5ef8ac7d9ea",
-    "scale_paid_check/telecom": "506405e4caf70f6444dd86845f5676853534c22e1ec65e05eb325ce42f8428c0",
-    "scale_paid_check/software": "7c1fe327fd706a04962ff335b75552ec53cfef76257b2f77dbb18137c259975a",
-    "scale_paid_check/cybersecurity": "d774a3294167a1bfa7baf0278145ca3dffdc3de8c2795f37e751b0e46465e105",
+    "scale_paid_check/logistics-tech": "1005b3d74a7670227a159a36058cffe20a47776851213c5f45c4e150c70756ea",
+    "scale_paid_check/fintech": "a14a3ee6ab464f85d83113ecfe02886ddefb89ad207f13566cbdfe74a8f9e87d",
+    "scale_paid_check/saas": "957fe003acc8e652d46b5bbf595cde17da126ea738bfbcdc5c317dabaf09aea4",
+    "scale_paid_check/vertical-saas": "407f35bcbea189a599259a0bdfd1a2d5b67d9f13657332b6d824b1f2241bead2",
+    "scale_paid_check/ai-native": "926a9021a3f688c1f0caca8074b3ba202868516247f3589df102095379f55a7c",
+    "scale_paid_check/ites": "784024deeacf9990711162d6f7449c2e72d99761714cb33ea676e5693d2eed8e",
+    "scale_paid_check/telecom": "9e33e1224b8ba1adec107b14cab09a66fc1ccae85f92451309a9dd841a0d893f",
+    "scale_paid_check/software": "64e0e9ad6dfe2af358cd3ddcef44a5c45a72fd0cf809ae0fb4669cf3ee74cccb",
+    "scale_paid_check/cybersecurity": "48226c7eb1f086b4937bd848a1340384b3214d7011ea8631c5c8e92554c822ae",
     "segment_and_seat_cut_check": "9ed08b9f23d8c00866c85c057ca31a9a99c316d13e7082aaa6abc3d3c19163ec",
     "partner_architect/ordinary": "0c5dc2934f0f2a4a7188deb06de9483fcb5b8eda971c2b61d2191100b4702535",
     "crisis_planner/ordinary": "3f9d4fc98e518eed06ee7086c91528f8f842ea4fc95b82399624a02bcd741a98",
-    "pmf_scorecard/healthy": "90c708e5d903408d2a24cbb061bd3b9bab4bab5a63971c4b75d15b2410f660b7",
-    "pmf_scorecard/missing": "4c04497f3c71a96e4fe4e8429e9634829fd781165fdb4a2b819bc19b46fd5767",
-    "pmf_scorecard/only weak metric": "d7dd2d18b9d20db8a15ef128a15359cbba8e588645871d182b5ed33694969c90"
+    "pmf_scorecard/healthy": "1efd5b00ee4f6b46d0ef54a4f02ef1ac236f9eb57ddb6290c480c9d9f0a2b291",
+    "pmf_scorecard/only weak metric": "5bcdc896120d1c4624ef3d06050e12258c32446643d05b965f62c42f00499552"
   },
   "intended_fixture_changes": {
     "8f987f4639c32df5dcd2292eb1673ab4bdb5c92f5aac4448246e2ae6a3c88020": "f9088ef9fd0a98287297a8493535ec5c1c7409336d977a32675ffe6ce036e197",
@@ -145,6 +146,18 @@
     "0ca247e944a67ff9d6b2b08c883fe50b2092c2a482d8f7cb70b34e9ec0d2b22c": "849725173bde5b9584d30ca63aed97f64b4046fca543dd447d882c7426b34b50",
     "de3da40fdf0e2ca0f35c8b9864106a4091bffe8aa2b3f89776c2a1e76e4d07c3": "0835a3ac8807bdbac1211c3240a5137420dc605bef053678e1cd46564aa4507c",
     "f90e4112ae81eff63adb0c19d7a5b05750be1b88fa24308cb2c4f7917da668fc": "2977ff7e837f58d32c7bbe9c8351cb6a9e113bdf2ef9bcdf236d609e99806519",
-    "21377931e22cbb751b11fb92d1e6567ae95afe8c6f716022e7f8c5ef143c2686": "55e7aa1b4234747d4fcd6fdbf314705792b062129e39ff0e55e38d560001724d"
+    "21377931e22cbb751b11fb92d1e6567ae95afe8c6f716022e7f8c5ef143c2686": "55e7aa1b4234747d4fcd6fdbf314705792b062129e39ff0e55e38d560001724d",
+    "bee6732f98a5829100d732dd0dc9a0f9743169f0e403e100922e7bd035307da7": "b926bca03ff550042b8e91ce9859bb88526a417b7aed9583913e4960b48599db",
+    "917e2210046ad7b8dd5a208f8894146fbae8771573535d1b7973f01633f1da0f": "c189073e80d0663dbae8c4895390ed63e6e268d15ef3eadb814981cc38af31d0",
+    "3a494aea5ef398c8ca344583e9c389bb7fe6d41b07e28a96c3ffa9c5e05d8b84": "753d1b0640d57dcd3da747fa1abe011d89ae245f074a8d35e53bfc068c779966",
+    "ac7dc91ae7a1d30a1ca0283e963f783a3d06c4e512af09b47858dd1505b04f85": "9a41972826518ee38063bba261d41f01a2b9ad8a759878b2027cd111f13937ea",
+    "522bebaa1787b34f1750ec5a50024b93aa3be61a293b339e2c8e1e22f7d86957": "3250d322bae97affa7c35b5a1419748d7525cd3faa6d3edc19ea91c02fc5c62f",
+    "cb409013b54aa8aecc34e45d79eaa0dc230c21508f1ac3f23b6a305b665aecf1": "a303e0f87f2ea27a7a09b449a60023bda79d79d19e7b564d656e7249201edd60",
+    "7f9fb1384db2015bb7bc25d121b9aa50a7fbba470b67ce3e237e5aeba4aed7ee": "877e6446fdc5d2dc5dd5cc83c2f4e0bf6c1900198a781951299dc6f598bb638d",
+    "f1609ac6886fb1fc23fc4809bb6708d2f966f5b438d06ec2e97f7899574c0998": "eeee3602b6d67217fe27c8e31b9d66d21e2ed7c40fd82afb8850dad21426c5a0",
+    "396eb6c1f890c8b7c64cd63cbe98e60db834e3365b12f644c998d0dddc482fc2": "993ce75b9f73ce7bf41079f98ffae40fc9cbaaa71ef12c631dd2dc41c1055b38",
+    "8e7ba5f772100d64e5b75c9a6b026ced310c83789e4d0c96104ba17f553c7961": "b6c0b2ae82ace7864cb6f8907de504c6d82fa09ce2bae61edaa7ff2c22ed40fd",
+    "2cc07aab194dcd0708fc6420bedf036e20eaf1c531eaa8b0edf57ffede27664b": "1165a7d107af44f8c654bae26a7be2126f961ae1dd58b80516c11daaeb7a8fce",
+    "5923432d68572ffe317f181c7cb7d9da26b9f28e2c3b4ac9f8d61a588a99aed5": "1ee2559207c6688a4867d8702cf7fef6dd3592ded3b0ee6186f04b093585de8d"
   }
 }

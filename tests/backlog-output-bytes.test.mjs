@@ -11,12 +11,25 @@ const hash = (result) => createHash('sha256').update(JSON.stringify(result)).dig
 const changedTools = ['partner_architect', 'crisis_planner', 'pmf_scorecard'];
 const untouched = seedCases.filter(({ tool }) => !changedTools.includes(tool));
 const { _note, ...segment } = fixture('segment-check/guide-29-inputs.json');
-const nonTargetCases = untouched.flatMap((entry) => verticalCases.map(([sector, product]) => ({
-  key: `${entry.tool}/${sector}`, tool: entry.tool, args: caseArgs(entry, sector, product),
-})));
+const nonTargetCases = untouched.flatMap((entry) => verticalCases.map(([sector, product]) => {
+  const args = caseArgs(entry, sector, product);
+  // The parity check needs supplied thresholds. Missing thresholds have their own tests.
+  if (entry.tool === 'scale_paid_check') Object.assign(args, { stop_line: 0.8, payback_line_months: 12 });
+  return { key: `${entry.tool}/${sector}`, tool: entry.tool, args };
+}));
 nonTargetCases.push({ key: 'segment_and_seat_cut_check', tool: 'segment_and_seat_cut_check', args: segment });
 
 for (const { key, tool, args } of [...nonTargetCases, ...baseline.controls]) {
+  if (key === 'pmf_scorecard/missing') {
+    test('PMF asks for omitted retention without substituting a figure', async () => {
+      const result = await rpc(handler, 'tools/call', { name: tool, arguments: args });
+      assert.equal(result.isError ?? false, false);
+      const text = result.content[0].text;
+      assert.match(text, /^MISSING: retention rate$/m);
+      assert.match(text, /\| Retention Rate \| NOT PROVIDED \| Not scored \|/i);
+    });
+    continue;
+  }
   test(`${key} returns the same MCP result bytes as the backlog base`, async () => {
     const result = await rpc(handler, 'tools/call', { name: tool, arguments: args });
     assert.equal(result.isError ?? false, false);
