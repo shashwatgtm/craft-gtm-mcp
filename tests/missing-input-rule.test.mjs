@@ -74,6 +74,21 @@ test('the sweep PMF call has no score or stage when no measured dimension qualif
   assert.doesNotMatch(text, /\b\d+(?:\.\d+)?\/10\b|Pre.PMF/);
 });
 
+test('weak observed retention comes first while unreported PMF metrics stay unscored', async () => {
+  const result = await call('pmf_scorecard', {
+    product: 'Invoice approval software for enterprise finance teams',
+    target_market: 'enterprise_saas',
+    business_model: 'saas',
+    current_metrics: 'Annual logo retention: 82%',
+  });
+  const text = answer(result);
+  assert.match(text, /## Priority Actions\n\n1\. RETENTION: Check the cohort and period,/);
+  assert.match(text, /\| Logo Retention \| 82% \|/);
+  assert.match(text, /^MISSING: churn rate$/m);
+  assert.match(text, /^MISSING: NPS$/m);
+  assert.match(text, /\| Churn \(period not supplied\) \| NOT PROVIDED \| Not scored \|/);
+});
+
 test('an omitted payback line does not decide whether to scale', async () => {
   const seed = cases.find(entry => entry.tool === 'scale_paid_check').args;
   const customers = Array.from({ length: 40 }, (_, index) => ({
