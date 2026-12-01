@@ -17,15 +17,16 @@ test('payback hand calculations: sample, same direction, opposite side of the ch
   assert.equal(run('payback',{gross_margin:undefined}).payback.before_margin_months.toFixed(1),'11.7');
 });
 test('route preserves the connector row checks, counts, cohorts, verdicts and money byte for byte',async()=>{
-  const direct=generateScalePaidCheck(sample).structuredContent;
-  const connector=await createServer()._requestHandlers.get('tools/call')({method:'tools/call',params:{name:'scale_paid_check',arguments:sample}});
-  const response=await handler(request({measure:'stay',input:{...sample,average_arr:36000}}));assert.equal(response.status,200);
+  const input={...sample,stop_line:.8,payback_line_months:12};
+  const direct=generateScalePaidCheck(input).structuredContent;
+  const connector=await createServer()._requestHandlers.get('tools/call')({method:'tools/call',params:{name:'scale_paid_check',arguments:input}});
+  const response=await handler(request({measure:'stay',input:{...input,average_arr:36000}}));assert.equal(response.status,200);
   assert.equal(response.headers.get('Cache-Control'),'no-store');
   const {result:r}=await response.json();
   for(const key of ['echo','rejected_rows','pending_customers','paused_customers','cohorts','stop_rule','window','groups','money']){
     assert.deepEqual(r[key],direct[key],key);assert.deepEqual(r[key],connector.structuredContent[key],key);
   }
-  assert.equal(JSON.stringify(r),JSON.stringify(run('stay')));
+  assert.equal(JSON.stringify(r),JSON.stringify(run('stay', input)));
 });
 test('the same row checks reject bad rows and leave them out of expansion too',()=>{
   const input={customers:[...sample.customers,{id:'bad',signed:'2024-01-01',segment:'New group',monthly_fee:0,current_monthly_fee:9000}]};

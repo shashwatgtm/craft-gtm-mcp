@@ -1,3 +1,4 @@
+import { missingInput } from './missing-input.js';
 import { generateRetentionPlaybook } from "./retention-playbook.js";
 import { generateCustomerInterviewKit } from "./interview-kit.js";
 
@@ -38,7 +39,7 @@ export interface ScalePaidCheckInput {
 }
 
 export type GroupVerdict = "SCALE" | "CAPPED_TEST" | "HOLD" | "NO_VERDICT";
-export type BaseVerdict = "PASS" | "HOLD" | "NOT_ENOUGH_HISTORY";
+export type BaseVerdict = "PASS" | "HOLD" | "NOT_ENOUGH_HISTORY" | "NO_VERDICT";
 
 export interface RejectedRowInfo {
   id: string;
@@ -94,7 +95,7 @@ export interface EvaluatedCohortRule {
   k12: number;
   kept_share_m12: number;
   kept_pct_m12: number;
-  line_pass: boolean;
+  line_pass: boolean | null;
   lost_1_6: number;
   lost_7_12: number;
   shape_pass: boolean | null;
@@ -133,7 +134,7 @@ export interface MoneySummary {
   monthly_churn: number;
   months_seen: number;
   capped_ltv: number;
-  required_paid_cac: number;
+  required_paid_cac: number | null;
   payback_months: number | null;
   ltv_to_paid_cac: number | null;
   ltv_to_blended_cac: number | null;
@@ -315,13 +316,13 @@ function refusal(text: string): ScalePaidCheckResult {
 }
 
 // Keep the rounded JSON figures stable; show the extra decimal only in the answer.
-function keptPercent(share: number, line: number): string {
+function keptPercent(share: number, line: number | null): string {
   const percent = share * 100;
-  return Math.round(percent) === line * 100 && Math.abs(percent - line * 100) > 1e-9
+  return line !== null && Math.round(percent) === line * 100 && Math.abs(percent - line * 100) > 1e-9
     ? percent.toFixed(1) : String(Math.round(percent));
 }
 
-export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidCheckResult {
+export function generateScalePaidCheck(input: ScalePaidCheckInput, { useExampleLines = true } = {}): ScalePaidCheckResult {
   const rawCustomers = Array.isArray(input?.customers) ? input.customers : [];
   const rowsReceived = rawCustomers.length;
   if (rowsReceived > 2000) {
@@ -343,10 +344,10 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   }
 
   const billingTerm: "monthly" | "annual" = input.billing_term === "annual" ? "annual" : "monthly";
-  const stopLineIsDefault = input.stop_line === undefined || input.stop_line === null;
-  const stopLine = stopLineIsDefault ? 0.80 : Number(input.stop_line);
-  const paybackLineIsDefault = input.payback_line_months === undefined || input.payback_line_months === null;
-  const paybackLineMonths = paybackLineIsDefault ? 12 : Number(input.payback_line_months);
+  const stopLineIsDefault = useExampleLines && input.stop_line == null;
+  const stopLine = stopLineIsDefault ? 0.80 : input.stop_line == null ? null : Number(input.stop_line);
+  const paybackLineIsDefault = useExampleLines && input.payback_line_months == null;
+  const paybackLineMonths = paybackLineIsDefault ? 12 : input.payback_line_months == null ? null : Number(input.payback_line_months);
 
   // Refuse invalid decision inputs before calculating a verdict or any money figures.
   const ranges: Array<[keyof ScalePaidCheckInput, string, number | null]> = [
@@ -606,7 +607,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     const k12 = c.month_12.k ?? 0;
     const keptShareM12 = k12 / n;
     const keptPctM12 = Math.round(keptShareM12 * 100);
-    const linePass = keptShareM12 >= stopLine - 1e-12;
+    const linePass = stopLine === null ? null : keptShareM12 >= stopLine - 1e-12;
     const lost1To6 = n - k6;
     const lost7To12 = k6 - k12;
     const shapePass = shapeTestSkipped ? null : !(lost7To12 > 0 && lost7To12 >= lost1To6);
@@ -626,7 +627,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   });
 
   let baseVerdict: BaseVerdict;
-  if (matureCohorts.length < 2) {
+  if (stopLine === null) {
+    baseVerdict = "NO_VERDICT";
+  } else if (matureCohorts.length < 2) {
     baseVerdict = "NOT_ENOUGH_HISTORY";
   } else {
     const anyFailed = evaluatedCohorts.some((c) => !c.line_pass || c.shape_pass === false);
@@ -717,7 +720,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
         cappedLtv = (monthlyMargin * (1 - Math.pow(1 - c, monthsSeen))) / c;
       }
     }
-    const requiredPaidCac = monthlyMargin * paybackLineMonths;
+    const requiredPaidCac = paybackLineMonths === null ? null : monthlyMargin * paybackLineMonths;
     const paybackMonths = paidCac !== null && monthlyMargin > 0 ? paidCac / monthlyMargin : null;
     const ltvToPaidCac = paidCac !== null && paidCac > 0 ? cappedLtv / paidCac : null;
     const ltvToBlendedCac = blendedCac !== null && blendedCac > 0 ? cappedLtv / blendedCac : null;
@@ -730,7 +733,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
       winRateFloor > 0 &&
       winRateTarget !== null &&
       winRateTarget > 0 &&
-      requiredPaidCac > 0
+      requiredPaidCac !== null && requiredPaidCac > 0
     ) {
       goCount = Math.ceil(testCap / (requiredPaidCac * winRateFloor));
       stopCount = Math.floor(testCap / (requiredPaidCac * winRateTarget));
@@ -780,7 +783,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     let lossesToFail: number | null = null;
     let leadNotProof = false;
 
-    if (!tooFew) {
+    if (!tooFew && stopLine !== null) {
       linePass = keptShare >= stopLine - 1e-12;
       if (linePass) {
         let j = 1;
@@ -800,6 +803,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     if (tooFew) {
       verdict = "NO_VERDICT";
       verdictNote = "too few customers to read";
+    } else if (stopLine === null) {
+      verdict = "NO_VERDICT";
+      verdictNote = "the minimum retention share is needed for a verdict";
     } else if (!linePass) {
       verdict = "HOLD";
       verdictNote = `fails the group line test (${kept} of ${base} kept, ${keptPercent(keptShare, stopLine)}% vs ${Math.round(stopLine * 100)}% stop line)`;
@@ -810,6 +816,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
       if (baseVerdict === "NOT_ENOUGH_HISTORY") reasons.push("base has NOT_ENOUGH_HISTORY");
       if (leadNotProof) reasons.push(`lead, not proof (${lossesToFail} loss${lossesToFail === 1 ? "" : "es"} to fail)`);
       verdictNote = `${reasons.join("; ")}; measure cost per opportunity, not growth`;
+    } else if (paybackLineMonths === null) {
+      verdict = "NO_VERDICT";
+      verdictNote = "the longest acceptable paid payback is needed for a verdict";
     } else if (money !== null && money.payback_months !== null && money.payback_months <= paybackLineMonths + 1e-12) {
       verdict = "SCALE";
       verdictNote = "rerun the cohorts every quarter, and stop if payback passes the line";
@@ -977,7 +986,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   // The first screen carries the base decision and one concise reason per group.
   lines.push("# Scale Paid Check: Answer Card");
   lines.push("");
-  const baseReason = baseVerdict === "NOT_ENOUGH_HISTORY"
+  const baseReason = baseVerdict === "NO_VERDICT" ? "Set your keep line before making a spending decision." : baseVerdict === "NOT_ENOUGH_HISTORY"
     ? "Fewer than two signing quarters have reached month 12."
     : baseVerdict === "HOLD"
       ? evaluatedCohorts.some(c => !c.line_pass)
@@ -985,6 +994,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
         : "Losses speed up in months 7 to 12."
       : "Both latest signing quarters pass your checks.";
   lines.push(`Base verdict: **${baseVerdict}**. ${baseReason}`);
+  if (stopLine === null) lines.push("", missingInput("stop_line", "the minimum share of customers that must still be paying after twelve months"));
+  if (paybackLineMonths === null) lines.push("", missingInput("payback_line_months", "the longest acceptable paid acquisition payback in months"));
+  if (stopLine === null || paybackLineMonths === null) lines.push("");
   if (stopLineIsDefault || paybackLineIsDefault) {
     const explanation = stopLineIsDefault && paybackLineIsDefault
       ? "You did not set your own lines, so this uses example lines: 80% kept at month 12 and 12 month payback."
@@ -1001,7 +1013,8 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     }
     const money = groupMoneyMap[g.name];
     let reason: string;
-    if (g.verdict === "HOLD") reason = `Below your ${Math.round(stopLine * 100)}% keep line.`;
+    if (g.verdict === "NO_VERDICT") reason = g.verdict_note + ".";
+    else if (g.verdict === "HOLD" && stopLine !== null) reason = `Below your ${Math.round(stopLine * 100)}% keep line.`;
     else if (g.lead_not_proof) reason = g.base < 15
       ? "Fewer than 15 customers, a lead, not proof."
       : `A lead, not proof: ${g.losses_to_fail} more ${g.losses_to_fail === 1 ? "loss would" : "losses would"} fail your line.`;
@@ -1056,12 +1069,12 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   lines.push("");
 
   lines.push("### Your decision lines");
-  lines.push(`- Your keep line: ${Math.round(stopLine * 100)}% of customers still paying at month 12.`);
-  lines.push(`- Your payback line: ${paybackLineMonths} months.`);
+  if (stopLine !== null) lines.push(`- Your keep line: ${Math.round(stopLine * 100)}% of customers still paying at month 12.`);
+  if (paybackLineMonths !== null) lines.push(`- Your payback line: ${paybackLineMonths} months.`);
   if (stopLineIsDefault || paybackLineIsDefault) {
     const examples = [stopLineIsDefault ? "80% kept at month 12" : "", paybackLineIsDefault ? "12 month payback" : ""].filter(Boolean);
     lines.push(`- You did not supply ${stopLineIsDefault && paybackLineIsDefault ? "either line" : stopLineIsDefault ? "a keep line" : "a payback line"}, so ${examples.join(" and ")} ${examples.length === 1 ? "is an example line" : "are example lines"}. These are examples, not benchmarks. Give your own lines and run it again.`);
-  } else {
+  } else if (stopLine !== null && paybackLineMonths !== null) {
     lines.push("- You supplied both decision lines. No defaults used.");
   }
   lines.push("");
@@ -1109,10 +1122,10 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
         `| ${g.name} | ${g.kind} | ${g.base} | ${g.lost} | ${g.kept} | ${g.kept} of ${g.base} (${keptPercent(g.kept_share, stopLine)}%) | ${wholeLost > 0 ? `${g.lost} of ${wholeLost} (${g.share_of_losses_pct}%)` : "no window losses"} | ${g.base} of ${wholeBase} (${g.share_of_base_pct}%) | too few customers to read | n/a | **NO_VERDICT** (too few customers to read) |`
       );
     } else {
-      const lineTestLabel = g.line_pass ? "PASS" : "FAIL";
+      const lineTestLabel = g.line_pass === null ? "Waiting for your keep line" : g.line_pass ? "PASS" : "FAIL";
       const lossesLabel = g.line_pass
         ? `${g.losses_to_fail}${g.lead_not_proof ? " (lead, not proof)" : ""}`
-        : "0 (already below line)";
+        : g.line_pass === null ? "Not calculated" : "0 (already below line)";
       lines.push(
         `| ${g.name} | ${g.kind} | ${g.base} | ${g.lost} | ${g.kept} | ${g.kept} of ${g.base} (${keptPercent(g.kept_share, stopLine)}%) | ${wholeLost > 0 ? `${g.lost} of ${wholeLost} (${g.share_of_losses_pct}%)` : "no window losses"} | ${g.base} of ${wholeBase} (${g.share_of_base_pct}%) | ${lineTestLabel} | ${lossesLabel} | **${g.verdict}** |`
       );
@@ -1141,7 +1154,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   if (!moneyEnabled || grossMargin === null) {
     lines.push("Gross margin was not provided, so monthly margin, capped LTV, paid payback and capped test opportunity counts are skipped.");
   } else {
-    lines.push(`Months seen across all ${rowsUsed} used rows (from ${earliestSigned ?? asOf} to ${asOf}): ${monthsSeen} months. Gross margin: ${Math.round(grossMargin * 100)}%. Payback line: ${paybackLineMonths} months.`);
+    lines.push(`Months seen across all ${rowsUsed} used rows (from ${earliestSigned ?? asOf} to ${asOf}): ${monthsSeen} months. Gross margin: ${Math.round(grossMargin * 100)}%.${paybackLineMonths === null ? "" : ` Payback line: ${paybackLineMonths} months.`}`);
     lines.push("");
     const moneyRows: MoneySummary[] = [];
     if (groups.length === 1 && groups[0].base === wholeBase) {
@@ -1163,14 +1176,14 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
       lines.push(`- Monthly churn (c): ${(mr.monthly_churn * 100).toFixed(2)}% per month (from ${mr.kept} of ${mr.base} kept)`);
       lines.push(`- Months seen: ${mr.months_seen} months`);
       lines.push(`- Capped LTV (${mr.months_seen}-month cap): ${formatMoney(mr.capped_ltv)}`);
-      lines.push(`- Required paid CAC for ${paybackLineMonths}-month payback line: ${formatMoney(mr.required_paid_cac)}`);
+      if (mr.required_paid_cac !== null) lines.push(`- Required paid CAC for ${paybackLineMonths}-month payback line: ${formatMoney(mr.required_paid_cac)}`);
       if (paidCac !== null && mr.payback_months !== null && mr.ltv_to_paid_cac !== null) {
         lines.push(`- Paid-only CAC: ${formatMoney(paidCac)}; payback months: ${mr.payback_months.toFixed(1)} months; capped LTV to paid CAC: ${mr.ltv_to_paid_cac.toFixed(2)}x`);
       }
       if (blendedCac !== null && mr.ltv_to_blended_cac !== null) {
         lines.push(`- Blended CAC (shown for contrast only, do not use for paid budget decisions): ${formatMoney(blendedCac)}; capped LTV to blended CAC: ${mr.ltv_to_blended_cac.toFixed(2)}x`);
       }
-      if (mr.go_count !== null && mr.stop_count !== null && testCap !== null && winRateFloor !== null && winRateTarget !== null) {
+      if (mr.required_paid_cac !== null && mr.go_count !== null && mr.stop_count !== null && testCap !== null && winRateFloor !== null && winRateTarget !== null) {
         if (mr.stop_count === 0) {
           lines.push(
             `- Capped test opportunity lines: Your test cap of ${formatMoney(testCap)} is too small to read: it pays for fewer than one opportunity at the required paid CAC of ${formatMoney(mr.required_paid_cac)} and the ${Math.round(winRateTarget * 100)}% target win rate. Raise the cap to at least ${formatMoney(mr.required_paid_cac * winRateTarget)} or skip the test.`
@@ -1193,7 +1206,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     lines.push("Annual billing: losses land at renewal, so the shape test does not apply; read month 12 as the first renewal.");
     lines.push("");
   }
-  if (matureCohorts.length < 2) {
+  if (stopLine === null) {
+    lines.push("Retention counts are shown in the cohort table. Set your keep line before evaluating the stop rule.");
+  } else if (matureCohorts.length < 2) {
     lines.push(
       `Base verdict: **NOT_ENOUGH_HISTORY** (${matureCohorts.length} of ${cohortRows.length} signing cohorts have reached month 12 by ${asOf}; fewer than 2 mature cohorts, so the base has not enough history and every group is at most CAPPED_TEST).`
     );
@@ -1265,7 +1280,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   lines.push("## Your next action");
   lines.push("");
   lines.push(
-    `Founder: By ${day7}, put the cohort table and the ${Math.round(stopLine * 100)}% month-12 stop line in front of everyone who approves budget, ${wholeLost > 0 ? `and book the ${wholeLost} churn and pause interviews yourself before ${day28}` : "and check why customers stayed"}.`
+    `Founder: By ${day7}, put the cohort table${stopLine === null ? " and your agreed keep line" : ` and the ${Math.round(stopLine * 100)}% month-12 stop line`} in front of everyone who approves budget, ${wholeLost > 0 ? `and book the ${wholeLost} churn and pause interviews yourself before ${day28}` : "and check why customers stayed"}.`
   );
   lines.push(
     `CEO: Hold paid expansion on ${holdGroups.length > 0 ? holdGroups.join(", ") : "any group below the stop line"}, require a named executive signature at ${day90} to keep or lift any hold, and approve paid scale only where the group passes (${scaleGroups.length > 0 ? scaleGroups.join(", ") : "no group passes paid payback today"}).`
@@ -1277,7 +1292,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     `CRO: Have sales acceptance check every opportunity against the passing group profile, ${wholeLost > 0 ? `log why each of the ${wholeLost} lost window accounts left by ${day28},` : "review why customers stayed,"} and keep seasonal or failing-group deals out of the capped test count.`
   );
   lines.push(
-    `Demand generation head: Build the targeting list for ${cappedTestGroups.length > 0 ? cappedTestGroups.join(", ") : scaleGroups.length > 0 ? scaleGroups.join(", ") : "the passing group only"} from pre-signup signals before ${day35}, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.`
+    `Demand generation head: Build the targeting list for ${cappedTestGroups.length > 0 ? cappedTestGroups.join(", ") : scaleGroups.length > 0 ? scaleGroups.join(", ") : stopLine === null || paybackLineMonths === null ? "a group after you agree the spending limits" : "the passing group only"} from pre-signup signals before ${day35}, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.`
   );
   lines.push("");
   lines.push("## Reading the answer");

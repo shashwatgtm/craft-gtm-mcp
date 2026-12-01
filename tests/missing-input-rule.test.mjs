@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { after, before, mock, test } from 'node:test';
+import handle from '../netlify/functions/mcp.mjs';
+
+const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+const cases = read('./fixtures/missing-input-cases.json');
+const live = read('../docs/live-tools-list-20261201.json');
+const now = Date.UTC(2026, 10, 16, 12);
+let requestId = 0;
+
+async function rpc(method, params = {}) {
+  const id = ++requestId;
+  const response = await handle(new Request('https://offline.invalid/mcp', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
+  }));
+  assert.equal(response.status, 200);
+  const message = await response.json();
+  assert.equal(message.id, id);
+  assert.equal(message.error, undefined);
+  return message.result;
+}
+
+const call = (name, args) => rpc('tools/call', { name, arguments: args });
+const answer = result => result.content.filter(part => part.type === 'text').map(part => part.text).join('\n');
+const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const definitions = tools => tools.map(({ name, description, inputSchema, outputSchema }) => ({ name, description, inputSchema, outputSchema }));
+
+before(() => mock.timers.enable({ apis: ['Date'], now }));
+after(() => mock.timers.reset());
+
+const baseline = read('./fixtures/missing-input-baseline.json');
+test('the live tool inventory and schema bytes match the base', async () => {
+  const { tools } = await rpc('tools/list');
+  const expected = live.result.tools.map(tool => tool.name).sort();
+  assert.deepEqual(tools.map(tool => tool.name).sort(), expected);
+  assert.deepEqual(cases.map(testCase => testCase.tool).sort(), expected);
+  assert.equal(digest(definitions(tools)), baseline.definitions);
+  const initialize = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'regression', version: '1' } });
+  assert.deepEqual(initialize.serverInfo, baseline.serverInfo);
+});
+
+for (const { tool, args, field, label, blank } of cases) {
+  test(tool + ' preserves the bytes of a complete call', async () => {
+    const result = await call(tool, args);
+    assert.equal(result.isError, undefined, answer(result));
+    assert.equal(digest(result), baseline.answers[tool], answer(result));
+  });
+
+  test(tool + ' names missing ' + field, async () => {
+    const incomplete = structuredClone(args);
+    const path = field.split('.');
+    const holder = path.slice(0, -1).reduce((value, key) => value[key], incomplete);
+    if (blank) holder[path.at(-1)] = '';
+    else delete holder[path.at(-1)];
+    const result = await call(tool, incomplete);
+    assert.equal(result.isError, true, answer(result));
+    assert.equal(result.structuredContent, undefined);
+    const lines = answer(result).split('\n');
+    const marker = lines.indexOf('MISSING: ' + label);
+    assert.ok(marker !== -1, answer(result));
+    assert.match(lines[marker + 1], /^Supply \S.*\.$/);
+    assert.doesNotMatch(answer(result), /[\u2013\u2014]/u);
+  });
+}
+
+test('the sweep PMF call has no score or stage when no measured dimension qualifies', async () => {
+  const result = await call('pmf_scorecard', read('./fixtures/missing-input-sweep-case.json'));
+  const text = answer(result);
+  assert.match(text, /^MISSING: current metrics$/m);
+  assert.doesNotMatch(text, /\b\d+(?:\.\d+)?\/10\b|Pre.PMF/);
+});
+
+test('weak observed retention comes first while unreported PMF metrics stay unscored', async () => {
+  const result = await call('pmf_scorecard', {
+    product: 'Invoice approval software for enterprise finance teams',
+    target_market: 'enterprise_saas',
+    business_model: 'saas',
+    current_metrics: 'Annual logo retention: 82%',
+  });
+  const text = answer(result);
+  assert.match(text, /## Priority Actions\n\n1\. RETENTION: Check the cohort and period,/);
+  assert.match(text, /\| Logo Retention \| 82% \|/);
+  assert.match(text, /^MISSING: churn rate$/m);
+  assert.match(text, /^MISSING: NPS$/m);
+  assert.match(text, /\| Churn \(period not supplied\) \| NOT PROVIDED \| Not scored \|/);
+});
+
+test('an omitted payback line does not decide whether to scale', async () => {
+  const seed = cases.find(entry => entry.tool === 'scale_paid_check').args;
+  const customers = Array.from({ length: 40 }, (_, index) => ({
+    id: 'Customer' + index, signed: index % 2 ? '2025-04-01' : '2025-01-01',
+    segment: 'subscription vendors', monthly_fee: 3000,
+  }));
+  const complete = { ...seed, customers };
+  assert.ok((await call('scale_paid_check', complete)).structuredContent.groups.some(group => group.verdict === 'SCALE'));
+  for (const field of ['payback_line_months', 'stop_line']) {
+    const incomplete = { ...complete };
+    delete incomplete[field];
+    const result = await call('scale_paid_check', incomplete);
+    assert.ok(answer(result).split('\n').includes('MISSING: ' + field.replace(/_/g, ' ')));
+    assert.doesNotMatch(answer(result), /uses an example line/);
+    assert.equal(result.structuredContent[field], null);
+    assert.equal(result.structuredContent.echo.rows_used, customers.length);
+    assert.ok(result.structuredContent.groups.every(group => group.verdict !== 'SCALE'));
+  }
+});

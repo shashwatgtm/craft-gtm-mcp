@@ -32,7 +32,7 @@ export interface ScalePaidCheckInput {
     interview_persona: string;
 }
 export type GroupVerdict = "SCALE" | "CAPPED_TEST" | "HOLD" | "NO_VERDICT";
-export type BaseVerdict = "PASS" | "HOLD" | "NOT_ENOUGH_HISTORY";
+export type BaseVerdict = "PASS" | "HOLD" | "NOT_ENOUGH_HISTORY" | "NO_VERDICT";
 export interface RejectedRowInfo {
     id: string;
     index: number;
@@ -82,7 +82,7 @@ export interface EvaluatedCohortRule {
     k12: number;
     kept_share_m12: number;
     kept_pct_m12: number;
-    line_pass: boolean;
+    line_pass: boolean | null;
     lost_1_6: number;
     lost_7_12: number;
     shape_pass: boolean | null;
@@ -119,7 +119,7 @@ export interface MoneySummary {
     monthly_churn: number;
     months_seen: number;
     capped_ltv: number;
-    required_paid_cac: number;
+    required_paid_cac: number | null;
     payback_months: number | null;
     ltv_to_paid_cac: number | null;
     ltv_to_blended_cac: number | null;
@@ -161,7 +161,9 @@ export declare function toDayNumber(d: string): number;
 export declare function daysBetween(a: string, b: string): number;
 /** Adds whole days to a YYYY-MM-DD string using pure calendar arithmetic. */
 export declare function addDays(d: string, deltaDays: number): string;
-export declare function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidCheckResult;
+export declare function generateScalePaidCheck(input: ScalePaidCheckInput, { useExampleLines }?: {
+    useExampleLines?: boolean | undefined;
+}): ScalePaidCheckResult;
 export declare const scalePaidCheck: typeof generateScalePaidCheck;
 export declare const scale_paid_check: typeof generateScalePaidCheck;
 export default generateScalePaidCheck;

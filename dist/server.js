@@ -1,3 +1,4 @@
+import { requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { regionNotes } from "./region-reader.js";
 import { withReadingGuide } from './reader-actions.js';
@@ -110,14 +111,9 @@ function checkRequiredInputs(name, args) {
     if (!tool) {
         return `Unknown tool: ${escapeText(String(name))}. Available tools: ${tools.map((t) => t.name).join(", ")}.`;
     }
-    const required = (tool.inputSchema.required ?? []);
-    // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
-    const props = (tool.inputSchema.properties ?? {});
-    const blankText = (key) => typeof args?.[key] === "string" && args[key].trim() === "" && props[key]?.type === "string" && !Array.isArray(props[key]?.enum);
-    const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
-    if (missing.length > 0) {
-        return `Missing required input for ${readerLabel(name)}: ${missing.map(readerLabel).join(", ")}. Provide ${missing.length === 1 ? "it" : "them"} and call the tool again.`;
-    }
+    const missing = requiredInputMessages(args, tool.inputSchema);
+    if (missing.length)
+        return missing.join('\n\n');
     // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
     const problems = [];
     if (args) {
@@ -191,7 +187,7 @@ export function createServer() {
             if (advice)
                 return { content: [{ type: "text", text: advice }] };
             try {
-                const spcResult = generateScalePaidCheck(escapeDeep(typed));
+                const spcResult = generateScalePaidCheck(escapeDeep(typed), { useExampleLines: false });
                 return {
                     content: [{ type: "text", text: inputEvidence.notice + (inputEvidence.notice ? "\n\n" : "") + spcResult.text }],
                     structuredContent: spcResult.structuredContent,

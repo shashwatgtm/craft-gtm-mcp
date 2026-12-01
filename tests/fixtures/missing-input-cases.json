@@ -1,0 +1,221 @@
+[
+  {
+    "tool": "pmf_scorecard",
+    "args": {
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "business_model": "saas",
+      "current_metrics": "Assessment date: 2026-11-16; Observed monthly churn: 2%. NPS: 55. LTV: USD 90000. CAC: USD 20000. Annual logo retention: 93%. Activation rate: 75%.",
+      "customer_feedback": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "target_market": "enterprise_saas",
+      "time_in_market": "1_2_years"
+    },
+    "field": "current_metrics",
+    "label": "current metrics"
+  },
+  {
+    "tool": "launch_commander",
+    "args": {
+      "product_feature": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "industry": "saas",
+      "target_segments": "subscription vendors with 100 to 499 employees",
+      "business_model": "saas",
+      "goals": "Reduce late exceptions without adding another reviewer. Start with the exception owner and a sample of five late cases.",
+      "available_channels": "customer workshops and referrals",
+      "launch_date": "2027-02-15",
+      "launch_type": "feature_launch",
+      "team_size": "small_2_5",
+      "budget_level": "bootstrap"
+    },
+    "field": "launch_type",
+    "label": "launch type"
+  },
+  {
+    "tool": "customer_interview_kit",
+    "args": {
+      "product_context": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "industry": "saas",
+      "target_persona": "revenue operations lead",
+      "business_model": "saas",
+      "interview_type": "churn",
+      "key_hypotheses": "renewal dates sit in three spreadsheets"
+    },
+    "field": "target_persona",
+    "label": "target persona"
+  },
+  {
+    "tool": "retention_playbook",
+    "args": {
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "industry": "saas",
+      "customer_segment": "subscription vendors with 100 to 499 employees",
+      "business_model": "saas_subscription",
+      "current_churn_rate": "2 of 40 opening accounts churned in Q3 (5% quarterly logo churn).",
+      "churn_reasons": "departing supervisor; handoff still needs manual review",
+      "cs_team_size": "small_1_3"
+    },
+    "field": "current_churn_rate",
+    "label": "current churn rate"
+  },
+  {
+    "tool": "partner_architect",
+    "args": {
+      "company": "Beryl Folio",
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "industry": "saas",
+      "business_model": "saas",
+      "your_deal_size": "USD 36,000 per year",
+      "partner_model": "referral",
+      "partner_goals": "Introduce three subscription vendors to the revenue operations lead this quarter."
+    },
+    "field": "partner_model",
+    "label": "partner model"
+  },
+  {
+    "tool": "crisis_planner",
+    "args": {
+      "company": "Beryl Folio",
+      "your_sector": "saas",
+      "industry": "saas",
+      "business_model": "saas",
+      "customer_base": "b2b_enterprise",
+      "data_sensitivity": "medium_business_data",
+      "potential_crises": "A reporting outage during the monthly operating review."
+    },
+    "field": "data_sensitivity",
+    "label": "data sensitivity"
+  },
+  {
+    "tool": "competitive_intel",
+    "args": {
+      "your_product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "industry": "saas",
+      "business_model": "saas",
+      "your_strengths": "route renewal exceptions to the account owner",
+      "competitors": "shared workbook and internal team",
+      "common_objections": "Can the existing team handle exceptions without extra budget?",
+      "recent_losses": "Two buyers deferred pending budget approval.",
+      "recent_wins": "Three accounts signed after the revenue operations lead verified the handoff."
+    },
+    "field": "competitors",
+    "label": "competitors"
+  },
+  {
+    "tool": "craft_gtm_analyzer",
+    "args": {
+      "your_sector": "saas",
+      "industry": "saas",
+      "desired_outcome": "Reduce late exceptions without adding another reviewer.",
+      "document_content": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner. The revenue operations lead says renewal dates sit in three spreadsheets. In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings. Reduce late exceptions without adding another reviewer. Review five late cases in the November operating meeting.",
+      "document_type": "gtm_strategy",
+      "intended_audience": "revenue operations lead"
+    },
+    "field": "document_content",
+    "label": "document content"
+  },
+  {
+    "tool": "scale_paid_check",
+    "args": {
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "interview_persona": "revenue operations lead",
+      "business_model": "saas_subscription",
+      "churn_reasons": "departing supervisor; handoff still needs manual review",
+      "as_of": "2026-11-16",
+      "billing_term": "monthly",
+      "customers": [
+        {
+          "id": "F1",
+          "signed": "2025-07-01",
+          "segment": "subscription vendors",
+          "monthly_fee": 3000.0
+        },
+        {
+          "id": "F2",
+          "signed": "2025-07-01",
+          "segment": "subscription vendors",
+          "monthly_fee": 3000.0
+        },
+        {
+          "id": "F3",
+          "signed": "2025-07-01",
+          "segment": "subscription vendors",
+          "monthly_fee": 3000.0
+        },
+        {
+          "id": "F4",
+          "signed": "2025-07-01",
+          "segment": "subscription vendors",
+          "monthly_fee": 3000.0,
+          "stopped": "2026-04-01"
+        },
+        {
+          "id": "F5",
+          "signed": "2025-07-01",
+          "segment": "subscription vendors",
+          "monthly_fee": 3000.0
+        }
+      ],
+      "stop_line": 0.8,
+      "gross_margin": 0.75,
+      "paid_cac": 18000.0,
+      "payback_line_months": 12
+    },
+    "field": "as_of",
+    "label": "as of"
+  },
+  {
+    "tool": "segment_and_seat_cut_check",
+    "args": {
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "industry": "B2B SaaS",
+      "business_stage": "growth",
+      "gross_margin_percent": 75,
+      "segments": [
+        {
+          "name": "subscription vendors with 100 to 499 employees",
+          "acv": 36000,
+          "sales_cycle_days": 60,
+          "accounts": 700,
+          "deal_source": "referrals",
+          "cac": 18000.0,
+          "logo_retention_percent": 90,
+          "gross_retention_percent": 92,
+          "net_retention_percent": 103,
+          "pricing_unit_in_writing": "per seat billed annually",
+          "what_customers_can_cut": "seats at renewal",
+          "win_rate_percent": 25,
+          "seat_cut_percent": 20,
+          "arr_share_cutting_percent": 50
+        },
+        {
+          "name": "subscription vendors with 500 to 999 employees",
+          "acv": 36000,
+          "sales_cycle_days": 60,
+          "accounts": 700,
+          "deal_source": "referrals",
+          "cac": 18000.0,
+          "logo_retention_percent": 90,
+          "gross_retention_percent": 92,
+          "net_retention_percent": 103,
+          "pricing_unit_in_writing": "per seat billed annually",
+          "what_customers_can_cut": "seats at renewal",
+          "win_rate_percent": 25,
+          "seat_cut_percent": 20,
+          "arr_share_cutting_percent": 50
+        }
+      ],
+      "confirmed": {
+        "segment_split": true,
+        "win_rate": true,
+        "seat_cut": true
+      }
+    },
+    "field": "segments",
+    "label": "segments"
+  }
+]

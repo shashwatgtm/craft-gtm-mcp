@@ -84,6 +84,8 @@
   {
     "tool": "scale_paid_check",
     "args": {
+      "stop_line": 0.8,
+      "payback_line_months": 12,
       "product": "Dispatch planning software for regional logistics fleets",
       "business_model": "saas_subscription",
       "billing_term": "monthly",
