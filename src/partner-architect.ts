@@ -1,7 +1,7 @@
 import { readableChoice } from './utils.js';
 import { readContext, splitItems, q, capEcho, cleanCompanyName, lcFirst } from './context.js';
 import { playbookFor, kindsNote } from './sector-playbooks.js';
-import { stripEnd, lc, listAnd, productLabel, closing, finalise, segmentsOfGoal, productKinds, MODEL_KINDS } from './rw-gtm.js';
+import { stripEnd, sentence, lc, listAnd, productLabel, closing, finalise, segmentsOfGoal, productKinds, MODEL_KINDS } from './rw-gtm.js';
 
 // Run 19 (D80): a one-line definition for every KPI the program structures list (no figure).
 const KPI_DEFINITION: Record<string, string> = {
@@ -146,13 +146,33 @@ export function generatePartnerArchitect(args: {
   const pm = partnerModel === 'agency_si' ? 'agency and systems integration' : partnerModel.replace(/_/g, ' ');
   const programArticle = /^[aeiou]/i.test(pm) ? 'an' : 'a';
   const outreachPartners = [...new Set(goalSegments.flatMap(g => g.partners.split(', ').slice(0, 2)))];
+  const firstMotion = goalSegments.find((g) => g.motion)?.motion;
   const company = stripEnd(args.company);
   const label = productLabel(args.product, args.company);
   const startsWithCompany = label.name !== null && label.name.toLowerCase() === company.toLowerCase();
+  const product = label.whole;
+  const afterCompany = product.slice(0, company.length).toLowerCase() === company.toLowerCase() ? product.slice(company.length) : '';
+  const possessiveDescription = afterCompany.match(/^['’](?:s)?\s+(.+)/i)?.[1];
+  const shortNamedProduct = args.product.trim().split(/\s+/).length <= 3 && /^[A-Z]/.test(args.product.trim());
+  // A sentence about the company cannot follow "for" or "about our" as a product name.
+  const productSentence = startsWithCompany && /^(?:automates|builds|connects|delivers|enables|gives|helps|is|lets|makes|offers|powers|provides|runs|sells|supports|uses|works)\b/i.test(label.rest)
+    ? sentence(`${company} ${label.rest}`)
+    : '';
   // the offer as a noun phrase: the product as typed when it carries the company name or is a short name, else the company's own description of it
-  const offer = startsWithCompany || (args.product.trim().split(/\s+/).length <= 3 && /^[A-Z]/.test(args.product.trim())) ? stripEnd(args.product) : `${company}'s ${lc(stripEnd(args.product).replace(/^(?:an?|the)\s+/i, ''))}`;
+  const offer = productSentence ? company
+    : possessiveDescription || startsWithCompany || shortNamedProduct ? product
+    : `${company}'s ${lc(product.replace(/^(?:an?|the)\s+/i, ''))}`;
   // in the email the offer follows "about": "our managed SD-WAN for branch offices"
-  const offerInEmail = startsWithCompany && label.rest ? `our ${lc(label.rest.replace(/^(?:an?|the)\s+/i, ''))}` : startsWithCompany ? 'our offer' : /^(?:an?|the)\s/i.test(args.product.trim()) ? stripEnd(args.product) : args.product.trim().split(/\s+/).length <= 3 && /^[A-Z]/.test(args.product.trim()) ? stripEnd(args.product) : `our ${lc(stripEnd(args.product))}`;
+  const offerInEmail = productSentence ? 'our product'
+    : possessiveDescription ? `our ${lc(possessiveDescription)}`
+    : startsWithCompany && label.rest ? `our ${lc(label.rest.replace(/^(?:an?|the)\s+/i, ''))}`
+    : startsWithCompany ? 'our offer'
+    : /^(?:an?|the)\s/i.test(args.product.trim()) || shortNamedProduct ? product
+    : `our ${lc(product)}`;
+  const emailIntro = productSentence ? `I am writing from ${company} about a possible partnership. ${productSentence}`
+    : startsWithCompany && !label.rest ? `I am writing from ${company} to ask whether you would partner with us.`
+    : `I am writing from ${company} about ${offerInEmail}.`;
+  const earlyReview = firstMotion?.match(/^(.+) started early$/)?.[1];
   // what a reseller or OEM partner buys, by business model (a services firm has no licences, a connectivity seller no seats)
   const thing: Record<string, string> = { saas: 'licences or subscriptions', services: 'your services', connectivity: 'your connectivity services', transactions: 'your product on its usual per-transaction terms', marketplace: 'access to your marketplace', hardware_software: 'your hardware and software', investment: 'access to your strategies' };
   const buys = (ctx.model && thing[ctx.model]) || 'your product';
@@ -188,7 +208,7 @@ Qualify one introduction: the buyer confirms an approval or workflow problem, th
 
 **Commercial confirmation:** ${terms}
 
-This is ${programArticle} ${pm} partner program for ${offer}. ${dealLine} You can support partners at a ${capacity} level.
+This is ${programArticle} ${pm} partner program for ${offer}.${productSentence ? ` Your product description is ${q(product)}.` : ''} ${dealLine} You can support partners at a ${capacity} level.
 
 **Your stated goal:** ${q(args.partner_goals)}
 
@@ -254,7 +274,7 @@ Proposed milestones, subject to partner agreement and pilot evidence. Dates do n
 
 - **Days 0 to 7, welcome and set up:** the partner signs the agreement, gets portal access and a digital welcome kit, and has a kickoff call (${supportCapacity === 'minimal_self_serve' ? 'top tier only' : 'where it applies'}).
 - **Days 7 to 30, enable:** ${partnerModel === 'reseller' || partnerModel === 'agency_si' ? 'certification is started or completed' : 'training materials are reviewed'}, ${partnerModel === 'integration_tech' ? 'integration development begins' : 'sales materials are in use'}${ctx.v ? `, and the partner walks through the objections buyers in ${ctx.v.name} raise: ${listAnd(ctx.v.objections.slice(0, 3).map((o) => lcFirst(o.objection)))}` : ''}. The first ${partnerModel === 'affiliate' ? 'campaign goes live' : partnerModel === 'integration_tech' ? 'API calls are made' : 'prospect is identified'}.
-- **Days 30 to 60, activate:** the first ${partnerModel === 'referral' || partnerModel === 'affiliate' ? 'referral or lead is submitted' : 'deal is registered'}, ${partnerModel === 'integration_tech' ? 'the integration goes live in the marketplace' : 'a pipeline starts to build'} and a regular cadence is set.${goalSegments.some((g) => g.motion) ? ` Agree how a first referred account would run in ${listAnd(goalSegments.filter((g) => g.motion).map((g) => g.name))}: ${goalSegments.find((g) => g.motion)!.motion} comes first.` : ''}
+- **Days 30 to 60, activate:** the first ${partnerModel === 'referral' || partnerModel === 'affiliate' ? 'referral or lead is submitted' : 'deal is registered'}, ${partnerModel === 'integration_tech' ? 'the integration goes live in the marketplace' : 'a pipeline starts to build'} and a regular cadence is set.${firstMotion ? ` Agree how a first referred account would run in ${listAnd(goalSegments.filter((g) => g.motion).map((g) => g.name))}${earlyReview ? `. Start ${earlyReview} early.` : `: ${firstMotion} comes first.`}` : ''}
 - **Days 60 to 90, review:** check whether a qualified deal has closed, then reconcile attribution, collected payment and agreed terms before any commission. Review buyer response and support time even if no deal has closed. Expand only if the pilot evidence supports it.
 
 ## Recruitment email
@@ -264,7 +284,7 @@ Subject: ${cap1(pm)} partnership with ${company}
 
 Hello,
 
-${startsWithCompany && !label.rest ? `I am writing from ${company} to ask whether you would partner with us.` : `I am writing from ${company} about ${offerInEmail}.`}${goalClean && goalClean.length <= 240 ? ` Our goal is ${goalInEmail}.` : goalSegments.length ? ` We are looking for partners whose clients include ${listAnd(goalSegments.map((g) => g.name))}.` : ''}${goalSegments.length ? ` We are looking for partners such as ${listAnd(outreachPartners)} that already serve clients in ${listAnd(goalSegments.map((g) => g.name.replace(/public sector/, 'public bodies')))}.${goalSegments.find((g) => g.risks) ? ` Clients in ${goalSegments.find((g) => g.risks)!.name} are often dealing with ${goalSegments.find((g) => g.risks)!.risks}.` : ''}` : ''}${prodKinds.some((k) => !k.fromName) ? ` ${cap1(startsWithCompany && !label.rest ? 'our product' : offerInEmail)} works with ${listAnd(prodKinds.filter((k) => !k.fromName).map((k) => k.does))}, which is the part your clients would use.` : pb && ctx.v && pb.pains[0] ? ` Many buyers in ${ctx.v.name} are dealing with ${lc(stripEnd(pb.pains[0]))}, and we would like to check whether ${startsWithCompany && !label.rest ? 'our product' : offerInEmail} fits the work your clients need to do.` : ''}${pb && ctx.v ? ` The people who decide on this are usually ${listAnd(ctx.v.buyerRoles.slice(0, 3))}.` : ''} ${({
+${emailIntro}${goalClean && goalClean.length <= 240 ? ` Our goal is ${goalInEmail}.` : ''}${goalSegments.length ? ` We are looking for partners such as ${listAnd(outreachPartners)} that already serve clients in ${listAnd(goalSegments.map((g) => g.name.replace(/public sector/, 'public bodies')))}.${goalSegments.find((g) => g.risks) ? ` Clients in ${goalSegments.find((g) => g.risks)!.name} are often dealing with ${goalSegments.find((g) => g.risks)!.risks}.` : ''}` : ''}${prodKinds.some((k) => !k.fromName) ? ` ${cap1(startsWithCompany && !label.rest ? 'our product' : offerInEmail)} works with ${listAnd(prodKinds.filter((k) => !k.fromName).map((k) => k.does))}, which is the part your clients would use.` : pb && ctx.v && pb.pains[0] ? ` Many buyers in ${ctx.v.name} are dealing with ${lc(stripEnd(pb.pains[0]))}, and we would like to check whether ${startsWithCompany && !label.rest ? 'our product' : offerInEmail} fits the work your clients need to do.` : ''}${pb && ctx.v ? ` The people who decide on this are usually ${listAnd(ctx.v.buyerRoles.slice(0, 3))}.` : ''} ${({
     reseller: 'As a partner you can grow your revenue by offering it alongside your own services.',
     referral: 'Our team would run the sale after an accepted introduction. Before any referral, we would agree qualification, attribution and any fee in writing.',
     integration_tech: 'A deeper integration would add to the value of both products for the customers we share.',
