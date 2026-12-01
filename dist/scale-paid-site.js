@@ -100,7 +100,7 @@ export function calculateScalePaidSite(raw) {
         stopped: String(row.stopped ?? '').trim() || undefined,
         resumed: String(row.resumed ?? '').trim() || undefined,
     }));
-    const missingChannel = input.customers.some(row => !channelOf(row));
+    const paidList = input.customers.every(row => paidChannels.has(channelOf(row)));
     const verified = input.paid_cac_verified === true && input.gross_margin_verified === true;
     const paidRows = rows.filter(row => paidChannels.has(channelOf(row))).length;
     const otherRows = rows.filter(row => channelOf(row) && !paidChannels.has(channelOf(row))).length;
@@ -129,7 +129,7 @@ export function calculateScalePaidSite(raw) {
         return { name, kind, months, basis: afterMargin === null ? 'before_margin' : 'after_margin', reached: reached.length,
             kept, censored: scopeRows.length - reached.length, share: reached.length ? kept / reached.length : null };
     };
-    const decisionFor = (scopeRows, money, keepPassed, canScale, decisionRatio) => {
+    const decisionFor = (money, keepPassed, canScale, decisionRatio) => {
         if (keepPassed === false || c.stop_rule.base_verdict === 'HOLD')
             return { verdict: 'HOLD', verdict_note: 'The customer keep check fails.' };
         if (money?.payback_months != null && money.payback_months > line)
@@ -142,8 +142,8 @@ export function calculateScalePaidSite(raw) {
             return { verdict: 'NO_VERDICT', verdict_note: 'Payback after margin is unknown for these customers.' };
         if (!verified)
             return { verdict: 'NO_VERDICT', verdict_note: 'Verify paid acquisition cost and gross margin against the records for these customers.' };
-        if (missingChannel || scopeRows.some(row => !paidChannels.has(channelOf(row))))
-            return { verdict: 'NO_VERDICT', verdict_note: 'Use a complete acquisition channel column and a group made up of paid customers.' };
+        if (!paidList)
+            return { verdict: 'NO_VERDICT', verdict_note: 'Use a list of paid customers with the acquisition channel recorded on every row.' };
         if (measure === 'value' && (decisionRatio == null || !Number.isFinite(decisionRatio)))
             return { verdict: 'NO_VERDICT', verdict_note: 'Value at starting fees plus one time fees is unknown.' };
         return canScale ? { verdict: 'SCALE', verdict_note: 'Paid customers meet the keep and payback lines on verified inputs.' }
@@ -169,12 +169,12 @@ export function calculateScalePaidSite(raw) {
         const scopeRows = members(group);
         const money = startingMoney[index] ?? null;
         const value = expanded && valueFor(group.name, group.kind, scopeRows, money, expansionMoney[index] ?? null);
-        const decision = decisionFor(scopeRows, money, group.line_pass, !group.lead_not_proof, value?.decision_ratio);
+        const decision = decisionFor(money, group.line_pass, !group.lead_not_proof, value?.decision_ratio);
         return { group: { ...group, ...decision }, money, value: value && { ...value, ...decision },
             checkpoint: checkpoint(group.name, group.kind, scopeRows, money?.payback_months ?? null) };
     });
     const windowPass = c.window.base === 0 ? null : c.window.kept_share >= c.stop_line - 1e-12;
-    let whole = decisionFor(rows, wholeMoney, windowPass, false, wholeValue?.decision_ratio);
+    let whole = decisionFor(wholeMoney, windowPass, false, wholeValue?.decision_ratio);
     if (canSpend(whole.verdict) && !groupResults.some(row => canSpend(row.group.verdict))) {
         whole = { verdict: 'NO_VERDICT', verdict_note: 'No group meets the checks for a spending decision.' };
     }

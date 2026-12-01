@@ -111,7 +111,7 @@ test('Scale requires separately verified CAC and margin and a complete paid chan
   assert.equal(dropped.groups[0].verdict,'NO_VERDICT');
   const mixed=run('stay',{...paidExample,customers:[...paidExample.customers,...cohortRows('Partners',1000,'Partner')]});
   assert.equal(mixed.verdict,'NO_VERDICT');
-  assert.equal(mixed.groups.find(g=>g.name==='Partners').verdict,'NO_VERDICT');
+  assert.ok(mixed.groups.every(g=>g.verdict==='NO_VERDICT'));
 });
 
 test('unknown or failing payback and failing current retention suppress spending steps',()=>{
