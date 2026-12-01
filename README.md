@@ -196,7 +196,7 @@ Answers "Should we scale paid now?" per customer group (`SCALE`, `CAPPED_TEST`, 
 
 ## Author
 
-**Shashwat Ghosh**, Co-Founder and Fractional CMO, [Helix GTM Consulting](https://tools.gtmhelix.com), with 24+ years in B2B and 10+ years of fractional experience
+**Shashwat Ghosh**, Cofounder and Fractional CMO, [Helix GTM Consulting](https://gtmhelix.com/tools/), with 24+ years in B2B and 10+ years of fractional experience
 
 ## License
 

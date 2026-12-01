@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shashwatgtm/craft-gtm-mcp",
   "description": "GTM planning, customer research, retention, partnerships and growth decisions.",
-  "websiteUrl": "https://tools.gtmhelix.com/connectors/",
+  "websiteUrl": "https://gtmhelix.com/tools/craft-gtm/",
   "repository": {
     "url": "https://github.com/shashwatgtm/craft-gtm-mcp",
     "source": "github"
