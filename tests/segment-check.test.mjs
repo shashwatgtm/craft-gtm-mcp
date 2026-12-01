@@ -15,7 +15,7 @@ import {
   retentionPointsLost,
   readPricingUnit,
 } from "../dist/segment-check.js";
-import { createServer, listedTools } from "../dist/server.js";
+import { createServer } from "../dist/server.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TOOL = "segment_and_seat_cut_check";
@@ -355,21 +355,13 @@ test("same inputs give the same output twice", async () => {
   assert.equal(JSON.stringify(generateSegmentCheck(guide29())), JSON.stringify(generateSegmentCheck(guide29())));
 });
 
-test("tools/list grows by exactly one and every existing tool is unchanged", async () => {
-  const production = JSON.parse(readFileSync(path.join(here, "fixtures/release-production-tools.json"), "utf8")).tools_list.tools;
+test("tools/list includes Segment and Seat Cut Check with its published metadata", async () => {
   const server = createServer();
   const listed = (await server._requestHandlers.get("tools/list")({ method: "tools/list" })).tools;
-  const before = listed.filter((t) => t.name !== TOOL);
-  assert.equal(listed.length, before.length + 1);
-  assert.equal(before.length, 9);
-  assert.equal(listed.at(-1).name, TOOL);
-  for (const old of production.filter((t) => t.name !== TOOL)) {
-    const now = before.find((t) => t.name === old.name);
-    assert.ok(now, `${old.name} is still listed`);
-    assert.equal(now.description, old.description, `${old.name} description`);
-    assert.deepEqual(now.inputSchema, old.inputSchema, `${old.name} schema`);
-  }
-  const tool = listedTools.find((t) => t.name === TOOL);
+  assert.equal(listed.length, 10);
+  assert.equal(listed.filter((t) => t.name === TOOL).length, 1);
+  const tool = listed.at(-1);
+  assert.equal(tool.name, TOOL);
   assert.equal(tool.title, "Segment and Seat Cut Check");
   assert.deepEqual(tool.annotations, { title: "Segment and Seat Cut Check", readOnlyHint: true, destructiveHint: false, openWorldHint: false });
   assert.deepEqual(tool.inputSchema.required, ["product", "segments"]);

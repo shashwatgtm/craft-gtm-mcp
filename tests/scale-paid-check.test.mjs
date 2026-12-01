@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -518,7 +518,7 @@ test("12. calling scale_paid_check twice with the same input produces identical 
   assert.deepEqual(mcp1.structuredContent, mcp2.structuredContent);
 });
 
-test("13. data/*.json files run without error and echo the rows received", async () => {
+test("13. data/*.json files run without error and echo the rows received", async (t) => {
   const files = [
     "firstwork.json",
     "emergent.json",
@@ -528,25 +528,31 @@ test("13. data/*.json files run without error and echo the rows received", async
   ];
 
   for (const file of files) {
-    const raw = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
-    const input = raw.input ?? raw;
-    const expectedRows = input.customers.length;
+    const fixturePath = path.join(dataDir, file);
+    await t.test(file, { skip: !existsSync(fixturePath) && `Local fixture unavailable at ../data/${file}` }, async () => {
+      const raw = JSON.parse(readFileSync(fixturePath, "utf8"));
+      const input = raw.input ?? raw;
+      const expectedRows = input.customers.length;
 
-    const res = generateScalePaidCheck(structuredClone(input));
-    assert.equal(typeof res.text, "string", `${file} should return text`);
-    assert.equal(res.structuredContent.echo.rows_received, expectedRows, `${file} structured echo should match rows received`);
-    assert.match(res.text, new RegExp(`Rows received: ${expectedRows}\\b`), `${file} text echo should print rows received`);
-    assert.doesNotMatch(res.text, /you have product[- ]market fit/i, `${file} must never claim PMF`);
-    assert.doesNotMatch(res.text, /[\u2014\u2013]/, `${file} must not contain em/en dashes`);
+      const res = generateScalePaidCheck(structuredClone(input));
+      assert.equal(typeof res.text, "string", `${file} should return text`);
+      assert.equal(res.structuredContent.echo.rows_received, expectedRows, `${file} structured echo should match rows received`);
+      assert.match(res.text, new RegExp(`Rows received: ${expectedRows}\\b`), `${file} text echo should print rows received`);
+      assert.doesNotMatch(res.text, /you have product[- ]market fit/i, `${file} must never claim PMF`);
+      assert.doesNotMatch(res.text, /[\u2014\u2013]/, `${file} must not contain em/en dashes`);
 
-    const serverRes = await callServerTool(structuredClone(input));
-    assert.equal(serverRes.isError, undefined, `${file} via MCP server should not error`);
-    assert.match(serverRes.content[0].text, new RegExp(`Rows received: ${expectedRows}\\b`));
+      const serverRes = await callServerTool(structuredClone(input));
+      assert.equal(serverRes.isError, undefined, `${file} via MCP server should not error`);
+      assert.match(serverRes.content[0].text, new RegExp(`Rows received: ${expectedRows}\\b`));
+    });
   }
 });
 
-test("14. Firstwork churn_reasons produce three '### Reason' headings in the playbook text matching the three interview hypotheses", () => {
-  const raw = JSON.parse(readFileSync(path.join(dataDir, "firstwork.json"), "utf8"));
+const firstworkFixture = path.join(dataDir, "firstwork.json");
+test("14. Firstwork churn_reasons produce three '### Reason' headings in the playbook text matching the three interview hypotheses", {
+  skip: !existsSync(firstworkFixture) && "Local fixture unavailable at ../data/firstwork.json",
+}, () => {
+  const raw = JSON.parse(readFileSync(firstworkFixture, "utf8"));
   const input = raw.input ?? raw;
   const res = generateScalePaidCheck(structuredClone(input));
 
@@ -580,8 +586,9 @@ test("14. Firstwork churn_reasons produce three '### Reason' headings in the pla
     res.text.includes(`- Churn reasons: "${expectedReasons.join("\n")}"`),
     "Handoff section must show the newline-joined churn_reasons string"
   );
+});
 
-  // Also verify commas inside a number such as 1,200 are not split
+test("churn reasons keep commas inside numbers", () => {
   const numericCommaRes = generateScalePaidCheck(
     makeBaseInput({
       customers: [

@@ -190,7 +190,7 @@ test("round 4: a quoted goal is never cut inside a number", async () => {
 
 const POOL = ["T6", "T7", "T8", "T9", "H1", "H3", "H5", "H6", "H8", "P1", "P4", "P6", "P7", "P9", "Q1", "Q3", "Q8", "Q11", "Q13", "Q17"];
 for (const id of POOL) {
-  test(`pool ${id}: clean review that quotes the plan's goal`, { skip: !POOL_OK }, async () => {
+  test(`pool ${id}: clean review that quotes the plan's goal`, { skip: !POOL_OK && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
     const args = await poolArgs("craft_gtm_analyzer", id);
     const out = await text("craft_gtm_analyzer", args);
     assertClean(out, id);

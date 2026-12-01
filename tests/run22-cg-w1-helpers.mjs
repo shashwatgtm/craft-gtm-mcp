@@ -83,14 +83,21 @@ export const SAAS_ONLY = /\b(MRR|free trial|freemium|self-serve sign-?up|per sea
 
 // ---- the pool scenarios (private work folder) ----
 const WORK = process.env.HELIX_WORK || "/home/user/directory-submission-work/work";
-export const POOL_OK = existsSync(`${WORK}/run20/eval/builders20.mjs`) && existsSync(`${WORK}/run22/eval/pool2.mjs`);
+const poolModules = [
+  ["run20/eval/tuning20.mjs", "TUNING20"],
+  ["run20/eval/holdout-check20.mjs", "HOLDOUT_CHECK20"],
+  ["run21/eval/pool.mjs", "POOL21"],
+  ["run22/eval/pool2.mjs", "POOL22"],
+];
+export const POOL_OK = existsSync(`${WORK}/run20/eval/builders20.mjs`) &&
+  poolModules.every(([file]) => existsSync(`${WORK}/${file}`));
 let builders = null; let scenarios = null; let schemas = null;
 async function load() {
   if (builders) return;
   const mod = await import(pathToFileURL(`${WORK}/run20/eval/builders20.mjs`).href);
   builders = mod.BUILD20["craft-gtm"];
   scenarios = {};
-  for (const [file, key] of [["run20/eval/tuning20.mjs", "TUNING20"], ["run20/eval/holdout-check20.mjs", "HOLDOUT_CHECK20"], ["run21/eval/pool.mjs", "POOL21"], ["run22/eval/pool2.mjs", "POOL22"]]) {
+  for (const [file, key] of poolModules) {
     for (const s of (await import(pathToFileURL(`${WORK}/${file}`).href))[key]) scenarios[s.id] = s;
   }
   const tl = await rpc("tools/list", {});

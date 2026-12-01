@@ -10,7 +10,7 @@ const TOOL = 'pmf_scorecard';
 const URI = 'ui://helix/results/v1.html';
 const ARGS = {"product":"Sample product: a spend management platform for mid market finance teams","target_market":"fintech","current_metrics":"MRR: $45K, Churn: 2%, NPS: 34, CAC: $900, LTV: $6500, Retention: 81%, Activation: 56%","time_in_market":"6_12_months","customer_feedback":"Customers like the setup speed; they struggle with reporting exports","your_sector":"fintech"};
 const BAD = {"product":"Sample product","target_market":"not_a_market","current_metrics":"MRR: $10K"};
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url), 'utf8'));
+const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json',import.meta.url),'utf8')).result.tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -21,13 +21,13 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta', async () => {
+test('the tool inventory and result view link match the saved live definitions', async () => {
   const { tools } = await rpc('tools/list');
-  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.tools_list.tools.map((t) => [t.name, t.description, t.inputSchema]));
-  for (const tool of tools) {
-    if (tool.name === TOOL) assert.deepEqual(tool._meta, { ...(fixture.tools_list.tools.find((t) => t.name === TOOL)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
-    else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
-  }
+  assert.deepEqual(tools, liveTools);
+  assert.deepEqual(
+    tools.filter(tool => tool._meta?.ui?.resourceUri === URI).map(tool => tool.name),
+    [TOOL],
+  );
 });
 
 test('the view resource is listed once with Helix host metadata and a strict CSP whose hashes match the inline code', async () => {
