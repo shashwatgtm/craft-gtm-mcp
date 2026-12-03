@@ -140,7 +140,7 @@ test('Scale requires separately verified CAC and margin and a complete paid chan
 });
 
 test('rejected rows with paid labels block spend through the Site route', async t => {
-  const customers = paidExample.customers;
+  const customers = paidExample.customers.map(row => ({ ...row, one_time_fee: 0 }));
   const additionalRow = { ...customers[0], id: 'additional' };
   const cases = [
     // 24 retained of 24 accepted and 4000 / (1000 × .5) = 8 months both pass.
@@ -156,7 +156,7 @@ test('rejected rows with paid labels block spend through the Site route', async 
   ];
   for (const { name, measure, row, changes, completeVerdict } of cases) {
     await t.test(name, async () => {
-      const input = { ...sample, ...paidExample, ...changes };
+      const input = { ...sample, ...paidExample, ...changes, customers };
       const complete = calculateScalePaidSite({ measure, input });
       assert.equal(complete.groups[0].verdict, completeVerdict);
       const response = await handler(request({ measure, input: { ...input, customers: [...customers, row] } }));
@@ -201,6 +201,81 @@ test('positive or negative expansion cannot reverse the starting value decision'
   assert.ok(passing.ratio<2);
   assert.ok(passing.decision_ratio>2);
   assert.equal(passing.verdict,'SCALE');
+});
+
+test('only recorded fees support value and spending guidance through the Site route', async t => {
+  const customers = cohortRows('Paid cohort', 800).slice(0, 18);
+  const input = { ...sample, ...paidExample, as_of: '2027-07-10', paid_cac: 3000,
+    payback_line_months: 9, required_ratio: 3 };
+  const cases = [
+    {
+      name: 'all fees omitted',
+      // 18 of 18 stay. Starting margin is 800 × .5 = 400 per month, so 30 months
+      // gives 12000 and CAC recovers in 7.5 months. Neither fee amount is known.
+      customers,
+      feeMargin: null, decisionValue: null, decisionRatio: null,
+      expansionValue: null, totalValue: null, scenarioRatio: null, verdict: 'NO_VERDICT',
+    },
+    {
+      name: 'nine recorded fees and nine missing fees',
+      // Nine recorded fees contribute 9 × 2000 × .5 = 9000. The other nine
+      // fees are unknown, so dividing by 18 would wrongly imply a 500 margin.
+      // Current fees are all 1000. The 30 × (1000 − 800) × .5 expansion
+      // is 3000, but the scenario total still needs the missing one time fees.
+      customers: customers.map((row, index) => ({
+        ...row, one_time_fee: index < 9 ? 2000 : null, current_monthly_fee: 1000,
+      })),
+      feeMargin: null, decisionValue: null, decisionRatio: null,
+      expansionValue: 3000, totalValue: null, scenarioRatio: null, verdict: 'NO_VERDICT',
+    },
+    {
+      name: 'explicit zero fees with one missing current fee',
+      // All 18 report zero one time fees, so 12000 / 3000 = 4 qualifies.
+      // One absent current fee prevents a full current scenario.
+      customers: customers.map((row, index) => ({ ...row, one_time_fee: 0, current_monthly_fee: index ? 1000 : undefined })),
+      feeMargin: 0, decisionValue: 12000, decisionRatio: 4,
+      expansionValue: null, totalValue: null, scenarioRatio: null, verdict: 'SCALE',
+    },
+    {
+      name: 'complete decision window with a newer customer missing both fees',
+      // The newer row signed after the 12 month window opened. Across the 18
+      // eligible rows, 9 × 2000 / 18 × .5 = 500 in fee margin. The decision
+      // is 12500 and the scenario is 30 × 1000 × .5 + 500 = 15500.
+      customers: [
+        ...customers.map((row, index) => ({ ...row, one_time_fee: index < 9 ? 2000 : 0, current_monthly_fee: 1000 })),
+        { ...customers[0], id: 'new customer', signed: '2027-07-01' },
+      ],
+      feeMargin: 500, decisionValue: 12500, decisionRatio: 12500 / 3000,
+      expansionValue: 3000, totalValue: 15500, scenarioRatio: 15500 / 3000, verdict: 'SCALE',
+    },
+  ];
+  for (const example of cases) {
+    await t.test(example.name, async () => {
+      const response = await handler(request({ measure: 'value', input: { ...input, customers: example.customers } }));
+      assert.equal(response.status, 200);
+      const { result } = await response.json();
+      assert.equal(result.group_money[0].payback_months, 7.5);
+      for (const value of result.value) {
+        assert.equal(value.base, 18);
+        assert.equal(value.starting_capped_value, 12000);
+        assert.equal(value.one_time_fee_margin, example.feeMargin);
+        assert.equal(value.decision_value, example.decisionValue);
+        assert.equal(value.decision_ratio, example.decisionRatio);
+        assert.equal(value.expansion_value, example.expansionValue);
+        assert.equal(value.total_value, example.totalValue);
+        assert.equal(value.ratio, example.scenarioRatio);
+      }
+      assert.equal(result.groups[0].verdict, example.verdict);
+      assert.equal(result.verdict, example.verdict === 'SCALE' ? 'CAPPED_TEST' : 'NO_VERDICT');
+      if (example.verdict === 'NO_VERDICT') {
+        assert.match(result.verdict_note, /^MISSING: value/);
+        assert.ok(result.group_money.every(money => money.go_count === null && money.stop_count === null));
+        assert.deepEqual(Object.keys(result.roles), ['NO_VERDICT']);
+      }
+      assert.equal(result.notes.some(note => note.startsWith('MISSING: one time fees')), example.feeMargin === null);
+      assert.equal(result.notes.some(note => note.startsWith('MISSING: current monthly fees')), example.expansionValue === null);
+    });
+  }
 });
 
 test('each group uses its own after margin checkpoint, including a segment with the name of an activity tag',()=>{

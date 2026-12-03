@@ -12,6 +12,8 @@ Apply [version-7-paid-evidence.patch](version-7-paid-evidence.patch) to the Site
 
 From the Site source checkout, run `git apply --check` and `git apply` with the patch path. The form submits the parsed worksheet count, row acquisition channels and separate confirmations for paid acquisition cost and gross margin. It clears confirmations when the file or verified amount changes. It displays the route's decisions in the result and in the booking note. The route withholds spending guidance if any customer row is rejected. Blank decision lines appear as MISSING and the result retains the measured figures that can be calculated from the supplied inputs.
 
+For the Value measure, give the recorded one time fee for every customer in the 12 month window base. Enter zero when no fee was charged. The decision value and ratio require complete one time fee evidence. The separate current fee scenario also requires a current monthly fee for each customer in that window. The browser check covers blank fees, a mix of recorded and missing fees, and explicit zeros across CSV and Excel uploads.
+
 From this CRAFT checkout, run the browser check against the patched Site source after building the current profile.
 
 ```sh

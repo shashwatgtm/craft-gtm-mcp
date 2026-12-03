@@ -206,6 +206,38 @@ try {
   assert.equal(await page.getByRole('columnheader', { name: 'Current fee scenario value', includeHidden: true }).count(), 1);
   console.log('PASS The value check displays decision value and current fee scenario as distinct amounts.');
 
+  await page.locator('[name="required_ratio"]').fill('2');
+  for (const [load, rows, expectedOneTimeFee] of [
+    // At starting fees, 20 months × 1000 × .5 = 10000, but all fees are unknown.
+    [uploadCSV, paidRows.map(row => [...row.slice(0, 5), '', '']), null],
+    // Twelve known fees contribute 12 × 1000 × .5 = 6000. Twelve blanks
+    // prevent a full average, even though every current monthly fee is 2000.
+    [uploadWorkbook, paidRows.map((row, i) => [...row.slice(0, 5), i < 12 ? 1000 : '', 2000]), null],
+    // All 24 explicitly record zero. 10000 / 4000 = 2.5 clears the line of 2.
+    // The blank current fees leave the current scenario unknown.
+    [uploadWorkbook, paidRows.map(row => [...row.slice(0, 5), 0, '']), 0],
+  ]) {
+    await load(rows);
+    await page.getByText(/^24 rows ready/).waitFor();
+    await checkedCAC.check();
+    await checkedMargin.check();
+    record = await submit();
+    const { input, result } = record;
+    const unknown = expectedOneTimeFee === null;
+    assert.equal(input.customers.at(-1).one_time_fee, unknown ? undefined : 0);
+    assert.equal(result.value[1].one_time_fee_margin, expectedOneTimeFee);
+    assert.equal(result.value[1].decision_value, unknown ? null : 10000);
+    assert.equal(result.value[1].total_value, null);
+    assert.equal(result.groups[0].verdict, unknown ? 'NO_VERDICT' : 'SCALE');
+    await page.getByText('How lifetime value was calculated', { exact: true }).click();
+    const cells = page.getByRole('row', { name: /^Whole list / }).getByRole('cell');
+    assert.deepEqual(await cells.allTextContents(), [
+      'Whole list', '10,000', unknown ? 'MISSING' : '0',
+      unknown ? 'MISSING' : '10,000', unknown ? 'MISSING' : '2.5', 'MISSING', 'MISSING',
+    ]);
+  }
+  console.log('PASS CSV and XLSX preserve blank and zero fees and display MISSING only for unsupported values.');
+
   await page.locator('[value="payback"]').check();
   await page.locator('[name="average_arr"]').fill('12000');
   await page.locator('#quick-check summary').click();

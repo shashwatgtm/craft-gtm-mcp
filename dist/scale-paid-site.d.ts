@@ -27,7 +27,7 @@ export declare function calculateScalePaidSite(raw: Record<string, unknown>): {
         base: number;
         starting_capped_value: number | null;
         expansion_value: number | null;
-        one_time_fee_margin: number;
+        one_time_fee_margin: number | null;
         total_value: number | null;
         ratio: number | null;
         decision_value: number | null;

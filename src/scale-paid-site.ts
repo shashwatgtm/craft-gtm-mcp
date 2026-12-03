@@ -150,7 +150,7 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
     if (money?.payback_months == null || !Number.isFinite(money.payback_months)) return { verdict: 'NO_VERDICT', verdict_note: 'Payback after margin is unknown for these customers.' };
     if (!verified) return { verdict: 'NO_VERDICT', verdict_note: 'Verify paid acquisition cost and gross margin against the records for these customers.' };
     if (!paidList) return { verdict: 'NO_VERDICT', verdict_note: 'Use a list of paid customers with the acquisition channel recorded on every row.' };
-    if (measure === 'value' && (decisionRatio == null || !Number.isFinite(decisionRatio))) return { verdict: 'NO_VERDICT', verdict_note: 'Value at starting fees plus one time fees is unknown.' };
+    if (measure === 'value' && (decisionRatio == null || !Number.isFinite(decisionRatio))) return { verdict: 'NO_VERDICT', verdict_note: 'MISSING: value at starting fees plus one time fees. Record every one time fee in this window before adding spend.' };
     return canScale ? { verdict: 'SCALE', verdict_note: 'Paid customers meet the keep and payback lines on verified inputs.' }
       : { verdict: 'CAPPED_TEST', verdict_note: 'Keep and payback pass. Confirm the result with more customer evidence before a larger increase.' };
   };
@@ -158,22 +158,30 @@ export function calculateScalePaidSite(raw: Record<string, unknown>) {
   const expanded = measure === 'value' ? generateScalePaidCheck({ ...connectorInput,
     customers: rows.map(row => ({ ...row, monthly_fee: row.current_monthly_fee ?? row.monthly_fee })),
   }, { useExampleLines: false, readGroupMoney: money => expansionMoney.push(money) }).structuredContent as unknown as CohortRead : null;
-  const valueFor = (name: string, kind: string, scopeRows: SiteRow[], starting: MoneySummary | null, scenario: MoneySummary | null) => {
-    const base = scopeRows.filter(row => row.signed <= c.window.start && paying(row, c.window.start));
-    const fees = base.length ? base.reduce((sum, row) => sum + (row.one_time_fee ?? 0), 0) / base.length * margin! : 0;
-    const proven = starting ? starting.capped_ltv + fees : null;
-    const projected = scenario ? scenario.capped_ltv + fees : null;
+  const inWindowBase = (row: SiteRow) => row.signed <= c.window.start && paying(row, c.window.start);
+  const valueFor = (name: string, kind: string, base: SiteRow[], starting: MoneySummary | null, scenario: MoneySummary | null) => {
+    const fees = base.length > 0 && base.every(row => row.one_time_fee != null)
+      ? base.reduce((sum, row) => sum + row.one_time_fee!, 0) / base.length * margin!
+      : null;
+    const currentValue = scenario && base.length > 0 && base.every(row => row.current_monthly_fee != null) ? scenario.capped_ltv : null;
+    const proven = starting && fees !== null ? starting.capped_ltv + fees : null;
+    const projected = currentValue !== null && fees !== null ? currentValue + fees : null;
     return { name, kind, base: base.length, starting_capped_value: starting?.capped_ltv ?? null,
-      expansion_value: starting && scenario ? scenario.capped_ltv - starting.capped_ltv : null,
+      expansion_value: starting && currentValue !== null ? currentValue - starting.capped_ltv : null,
       one_time_fee_margin: fees, total_value: projected, ratio: projected === null ? null : projected / cac!,
       decision_value: proven, decision_ratio: proven === null ? null : proven / cac!, required_ratio: input.required_ratio };
   };
   const wholeMoney = c.money.whole_base;
-  const wholeValue = expanded && valueFor('Whole list', 'all', rows, wholeMoney, expanded.money.whole_base);
+  const wholeBaseRows = expanded ? rows.filter(inWindowBase) : [];
+  const wholeValue = expanded && valueFor('Whole list', 'all', wholeBaseRows, wholeMoney, expanded.money.whole_base);
+  if (wholeValue) {
+    if (wholeBaseRows.some(row => row.one_time_fee == null)) notes.push('MISSING: one time fees. Record zero when no fee was charged.');
+    if (wholeBaseRows.some(row => row.current_monthly_fee == null)) notes.push('MISSING: current monthly fees. Supply them to compare the current fee scenario.');
+  }
   const groupResults = c.groups.map((group, index) => {
     const scopeRows = members(group);
     const money = startingMoney[index] ?? null;
-    const value = expanded && valueFor(group.name, group.kind, scopeRows, money, expansionMoney[index] ?? null);
+    const value = expanded && valueFor(group.name, group.kind, scopeRows.filter(inWindowBase), money, expansionMoney[index] ?? null);
     const decision = decisionFor(money, group.line_pass, !group.lead_not_proof, value?.decision_ratio);
     return { group: { ...group, ...decision }, money, value: value && { ...value, ...decision },
       checkpoint: checkpoint(group.name, group.kind, scopeRows, money?.payback_months ?? null) };
