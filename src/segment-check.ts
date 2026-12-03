@@ -150,45 +150,34 @@ const BILLING = /\b(?:pay|pays|paid|charge|charges|charged|bill|bills|billed|bil
 const SEAT_WORDS = new RegExp("\\b" + LEAD + "[- ](?:named[- ])?" + SEAT_NOUN + "\\b" + NOT_WORK + "|\\bpaid[- ]seats?\\b" + NOT_WORK + "|\\b(?:seat|user|headcount)[- ](?:based|pricing|billing|fees?|count)\\b", "i");
 const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE_NOUN + "\\b|\\b" + USAGE_NOUN + "[- ](?:based|volume)\\b|\\b(?:volume|outcome)[- ]based\\b", "i");
 const NEGATORS = /\b(?:not|no|never|neither|nor|nobody|none|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
-// Find the head of the opening subject phrase after its determiner, including descriptive modifiers.
-// Stop at verbs, prepositions and clause words so a later mention does not become the pricing owner.
-const SUBJECT_MODIFIER = /(?!(?:and|are|as|at|bill(?:s|ed|ing)?|by|charge(?:s|d)?|for|from|had|has|have|i|in|is|need(?:s|ed)?|of|on|or|pay(?:s|ing)?|per|price(?:s|d)?|require(?:s|d)?|sell(?:s|ing)?|that|than|to|use(?:s|d)?|was|we|were|which|who|with)\b)[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/u;
-const SUBJECT_MODIFIERS = String.raw`(?:${SUBJECT_MODIFIER.source}\s+)*`;
-const COMPETITOR_HEAD = String.raw`(?:competitors?|rivals?|(?:another|other|different|competing)\s+${SUBJECT_MODIFIERS}(?:vendors?|providers?|suppliers?))\b`;
-const COMPETITOR_SUBJECT = String.raw`(?:(?:one|two|three|any|all|few|some|several|many|most|both|each|multiple|\d+)\s+of\s+)?${SUBJECT_MODIFIERS}${COMPETITOR_HEAD}`;
-// A rival can own the comparison through its price or fees as well as by being the subject of a verb.
-const OWNERSHIP_CONTEXT = String.raw`(?:at|for|in|on|under)`;
-const PRICING_TERMS = String.raw`(?:prices?|pricing|billing|plans?|contracts?|subscriptions?|fees?|rates?|terms|models?)`;
-const COMPETITOR_REFERENCE = String.raw`(?:(?:${OWNERSHIP_CONTEXT}|according to|what|(?:the\s+${SUBJECT_MODIFIERS})?${PRICING_TERMS}\s+(?:at|from|of|by))\s+)?${COMPETITOR_SUBJECT}`;
-const COMPETITOR_CLAUSE = new RegExp(String.raw`^\s*${COMPETITOR_REFERENCE}`, "iu");
-const SELLER_REFERENCE = String.raw`(?:(?:now|today|instead)\s+)?(?:we|i|for\s+(?:us|me)|(?:${OWNERSHIP_CONTEXT}\s+)?(?:our|my)\s+${SUBJECT_MODIFIERS}(?:${PRICING_TERMS}|customers?|clients?))\b`;
-const SELLER_CLAUSE = new RegExp(String.raw`^\s*${SELLER_REFERENCE}`, "iu");
-const CLAUSE_BOUNDARY = new RegExp(
-  /(?<!\d)[.;:]|[.;:](?!\d)|,(?!\s*or\b)|[()]|\b(?:but|only|just|however|though|with|while|whereas|unlike|versus|yet)\b|\band(?=\s+(?:now|we|our|they|instead|then|it|customers|clients|each|every|bill|charge|price|pay|sell|moved|switched|include|includes|provide|manage|no|not|unlimited)\b)/.source
-    + String.raw`|\band(?=\s+${SELLER_REFERENCE})`
-    + String.raw`|\b(?:and|rather\s+than|than|compared\s+(?:to|with)|relative\s+to|in\s+comparison\s+(?:to|with))(?=\s+${COMPETITOR_REFERENCE})`,
-  "iu",
-);
-
+const SELLER_SUBJECT = /^(?:(?:today|currently)\s*,?\s*)?(?:we|i|for us|(?:under|on|for|with)\s+our|(?:our|my)\s+(?:[\w-]+\s+){0,3}(?:customers?|clients?|contracts?|plans?|prices?|pricing|billing|subscriptions?|fees?|rates?|terms|models?|company|business))\b/i;
+const SELLER_BILLING = /^(?:we|i)\s+(?:currently\s+)?(?:charge|bill|price|license|sell|collect|earn|invoice|get paid|are paid|are priced|are billing|base (?:our|my) pricing)\b/i;
+const OWN_TERMS = /^(?:\s*,)?\s+(?:(?:are|is)\s+(?:currently\s+)?(?:billed|priced|licensed|charged|based|per|by|on)|(?:bill|bills|pay|pays|charge|charges|need|needs|require|requires|include|includes|follows?)\b)/i;
+const OTHER_PRICING = /\b(?:rivals?|competitors?|versus|vs|unlike|whereas|compar(?:es?|ed|ing|ison)|relative to|rather than|than|(?:another|other|competing)\s+(?:[\w-]+\s+){0,3}(?:vendor|supplier|provider)s?|(?:their|its)\s+(?:plan|price|pricing|fee|rate|billing))\b/i;
+const IMPLICIT_CUSTOMER_TERM = new RegExp(String.raw`^(?:each|every)\s+(?:administrator|${SEAT_NOUN})\s+(?:needs?|requires?|pays? for)\s+(?:an?\s+)?paid seats?\b`, "i");
+const CLAUSE_BOUNDARY = /(?<!\d)\.|\.(?!\d)|[;!\n]|\b(?:but|and|while)(?=\s+(?:we|i|our|my|(?:the\s+)?(?:rivals?|competitors?)|(?:another|other|different|competing)\s+(?:[\w-]+\s+){0,3}(?:vendors?|suppliers?|providers?))\b)/i;
 /** A conservative current billing reader. Mentions, questions and future plans are not a pricing contract. */
-export function readPricingUnit(sentence: string | undefined): PricingUnit {
+export function readPricingUnit(sentence: string | undefined, sellerName?: string): PricingUnit {
   if (typeof sentence !== "string" || !sentence.trim()) return "unclear";
   const plain = sentence.replace(/\\/g, "").replace(/&#39;|&#x27;|&apos;|\u2019/g, "'").replace(/&quot;/g, '"');
-  if (/\?|\b(?:whether|unless|not without)\b/i.test(plain)) return "unclear";
-  const clauses = plain.replace(/\bnot only\b/gi, "").split(CLAUSE_BOUNDARY);
-  let seat = false, usage = false, fixed = false;
-  let competitorPricing = false;
+  if (/\?|\b(?:whether|unless|if|subject to|provided that|not without)\b/i.test(plain)) return "unclear";
+  const clauses = plain.replace(/\bnot only\b/gi, "").split(CLAUSE_BOUNDARY).map(clause => clause.trim()).filter(Boolean);
+  const units = new Set<PricingUnit>();
   for (const terms of clauses) {
-    // Continuations of a comparison describe the competitor until the seller resumes their own terms.
-    if (COMPETITOR_CLAUSE.test(terms)) competitorPricing = true;
-    else if (SELLER_CLAUSE.test(terms)) competitorPricing = false;
-    if (competitorPricing) continue;
-    // Interpret changes only after finding their owner. A rival's switch cannot supply the seller's current terms.
-    const clause = terms.replace(/\b(?:we )?(?:switched|moved|changed) (?:our pricing )?from .+? to /gi, "We bill on ");
-    if (/^\s*(?:(?:we are |we're )?(?:moving|switching|planning)|(?:we )?plan to)\b/i.test(clause) && (seat || usage || fixed)) continue;
-    if (/\b(?:(?:moving|switching|transitioning) from|reverted|reverting)\b/i.test(clause)) return "unclear";
+    let clause = terms.trim();
+    if (sellerName && clause.toLowerCase().startsWith(sellerName.toLowerCase() + ' ')) {
+      clause = 'We' + clause.slice(sellerName.length);
+    }
+    const subject = SELLER_SUBJECT.exec(clause);
+    const standaloneContractTerm = clauses.length === 1 && IMPLICIT_CUSTOMER_TERM.test(clause);
+    if (!subject && !standaloneContractTerm) continue;
+    if (subject && /^(?:our|my)\b/i.test(subject[0].trim()) && !OWN_TERMS.test(clause.slice(subject[0].length))) continue;
+    clause = clause.replace(/\s+for (?:teams|customers) (?:migrating from|replacing) [\w' -]+$/i, '');
+    if (OTHER_PRICING.test(clause)) continue;
+    if (/^(?:we|i)\b/i.test(clause) && !SELLER_BILLING.test(clause)) continue;
     if (/\b(?:will|would|may|might|could|plan|planning|next year|next quarter|used to|previously|formerly|last year|last quarter)\b/i.test(clause)) continue;
     // A statement denying an entire price, including a denial after its unit, is not evidence for it.
+    if (/\b(?:because|who|which|that)\s+(?:they|a|another|their)\b/i.test(clause)) continue;
     if (NEGATORS.test(clause) || /\b(?:free|included|waived|not used|not charged)\b/i.test(clause)) continue;
     const bills = BILLING.test(clause);
     const agentIsSoftware = /\b(?:ai|software|autonomous) agents?\b/i.test(clause) && !/\b(?:resolution|resolved|task|action|outcome|conversation)\b/i.test(clause);
@@ -197,14 +186,10 @@ export function readPricingUnit(sentence: string | undefined): PricingUnit {
     const usageHere = USAGE_WORDS.test(billingClause) || (bills && /\b(?:usage|consumption|consumed|metered|pay as you go|volume of)\b/i.test(billingClause));
     const fixedHere = bills && /\b(?:platform|base) fee\b|\b(?:fixed|flat) fee (?:plus|and)\b/i.test(clause);
     if (seatHere && (usageHere || fixedHere) && /\bor\b/i.test(clause)) return "unclear";
-    seat ||= seatHere;
-    usage ||= usageHere;
-    fixed ||= fixedHere;
+    if (seatHere) units.add(usageHere || fixedHere ? "hybrid" : "seat");
+    else if (usageHere) units.add("usage");
   }
-  if (seat && (usage || fixed)) return "hybrid";
-  if (seat) return "seat";
-  if (usage) return "usage";
-  return "unclear";
+  return units.size === 1 ? [...units][0] : "unclear";
 }
 
 /** Evidence for subtracting a fresh cut from a reported retention cohort. Unclear wording holds the projection. */
@@ -397,7 +382,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
     lines.push("");
     lines.push("## Confirm what customers can cut");
     lines.push("");
-    for (const s of rawSegments) lines.push(`- ${text(s.name)}: ${text(s.pricing_unit_in_writing) ? `you bill on "${text(s.pricing_unit_in_writing)}"` : "what you bill on is Missing"}; ${text(s.what_customers_can_cut) ? `customers can cut "${text(s.what_customers_can_cut)}"` : "what a customer can cut, and when, is Missing"}; ${given(s.seat_cut_percent) !== undefined ? `seat cut to test: ${pct(s.seat_cut_percent!)}` : "the share of seats to test is Missing"}.`);
+    for (const s of rawSegments) lines.push(`- ${text(s.name)}: ${text(s.pricing_unit_in_writing) ? `pricing note "${text(s.pricing_unit_in_writing)}"` : "what you bill on is Missing"}; ${text(s.what_customers_can_cut) ? `customers can cut "${text(s.what_customers_can_cut)}"` : "what a customer can cut, and when, is Missing"}; ${given(s.seat_cut_percent) !== undefined ? `seat cut to test: ${pct(s.seat_cut_percent!)}` : "the share of seats to test is Missing"}.`);
     lines.push("");
     lines.push("## First drafts to run meanwhile (the only value passed on is the split)");
     lines.push("");
@@ -421,10 +406,12 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
     const missing: string[] = [];
     const acv = given(s.acv), cac = given(s.cac);
     const logo = given(s.logo_retention_percent), grr = given(s.gross_retention_percent), nrr = given(s.net_retention_percent);
-    const read = readPricingUnit(s.pricing_unit_in_writing);
+    const read = readPricingUnit(s.pricing_unit_in_writing, input.product);
     const chosen = s.pricing_unit === "seat" || s.pricing_unit === "usage" || s.pricing_unit === "hybrid" ? s.pricing_unit : undefined;
-    const unit: PricingUnit = chosen ?? read;
-    const unitSource = chosen ? "your choice" : text(s.pricing_unit_in_writing) ? "your sentence" : "not given";
+    const unit: PricingUnit = text(s.pricing_unit_in_writing)
+      ? (chosen && read !== chosen ? "unclear" : read)
+      : chosen ?? "unclear";
+    const unitSource = unit === "unclear" ? "not given" : text(s.pricing_unit_in_writing) ? "your sentence" : "your choice";
     const unitConflict = !!chosen && read !== "unclear" && read !== chosen;
     const seatShare = unit === "seat" ? 1 : unit === "usage" ? 0 : unit === "hybrid" ? (given(s.seat_share_of_acv_percent) !== undefined ? s.seat_share_of_acv_percent! / 100 : null) : null;
     const payback = acv !== undefined && cac !== undefined ? paybackMonths(cac, acv) : null;
@@ -454,7 +441,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
   for (const w of worked) {
     const grr = given(w.s.gross_retention_percent), nrr = given(w.s.net_retention_percent);
     if (grr !== undefined && nrr !== undefined && nrr < grr) warnings.push(`${w.name}: net retention (${pct(nrr)}) is below gross retention (${pct(grr)}). Net adds expansion to gross, so it cannot be lower. Check both figures and their period.`);
-    if (w.unitConflict) warnings.push(`${w.name}: you chose ${UNIT_WORDS[w.unit]} as the pricing unit, but your sentence reads as ${UNIT_WORDS[readPricingUnit(w.s.pricing_unit_in_writing)]}. Your choice is used. Check it.`);
+    if (w.unitConflict) warnings.push(`${w.name}: you chose ${UNIT_WORDS[w.s.pricing_unit!]} as the pricing unit, but your sentence reads as ${UNIT_WORDS[readPricingUnit(w.s.pricing_unit_in_writing, input.product)]}. Confirm the unit in writing before calculating the effect of seat cuts.`);
     if (w.unit === "hybrid" && w.seatShare === null) warnings.push(`${w.name}: the price is a mix of seats and usage, and the share of the contract billed on seats is Missing. The seat cut sums need it.`);
   }
 
