@@ -14,6 +14,8 @@ From the Site source checkout, run `git apply --check` and `git apply` with the 
 
 For the Value measure, give the recorded one time fee for every customer in the 12 month window base. Enter zero when no fee was charged. The decision value and ratio require complete one time fee evidence. The separate current fee scenario also requires a current monthly fee for each customer in that window. The browser check covers blank fees, a mix of recorded and missing fees, and explicit zeros across CSV and Excel uploads.
 
+The form places the sample guidance beside the downloads. The Tools Hub build supplies both downloads. The Excel example contains one worksheet named `Customer list` and has the same customer rows as the CSV. Its SHA256 is `f386bead1dcd3bc8fdfdcfb17081d25a3ef9b0ba47ab170f7a88b589e2ac8d25`. The CSV SHA256 is `6aa8ec795ab1ab4bfe96de47b6aabd02150a1380b0520b5dac14672ca902a491`.
+
 From this CRAFT checkout, run the browser check against the patched Site source after building the current profile.
 
 ```sh
@@ -27,6 +29,12 @@ For the combined check, use the build in [Tools Hub #9](https://github.com/shash
 
 ```sh
 node scripts/check-scale-paid-site-client.mjs /path/to/patched-site /path/to/hub/scale-paid-site-20261110/site/dist
+```
+
+From the Hub Site directory, run the download format and hidden worksheet checks with the patched upload module.
+
+```sh
+SCALE_PAID_V7_UPLOAD=/path/to/patched-site/upload.mjs npm test
 ```
 
 Release the patched form, shared route and rebuilt ExcelJS in the same Site Worker after CI #18 and reconciliation with #17. Rebuild the fingerprint after any combined #19 or #21 changes. Use the current Site version as the rollback for the form and route together.
