@@ -224,6 +224,78 @@ const competitorScopeCases = [
     // The paid seats belong to the other provider. The seller has zero seat revenue at risk, leaving 88% gross and 104% net.
     unit: 'usage', lost: 0, gross: 88, net: 104,
   },
+  {
+    label: 'comparison through a supplier’s pricing terms',
+    contract: 'We bill per processed invoice, compared to pricing at a competing supplier that requires paid seats',
+    // The seller charges by invoice. 50% × 20% × 0 seat share is zero, leaving 88% gross and 104% net.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'comparison through what several competitors charge',
+    contract: 'We charge per delivery compared with what several regional rivals charge for paid seats.',
+    // The delivery charge belongs to the seller and contains no seat revenue. No loss from 88% gross or 104% net.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'comparison that mentions pricing without stating a seller unit',
+    contract: 'Our price is lower than the fees from another provider that bills per paid seat.',
+    // A lower price does not establish what the seller bills for. Both after-cut rates and the loss are missing.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'plural competitors with no seller pricing',
+    contract: 'Many competitors require paid seats for every analyst',
+    // Competitor seats provide no seller seat share. The seller loss and both after-cut rates are missing.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'qualified plural vendors with additional third-party pricing',
+    contract: 'For most competing regional providers, billing is per processed claim and customers need paid seats.',
+    // The claim and seat charges belong to the providers. No seller unit, loss or after-cut rates can be calculated.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'bare qualified rivals with no seller pricing',
+    contract: 'Regional rivals bill per invoice and require paid seats.',
+    // Both units belong to the rivals. The seller gives no seat share, so the loss and projected rates are missing.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'rivals changed their unit without reporting the seller’s unit',
+    contract: 'Several competitors switched from paid seats to billing per shipment.',
+    // Neither the old seats nor the new shipments belong to the seller. The loss and both after-cut rates are missing.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
+  {
+    label: 'seller resumes through an explicit customer context',
+    contract: 'Our largest rival bills per API call. For our own customers, every analyst needs a paid seat',
+    // The seller charges only for seats. 50% × 20% × 100% is 10 points, leaving 78% gross and 94% net.
+    unit: 'seat', lost: 10, gross: 78, net: 94,
+  },
+  {
+    label: 'seller resumes through its own contract terms',
+    contract: 'A rival bills per seat. Under our current contracts, charges are per processed invoice.',
+    // Seller invoices are the only billed unit in scope. No seat loss, so gross stays 88% and net stays 104%.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'seller resumes through a joined customer context without a comma',
+    contract: 'Our rival bills per API call and for our own customers every analyst needs a paid seat.',
+    // The seat fee belongs to the seller. A 20% cut on 50% of opening ARR is 10 points, leaving 78% gross and 94% net.
+    unit: 'seat', lost: 10, gross: 78, net: 94,
+  },
+  {
+    label: 'seller resumes through a first-person singular plan',
+    contract: 'Another supplier requires paid seats. On my current plan, billing is per claim.',
+    // The seller bills for claims. The rival has the seat fee, so the seller's gross and net rates stay at 88% and 104%.
+    unit: 'usage', lost: 0, gross: 88, net: 104,
+  },
+  {
+    label: 'seller resumes without giving a billing unit',
+    contract: 'Our rival charges for paid seats. For our clients, pricing changes next quarter.',
+    // The seller’s future change provides no current billing unit. The loss and both after-cut rates are missing.
+    unit: 'unclear', lost: null, gross: null, net: null,
+  },
 ];
 
 for (const {label, contract, unit, lost, gross, net} of competitorScopeCases) {
@@ -236,7 +308,12 @@ for (const {label, contract, unit, lost, gross, net} of competitorScopeCases) {
     assert.equal(segment.seat_cut.retention_points_lost, lost);
     assert.equal(segment.seat_cut.gross_retention_after_percent, gross);
     assert.equal(segment.seat_cut.net_retention_after_percent, net);
-    if (lost === null) assert.match(answerText(result), /Gross retention after the cut \| Missing:/i);
+    if (lost === null) {
+      assert.equal(segment.pricing_unit.seat_share, null);
+      assert.match(answerText(result), /\| Pricing unit \| Missing:/i);
+      assert.match(answerText(result), /\| Gross retention after the cut \| Missing:/i);
+      assert.match(answerText(result), /\| Net retention after the cut \| Missing:/i);
+    }
   });
 }
 

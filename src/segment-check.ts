@@ -152,36 +152,41 @@ const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE
 const NEGATORS = /\b(?:not|no|never|neither|nor|nobody|none|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
 // Find the head of the opening subject phrase after its determiner, including descriptive modifiers.
 // Stop at verbs, prepositions and clause words so a later mention does not become the pricing owner.
-const SUBJECT_MODIFIER = /(?!(?:and|are|as|at|bill(?:s|ed|ing)?|by|charge(?:s|d)?|for|from|had|has|have|in|is|need(?:s|ed)?|of|on|or|pay(?:s|ing)?|per|price(?:s|d)?|require(?:s|d)?|that|than|to|use(?:s|d)?|was|were|which|who|with)\b)[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/u;
+const SUBJECT_MODIFIER = /(?!(?:and|are|as|at|bill(?:s|ed|ing)?|by|charge(?:s|d)?|for|from|had|has|have|i|in|is|need(?:s|ed)?|of|on|or|pay(?:s|ing)?|per|price(?:s|d)?|require(?:s|d)?|sell(?:s|ing)?|that|than|to|use(?:s|d)?|was|we|were|which|who|with)\b)[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/u;
 const SUBJECT_MODIFIERS = String.raw`(?:${SUBJECT_MODIFIER.source}\s+)*`;
 const COMPETITOR_HEAD = String.raw`(?:competitors?|rivals?|(?:another|other|different|competing)\s+${SUBJECT_MODIFIERS}(?:vendors?|providers?|suppliers?))\b`;
-const COMPETITOR_SUBJECT = String.raw`(?:(?:at|according to)\s+)?(?:(?:(?:one|some|several)\s+of\s+)?(?:a|an|the|our|their|one|some|several)\s+${SUBJECT_MODIFIERS})?${COMPETITOR_HEAD}`;
-const COMPETITOR_CLAUSE = new RegExp(String.raw`^\s*${COMPETITOR_SUBJECT}`, "iu");
-const SELLER_SUBJECT = /^\s*(?:(?:now|today|instead)\s+)?(?:we|i|for us|our (?:own )?(?:prices?|pricing|billing|plans?|contracts?|customers?|clients?|subscriptions?|fees?|rates?|terms|models?))\b/i;
+const COMPETITOR_SUBJECT = String.raw`(?:(?:one|two|three|any|all|few|some|several|many|most|both|each|multiple|\d+)\s+of\s+)?${SUBJECT_MODIFIERS}${COMPETITOR_HEAD}`;
+// A rival can own the comparison through its price or fees as well as by being the subject of a verb.
+const OWNERSHIP_CONTEXT = String.raw`(?:at|for|in|on|under)`;
+const PRICING_TERMS = String.raw`(?:prices?|pricing|billing|plans?|contracts?|subscriptions?|fees?|rates?|terms|models?)`;
+const COMPETITOR_REFERENCE = String.raw`(?:(?:${OWNERSHIP_CONTEXT}|according to|what|(?:the\s+${SUBJECT_MODIFIERS})?${PRICING_TERMS}\s+(?:at|from|of|by))\s+)?${COMPETITOR_SUBJECT}`;
+const COMPETITOR_CLAUSE = new RegExp(String.raw`^\s*${COMPETITOR_REFERENCE}`, "iu");
+const SELLER_REFERENCE = String.raw`(?:(?:now|today|instead)\s+)?(?:we|i|for\s+(?:us|me)|(?:${OWNERSHIP_CONTEXT}\s+)?(?:our|my)\s+${SUBJECT_MODIFIERS}(?:${PRICING_TERMS}|customers?|clients?))\b`;
+const SELLER_CLAUSE = new RegExp(String.raw`^\s*${SELLER_REFERENCE}`, "iu");
 const CLAUSE_BOUNDARY = new RegExp(
   /(?<!\d)[.;:]|[.;:](?!\d)|,(?!\s*or\b)|[()]|\b(?:but|only|just|however|though|with|while|whereas|unlike|versus|yet)\b|\band(?=\s+(?:now|we|our|they|instead|then|it|customers|clients|each|every|bill|charge|price|pay|sell|moved|switched|include|includes|provide|manage|no|not|unlimited)\b)/.source
-    + String.raw`|\b(?:and|than|compared\s+(?:to|with))(?=\s+${COMPETITOR_SUBJECT})`,
+    + String.raw`|\band(?=\s+${SELLER_REFERENCE})`
+    + String.raw`|\b(?:and|rather\s+than|than|compared\s+(?:to|with)|relative\s+to|in\s+comparison\s+(?:to|with))(?=\s+${COMPETITOR_REFERENCE})`,
   "iu",
 );
 
 /** A conservative current billing reader. Mentions, questions and future plans are not a pricing contract. */
 export function readPricingUnit(sentence: string | undefined): PricingUnit {
   if (typeof sentence !== "string" || !sentence.trim()) return "unclear";
-  let plain = sentence.replace(/\\/g, "").replace(/&#39;|&#x27;|&apos;|\u2019/g, "'").replace(/&quot;/g, '"');
+  const plain = sentence.replace(/\\/g, "").replace(/&#39;|&#x27;|&apos;|\u2019/g, "'").replace(/&quot;/g, '"');
   if (/\?|\b(?:whether|unless|not without)\b/i.test(plain)) return "unclear";
-  // Preserve an explicit present contract and discard a later plan. Otherwise a future price is unknown.
-  plain = plain.replace(/[,;]\s*(?:(?:we are |we're )?(?:moving|switching|planning)|(?:we )?(?:will|may|might|plan to))\b.*$/i, "");
-  plain = plain.replace(/\b(?:we )?(?:switched|moved|changed) (?:our pricing )?from .+? to /gi, "We bill on ");
-  if (/\b(?:(?:moving|switching|transitioning) from|reverted|reverting)\b/i.test(plain)) return "unclear";
-  plain = plain.replace(/\bnot only\b/gi, "");
-  const clauses = plain.split(CLAUSE_BOUNDARY);
+  const clauses = plain.replace(/\bnot only\b/gi, "").split(CLAUSE_BOUNDARY);
   let seat = false, usage = false, fixed = false;
   let competitorPricing = false;
-  for (const clause of clauses) {
+  for (const terms of clauses) {
     // Continuations of a comparison describe the competitor until the seller resumes their own terms.
-    if (COMPETITOR_CLAUSE.test(clause)) competitorPricing = true;
-    else if (SELLER_SUBJECT.test(clause)) competitorPricing = false;
+    if (COMPETITOR_CLAUSE.test(terms)) competitorPricing = true;
+    else if (SELLER_CLAUSE.test(terms)) competitorPricing = false;
     if (competitorPricing) continue;
+    // Interpret changes only after finding their owner. A rival's switch cannot supply the seller's current terms.
+    const clause = terms.replace(/\b(?:we )?(?:switched|moved|changed) (?:our pricing )?from .+? to /gi, "We bill on ");
+    if (/^\s*(?:(?:we are |we're )?(?:moving|switching|planning)|(?:we )?plan to)\b/i.test(clause) && (seat || usage || fixed)) continue;
+    if (/\b(?:(?:moving|switching|transitioning) from|reverted|reverting)\b/i.test(clause)) return "unclear";
     if (/\b(?:will|would|may|might|could|plan|planning|next year|next quarter|used to|previously|formerly|last year|last quarter)\b/i.test(clause)) continue;
     // A statement denying an entire price, including a denial after its unit, is not evidence for it.
     if (NEGATORS.test(clause) || /\b(?:free|included|waived|not used|not charged)\b/i.test(clause)) continue;
