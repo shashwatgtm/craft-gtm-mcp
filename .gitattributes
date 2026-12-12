@@ -1,1 +1,7 @@
 * text=auto eol=lf
+
+# 12 Dec 2026 sync to live: these files keep the exact bytes (mixed or CRLF line endings) that the live deploy was built from.
+dist/partner-architect.js -text
+dist/pmf-scorecard.js -text
+dist/resource-handlers.js -text
+dist/rw-launch.js -text

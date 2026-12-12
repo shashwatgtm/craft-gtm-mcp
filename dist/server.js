@@ -1,4 +1,5 @@
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
+import { pricingLines } from './pricing-lines.js';
 import { regionNotes } from "./region-reader.js";
 import { withReadingGuide } from './reader-actions.js';
 import { softwareAdvice } from './software-policy.js';
@@ -288,6 +289,7 @@ export function createServer() {
             }
             result = sectorChoiceNotice(name, (args || {}), text => { const r = explainSector({ seller: [text] }); const chosen = String(args?.your_sector || args?.industry || '').replace(/_/g, '-'); const cv = VERTICALS.find(v => v.id === chosen); if (cv && cv.match.test(text))
                 return { id: chosen, name: cv.name, source: 'seller' }; return { id: r.vertical?.id, name: r.vertical?.name, source: r.source }; }) + result;
+            result = pricingLines(String(name), result);
             return {
                 content: [
                     {
@@ -310,7 +312,7 @@ export function createServer() {
             };
         }
     });
-    // Result widget for the PMF Scorecard: last, after every safety, reader and widget wrapper (adds _meta only).
+    // Attach the results view after the safety, reader and widget wrappers.
     // The widget domain follows the same build switch as the existing widget layer.
     attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
     return server;

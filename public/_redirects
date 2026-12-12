@@ -1,3 +1,54 @@
+# Subfolder move 30 Nov 2026 (https://gtmhelix.com/tools/craft-gtm/): only the indexable pages move. /mcp, /api, connect, FAQ, privacy and terms stay.
+# These rules sit at the top because Netlify applies the first match.
+https://craft-gtm.gtmhelix.com/  https://gtmhelix.com/tools/craft-gtm/  301!
+https://craft-gtm.gtmhelix.com/tools/pmf-scorecard/  https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/  301!
+https://craft-gtm.gtmhelix.com/tools/pmf-scorecard/index.html  https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/  301!
+https://craft-gtm.gtmhelix.com/tools/launch-commander/  https://gtmhelix.com/tools/craft-gtm/launch-commander/  301!
+https://craft-gtm.gtmhelix.com/tools/launch-commander/index.html  https://gtmhelix.com/tools/craft-gtm/launch-commander/  301!
+https://craft-gtm.gtmhelix.com/tools/customer-interview-kit/  https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/  301!
+https://craft-gtm.gtmhelix.com/tools/customer-interview-kit/index.html  https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/  301!
+https://craft-gtm.gtmhelix.com/tools/retention-playbook/  https://gtmhelix.com/tools/craft-gtm/retention-playbook/  301!
+https://craft-gtm.gtmhelix.com/tools/retention-playbook/index.html  https://gtmhelix.com/tools/craft-gtm/retention-playbook/  301!
+https://craft-gtm.gtmhelix.com/tools/partner-architect/  https://gtmhelix.com/tools/craft-gtm/partner-architect/  301!
+https://craft-gtm.gtmhelix.com/tools/partner-architect/index.html  https://gtmhelix.com/tools/craft-gtm/partner-architect/  301!
+https://craft-gtm.gtmhelix.com/tools/crisis-planner/  https://gtmhelix.com/tools/craft-gtm/crisis-planner/  301!
+https://craft-gtm.gtmhelix.com/tools/crisis-planner/index.html  https://gtmhelix.com/tools/craft-gtm/crisis-planner/  301!
+https://craft-gtm.gtmhelix.com/tools/competitive-intel/  https://gtmhelix.com/tools/craft-gtm/competitive-intel/  301!
+https://craft-gtm.gtmhelix.com/tools/competitive-intel/index.html  https://gtmhelix.com/tools/craft-gtm/competitive-intel/  301!
+https://craft-gtm.gtmhelix.com/tools/craft-gtm-analyzer/  https://gtmhelix.com/tools/craft-gtm/craft-gtm-analyzer/  301!
+https://craft-gtm.gtmhelix.com/tools/craft-gtm-analyzer/index.html  https://gtmhelix.com/tools/craft-gtm/craft-gtm-analyzer/  301!
+https://craft-gtm.gtmhelix.com/tools/scale-paid-check/  https://gtmhelix.com/tools/craft-gtm/scale-paid-check/  301!
+https://craft-gtm.gtmhelix.com/tools/scale-paid-check/index.html  https://gtmhelix.com/tools/craft-gtm/scale-paid-check/  301!
+https://craft-gtm.gtmhelix.com/tools/segment-and-seat-cut-check/  https://gtmhelix.com/tools/craft-gtm/segment-and-seat-cut-check/  301!
+https://craft-gtm.gtmhelix.com/tools/segment-and-seat-cut-check/index.html  https://gtmhelix.com/tools/craft-gtm/segment-and-seat-cut-check/  301!
+https://craft-gtm.gtmhelix.com/docs/  https://gtmhelix.com/tools/craft-gtm/docs/  301!
+https://craft-gtm.gtmhelix.com/docs/index.html  https://gtmhelix.com/tools/craft-gtm/docs/  301!
+https://craft-gtm.gtmhelix.com/index.html  https://gtmhelix.com/tools/craft-gtm/  301!
+https://craft-gtm-mcp.netlify.app/  https://gtmhelix.com/tools/craft-gtm/  301!
+https://craft-gtm-mcp.netlify.app/tools/pmf-scorecard/  https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/  301!
+https://craft-gtm-mcp.netlify.app/tools/pmf-scorecard/index.html  https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/  301!
+https://craft-gtm-mcp.netlify.app/tools/launch-commander/  https://gtmhelix.com/tools/craft-gtm/launch-commander/  301!
+https://craft-gtm-mcp.netlify.app/tools/launch-commander/index.html  https://gtmhelix.com/tools/craft-gtm/launch-commander/  301!
+https://craft-gtm-mcp.netlify.app/tools/customer-interview-kit/  https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/  301!
+https://craft-gtm-mcp.netlify.app/tools/customer-interview-kit/index.html  https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/  301!
+https://craft-gtm-mcp.netlify.app/tools/retention-playbook/  https://gtmhelix.com/tools/craft-gtm/retention-playbook/  301!
+https://craft-gtm-mcp.netlify.app/tools/retention-playbook/index.html  https://gtmhelix.com/tools/craft-gtm/retention-playbook/  301!
+https://craft-gtm-mcp.netlify.app/tools/partner-architect/  https://gtmhelix.com/tools/craft-gtm/partner-architect/  301!
+https://craft-gtm-mcp.netlify.app/tools/partner-architect/index.html  https://gtmhelix.com/tools/craft-gtm/partner-architect/  301!
+https://craft-gtm-mcp.netlify.app/tools/crisis-planner/  https://gtmhelix.com/tools/craft-gtm/crisis-planner/  301!
+https://craft-gtm-mcp.netlify.app/tools/crisis-planner/index.html  https://gtmhelix.com/tools/craft-gtm/crisis-planner/  301!
+https://craft-gtm-mcp.netlify.app/tools/competitive-intel/  https://gtmhelix.com/tools/craft-gtm/competitive-intel/  301!
+https://craft-gtm-mcp.netlify.app/tools/competitive-intel/index.html  https://gtmhelix.com/tools/craft-gtm/competitive-intel/  301!
+https://craft-gtm-mcp.netlify.app/tools/craft-gtm-analyzer/  https://gtmhelix.com/tools/craft-gtm/craft-gtm-analyzer/  301!
+https://craft-gtm-mcp.netlify.app/tools/craft-gtm-analyzer/index.html  https://gtmhelix.com/tools/craft-gtm/craft-gtm-analyzer/  301!
+https://craft-gtm-mcp.netlify.app/tools/scale-paid-check/  https://gtmhelix.com/tools/craft-gtm/scale-paid-check/  301!
+https://craft-gtm-mcp.netlify.app/tools/scale-paid-check/index.html  https://gtmhelix.com/tools/craft-gtm/scale-paid-check/  301!
+https://craft-gtm-mcp.netlify.app/tools/segment-and-seat-cut-check/  https://gtmhelix.com/tools/craft-gtm/segment-and-seat-cut-check/  301!
+https://craft-gtm-mcp.netlify.app/tools/segment-and-seat-cut-check/index.html  https://gtmhelix.com/tools/craft-gtm/segment-and-seat-cut-check/  301!
+https://craft-gtm-mcp.netlify.app/docs/  https://gtmhelix.com/tools/craft-gtm/docs/  301!
+https://craft-gtm-mcp.netlify.app/docs/index.html  https://gtmhelix.com/tools/craft-gtm/docs/  301!
+https://craft-gtm-mcp.netlify.app/index.html  https://gtmhelix.com/tools/craft-gtm/  301!
+
 # Old address: pages redirect to the gtmhelix.com address. /mcp and /api/* are NOT listed, so they keep answering directly.
 # These rules sit at the top because Netlify applies the first match.
 https://craft-gtm-mcp.netlify.app/  https://craft-gtm.gtmhelix.com/  301!

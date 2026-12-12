@@ -40,14 +40,21 @@ export function readPMFMetrics(rawInput) {
         result.issues.push('Unsupported numeric unit or interval: "' + unsupported[0] + '". Supply one confirmed scalar in ordinary currency units or percent, with its measurement period. No numeric prefix has been scored.');
         return result;
     }
+    // A ratio owns its entire span: its CAC token is never an acquisition cost.
+    const ratioLabel = 'ltv\\s*(?:-\\s*to\\s*-|to|/|:)\\s*cac(?:\\s+ratio)?';
+    const ratioSpans = [...raw.matchAll(new RegExp('\\b' + ratioLabel + '\\b\\s*(?::|=|is|of|was)?\\s*([+-]?\\d+(?:\\.\\d+)?)', 'gi'))].map(m => [m.index, m.index + m[0].length]);
     const definitions = [
+        ['ltvCacRatio', ratioLabel, 0, Infinity],
         ['churn', '(?:(?:monthly|annual|yearly|quarterly)\\s+)?(?:logo\\s+)?churn(?:\\s+rates?)?', 0, 100],
         ['nps', '(?:nps|net promoter score)', -100, 100],
         ['ltv', '(?:ltv|(?:customer )?lifetime value)', 0, Infinity], ['cac', '(?:cac|customer acquisition cost)', 0, Infinity],
         ['mrr', '(?:mrr|monthly recurring revenue)', 0, Infinity],
         ['arr', '(?:arr|annual recurring revenue)', 0, Infinity],
         ['acv', '(?:acv|annual contract value|average contract value)', 0, Infinity],
-        ['retentionRate', '(?:(?:net revenue|gross revenue|net|gross|customer|logo)\\s+)?retention(?:\\s+rates?)?|nrr', 0, Infinity],
+        // Stop-the-harm S4 (22 Nov 2026): gross retention (GRR) is its own measure, so a typed GRR is scored and never
+        // read as a second, conflicting value of net revenue retention.
+        ['grossRetention', '(?:gross revenue retention|gross retention|grr)(?:\\s+rates?)?', 0, 100],
+        ['retentionRate', '(?:(?:net revenue|net|customer|logo)\\s+)?(?<!gross\\s)(?<!gross revenue\\s)retention(?:\\s+rates?)?|nrr', 0, Infinity],
         ['activationRate', 'activation(?:\\s+rates?)?', 0, 100],
     ];
     for (const [key, label, min, max] of definitions) {
@@ -56,7 +63,7 @@ export function readPMFMetrics(rawInput) {
         const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*' + unit + '\\s*([+-]?\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:([kmb])\\b)?\\s*(%)?' + (money ? '\\s*(?:' + currency + ')?' : ''), 'gi');
         const matches = [...raw.matchAll(pattern)];
         // Common percentage-first forms remain scoped to the named measure.
-        if (!matches.length && ['churn', 'retentionRate', 'activationRate'].includes(key)) {
+        if (!matches.length && ['churn', 'retentionRate', 'grossRetention', 'activationRate'].includes(key)) {
             const reversed = new RegExp('([+-]?\\d+(?:\\.\\d+)?)\\s*%\\s*(' + label + ')\\b', 'gi');
             for (const m of raw.matchAll(reversed)) {
                 const fake = [m[0], m[2], m[1], undefined, '%'];
@@ -66,6 +73,8 @@ export function readPMFMetrics(rawInput) {
         }
         for (const match of matches) {
             const index = match.index ?? 0;
+            if (['ltv', 'cac'].includes(key) && ratioSpans.some(([start, end]) => index >= start && index < end))
+                continue;
             const before = raw.slice(0, index).split(/[;\n]|(?<!\d)\.(?!\d)/).pop() ?? '';
             const after = raw.slice(index + match[0].length).split(/[;\n]|,(?!\d)|(?<!\d)\.(?!\d)/)[0];
             // A transport-escaped sentence stop can leave its escape after splitting.
