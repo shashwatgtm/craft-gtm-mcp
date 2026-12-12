@@ -40,3 +40,5 @@ The 64 failures reported by the restored suite break down as follows.
 4. 3 checks cover tool descriptions, capital letters or schemas. 2 expect a business model prompt that the live code omits from those tools.
 
 Changing the answers to satisfy older expectations would break parity with the live snapshot. The existing todo covers a seat billing phrase. The suite itself skips 63 private scenarios and 4 checks for tools outside this connector. No test settings, site files or deployment settings changed.
+
+The push reported 1 moderate dependency alert on the default branch. Alert 72 was outside this restore. Dependencies stayed unchanged.
