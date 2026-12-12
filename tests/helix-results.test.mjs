@@ -125,3 +125,31 @@ for (const name of newTools) {
     assert.equal(error._meta?.helixResults, undefined);
   });
 }
+
+test('the shared view replaces an earlier tool answer and copies only the current text', async () => {
+  const { contents: [{ text: html }] } = await rpc('resources/read', { uri: URI });
+  const { window, document } = parseHTML(html);
+  window.parent = window;
+  const copies = [];
+  const navigator = { clipboard: { writeText: async value => copies.push(value) } };
+  runInNewContext(/<script>([\s\S]+)<\/script>/.exec(html)[1], { window, document, navigator });
+  const deliver = result => window.dispatchEvent(new window.CustomEvent('openai:set_globals', {
+    detail: { globals: { toolOutput: result.structuredContent, toolResponseMetadata: result._meta } },
+  }));
+  for (const name of [TOOL, ...newTools]) {
+    const { args } = examples.find(example => example.tool === name);
+    const response = await rpc('tools/call', { name, arguments: args });
+    assert.ok(!response.isError);
+    deliver(response);
+    assert.equal(document.getElementById('title').textContent, response._meta.helixResults.title);
+    assert.equal(document.getElementById('full').textContent, text(response));
+    document.getElementById('copy').click();
+    assert.deepEqual(copies.splice(0), [text(response)]);
+  }
+  const error = await rpc('tools/call', { name: 'competitive_intel', arguments: {} });
+  assert.equal(error.isError, true);
+  deliver(error);
+  assert.equal(document.getElementById('full').textContent, '');
+  document.getElementById('copy').click();
+  assert.deepEqual(copies, []);
+});

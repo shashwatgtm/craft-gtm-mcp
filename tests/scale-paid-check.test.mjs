@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -518,18 +518,35 @@ test("12. calling scale_paid_check twice with the same input produces identical 
   assert.deepEqual(mcp1.structuredContent, mcp2.structuredContent);
 });
 
-test("13. data/*.json files run without error and echo the rows received", async () => {
-  const files = [
-    "firstwork.json",
-    "emergent.json",
-    "shipsy.json",
-    "cloudsek.json",
-    "juspay.json",
-  ];
+// Five public customer histories exercise the offline path. If the private
+// directory is supplied, run every original data file in addition to these.
+function publicInputs() {
+  return [
+    "rt01-stop-on-feb29-leap-day.json",
+    "rt03-single-segment-all-customers.json",
+    "rt04-group-exactly-five-customers.json",
+    "rt06-annual-stop-89-days-pending.json",
+    "rt17-resumed-between-checkpoints.json",
+  ].map(file => {
+    const raw = JSON.parse(readFileSync(path.join(__dirname, "fixtures/scale-paid-check", file), "utf8"));
+    return raw.input ?? raw;
+  });
+}
 
-  for (const file of files) {
+function localInputs() {
+  if (!existsSync(dataDir)) return [];
+  const files = readdirSync(dataDir).filter(file => file.endsWith(".json"));
+  assert.ok(files.length >= 5, "Supply all five local input files");
+  return files.map(file => {
     const raw = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
-    const input = raw.input ?? raw;
+    return raw.input ?? raw;
+  });
+}
+
+test("13. data/*.json files run without error and echo the rows received", async () => {
+  const inputs = [...publicInputs(), ...localInputs()];
+  for (const [index, input] of inputs.entries()) {
+    const file = `Sample ${index + 1}`;
     const expectedRows = input.customers.length;
 
     const res = generateScalePaidCheck(structuredClone(input));
@@ -545,9 +562,21 @@ test("13. data/*.json files run without error and echo the rows received", async
   }
 });
 
-test("14. Firstwork churn_reasons produce three '### Reason' headings in the playbook text matching the three interview hypotheses", () => {
-  const raw = JSON.parse(readFileSync(path.join(dataDir, "firstwork.json"), "utf8"));
-  const input = raw.input ?? raw;
+test("14. churn reasons produce three headings matching the three interview hypotheses", () => {
+  const sample = makeBaseInput({
+    customers: [{ id: "R1", signed: "2025-02-01", monthly_fee: 900 }],
+    churn_reasons: "hiring volume is seasonal and the agency pauses in quiet months, recruiters go back to chasing documents by phone, the background check vendor is not connected",
+  });
+  assertThreeReasons(sample);
+  const local = localInputs();
+  if (local.length) {
+    const original = local.find(input => input.churn_reasons?.includes("hiring volume is seasonal"));
+    assert.ok(original, "The three reason sample is missing");
+    assertThreeReasons(original);
+  }
+});
+
+function assertThreeReasons(input) {
   const res = generateScalePaidCheck(structuredClone(input));
 
   const playbookSection = res.text
@@ -555,7 +584,7 @@ test("14. Firstwork churn_reasons produce three '### Reason' headings in the pla
     .split("## First draft: churn interview guide")[0];
 
   const reasonMatches = [...playbookSection.matchAll(/^### Reason \d+: "([^"]+)"$/gm)];
-  assert.equal(reasonMatches.length, 3, "Firstwork playbook text must contain three '### Reason' headings");
+  assert.equal(reasonMatches.length, 3, "Playbook text must contain three '### Reason' headings");
 
   const playbookReasons = reasonMatches.map((m) => m[1]);
   const expectedReasons = [
@@ -580,8 +609,9 @@ test("14. Firstwork churn_reasons produce three '### Reason' headings in the pla
     res.text.includes(`- Churn reasons: "${expectedReasons.join("\n")}"`),
     "Handoff section must show the newline-joined churn_reasons string"
   );
+}
 
-  // Also verify commas inside a number such as 1,200 are not split
+test("churn reasons keep commas inside numbers", () => {
   const numericCommaRes = generateScalePaidCheck(
     makeBaseInput({
       customers: [
