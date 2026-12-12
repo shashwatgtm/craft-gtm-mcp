@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -12,92 +13,115 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixturesDir = path.resolve(__dirname, "./fixtures/scale-paid-check");
 const redteamSourceDir = path.resolve(__dirname, "../../out/redteam-inputs");
 
+// Original fixture bytes from commit 3b949c3, independent of generated answers.
 const REDTEAM_CASES = [
   {
     file: "rt01-stop-on-feb29-leap-day.json",
+    sha256: "94a8663b7623d64ddb1fcbbea8d0815c42fbdd825efb49bb8c1a9433a204ee01",
     section: "Spec Section 3 and Section 5 (rt01: leap day 29 Feb date arithmetic and cohort checkpoints)",
   },
   {
     file: "rt02-stopped-and-resumed-twice.json",
+    sha256: "c2884e6813eab39f6f4890023f50b611e8543e5c1751c295b91570878a2cd95f",
     section: "Spec Section 2 and Section 4 (rt02: duplicate customer ID row rejection and paused/resumed status)",
   },
   {
     file: "rt03-single-segment-all-customers.json",
+    sha256: "dbe354b38cecf42525303c3fb41628a36139b03282a7df13814a092a559e33ca",
     section: "Spec Section 7 and Section 8 (rt03: single segment untagged group and whole base money block)",
   },
   {
     file: "rt04-group-exactly-five-customers.json",
+    sha256: "2d07280fc9b1a2490e29c6bbc9c42d6255c23d9e7660d56f25feff8ebfbf1058",
     section: "Spec Section 7 and Section 9 (rt04: group boundary at 5 customers vs under 5 too few to read)",
   },
   {
     file: "rt05-only-one-mature-cohort.json",
+    sha256: "428bf55f2dfb03412889b0bb2fe6e3cea9525d2e2868bd7e97ae6e507bb6467a",
     section: "Spec Section 5 and Section 6 (rt05: cohort maturity boundary with only one mature cohort)",
   },
   {
     file: "rt06-annual-stop-89-days-pending.json",
+    sha256: "b7bb21b1c356e19f5793cdcb5f6eff8f9af0144c32402f9c661e922fdd200024",
     section: "Spec Section 4 and Section 6 (rt06: annual billing shape test skip and 89-day vs 90-day stop boundary)",
   },
   {
     file: "rt07-monthly-fee-zero-and-negative.json",
+    sha256: "cb4e009a7a1fe447002d97bbf3538996f4b044914adb7b34bd9c8af460b4f258",
     section: "Spec Section 2 (rt07: row checks rejecting zero and negative monthly_fee)",
   },
   {
     file: "rt08-duplicate-customer-ids.json",
+    sha256: "5740c08037f642b146f05f11c820b4555ee1d870a26f0ccc34cc259d719afec7",
     section: "Spec Section 2 (rt08: row checks rejecting duplicate customer IDs after first occurrence)",
   },
   {
     file: "rt09-invalid-date-formats.json",
+    sha256: "622bf43176e5ed9a0d2704c23ac6ef4ac9ed4bd1301f3252146fecc069616c7c",
     section: "Spec Section 2 (rt09: row checks rejecting invalid date formats and date ordering violations)",
   },
   {
     file: "rt10-churn-reasons-numbers-semicolons.json",
+    sha256: "234eb0a6989ac29a032207df8aa09137e146d6a736b8fb5b365dfa53b586add6",
     section: "Spec Section 11 (rt10: churn_reasons splitting with commas in numbers, semicolons, and newlines)",
   },
   {
     file: "rt11-blended-cac-below-paid-cac.json",
+    sha256: "20df899584d2032880d4d2db04dbaeead025dbaea441d89ad98f8b5ae24c79a0",
     section: "Spec Section 8 and Section 9 (rt11: blended CAC contrast vs paid-only CAC payback verdict)",
   },
   {
     file: "rt12-test-cap-smaller-than-one-cac.json",
+    sha256: "43ae04b86e4f05b971478fabfcc8297ef26d35023cd25aadabc2aeefc5e4f712",
     section: "Spec Section 8 (rt12: test_cap smaller than one opportunity cost warning)",
   },
   {
     file: "rt13-shape-test-tie-months-7-to-12.json",
+    sha256: "6de060b23f784dc4fb391028bb6f4e5006586577b972f4b61ca38061b0ffd719",
     section: "Spec Section 6 (rt13: stop rule shape test tie between months 1 to 6 and months 7 to 12)",
   },
   {
     file: "rt14-seasonal-boundary-exact-half.json",
+    sha256: "ee8e4e9bfe5a20e0daee5c476b1e8cc07079b5a5406d8667b864a1eb46356887",
     section: "Spec Section 7 (rt14: seasonal tag boundary at exactly half of max monthly_starts and untagged rows)",
   },
   {
     file: "rt15-zero-window-churn-c-equals-zero.json",
+    sha256: "2705b13714b8b946f1d5df75680b4891232e793e078c41990cb4eef5e39bd666",
     section: "Spec Section 8 (rt15: zero window churn where kept equals base and monthly churn c equals 0)",
   },
   {
     file: "rt16-revenue-vs-logo-retention-skew.json",
+    sha256: "1b316c26686c211cb8c5d596dfeb84981566fabdf2a0d646298bf41bcdad0840",
     section: "Spec Section 5 and Section 6 (rt16: month-12 revenue kept diverging from logo retention)",
   },
   {
     file: "rt17-resumed-between-checkpoints.json",
+    sha256: "db56f78afefb9d27de418e5dbff040b97a6cc708a7222457df87c63e9fce0eb7",
     section: "Spec Section 4 and Section 5 (rt17: customers stopped before month 6 and resumed before month 9)",
   },
   {
     file: "rt18-metrics-missing-fields-and-disagreement.json",
+    sha256: "31b278bbcc3c3b5739fb7ebf33fa98a2c12d0748a7de1d82a8e7ea72b18a0e44",
     section: "Spec Section 10 (rt18: metric definitions missing fields and churn vs retention disagreement)",
   },
 ];
 
-for (const { file, section } of REDTEAM_CASES) {
+for (const { file, section, sha256 } of REDTEAM_CASES) {
   test(section, () => {
     const fixturePath = path.join(fixturesDir, file);
     const sourcePath = path.join(redteamSourceDir, file);
-    assert.equal(
-      Buffer.compare(readFileSync(fixturePath), readFileSync(sourcePath)),
-      0,
-      `${file} must match out/redteam-inputs/${file} byte for byte`
-    );
+    const bytes = readFileSync(fixturePath);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256, file);
+    if (existsSync(redteamSourceDir)) {
+      assert.equal(
+        Buffer.compare(bytes, readFileSync(sourcePath)),
+        0,
+        `${file} must match out/redteam-inputs/${file} byte for byte`
+      );
+    }
 
-    const parsed = JSON.parse(readFileSync(fixturePath, "utf8"));
+    const parsed = JSON.parse(bytes.toString("utf8"));
     const input = parsed.input ?? parsed;
     const expectedRows = input.customers.length;
 
