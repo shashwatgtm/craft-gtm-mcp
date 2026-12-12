@@ -57,5 +57,6 @@ test('S4 T8: short and long retention names receive identical scoring', () => {
 test('S3-S4 preserved: deterministic output and plain digit ratio', () => {
   const first = pmf(strong); assert.equal(pmf(strong), first); assert.equal(pmf(strong), first);
   assert.match(pmf('LTV USD 1500000, CAC USD 420000'), /3\.6x/);
+  assert.match(pmf('LTV USD 1,500,000, CAC USD 420,000'), /3\.6x/);
   assert.match(pmf('LTV 1500000, CAC 420000'), /currency units are not supplied/);
 });

@@ -138,6 +138,10 @@ export function readPMFMetrics(rawInput) {
         if (money) {
             const reversed = new RegExp(`(?<![\\w./])((?:${currencies})?\\s*${SCALAR}(?:\\s*(?:${MONEY_SUFFIX})\\b)?\\s*(?:${currencies})?)\\s+(?:in\\s+)?(${label})\\b(?!\\s*[:=]|\\s+(?:is|was|of)\\b)`, 'gi');
             for (const m of raw.matchAll(reversed)) {
+                // A comma at the end belongs to the preceding amount, not the next metric.
+                // Keep grouping commas inside numbers such as 1,500,000.
+                if (m[1].trimEnd().endsWith(','))
+                    continue;
                 const amount = new RegExp(`(${SCALAR})(?:\\s*(${MONEY_SUFFIX})\\b)?`, 'i').exec(m[1]);
                 const fake = [m[0], m[2], amount[1], amount[2]];
                 fake.index = m.index;
