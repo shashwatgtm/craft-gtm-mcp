@@ -7,7 +7,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "5ca7a4d26291cf57dfddd0c12fea1fff001f3314cf5d277867d52b0a549e35ee"
+    "sha256": "00fe1a0e27cfc6ff8ef54ca35f1528a1e4454f0328e40eb5ba95485a19101a89"
   },
   {
     "tool": "pmf_scorecard",
@@ -17,7 +17,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "576dbbd1f09216ffe4817703c57995bb9b2e6111c9664fc1eecdaaf8e9431025"
+    "sha256": "8ca18219a74060e54b35c6e4bfa5a5576a3cbae8a6eee547f10d8acce0be53ba"
   },
   {
     "tool": "pmf_scorecard",
@@ -27,7 +27,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "7b11b25b2b13997667df0d1a083a57c06f9d00570663da375fa23b711acb3754"
+    "sha256": "b507f6d93b841228f928fe7c95f7cce4b3f1c49b536558fed01d10ab6eecfbe3"
   },
   {
     "tool": "launch_commander",

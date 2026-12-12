@@ -1302,7 +1302,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "0e908fac23a3cf29e4c6d0950a67b11d43720dbc63c44ef8b2f844c8d3f838c3"
+      "sha256": "453525b3f667dd7e9966fabf04406caba3db1e0ee8bb1f7e5164dc6f6effc21f"
     },
     {
       "tool": "pmf_scorecard",
@@ -1313,7 +1313,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "4f8bc02dc9cb60cca675a428ff243f87d3b549ce1a6699fc32d65dcf6a3fd27e"
+      "sha256": "58aca25aaacd91fc163d7d6c7d8520b2dbb0423a135f787fc23beae0241484fe"
     },
     {
       "tool": "pmf_scorecard",
@@ -1324,7 +1324,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "396549085892d669f8ecb26b06f6a3411d6934a7b77b4542e8a9c7d330635851"
+      "sha256": "f9cd6fbf5497447a4e67fcae624161875a8e0c8418fe6270d592f6f941579eb0"
     },
     {
       "tool": "pmf_scorecard",
@@ -1335,7 +1335,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "748a5bf2758be91ea59b2dc502f52d88e1f828bd72bca3c28bdb53fd5c17b3f7"
+      "sha256": "a46812208565fbc5cdc568cdd1fb22a91810f130a7e8b2adecd95f386d2229ed"
     },
     {
       "tool": "pmf_scorecard",
@@ -1346,7 +1346,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "bb1378a3a077724d012fb114d5dc8117af4341c83874280516be2799c82787fd"
+      "sha256": "78f380de97c0d5d9bf309d4e3db03b269ce7ed96a5d6ca3528764600a6712e81"
     },
     {
       "tool": "pmf_scorecard",
@@ -1357,7 +1357,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "cde6ca1a97523a2a102eec506bf6d09727cd225816c5d7cf461157f054f20b97"
+      "sha256": "858b70363ac157b437de66d82b8b0ec8980a292ba40d44246a29771fe4f85df5"
     },
     {
       "tool": "pmf_scorecard",
@@ -1368,7 +1368,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "f99b424afcbebbdeab64ecc365a3d4211d6828e032db951f5c5195a07a3e0cfb"
+      "sha256": "db657423828c6b3391ac217d1009a8d446f5fb28983cd0b0458aff61c4f5372c"
     },
     {
       "tool": "pmf_scorecard",
@@ -1379,7 +1379,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "cb5ed11ce604f16a6125f4daa2de5b5a3cabffcedf4a773867d182c4b97eb6b5"
+      "sha256": "59d91242c6f97cd2f431a3c72b513a0902083d2d24a9f9391081e5f5bb2ebc3a"
     },
     {
       "tool": "pmf_scorecard",
@@ -1390,7 +1390,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "4ffdca8046158f66729bacbfb2a23f64a644598a5c8623ee2ea97be2216424a2"
+      "sha256": "55e4713c0908cba76b58f66fb1443de26d392a552ce692f38030e229718e3d54"
     },
     {
       "tool": "launch_commander",

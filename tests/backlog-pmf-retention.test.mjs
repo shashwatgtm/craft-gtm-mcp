@@ -37,7 +37,10 @@ test('gross retention takes priority even when expansion hides the loss', async 
     .replace('annual logo retention: 98%', 'annual gross revenue retention: 82%, net revenue retention: 115%');
   const output = await text('pmf_scorecard', { ...seller, current_metrics });
   assert.match(output, /Gross Revenue Retention \| 82% .* CRITICAL/);
-  assert.match(output, /Net revenue retention you gave: 115%\. It is shown, not scored/);
+  // Request 23 scores gross and net independently. Expansion cannot hide gross losses.
+  assert.match(output, /Net Revenue Retention \| 115% \| 9\/10 .* EXCELLENT/);
+  assert.match(output, /## Fix retention first/);
+  assert.match(output, /Gross revenue retention of 82% is below 85%/);
   assert.match(output, /## Priority Actions\n\n1\. RETENTION:/);
 });
 
@@ -48,8 +51,27 @@ test('net revenue contraction takes priority above the usual healthy range', asy
   assert.match(output, /## Priority Actions\n\n1\. RETENTION:/);
 });
 
-test('healthy retention does not override a small customer count', async () => {
+test('inconsistent churn and retention take priority over a small customer count', async () => {
   const output = await text('pmf_scorecard', { ...seller, current_metrics: healthyMetrics + ', Customers: 12' });
   assert.match(output, /Customer count read: 12\./);
-  assert.match(output, /\| \*\*Too early to call\*\* .* \| Too early to call \|/);
+  assert.match(output, /## These two facts disagree/);
+  assert.match(output, /94\.2% yearly customer retention, but you gave 98%/);
+  assert.match(output, /\| Supplied figures \| Withheld \|/);
+});
+
+test('healthy retention does not override a small customer count', async () => {
+  // A monthly loss of 0.17% compounds to 98% retained in a year. Hold every
+  // other requirement constant to isolate the 30 paying customer threshold.
+  const metrics = healthyMetrics.replace('0.5%', '0.17%') + ', GRR 98%, NRR 110%';
+  for (const count of [12, 30]) {
+    const output = await text('pmf_scorecard', { ...seller, current_metrics: metrics + `, ${count} paying customers` });
+    assert.ok(output.includes(`Customer count read: ${count}.`));
+    if (count === 12) {
+      assert.match(output, /## Too early to call/);
+      assert.match(output, /12 paying customers\. At least 30 are needed/);
+      assert.match(output, /\| Supplied figures \| Withheld \|/);
+    } else {
+      assert.match(output, /## Scale/);
+    }
+  }
 });
