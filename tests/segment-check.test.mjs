@@ -356,7 +356,7 @@ test("same inputs give the same output twice", async () => {
 });
 
 test("tools/list grows by exactly one and every existing tool is unchanged", async () => {
-  const production = JSON.parse(readFileSync(path.join(here, "fixtures/release-production-tools.json"), "utf8")).tools_list.tools;
+  const production = JSON.parse(readFileSync(path.join(here, "../docs/live-tools-list-20261201.json"), "utf8")).result.tools;
   const server = createServer();
   const listed = (await server._requestHandlers.get("tools/list")({ method: "tools/list" })).tools;
   const before = listed.filter((t) => t.name !== TOOL);
