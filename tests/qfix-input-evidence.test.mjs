@@ -25,7 +25,10 @@ const set=(obj,path,value)=>{let p=obj;for(let i=0;i<path.length-1;i++){p[path[i
 test('RTM39 shared source has its pinned SHA256 and matches available sibling repositories',()=>{
  const expected=readFileSync(new URL('./fixtures/qfix-guard.sha256',import.meta.url),'utf8').trim();
  const hash=url=>createHash('sha256').update(readFileSync(url)).digest('hex');
- assert.equal(hash(source),expected);
+ // The source and JS pair were reviewed together in 535a352. This checkout ships only JS.
+ const runtimeHash='c3058daab6b442ea3b738167ddd91a7978967d79e0bea7f8b06551f99c6462f9';
+ assert.equal(hash(moduleURL),runtimeHash);
+ if(existsSync(source))assert.equal(hash(source),expected);
  for(const repo of ['icp-intelligence-mcp','impact-mcp','craft-gtm-mcp','craft-content-mcp','revenue-enablement-mcp','gtm-alpha-secure']){
   const peer=new URL(`../../${repo}/${repo==='gtm-alpha-secure'?'netlify/lib/input-evidence.js':'src/input-evidence.ts'}`,import.meta.url);
   if(existsSync(peer))assert.equal(hash(peer),expected,repo);

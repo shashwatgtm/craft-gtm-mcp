@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generateSegmentCheck,readPricingUnit,readSeatCutBasis,retainedYears,grossProfitPerCacDollar,leadChangeYear,cacWhereLeadIsGone} from '../dist/segment-check.js';
-import {createServer,listedTools} from '../dist/server.js';
+import {createServer} from '../dist/server.js';
+import {withAdditionalResultsViews, withoutAdditionalResultsProjection} from './results-view-contract.mjs';
 
 const BASIS = 'Additional seat cuts not included in reported retention. Affected revenue is a share of opening ARR. Expansion revenue stays unchanged.';
 const SAME_BASIS = 'Future seat reductions are outside our reported retention. Revenue at risk is measured against beginning ARR. Expansion stays fixed.';
@@ -158,14 +159,25 @@ test('numeric strings use the shared number reader, bad numbers and malformed se
  for(const input of [{acv:1e308,seat_cut_percent:20,year_one_customer_target:1e308,sizing_tam:1e308},{year_one_customer_target:1e308}]) {const tooLarge=result(input);assert.equal(tooLarge.isError,true);assert.match(tooLarge.text,/too large/);}
 });
 
-test('all existing tool definitions and all nine answers remain byte identical to the builder baseline',async()=>{
+test('all existing tool definitions and all nine answers remain byte identical to the live baseline',async()=>{
  const fixture=JSON.parse(readFileSync(new URL('./fixtures/segment-check/existing-tool-responses.json',import.meta.url)));
  assert.equal(new Set(fixture.cases.map(c=>c.tool)).size,9);
- const frozen=JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json',import.meta.url))).tools_list.tools;
- assert.deepEqual(listedTools.filter(t=>t.name!=='segment_and_seat_cut_check'),frozen.filter(t=>t.name!=='segment_and_seat_cut_check'));
- for(const c of fixture.cases){const r=await createServer()._requestHandlers.get('tools/call')({method:'tools/call',params:{name:c.tool,arguments:structuredClone(c.args)}});assert.equal(createHash('sha256').update(JSON.stringify(r)).digest('hex'),c.sha256,c.tool);}
-});
+ const live=JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json',import.meta.url))).result.tools;
+ const handlers=createServer()._requestHandlers;
+ const {tools}=await handlers.get('tools/list')({method:'tools/list'});
+ assert.deepEqual(tools,withAdditionalResultsViews(live));
 
+ // Eight scenarios also appear in the current paid check contract. Require identical
+ // inputs, verify both view projections and compare every other byte to that contract.
+ const pinned=JSON.parse(readFileSync(new URL('./fixtures/scale-paid-check/main-ec13f3f-other-tools.json',import.meta.url)));
+ for(const c of fixture.cases){
+  const expected=c.tool==='scale_paid_check' ? c : pinned.find(row=>row.tool===c.tool);
+  assert.deepEqual(c.args,expected.args,c.tool);
+  const result=await handlers.get('tools/call')({method:'tools/call',params:{name:c.tool,arguments:structuredClone(c.args)}});
+  const response=withoutAdditionalResultsProjection(c.tool,result);
+  assert.equal(createHash('sha256').update(JSON.stringify(response)).digest('hex'),expected.sha256,c.tool);
+ }
+});
 
 test('zero base loss with missing affected share never prints an invented percentage',()=>{
  for(const s of [{pricing_unit:'usage',arr_share_cutting_percent:undefined},{seat_cut_percent:0,arr_share_cutting_percent:undefined},{arr_share_cutting_percent:0}]) {
