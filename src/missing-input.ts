@@ -9,7 +9,7 @@ type InputSchema = {
 };
 
 const supply: Record<string, string> = {
-  average_contract_value: 'the annual contract value in US dollars',
+  average_contract_value: 'the annual contract value and its currency',
   total_potential_companies: 'the number of companies that could buy what you sell',
   as_of: 'the date of the assessment with year, month and day',
   target_close_date: 'the agreed close date with year, month and day',

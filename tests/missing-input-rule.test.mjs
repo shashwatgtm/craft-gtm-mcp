@@ -108,3 +108,21 @@ test('an omitted payback line does not decide whether to scale', async () => {
     assert.ok(result.structuredContent.groups.every(group => group.verdict !== 'SCALE'));
   }
 });
+
+test('annual contract value asks for the amount and currency', async () => {
+  const { missingInput } = await import('../dist/missing-input.js');
+  assert.equal(missingInput('average_contract_value'), 'MISSING: annual contract value\nSupply the annual contract value and its currency.');
+});
+
+test('missing fields preserve the supplied gross and net retention and customer count', async () => {
+  const text = answer(await call('pmf_scorecard', {
+    product: 'Subscription software for invoice review',
+    target_market: 'enterprise_saas',
+    current_metrics: '15 paying customers, GRR 89%, NRR 96%',
+  }));
+  assert.match(text, /Customer count supplied: 15/);
+  assert.match(text, /Gross Revenue Retention \| 89%/);
+  assert.match(text, /Net revenue retention you gave: 96%/);
+  assert.doesNotMatch(text, /MISSING: retention rate/);
+  assert.match(text, /MISSING: NPS/);
+});
