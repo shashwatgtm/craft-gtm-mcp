@@ -125,3 +125,9 @@ for (const name of newTools) {
     assert.equal(error._meta?.helixResults, undefined);
   });
 }
+
+test('the December 12 inventory contains only the two approved additions to the December 1 inventory', async () => {
+  const snapshot = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261212.json', import.meta.url), 'utf8'));
+  assert.deepEqual(snapshot.result, { tools: withAdditionalResultsViews(liveTools) });
+  if (BUILD_PROFILE.profile === 'current') assert.deepEqual(await rpc('tools/list'), snapshot.result);
+});
