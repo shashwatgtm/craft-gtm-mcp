@@ -7,7 +7,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "df9d516f291029db43b2c6491c1ba2688d63babe1d38eb622529304d7f686205"
+    "sha256": "3efae6dffe85a281a1e1bb33d614b24b82106f0254576bbba567643c45630baf"
   },
   {
     "tool": "pmf_scorecard",
@@ -27,7 +27,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "0ca247e944a67ff9d6b2b08c883fe50b2092c2a482d8f7cb70b34e9ec0d2b22c"
+    "sha256": "4e315636ccc59dc7f4d3092dc91181bb085d5e7489adb82f91f74bb3fb04243a"
   },
   {
     "tool": "launch_commander",
@@ -42,7 +42,7 @@
       "budget_level": "bootstrap",
       "business_model": "services"
     },
-    "sha256": "2678e00002daebb6c96e6cc4ab1bb949ec5a5ced587b8ef19cf85fca53228884"
+    "sha256": "5d94d8de13135cd4703946223ff2a801ed83f8838924010bf0b028f64396494a"
   },
   {
     "tool": "launch_commander",
@@ -72,7 +72,7 @@
       "budget_level": "bootstrap",
       "business_model": "services"
     },
-    "sha256": "ce2659c90a07681afd6babef72659a3df158796ddd8fd5a6364705ad365b300a"
+    "sha256": "635ee7483a820094b5413e819d0567e48f12e80cb0394368cfe99d711e1432fd"
   },
   {
     "tool": "customer_interview_kit",
@@ -81,7 +81,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "9b5933f8a2eebc470bcefd35eec9a5e1f813e56336de941d372daac6bb25ca82"
+    "sha256": "fc9ed43b272773365916d57bf6e7a7d85a3f312bee4d9af06f49fa5fa9d1b643"
   },
   {
     "tool": "customer_interview_kit",
@@ -99,7 +99,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We do not sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "3b069cbd297c803ee5a549ef226d68eedb261c336e1ccb76d62cac7747e4e790"
+    "sha256": "e94089f0db9e7e040bd52111bd9ab5972737c82355ae439c6fd7d99736ec768a"
   },
   {
     "tool": "retention_playbook",
@@ -110,7 +110,7 @@
       "product": "Dispatch planning software",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "f88627a183109e9851c68cdd768f4d1f0b62786842ab5f734c5aa476d3e20cba"
+    "sha256": "61a9ab84256d421c474717b78b638942536e1178cfebee5b76363bec421396b5"
   },
   {
     "tool": "retention_playbook",
@@ -132,7 +132,7 @@
       "product": "Dispatch planning software We do not sell in India.",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "57a931b56f60f4c20bc50e7562aee225499e53692e4e889039af2b6285677c58"
+    "sha256": "f266575f2b3f4162033c872d84aec9074c4396471c87085d4a7128d55dfc9906"
   },
   {
     "tool": "partner_architect",
@@ -146,7 +146,7 @@
       "existing_partners": "One integrator made two introductions but neither became a paid account.",
       "business_model": "saas"
     },
-    "sha256": "0c5dc2934f0f2a4a7188deb06de9483fcb5b8eda971c2b61d2191100b4702535"
+    "sha256": "752c5502f2c9b3c0ed0204f0262ed8ff0a3721c697051d80a208edeb17e26ecf"
   },
   {
     "tool": "partner_architect",
@@ -174,7 +174,7 @@
       "existing_partners": "One integrator made two introductions but neither became a paid account.",
       "business_model": "saas"
     },
-    "sha256": "668664569968567971c5bdccdcf0fcd78db95256a727fe82689c89e2676c4d2f"
+    "sha256": "1db9d657f4f17f2e7ab16dcf055aedf8987095035f67f65cd3b14a8970973c1b"
   },
   {
     "tool": "crisis_planner",
@@ -185,7 +185,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet."
     },
-    "sha256": "de3da40fdf0e2ca0f35c8b9864106a4091bffe8aa2b3f89776c2a1e76e4d07c3"
+    "sha256": "1e92bb03dd6a3b39fec8ee72538bbd4a90c031450042e73979e91a7364b7a7c1"
   },
   {
     "tool": "crisis_planner",
@@ -207,7 +207,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet. We do not sell in India."
     },
-    "sha256": "21377931e22cbb751b11fb92d1e6567ae95afe8c6f716022e7f8c5ef143c2686"
+    "sha256": "acaffef1d01189d5d8d64e9d1febee73774002dbf1f1cb3e2311236141d6cd48"
   },
   {
     "tool": "competitive_intel",
@@ -217,7 +217,7 @@
       "common_objections": "Our TMS already assigns routes. Switching will disrupt peak season.",
       "your_strengths": "Dispatcher can reassign a failed delivery and notify the depot in one view. Time saved is not measured."
     },
-    "sha256": "332ea9ffbdb39ec9df7c65595b0f40080bebe1db03f04933e272d936fc7c8d0a"
+    "sha256": "5002f6bdda79899ca7bf3af58b6dd7c58631466e57017a893e1a8c18f7a14b8a"
   },
   {
     "tool": "competitive_intel",
@@ -237,7 +237,7 @@
       "common_objections": "Our TMS already assigns routes. Switching will disrupt peak season.",
       "your_strengths": "Dispatcher can reassign a failed delivery and notify the depot in one view. Time saved is not measured."
     },
-    "sha256": "c1e910dc0cc95a0dd0db73bf5ab41745012a9362eafc291a12c3794e6c0e5432"
+    "sha256": "2aeaf55931549a8ecdaf72b33b425b04021abc0eeedf6c8214665c82da6bf3b3"
   },
   {
     "tool": "craft_gtm_analyzer",
@@ -247,7 +247,7 @@
       "intended_audience": "CEO and CRO of a pre Series A logistics software business",
       "desired_outcome": "Decide whether to keep the 12 customer target or reduce launch scope"
     },
-    "sha256": "7dd341a6430621b14b12bfd50bc3cc44a38371662e5ec6b3f846f7733444f105"
+    "sha256": "e7023fb735a87d7db12fd5e4d2ddc46963e57de868b7bcdcdd5ac7017c0505ef"
   },
   {
     "tool": "craft_gtm_analyzer",
@@ -267,6 +267,6 @@
       "intended_audience": "CEO and CRO of a pre Series A logistics software business",
       "desired_outcome": "Decide whether to keep the 12 customer target or reduce launch scope"
     },
-    "sha256": "d87888eb98d72c2ff615b3928ec6122290757243d88c659f565c2a50d32f08ba"
+    "sha256": "d08c39b454d55470899963a18aadc76e0aefaf07ba58f26c613b58fe0b3709a6"
   }
 ]
