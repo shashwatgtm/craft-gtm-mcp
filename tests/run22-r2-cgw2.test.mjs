@@ -2,6 +2,7 @@
 // only echoed, sector measures and questions rotated onto segments they do not fit (launch_commander); an enterprise contract read as people-delivered services and
 // case-by-case AI reasons given to a search product (retention_playbook); sector measures that are not crisis measures, an assumed per-site connectivity business and
 // two overlapping outage playbooks (crisis_planner). Invented companies only.
+import { generateCrisisPlanner } from "../dist/crisis-planner.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { call, repeats, placeholders, count, sharpen, poolArgs, POOL_AVAILABLE } from "./run22-cgw2-helpers.mjs";
@@ -138,9 +139,12 @@ test("retention and launch: the closing list does not name kinds of company that
 });
 
 test("crisis: a telecom company with only a name is not told it sells per-site connectivity", async () => {
-  const out = await call("crisis_planner", { company: "Nightowl", industry: "telecom", customer_base: "b2b_enterprise", data_sensitivity: "medium_business_data" });
+  const args = { company: "Sample", industry: "telecom", customer_base: "b2b_enterprise", data_sensitivity: "medium_business_data" };
+  assert.match(generateCrisisPlanner(args), /Business model: not stated\. Tell us how you charge and the plan will adjust\./);
+  const out = await call("crisis_planner", args);
   assert.doesNotMatch(out, /per site, per link or bandwidth/);
-  assert.match(out, /Business model: not stated\. Tell us how you charge and the plan will adjust\./);
+  assert.match(out, /Sector: telecom/);
+  assert.doesNotMatch(out, /Business model:|Tell us how you charge|Any priced offer below/);
 });
 
 test("crisis: an AI product is not told that an outage stops scoring and review queues", async () => {
