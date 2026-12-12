@@ -38,3 +38,9 @@ SCALE_PAID_V7_UPLOAD=/path/to/patched-site/upload.mjs npm test
 ```
 
 Release the patched form, shared route and rebuilt ExcelJS in the same Site Worker after CI #18 and reconciliation with #17. Rebuild the fingerprint after any combined #19 or #21 changes. Use the current Site version as the rollback for the form and route together.
+
+## Local verification on 12 December 2026
+
+The managed Site version 7 source at `119158df` matched all three original checksums above. After applying the form patch, I combined those files with Tools Hub #9 at `347c72d` and the shared route at `02a965a`. The locked Worker build passed all eight upload tests. The browser check passed for the served form and ExcelJS digest, paid evidence flags, rejected rows, a hidden second worksheet, separate fee scenarios, missing fees versus zero, and quick payback. These checks ran locally. The hosted Site was unchanged.
+
+Apply the patch at the root of a clean Site checkout before copying the files into Tools Hub. Git can skip the paths when run inside a nested directory. Check that the patched upload module exports `readCustomerUpload` and that the form sends both verification flags before building. Keep the patched form, route, sample and locked ExcelJS together. Recheck the source hashes if the Site has moved beyond version 7.
