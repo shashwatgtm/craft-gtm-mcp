@@ -17,7 +17,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "8ca18219a74060e54b35c6e4bfa5a5576a3cbae8a6eee547f10d8acce0be53ba"
+    "sha256": "eb2ca3e14e993045cb0acec99b44808790b11067e16e358d0e207e44f86e9258"
   },
   {
     "tool": "pmf_scorecard",
@@ -57,7 +57,7 @@
       "budget_level": "bootstrap",
       "business_model": "services"
     },
-    "sha256": "bfe6e90ff68d1332e5b19de3e29706472fb26403ed1e3bfa469a0ec64197dd9f"
+    "sha256": "7c6a5b31e3bb09d310a3672fa23f7584e490929a38fbd22b9fadc7f878d3a6d5"
   },
   {
     "tool": "launch_commander",
@@ -90,7 +90,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "f7e8e14a1f09556a96bcf24ad80621b5bbd7e63d565c48182f8f3d4af6e87967"
+    "sha256": "43183a6d774f2980a35965e293a2a31af76fe03aa011f98a210dee41a8e8aa7e"
   },
   {
     "tool": "customer_interview_kit",
@@ -121,7 +121,7 @@
       "product": "Dispatch planning software We sell in India.",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "ecb6e9cbc4fa5175735c13f69a27b480106781eb6a228d339a9275da7ba67202"
+    "sha256": "09e43ac463f95f67e099fbc2b13cae5c7e5e33db13c0b57b2a98a692c826454c"
   },
   {
     "tool": "retention_playbook",
@@ -160,7 +160,7 @@
       "existing_partners": "One integrator made two introductions but neither became a paid account.",
       "business_model": "saas"
     },
-    "sha256": "0e389b8918be629c1fe3719183d90a7b5e6977b6a019f31c2b215664e0f0b5d9"
+    "sha256": "24278153f042b2fa66fe71edbb8ae32c452233024d052ec7838092707d7f583c"
   },
   {
     "tool": "partner_architect",
@@ -196,7 +196,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet. We sell in India."
     },
-    "sha256": "a3404c09c99b96dcdb8cd7e58430a5a7d0ce046e330a39abdb23fa82ba947e40"
+    "sha256": "51482e7be2c63331d3394686a75c2fb2282b949b896045d6dd5e5a77c7418d17"
   },
   {
     "tool": "crisis_planner",
@@ -227,7 +227,7 @@
       "common_objections": "Our TMS already assigns routes. Switching will disrupt peak season.",
       "your_strengths": "Dispatcher can reassign a failed delivery and notify the depot in one view. Time saved is not measured."
     },
-    "sha256": "1414452c21d7e45f1b45de6e72ca58ea0c6c5fc4ca244bb0ec666066f96d1b5d"
+    "sha256": "f87718a7772468bf432dd026aa97492a4ba04521fb341ed41cf58c0b3578ebc2"
   },
   {
     "tool": "competitive_intel",
@@ -257,7 +257,7 @@
       "intended_audience": "CEO and CRO of a pre Series A logistics software business",
       "desired_outcome": "Decide whether to keep the 12 customer target or reduce launch scope"
     },
-    "sha256": "137c800400c228b8b2b4f200e7519ed3819e3ac568e94406c36724ac03863234"
+    "sha256": "bb3bec095d929fb5dfa1ac36584b2780dcb92eee0c3ae503531e051bd912e7b4"
   },
   {
     "tool": "craft_gtm_analyzer",
