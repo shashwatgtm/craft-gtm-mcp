@@ -1,0 +1,125 @@
+{
+  "base_commit": "850e9ad06687c2e26aaa7ec826393f0eaa5a44b3",
+  "server_version": "2.2.25",
+  "tools_list": "660f64792c45e96c076a1551b1ae93e25687277b5b0021587e18e4b550b168ee",
+  "controls": [
+    {
+      "key": "partner_architect/ordinary",
+      "tool": "partner_architect",
+      "args": {
+        "company": "Regional telecom software vendor",
+        "product": "Network incident automation",
+        "partner_model": "referral",
+        "partner_goals": "Find three network integration partners able to introduce operators with outage backlogs",
+        "your_deal_size": "$48000 annual",
+        "partner_support_capacity": "moderate",
+        "existing_partners": "One integrator made two introductions but neither became a paid account.",
+        "business_model": "saas"
+      }
+    },
+    {
+      "key": "crisis_planner/ordinary",
+      "tool": "crisis_planner",
+      "args": {
+        "company": "Provider, a service desk vendor for enterprise IT teams",
+        "industry": "ites",
+        "customer_base": "b2b_enterprise",
+        "data_sensitivity": "medium_business_data",
+        "potential_crises": "Our largest customer says it will move to a competitor next quarter",
+        "business_model": "services"
+      }
+    },
+    {
+      "key": "pmf_scorecard/healthy",
+      "tool": "pmf_scorecard",
+      "args": {
+        "product": "Invoice approval software for enterprise finance teams",
+        "target_market": "enterprise_saas",
+        "business_model": "saas",
+        "current_metrics": "Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 98%, activation: 90%"
+      }
+    },
+    {
+      "key": "pmf_scorecard/missing",
+      "tool": "pmf_scorecard",
+      "args": {
+        "product": "Invoice approval software for enterprise finance teams",
+        "target_market": "enterprise_saas",
+        "business_model": "saas",
+        "current_metrics": "Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, activation: 90%"
+      }
+    },
+    {
+      "key": "pmf_scorecard/only weak metric",
+      "tool": "pmf_scorecard",
+      "args": {
+        "product": "Invoice approval software for enterprise finance teams",
+        "target_market": "enterprise_saas",
+        "business_model": "saas",
+        "current_metrics": "Monthly churn: 0.5%, NPS: 80, LTV: $300K, CAC: $30K, annual logo retention: 82%, activation: 90%"
+      }
+    }
+  ],
+  "responses": {
+    "launch_commander/logistics-tech": "4f62ecd86515f22ed852b504ee4edc128ed6db3cdf0298e603403e8449667015",
+    "launch_commander/fintech": "3626a34c1c1ba32c652ef778a0fecbc625200ce7a2e4622bce6d6a34a479fb12",
+    "launch_commander/saas": "ef95475ed58298d220586bf958db5862b03fdc7fb64d401f49fcb6547ef44f58",
+    "launch_commander/vertical-saas": "7540e2905fc816e4eacba9a00a54c16d2f53bb9cb0329560f0a2f018ed702116",
+    "launch_commander/ai-native": "90ad7e555425599e2941c9c3625f2c69cf1d13f93322088d6466234c711aaad4",
+    "launch_commander/ites": "594c2b845a63162b94ce216f1063262fd4ae14e75c6940b886720abb9a8b8ab4",
+    "launch_commander/telecom": "46964a7ef94366fddbb3769800dfde8145813354a34d77841e3593351a5a9365",
+    "launch_commander/software": "719d3a4a1559ccda0e01274848d12e16cac14a7ad3f098a8f740e04b606ea7b4",
+    "launch_commander/cybersecurity": "7fd800f29e113f9433f087f7846ba49ac5ca4d93234cacd43b39906500c035d5",
+    "customer_interview_kit/logistics-tech": "faf4e7c485d13e06f345faa121ea71074e7f43816126c6c0459936d2ad83972f",
+    "customer_interview_kit/fintech": "a831423b374e8da540857e865e6d44b19f6f76cf25fc8452f14184e33dd9dd44",
+    "customer_interview_kit/saas": "f0b34545f38042942ad8580475812471614d53275cbf35e843a037a5281292b9",
+    "customer_interview_kit/vertical-saas": "e5a0904299198d68409f8229e2396089715d29e81bdcd79636d094f1738febc2",
+    "customer_interview_kit/ai-native": "290bba3d3ff829be17d263045d2418414104bb80b96f98323a55b49af7430ec9",
+    "customer_interview_kit/ites": "37ae91d7d60f888ddfc84d2be2aa3b919271d39908a82be5fce42a5492664741",
+    "customer_interview_kit/telecom": "ccf12fccfcd3ae17340b428098a46c2e22ba63765f8023bd395ab018740df5aa",
+    "customer_interview_kit/software": "a601c45b27cc875cbbca9fa5a22f59909a35d23105ec0782b4308075f2c95700",
+    "customer_interview_kit/cybersecurity": "8d98cbda4d5413f1e1cac7b7d0c4ab8c2eaf2cd0df1e51a0f88f3b8072b9762e",
+    "retention_playbook/logistics-tech": "8d02b51efa97ac559819f6ef74e093e8e503db1338d06eb92302410dda6e2ce0",
+    "retention_playbook/fintech": "429a10ee4fd7cedc30475b0ad74a6c15cd907d296658cc488ed2ba912f6e7437",
+    "retention_playbook/saas": "4bf26bcb84430050dc4bbd49bc983104d3eb3a445b875d2dc6994af81423a21d",
+    "retention_playbook/vertical-saas": "c850ddc464782a994871ab35febf93527a2d4e86d4eacf8c31bce4509ccc213e",
+    "retention_playbook/ai-native": "f92e64c793f767c75898132c0b03883061b4dee1bf59605d5e893424c82c933c",
+    "retention_playbook/ites": "262b68e9b3dae209f790d5f611f4f11fdcedbe929a0271d506569d772c4b4359",
+    "retention_playbook/telecom": "9bafa64373fcc69c5b601c4eb6224ca0433248c968ad7a043658ac2f6148282d",
+    "retention_playbook/software": "e826e785db933f91de96db2a94692b667d8ec98a496dc763476a379da4c0d7d5",
+    "retention_playbook/cybersecurity": "175610fe006eb117493620ca7c0ff6b1f36d8e2fcf41145a7fedc1d7c41dca51",
+    "competitive_intel/logistics-tech": "d61cb1fea6276f0e884813b95f743757b5661cd2016e72d14b208a0783f97848",
+    "competitive_intel/fintech": "7e398cd6d88f555064e842efc5418474a0bfd1e0c2c4bace2eeecc2585cdf444",
+    "competitive_intel/saas": "08e14bb2fc14ec44d45941897863e3db24c9bf1154433677064e2c304e8cc662",
+    "competitive_intel/vertical-saas": "44c22d47cbc466fcc56f2a75f08adc400363d19f4dc9d802f04a1807d32f6d51",
+    "competitive_intel/ai-native": "0169c88faec79dee319c506046de8205fd6f88c0c0281d916941cd5860a6bcaa",
+    "competitive_intel/ites": "480adb1f75384bf50108163f9028334dc6f827df53464657a92f377cc853fd4b",
+    "competitive_intel/telecom": "56a54878c540f020b2960216c24f43e7650b13e78b73ba05f90cc145756a2424",
+    "competitive_intel/software": "dfee84bc70244274c797813e83e9f6bda365787303b8d321b895247de6ff49d8",
+    "competitive_intel/cybersecurity": "653b4deca5da84f22627dea3cd5e8609d7dd71db47e48a1d79529fe14483f4ca",
+    "craft_gtm_analyzer/logistics-tech": "310b01aa78bcf273f1fedeffce5616bc49869d2108042575bc0cd15b1181a059",
+    "craft_gtm_analyzer/fintech": "fe88d2acd049d8f78ef992e69e893099034bd89c698dd4a0e5a5af19f6912320",
+    "craft_gtm_analyzer/saas": "e538149dab08bd28534fd2314450b4ea791d2d812c6566c7d0ecb64e07c73d1d",
+    "craft_gtm_analyzer/vertical-saas": "ed7a2fb4da81268b8d05fa5f21aa6970d97c6b445a30a08e320bb90d1687a7f3",
+    "craft_gtm_analyzer/ai-native": "64aa33a0a6cdf4d9a4f6ad71263fcb9f9f63716ef73462f0b4478153a8c926c8",
+    "craft_gtm_analyzer/ites": "d979cc5a0be9b469e7ac36c8d435d9ac7a1eb9effcbabff805a718d95e9024e9",
+    "craft_gtm_analyzer/telecom": "8ef1fea85def99b1e4bfa36c06b89b52f56b39cb826e42d3d5c6f1244553db72",
+    "craft_gtm_analyzer/software": "a03c85eefe25c79a3253ba97c7d4c65efbde6fddba8e4dbc55801e32a45d8f63",
+    "craft_gtm_analyzer/cybersecurity": "f30997dd2f167131ff7a43fbe0a5c164c39cb9e046bffc3dcf69dac0201c09bf",
+    "scale_paid_check/logistics-tech": "e58514bedc29d6897b1d8442bbb798bb3ecd721dbde3bc9c5f45f2dda9e53035",
+    "scale_paid_check/fintech": "e6ec03422f9e17585a35435afc6639139a0c688cb597f33a2bc3112b37920aca",
+    "scale_paid_check/saas": "752d8245f271a8edb9e0b04ef3a9efa5763453147f089427bc33617b515079f6",
+    "scale_paid_check/vertical-saas": "0cfe0ca9a06030990efff3b18c3554513f0fb299d80cffcbc6a4fef4b90f0591",
+    "scale_paid_check/ai-native": "cb0641d007ed8d85b1b8a831dc115b8c4fef2420d22293f9adf39967a444bc21",
+    "scale_paid_check/ites": "f48e90a54928d16b6eb501f07db32576e155bd493200a99ba86bb5ef8ac7d9ea",
+    "scale_paid_check/telecom": "506405e4caf70f6444dd86845f5676853534c22e1ec65e05eb325ce42f8428c0",
+    "scale_paid_check/software": "7c1fe327fd706a04962ff335b75552ec53cfef76257b2f77dbb18137c259975a",
+    "scale_paid_check/cybersecurity": "d774a3294167a1bfa7baf0278145ca3dffdc3de8c2795f37e751b0e46465e105",
+    "segment_and_seat_cut_check": "9ed08b9f23d8c00866c85c057ca31a9a99c316d13e7082aaa6abc3d3c19163ec",
+    "partner_architect/ordinary": "752c5502f2c9b3c0ed0204f0262ed8ff0a3721c697051d80a208edeb17e26ecf",
+    "crisis_planner/ordinary": "bebd05aa323a27f22bea2f1b6eed2bb0d9bfe559b191481dff0af67af5ac073f",
+    "pmf_scorecard/healthy": "25f141059e677d3237b39493296f3b75ca8eabeec1d1931bb366365db4449c45",
+    "pmf_scorecard/missing": "3e6a8ac085bfee595d5b4c9e3b769c21a493a4d97816f3d2d32ef4e513c2a626",
+    "pmf_scorecard/only weak metric": "606a783eb76e6bd4ab3eab32776d212f9794b5ab2f7da7b2febb707c2fc3a9ea"
+  }
+}
