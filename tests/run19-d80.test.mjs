@@ -41,6 +41,19 @@ test("problem 1: no clinic or dummy-company word in src/ or in tools/list", asyn
   assert.doesNotMatch(JSON.stringify(tl.result.tools), /healthtech/i);
 });
 
+test("problem 1: no clinic or dummy-company word in dist/ or in tools/list", async () => {
+  for (const f of readdirSync(new URL("../dist/", import.meta.url)).filter((x) => x.endsWith(".js"))) {
+    // Source registry metadata can use nonmedical legal terms such as supplier appointment.
+    // Keep the guard on actual authored advice, taxonomy, choices and tool definitions.
+    const region = f === "regions.js" ? await import("../dist/regions.js") : null;
+    const src = region ? JSON.stringify({data:region.REGION_DATA,taxonomy:region.REGION_TAXONOMY,choices:region.REGION_CHOICES}) : readFileSync(new URL("../dist/" + f, import.meta.url), "utf8");
+    assert.doesNotMatch(src, B75, "dist/" + f);
+  }
+  const tl = await rpc("tools/list", {});
+  assert.doesNotMatch(JSON.stringify(tl.result.tools), B75);
+  assert.doesNotMatch(JSON.stringify(tl.result.tools), /healthtech/i);
+});
+
 // Problem 8 and 4: the choices name the owner's verticals, and every tool that reads a business model can be told it
 test("tools/list: the owner's verticals are choices; business_model is an optional input where the model cannot be read", async () => {
   const tl = (await rpc("tools/list", {})).result.tools;

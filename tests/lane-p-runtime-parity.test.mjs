@@ -13,8 +13,11 @@ registerHooks({resolve(specifier,context,nextResolve){
 }});
 const alpha=JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).name.includes('gtm-alpha');
 const source=await import('../src/region-reader.ts');
+const {default:handler}=await import('../netlify/functions/mcp.mjs');
+const {rpc}=await import('./p1-regions-cases.mjs');
+const countries=[['SG'],['IN'],['IN'],['IN'],[],[],['IN','SG'],['SG'],['GB']];
 const compiled=await import(alpha?'../netlify/lib/region-reader.js':'../dist/region-reader.js');
-for(const product_description of [
+for(const [index,product_description] of [
  'We receive payments into our India bank account and sell lending software in Singapore.',
  'We sell lending software in India. We do not sell payment gateway software in India.',
  'We do not sell payment gateway software in India. We sell lending software in India.',
@@ -24,8 +27,20 @@ for(const product_description of [
  'We sell lending software in India and managed SOC services in Singapore.',
  'We sell lending software in Singapore under contracts denominated in INR.',
  'We sell lending software in the UK. The UK is not an EU member.',
-])test('source and compiled reader parity: '+product_description,()=>{
+].entries())test('region reader and function parity: '+product_description,async()=>{
  const args={product_description};
- assert.deepEqual(compiled.readRegionContext(args),source.readRegionContext(args));
- assert.equal(compiled.regionNotes(args),source.regionNotes(args));
+ const reading=compiled.readRegionContext(args);
+ const notes=compiled.regionNotes(args);
+ assert.deepEqual(reading.regions.flatMap(r=>r.countries),countries[index]);
+ assert.deepEqual(reading,compiled.readRegionContext({product:product_description}));
+ assert.deepEqual(reading,source.readRegionContext(args));
+ assert.equal(notes,source.regionNotes(args));
+ const result=await rpc(handler,'tools/call',{name:'pmf_scorecard',arguments:{
+  product:product_description, target_market:'enterprise_saas', current_metrics:'NPS 60'
+ }});
+ assert.ok(!result.isError);
+ const answer=result.content.map(x=>x.text).join('\n');
+ const start=answer.indexOf('\n\n## Region and industry context');
+ assert.equal(start>=0,countries[index].length>0);
+ assert.equal(start<0?'':answer.slice(start),notes);
 });
