@@ -10,6 +10,7 @@ export interface MetricReading {
         grr: number;
     }[];
     customerCount?: number;
+    paidCustomerCount?: number;
     churnMonths?: number;
     retentionMonths?: number;
 }

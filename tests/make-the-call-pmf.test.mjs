@@ -189,10 +189,25 @@ test('Measured blockers are separate from missing evidence and use example thres
     const answer = result(scaleEvidence + '; ' + signal);
     compare(answer, 'Do not scale yet');
     assert.match(answer, /thresholds are example defaults/);
+    assert.match(answer, /## Priority Actions\s+1\. (?:PAYBACK|SURVEY):/);
+    assert.doesNotMatch(answer, /No priority action was triggered/);
   }
   const early = result('NPS 65');
   assert.match(early, /Supplied figures \| Withheld/);
   assert.match(early, /CAC payback not given\. Growth not given\. Paid channel share/);
   assert.match(early, /MISSING: retention rate/);
   assert.doesNotMatch(early, /NOT PROVIDED \| 0\/10/);
+});
+
+test('Scale requires confirmed paying customers and comparable payback evidence', () => {
+  for (const count of ['120 customers on free trials', '120 customers is our target',
+    '120 paying customers is our goal', '120 customers', '120 customers of whom 12 pay']) {
+    compare(result(scaleEvidence.replace('120 paying customers', count)), 'Too early to call');
+  }
+  for (const metrics of ['CAC payback 30', 'CAC 30000; ARR 1000000', 'CAC INR 30000; ARR USD 1000000']) {
+    const text = result(scaleEvidence + '; ' + metrics);
+    assert.match(text, /^# Too early to call/);
+    assert.match(text, /Supply CAC/);
+    assert.doesNotMatch(text, /43\.2 months/);
+  }
 });

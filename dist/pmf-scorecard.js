@@ -23,10 +23,17 @@ export function generatePMFScorecard(args) {
         delete metrics[key];
     Object.assign(metrics, reading.values);
     const { grr, nrr, paidShare } = reading.values;
-    const comparablePayback = reading.currencies.cac === reading.currencies.arr
-        && reading.customerCount !== undefined && reading.customerCount > 0;
-    const calculatedPayback = comparablePayback && metrics.cac !== undefined && metrics.arr !== undefined && metrics.arr > 0
-        ? metrics.cac / (metrics.arr / reading.customerCount) * 12 : undefined;
+    const { paidCustomerCount } = reading;
+    let calculatedPayback;
+    if (reading.values.payback === undefined && paidCustomerCount !== undefined && paidCustomerCount > 0
+        && metrics.cac !== undefined && metrics.arr !== undefined && metrics.arr > 0) {
+        if (reading.currencies.cac && reading.currencies.cac === reading.currencies.arr) {
+            calculatedPayback = metrics.cac / (metrics.arr / paidCustomerCount) * 12;
+        }
+        else {
+            reading.issues.push('Supply CAC and ARR in the same stated currency before calculating payback.');
+        }
+    }
     const payback = reading.values.payback ?? calculatedPayback;
     const r = PMF_RULES;
     const riskLine = [
@@ -157,7 +164,7 @@ export function generatePMFScorecard(args) {
         : 0;
     const call = pmfCall({
         dimensions: scoredDimensions.length + Number(reading.segments.length > 0 && grr === undefined),
-        customers: reading.customerCount, conflict, segments: reading.segments, grr, nrr, churn: annualChurn, payback, survey,
+        customers: paidCustomerCount, conflict, segments: reading.segments, grr, nrr, churn: annualChurn, payback, survey,
     });
     const dimensionCount = (activationApplies ? 4 : 3) + Math.max(1, retentionRows.length);
     const basis = `Based on ${scoredDimensions.length} of ${dimensionCount} dimensions${activationApplies ? '' : ' (Activation is not applicable to this business model and is left out)'}.`;
@@ -167,6 +174,14 @@ export function generatePMFScorecard(args) {
     });
     // Build actionable recommendations (Run 20: each one is written from the figures and the feedback you gave, and from the business model)
     const recommendations = [];
+    if (call.verdict === 'Do not scale yet') {
+        if (payback !== undefined && payback > r.maxScalePayback) {
+            recommendations.push('PAYBACK: Review acquisition cost and margin. Test a smaller campaign and check payback again before increasing spend.');
+        }
+        if (survey !== undefined && survey < r.surveyBorderlineLow) {
+            recommendations.push('SURVEY: Ask customers what they would miss. Address the biggest gap and repeat the survey before scaling.');
+        }
+    }
     let suggestsCounts = false; // true when a recommendation suggests a count (needs the suggestion footer)
     const contract = ctx.model === 'services' || ctx.model === 'connectivity' || ctx.model === 'investment';
     const owns = (m) => (m === 'investment' ? 'an investment mandate' : m === 'connectivity' ? 'a connectivity contract' : 'a services contract');

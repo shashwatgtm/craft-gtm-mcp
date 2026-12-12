@@ -70,7 +70,9 @@ export function readPMFMetrics(rawInput) {
         new RegExp(`\\b${customers}\\s*(?:count\\s*)?(?:[:=]|is|are)\\s*${count}\\b`, 'gi')];
     for (const m of customerPatterns.flatMap(pattern => [...raw.matchAll(pattern)])) {
         const preceding = raw.slice(0, m.index).split(/[;\n,.]/).pop() || '';
-        if (NON_FACT.test(preceding) || /\b(?:not|of|out of)\s*$/i.test(preceding))
+        const clause = preceding + raw.slice(m.index).split(/[;\n]|,(?!\d)|\.(?!\d)/)[0];
+        if (NON_FACT.test(clause) || /\b(?:free|trials?|unpaid|potential|pipeline|prospective|surveyed|interviewed|respondents?|not|never|including|of whom|of which)\b/i.test(clause)
+            || /\b(?:of|out of)\s*$/i.test(preceding))
             continue;
         const observed = WORD_NUM[m[1].toLowerCase()] ?? Number(m[1].replace(/,/g, ''));
         if (Number.isSafeInteger(observed)) {
@@ -78,6 +80,9 @@ export function readPMFMetrics(rawInput) {
                 result.issues.push(`Paying customer count is given as both ${result.customerCount} and ${observed}.`);
             else
                 result.customerCount = observed;
+            // A count without a paid qualifier cannot justify scaling paid acquisition.
+            if (/\b(?:paying|paid)\b/i.test(m[0]))
+                result.paidCustomerCount = observed;
         }
     }
     const ratio = new RegExp(`\\b${RATIO_LABEL}\\s*(?:ratio\\s*)?(?::|=|is|of)?\\s*(${SCALAR})\\s*(?:x|times)?(?![\\w./])|(?<![\\w./])(${SCALAR})\\s*(?:x|times)?\\s+${RATIO_LABEL}\\b`, 'gi');
@@ -222,6 +227,9 @@ export function readPMFMetrics(rawInput) {
         else if (result.values.ltvCacRatio === undefined) {
             result.values.ltvCacRatio = result.values.ltv / result.values.cac;
         }
+    }
+    if (result.values.payback === undefined && /\bpayback(?:\s+period)?\s*(?:[:=]|is|of|was)?\s*\d/i.test(raw)) {
+        result.issues.push('Supply CAC payback with its unit in months or years.');
     }
     const paid = /\b(?:([\d.]+)\s*%\s+of\s+(?:new|net new)\s+(?:arr|annual recurring revenue)\s+(?:(?:came|comes?|is|was)\s+)?from\s+paid\b|paid(?:[ -]channel(?:s)?| search| marketing| acquisition)?\s+share\s*(?:of (?:new|net new) (?:arr|annual recurring revenue))?\s*(?::|=|is|was)?\s*([\d.]+)\s*%)/gi;
     for (const m of raw.matchAll(paid)) {
