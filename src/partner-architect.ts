@@ -31,9 +31,7 @@ const KPI_DEFINITION: Record<string, string> = {
   'Partner customer satisfaction': 'Satisfaction of the partner\'s own customers',
   'Contract value': 'Total value of partner contracts',
 };
-// Run 12 (R12-21): money with thousands commas; the amount itself is unchanged.
 const cap1 = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
-const money = (n: number): string => '$' + Math.round(n).toLocaleString('en-US');
 
 export function generatePartnerArchitect(args: {
   company: string;
@@ -59,15 +57,11 @@ export function generatePartnerArchitect(args: {
   const termsConfirmed = !!rate && !!margin && Number(rate)<=100 && Number(margin)<=100 && !/\b(?:not|unconfirmed|proposed)\b[^;\n]{0,30}(?:rate|commission|margin)/i.test(args.partner_goals);
   const terms = termsConfirmed ? `Owner supplied commission ${rate}%; minimum retained margin ${margin}%. Verify actual unit costs and partner acceptance before agreeing terms.` : 'Commission rate and margin constraint are unconfirmed. No payment terms are proposed.';
 
-  // Parse deal size for commission calculations
-  const dealSizeRead = readAmount(args.your_deal_size);
-  const dealSizeMatch = dealSizeRead !== null;
-  const dealSize = dealSizeRead ?? 5000;
+  const deal = readAmount(args.your_deal_size);
   interface PartnerTier {
     name: string;
     requirements: string[];
     benefits: string[];
-    commission: string;
     support: string;
   }
 
@@ -75,52 +69,52 @@ export function generatePartnerArchitect(args: {
     reseller: {
       overview: 'Partners purchase licenses/subscriptions at discount and resell to end customers. Full sales cycle ownership.',
       tiers: [
-        { name: 'Authorized', requirements: ['Sign partner agreement', 'Complete basic certification', '0 deals closed'], benefits: ['Partner portal access', 'Basic sales materials', 'Deal registration'], commission: `${money(dealSize * 0.15)} (15% discount)`, support: 'Email support, monthly newsletter' },
-        { name: 'Silver', requirements: ['3+ deals/quarter', '1 certified seller', 'Demo environment active'], benefits: ['Co-marketing funds ($500/q)', 'Lead sharing', 'Priority support'], commission: `${money(dealSize * 0.20)} (20% discount)`, support: 'Partner manager, monthly pipeline review' },
-        { name: 'Gold', requirements: ['10+ deals/quarter', '3 certified staff', 'Joint business plan'], benefits: ['Co-marketing funds ($2K/q)', 'Exec sponsor', 'Product roadmap input', 'Event sponsorship'], commission: `${money(dealSize * 0.25)} (25% discount)`, support: 'Dedicated partner manager, weekly syncs' },
-        { name: 'Platinum', requirements: ['25+ deals/quarter', '5 certified staff', 'Exclusivity in territory (optional)'], benefits: ['Custom pricing', 'Co-development opportunities', 'Advisory board seat', 'First access to features'], commission: `${money(dealSize * 0.30)} (30% discount)`, support: 'Strategic partnership team, exec alignment' }
+        { name: 'Authorized', requirements: ['Sign partner agreement', 'Complete basic certification', '0 deals closed'], benefits: ['Partner portal access', 'Basic sales materials', 'Deal registration'], support: 'Email support, monthly newsletter' },
+        { name: 'Silver', requirements: ['3+ deals/quarter', '1 certified seller', 'Demo environment active'], benefits: ['Co-marketing funds', 'Lead sharing', 'Priority support'], support: 'Partner manager, monthly pipeline review' },
+        { name: 'Gold', requirements: ['10+ deals/quarter', '3 certified staff', 'Joint business plan'], benefits: ['Co-marketing funds', 'Exec sponsor', 'Product roadmap input', 'Event sponsorship'], support: 'Dedicated partner manager, weekly syncs' },
+        { name: 'Platinum', requirements: ['25+ deals/quarter', '5 certified staff', 'Exclusivity in territory (optional)'], benefits: ['Custom pricing', 'Co-development opportunities', 'Advisory board seat', 'First access to features'], support: 'Strategic partnership team, exec alignment' }
       ],
       kpis: ['Partner-sourced revenue', 'Deals registered', 'Certification completion', 'Partner NPS']
     },
     referral: {
       overview: 'Partners refer leads; your team handles sales. Lower commitment, broader reach.',
       tiers: [
-        { name: 'Referrer', requirements: ['Sign referral agreement', 'Submit first referral'], benefits: ['Unique referral link', 'Basic tracking dashboard'], commission: `${money(dealSize * 0.10)} per closed deal (10%)`, support: 'Self-serve portal' },
-        { name: 'Advocate', requirements: ['3+ qualified referrals/quarter', 'Optional: brief training'], benefits: ['Priority referral processing', 'Monthly reports', 'Swag kit'], commission: `${money(dealSize * 0.15)} per closed deal (15%)`, support: 'Monthly email updates, annual appreciation event' }
+        { name: 'Referrer', requirements: ['Sign referral agreement', 'Submit first referral'], benefits: ['Unique referral link', 'Basic tracking dashboard'], support: 'Self-serve portal' },
+        { name: 'Advocate', requirements: ['3+ qualified referrals/quarter', 'Optional: brief training'], benefits: ['Priority referral processing', 'Monthly reports', 'Swag kit'], support: 'Monthly email updates, annual appreciation event' }
       ],
       kpis: ['Referrals submitted', 'Referral-to-opportunity rate', 'Referral revenue', 'Active referrers']
     },
     integration_tech: {
       overview: 'Technology partners build integrations. Value comes from expanded capabilities and shared customers.',
       tiers: [
-        { name: 'Listed', requirements: ['Basic integration built', 'Documentation provided', 'Support process defined'], benefits: ['Marketplace listing', 'Integration badge', 'API access'], commission: 'No direct commission: mutual value', support: 'Technical documentation, community forum' },
-        { name: 'Certified', requirements: ['Deep integration', 'Joint customers', 'Co-marketing commitment'], benefits: ['Featured placement', 'Co-marketing funds', 'Joint webinars', 'Shared leads'], commission: 'Revenue share on joint deals (10-15%)', support: 'Integration engineer, monthly syncs' },
-        { name: 'Strategic', requirements: ['Native integration', 'Significant joint revenue', 'Exec sponsorship'], benefits: ['Product integration', 'Joint GTM motion', 'Roadmap alignment', 'Co-selling'], commission: 'Custom revenue share based on deal structure', support: 'Dedicated partnership team, exec alignment' }
+        { name: 'Listed', requirements: ['Basic integration built', 'Documentation provided', 'Support process defined'], benefits: ['Marketplace listing', 'Integration badge', 'API access'], support: 'Technical documentation, community forum' },
+        { name: 'Certified', requirements: ['Deep integration', 'Joint customers', 'Co-marketing commitment'], benefits: ['Featured placement', 'Co-marketing funds', 'Joint webinars', 'Shared leads'], support: 'Integration engineer, monthly syncs' },
+        { name: 'Strategic', requirements: ['Native integration', 'Significant joint revenue', 'Exec sponsorship'], benefits: ['Product integration', 'Joint GTM motion', 'Roadmap alignment', 'Co-selling'], support: 'Dedicated partnership team, exec alignment' }
       ],
       kpis: ['Integration usage', 'Joint customers', 'Co-marketing leads', 'Integration NPS']
     },
     agency_si: {
       overview: 'Services partners implement, customize, and support your product. Revenue from implementation fees.',
       tiers: [
-        { name: 'Registered', requirements: ['Sign partner agreement', 'Complete implementation certification', '1 project delivered'], benefits: ['Partner portal', 'Implementation guides', 'Referral fees for leads'], commission: `${money(dealSize * 0.10)} referral fee + implementation revenue`, support: 'Documentation, community' },
-        { name: 'Certified', requirements: ['3+ implementations', '2 certified consultants', 'Case study'], benefits: ['Lead sharing', 'Co-marketing', 'Listed as certified partner'], commission: `${money(dealSize * 0.15)} referral + premium implementation rates`, support: 'Partner manager, monthly office hours' },
-        { name: 'Premier', requirements: ['10+ implementations', '5 certified consultants', 'Dedicated practice'], benefits: ['Exclusive territories', 'Joint sales', 'Product influence', 'Premier badge'], commission: `${money(dealSize * 0.20)} referral + exclusive implementation rights`, support: 'Strategic partner manager, weekly syncs, exec access' }
+        { name: 'Registered', requirements: ['Sign partner agreement', 'Complete implementation certification', '1 project delivered'], benefits: ['Partner portal', 'Implementation guides', 'Referral fees for leads'], support: 'Documentation, community' },
+        { name: 'Certified', requirements: ['3+ implementations', '2 certified consultants', 'Case study'], benefits: ['Lead sharing', 'Co-marketing', 'Listed as certified partner'], support: 'Partner manager, monthly office hours' },
+        { name: 'Premier', requirements: ['10+ implementations', '5 certified consultants', 'Dedicated practice'], benefits: ['Exclusive territories', 'Joint sales', 'Product influence', 'Premier badge'], support: 'Strategic partner manager, weekly syncs, exec access' }
       ],
       kpis: ['Implementations delivered', 'Customer satisfaction', 'Expansion revenue influenced', 'Certified consultants']
     },
     affiliate: {
       overview: 'Performance-based marketing partners. Drive traffic and conversions via unique links.',
       tiers: [
-        { name: 'Affiliate', requirements: ['Sign affiliate agreement', 'Have relevant audience'], benefits: ['Unique tracking links', 'Creative assets', 'Real-time dashboard'], commission: `${money(dealSize * 0.10)} per sale or ${money(dealSize * 0.05)}/lead`, support: 'Self-serve portal, email support' },
-        { name: 'Super Affiliate', requirements: ['$5K+ monthly revenue', 'Quality traffic only'], benefits: ['Custom landing pages', 'Higher commission', 'Priority support', 'Exclusive promotions'], commission: `${money(dealSize * 0.15)} per sale (15%)`, support: 'Dedicated affiliate manager' }
+        { name: 'Affiliate', requirements: ['Sign affiliate agreement', 'Have relevant audience'], benefits: ['Unique tracking links', 'Creative assets', 'Real-time dashboard'], support: 'Self-serve portal, email support' },
+        { name: 'Super Affiliate', requirements: ['Agreed monthly revenue target', 'Quality traffic only'], benefits: ['Custom landing pages', 'Higher commission', 'Priority support', 'Exclusive promotions'], support: 'Dedicated affiliate manager' }
       ],
       kpis: ['Clicks', 'Conversions', 'Revenue', 'EPC (earnings per click)', 'Fraud rate']
     },
     oem_white_label: {
       overview: 'Partners embed your product within theirs. Deep integration, significant volume.',
       tiers: [
-        { name: 'OEM License', requirements: ['Volume commitment', 'Technical integration', 'Support capability'], benefits: ['White-label rights', 'API access', 'Volume pricing'], commission: 'N/A: volume-based pricing (your own OEM discount (not given))', support: 'Integration support, SLA' },
-        { name: 'Strategic OEM', requirements: ['Significant volume', 'Co-development', 'Multi-year commitment'], benefits: ['Custom development', 'Roadmap influence', 'Exclusivity options'], commission: 'Custom pricing, revenue share options', support: 'Dedicated team, exec alignment' }
+        { name: 'OEM License', requirements: ['Volume commitment', 'Technical integration', 'Support capability'], benefits: ['White-label rights', 'API access', 'Volume pricing'], support: 'Integration support, SLA' },
+        { name: 'Strategic OEM', requirements: ['Significant volume', 'Co-development', 'Multi-year commitment'], benefits: ['Custom development', 'Roadmap influence', 'Exclusivity options'], support: 'Dedicated team, exec alignment' }
       ],
       kpis: ['Volume usage', 'Revenue per partner', 'Partner customer satisfaction', 'Contract value']
     }
@@ -128,8 +122,8 @@ export function generatePartnerArchitect(args: {
 
   const program = programStructures[partnerModel] || programStructures.referral;
   // Run 20: a deal of this size is sold through relationships, so a referral or affiliate partner is given a person in your sales team, status
-  // updates on each referred account and joint account planning, not a self-serve portal and a swag kit. The commission amounts do not change.
-  const relationshipSale = dealSize >= 20000 || (ctx.model !== null && ctx.model !== 'saas' && ctx.model !== 'marketplace');
+  // updates on each referred account and joint account planning, not a self-serve portal and a swag kit.
+  const relationshipSale = (deal !== null && deal.cents >= 20_000n * 100n) || (ctx.model !== null && ctx.model !== 'saas' && ctx.model !== 'marketplace');
   if (relationshipSale && partnerModel === 'referral') {
     program.tiers[0] = { ...program.tiers[0], benefits: ['A named contact in your sales team', 'Referral registration with a status update on every referred account'], support: 'A partner manager call on each referred opportunity' };
     program.tiers[1] = { ...program.tiers[1], benefits: ['Joint account planning for referred accounts', 'Invitations to customer and executive events', 'Priority referral processing'], support: 'Quarterly review with a partner manager, annual partner event' };
@@ -196,9 +190,12 @@ export function generatePartnerArchitect(args: {
   const oneOffPrice = /\b(?:one[ -]off|one[ -]time|upfront|project price)\b/i.test(args.your_deal_size);
   const monthlyPrice = /\b(?:monthly|per month|a month)\b/i.test(args.your_deal_size);
   const priceBasis = Number(annualPrice) + Number(oneOffPrice) + Number(monthlyPrice) !== 1 ? null : annualPrice ? 'annual contract value' : oneOffPrice ? 'one-off contract value' : 'monthly contract value';
-  const dealLine = dealSizeMatch
-    ? `A typical deal is ${stripEnd(args.your_deal_size)}.${priceBasis ? '' : ' The billing period is not established; this plan does not treat the amount as annual revenue.'}`
-    : `You gave ${q(args.your_deal_size)} as the deal size, which holds no amount, so every figure below assumes ${money(dealSize)}.`;
+  const example = deal
+    ? ` A worked example at your deal size: ${exampleDeals} closed partner-sourced deals are ${money(deal, exampleDeals)} in ${priceBasis || 'contract value on the supplied price basis, with the billing period still to confirm'}, as an example. This multiplication does not predict wins or cash collected.`
+    : '';
+  const dealLine = deal
+    ? `A typical deal is ${stripEnd(args.your_deal_size)}.${deal.currency ? '' : ' The currency was not given.'}${priceBasis ? '' : ' The billing period is not established; this plan does not treat the amount as annual revenue.'}`
+    : `The deal size could not be read from ${q(args.your_deal_size)}. Please give one amount in digits and include the currency.`;
 
   let out = `# Partner program for ${company}
 
@@ -260,7 +257,7 @@ A deal amount alone does not establish margin or support capacity. Confirm the p
 
 ## Targets and KPIs
 
-${goalHasFigure ? 'Your goal holds figures. Confirm what each counts and the period before assigning it to a KPI; recruiting partners does not establish won revenue.' : 'No closed partner deal target was supplied. Keep a partner recruitment goal separate from a won revenue target.'} A worked example at your deal size: ${exampleDeals} closed partner-sourced deals are ${money(dealSize * exampleDeals)} in ${priceBasis || 'contract value on the supplied price basis, with the billing period still to confirm'}, as an example. This multiplication does not predict wins or cash collected.
+${goalHasFigure ? 'Your goal holds figures. Confirm what each counts and the period before assigning it to a KPI; recruiting partners does not establish won revenue.' : 'No closed partner deal target was supplied. Keep a partner recruitment goal separate from a won revenue target.'}${example}
 
 | Metric | What it measures |
 |--------|------------------|
@@ -303,7 +300,7 @@ The ${company} partnerships team
   if (!existingPartners.length) asks.push([partnerModel === 'referral' ? 'existing partners, with qualified referrals, agreements and closed outcomes for the same period' : 'existing partners, with the qualifying activity and outcomes for the same period', 'which tier each partner starts in']);
   // one line each in both cases, so the layout does not depend on whether a figure was typed
   asks.push(goalHasFigure ? ['the period your partner target covers, such as the year or a quarter', `the pace of ${program.kpis[0].toLowerCase()}`] : ['a numeric partner target, such as deals or pipeline for the year', `the target of ${program.kpis[0].toLowerCase()}`]);
-  if (!dealSizeMatch || !priceBasis) asks.push(dealSizeMatch ? ['whether your deal size is a one-off price or a yearly or monthly amount', 'the payment basis for any agreed commission'] : ['your deal size as one amount, such as $50K', 'every example amount']);
+  if (!deal || !priceBasis) asks.push(deal ? ['whether your deal size is a one-off price or a yearly or monthly amount', 'the payment basis for any agreed commission'] : ['your deal size in digits and its currency', 'the total value of referred deals']);
   if (!ctx.v && !prodKinds.some((k) => !k.fromName)) asks.push(['product: one line on what it does and who uses it', 'the partner kinds in this plan and what the recruitment email says about the product']);
   if (contractBasis) asks.push(['your contract term and notice period', 'how long a partner fee should run']);
   if (ctx.how === 'sector' || ctx.how === 'unknown') asks.push(['how you charge, which this plan reads from your sector or text', 'the wording of price and contract terms']);
@@ -311,10 +308,47 @@ The ${company} partnerships team
   return finalise(out);
 }
 
-// Reads one amount from text: "$5,000", "$50K" and "$1.5M" give 5000, 50000 and 1500000 (run 7, T5).
-function readAmount(text: string): number | null {
-  const m = text.replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*([kmb])?\b/i);
-  if (!m) return null;
-  const mult: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9 };
-  return Math.round(parseFloat(m[1]) * (mult[(m[2] || '').toLowerCase()] ?? 1));
+type DealAmount = { cents: bigint; currency: string };
+
+const currencyLabels: Record<string, string> = {
+  '₹': 'INR ', RS: 'INR ', INR: 'INR ', '£': '£', GBP: '£', '€': '€', EUR: '€',
+  AED: 'AED ', 'S$': 'SGD ', SGD: 'SGD ', '$': '$', USD: '$', 'US$': '$',
+};
+const unitPowers: Record<string, number> = {
+  k: 3, m: 6, b: 9, l: 5, lac: 5, lakh: 5, cr: 7, crore: 7,
+};
+
+function readAmount(text: string): DealAmount | null {
+  // The server escapes dollar signs in S$ and before spaces. Only decode for parsing.
+  const input = text.trim().replace(/\s+/g, ' ').replaceAll('\\$', '$')
+    .replace(/^(?:ACV|annual|monthly|one[ -]off|project price)(?:\s*:\s*|\s+)/i, '')
+    .replace(/\s*\(hypothetical\)$/i, '')
+    .replace(/(?:\s+(?:ACV|annual(?:ly)?|yearly|monthly|(?:per|a) (?:month|year)|one[ -](?:time|off)|upfront|project price)(?: or monthly)?|\s*\/(?:month|year|mo|yr))\.?$/i, '');
+  const parts = input.match(/^(US\$|S\$|[$₹€£]|Rs\.?|INR|GBP|EUR|USD|AED|SGD)?\s*(\d[\d.,]*)\s*(crores?|cr|lakhs?|lacs?|[lkmb])?\s*(INR|GBP|EUR|USD|AED|SGD)?$/i);
+  if (!parts || (parts[1] && parts[4])) return null;
+  const unit = (parts[3] || '').toLowerCase().replace(/s$/, '');
+  const power = unitPowers[unit] ?? 0;
+  const code = (parts[1] || parts[4] || '').toUpperCase().replace('.', '');
+  // Indian units imply INR unless an explicit currency takes precedence. Grouping alone does not.
+  const currency = currencyLabels[code] ?? (/^(?:cr|crore|l|lac|lakh)$/.test(unit) ? 'INR ' : '');
+
+  let number = parts[2];
+  // A single dot can mark a decimal. Require a euro label or clear grouping evidence.
+  const dotGroups = /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(number);
+  const european = dotGroups && (currency === '€' || number.includes(',') || number.indexOf('.') !== number.lastIndexOf('.'));
+  if (european || (currency === '€' && /^\d+,\d{1,2}$/.test(number))) {
+    number = number.replaceAll('.', '').replace(',', '.');
+  }
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/.test(number)) return null;
+  // Shift decimal digits exactly before multiplying. Never round a partial amount into a deal.
+  const [whole, fraction = ''] = number.replaceAll(',', '').split('.');
+  const digits = fraction.replace(/0+$/, '');
+  if (digits.length > power + 2) return null;
+  return { cents: BigInt(whole + digits.padEnd(power + 2, '0')), currency };
+}
+
+function money(deal: DealAmount, count: number): string {
+  const cents = deal.cents * BigInt(count);
+  const fraction = cents % 100n;
+  return deal.currency + (cents / 100n).toLocaleString('en-US') + (fraction ? '.' + String(fraction).padStart(2, '0') : '');
 }

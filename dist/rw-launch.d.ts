@@ -6,6 +6,12 @@ export declare function productParts(text: string): {
     desc: string;
     wrapped: boolean;
 };
+export declare function parseLaunchDate(input?: string): {
+    date: Date | null;
+    exact: boolean;
+    label: string;
+    correction?: string;
+};
 export declare function writeLaunchPlan(args: {
     product_feature: string;
     launch_type: string;

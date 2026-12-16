@@ -1,3 +1,4 @@
+import { parseLaunchDate } from './rw-launch.js';
 import { readSignal, launchAcquisitionPaused } from './text-signals.js';
 import { fact, type ReaderCase } from './reader-case.js';
 export function case_launch_commander(args: Record<string,unknown>): ReaderCase {
@@ -10,8 +11,9 @@ export function case_launch_commander(args: Record<string,unknown>): ReaderCase 
   const paused = launchAcquisitionPaused(goalText);
   const zero = /^0\s/.test(goal);
   const unknown = goal === 'the launch outcome still to confirm';
-  const dateText = String(args.launch_date || "").trim();
-  const date = /^(?:TBD|to be determined|unknown|not set|none)$/i.test(dateText) ? "an unset launch date" : fact(args, "launch_date", "an unset launch date");
+  const when = parseLaunchDate(String(args.launch_date || ''));
+  const date = when.label ? fact(args, 'launch_date', 'an unset launch date')
+    : when.correction ? 'the date you confirm' : 'an unset launch date';
   const audience = fact(args, "target_segments", "the intended buyers");
   const channels = fact(args, "available_channels", "the available channels");
   const sizes: Record<string,string> = {solo:'one person', small_2_5:'a team of 2 to 5', medium_6_15:'a team of 6 to 15', large_15_plus:'a team of 15 or more'};

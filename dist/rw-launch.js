@@ -543,26 +543,41 @@ function goalNeeds(goals, segs, ctxBuyer) {
     void ctxBuyer;
     return { lines, deals };
 }
-function parseLaunchDate(input) {
+const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function monthIndex(name) {
+    const key = name.toLowerCase();
+    return monthNames.findIndex(month => month === key || month.slice(0, 3) === key || (month === 'september' && key === 'sept'));
+}
+export function parseLaunchDate(input) {
     const text = (input ?? '').trim();
-    if (!text || text.toLowerCase() === 'tbd')
+    if (!text || /^(?:TBD|to be determined|unknown|not set|none)$/i.test(text))
         return { date: null, exact: false, label: '' };
     const quarter = text.match(/^Q([1-4])\s*(\d{4})$/i);
     if (quarter)
         return { date: new Date(Date.UTC(parseInt(quarter[2]), [0, 3, 6, 9][parseInt(quarter[1]) - 1] + 1, 15)), exact: false, label: `Q${quarter[1]} ${quarter[2]}` };
     const month = text.match(/^([A-Za-z]+)\s+(\d{4})$/);
     if (month) {
-        const names = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-        const i = names.findIndex((m) => month[1].toLowerCase().startsWith(m));
+        const i = monthIndex(month[1]);
         if (i !== -1)
             return { date: new Date(Date.UTC(parseInt(month[2]), i, 15)), exact: false, label: `${month[1]} ${month[2]}` };
     }
-    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-        const d = new Date(text + 'T00:00:00Z');
-        if (Number.isFinite(+d) && formatDate(d) === text)
-            return { date: d, exact: true, label: text };
+    const dayFirst = text.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+    const monthFirst = text.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+    const named = dayFirst || monthFirst;
+    let iso = text;
+    if (named) {
+        const monthNumber = monthIndex(named[dayFirst ? 2 : 1]) + 1;
+        const day = named[dayFirst ? 1 : 2];
+        iso = `${named[3]}-${String(monthNumber).padStart(2, '0')}-${day.padStart(2, '0')}`;
     }
-    return { date: null, exact: false, label: text };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        // Round trip in UTC because Date accepts some impossible days by rolling into the next month.
+        const date = new Date(iso + 'T00:00:00Z');
+        if (Number.isFinite(+date) && formatDate(date) === iso)
+            return { date, exact: true, label: text };
+        return { date: null, exact: false, label: '', correction: `${text} is not a real date. What launch date did you intend?` };
+    }
+    return { date: null, exact: false, label: '', correction: 'I could not read the launch date. What launch date did you intend?' };
 }
 const weeksLabel = (days) => {
     const w = Math.round(Math.abs(days) / 7);
@@ -584,7 +599,7 @@ export function writeLaunchPlan(args) {
 
 The supplied goal pauses acquisition: ${q(goalText)}.
 
-For ${q(args.product_feature)}, keep outreach to ${q(args.target_segments)} on hold. ${args.launch_date ? `The proposed launch date ${q(args.launch_date)} does not override this instruction.` : 'A launch date still needs confirmation after readiness is established.'}
+For ${q(args.product_feature)}, keep outreach to ${q(args.target_segments)} on hold. ${when.correction ?? (when.label ? `The proposed launch date ${q(when.label)} does not override this instruction.` : 'A launch date still needs confirmation after readiness is established.')}
 
 | Decision | Proposed owner | Check before changing the hold |
 | --- | --- | --- |
@@ -709,6 +724,8 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
     out.push(`# Launch plan${prod.name ? `: ${prod.name}` : ''}`);
     const facts = [`${upper1(c.launchWord)}`, when.label ? (dated ? when.label : `${when.label} (planning mode)`) : 'no fixed launch date', `team ${readableChoice(teamSize)}${args.team_size ? '' : ' (assumed)'}`, `budget ${readableChoice(budgetLevel)}${args.budget_level ? '' : ' (assumed)'}`];
     out.push(`*${facts.join(' | ')}*`);
+    if (when.correction)
+        out.push('', when.correction);
     out.push('');
     out.push(readLine(ctx, model));
     out.push('');
@@ -725,6 +742,8 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
     }
     else if (dated)
         briefParts.push(`The launch date is ${when.label}. No confirmed assessment date was supplied, so overdue status is unknown.`);
+    else if (when.correction)
+        briefParts.push('Until you confirm the date, the schedule counts in weeks before launch.');
     else
         briefParts.push('No fixed launch date is set, so the schedule below counts in weeks before launch.');
     if (pb && ctx.v)
