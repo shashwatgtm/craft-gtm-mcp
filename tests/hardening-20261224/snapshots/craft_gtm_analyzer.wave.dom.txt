@@ -1,0 +1,394 @@
+<h1 id="title">Craft Gtm Analyzer</h1>
+<main id="sections">
+<section>
+<h2>CRAFT review: launch plan</h2>
+<p>
+<strong>Document Length:</strong> 334 characters
+<strong>Words (estimate):</strong> ~67, from the character count</p>
+<p>
+<strong>Written for:</strong> Operations and product leads.</p>
+<p>
+<strong>Meant to drive:</strong> A reviewable rollout plan.</p>
+</section>
+<section>
+<h2>Overall Score: 28/50 (56%), rated NEEDS WORK</h2>
+<p>The plan is clear on Character (who runs it) and Timeline (when it happens). It has little or nothing yet on Result (what success looks like). The scores come from a keyword check of the lines that describe your own plan, not a reading of the whole plan, so check each gap against your document. Lines that describe your customers, market or product (Audience, Buyer roles, Message, Proof, How we differ) are not scored as your owner, goal, deliverables or dates; they count only toward Frame.</p>
+<table class="evidence-ledger">
+<caption>Overall Score: 28/50 (56%), rated NEEDS WORK table</caption>
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Score</th>
+<th scope="col">Status</th>
+<th scope="col">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>C</strong>haracter (who)</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+<td data-label="Assessment">Clear ownership</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>R</strong>esult (what success is)</th>
+<td data-label="Score">0/10</td>
+<td data-label="Status">No</td>
+<td data-label="Assessment">No measurable goals</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>A</strong>rtifact (what is produced)</th>
+<td data-label="Score">5/10</td>
+<td data-label="Status">Note</td>
+<td data-label="Assessment">Some deliverables</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>F</strong>rame (context)</th>
+<td data-label="Score">5/10</td>
+<td data-label="Status">Note</td>
+<td data-label="Assessment">Partial context</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>T</strong>imeline (when)</th>
+<td data-label="Score">8/10</td>
+<td data-label="Status">Yes</td>
+<td data-label="Assessment">Cadence or horizon; dated milestone needed</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>What to fix first</h2>
+<ol>
+<li>
+<strong>No measurable result.</strong> (Result 0/10) State one goal with a number and a date, such as a count of meetings, a pipeline value or a number of deals.</li>
+<li>
+<strong>No channel is named.</strong> (Frame 5/10) Say where the first conversations come from (outbound, events, partners, referrals, paid, content), and who is reached first. (Frame 5/10 counts your Audience and Buyer lines, not a channel or a budget.)</li>
+<li>
+<strong>Artifact is partly covered.</strong> (Artifact 5/10) The plan has a named document or tool; it does not have a deliverable or output, a campaign or content asset and a channel asset.</li>
+<li>
+<strong>Dated milestone needed.</strong> (Timeline 8/10) The plan includes a review cadence or month horizon. Agree one dated milestone and its accountable owner; the cadence does not establish that deadline.</li>
+</ol>
+</section>
+<section>
+<h2>Sector Check</h2>
+<p>
+<em>Sector: SaaS (from your choice). This is not part of the score.</em>
+</p>
+<p>Deals in this sector are decided like this: the budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. No role in your plan matches the usual deciders: none matches Head of the function that uses it, VP Operations, Head of IT, Chief Financial Officer and Head of Procurement.</p>
+<p>The sector measures time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use and time saved per user; your plan uses the words for none of them. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Words this buyer uses: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.</p>
+</section>
+<section>
+<h2>Risks in your plan</h2>
+<p>No risk is named in the plan. Name the top two and how you would respond to each.</p>
+</section>
+<section>
+<h2>C: CHARACTER (who runs it)</h2>
+<p>
+<strong>Score: 10/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"owner"</li>
+<li>"product lead"</li>
+<li>"lead"</li>
+<li>"team leads"</li>
+</ul>
+<p>
+<strong>Your plan's own lines:</strong>
+</p>
+<blockquote>
+<p>Result: reduce missed handoffs using an owner dashboard.
+Owner: product lead.
+Character: Operations team leads.</p>
+</blockquote>
+</section>
+<section>
+<h2>R: RESULT (what success looks like)</h2>
+<p>
+<strong>Score: 0/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>None</li>
+</ul>
+<p>
+<strong>Not found:</strong> a KPI, metric or goal; a target with a number.</p>
+</section>
+<section>
+<h2>A: ARTIFACT (what gets produced)</h2>
+<p>
+<strong>Score: 5/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"dashboard"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Result: reduce missed handoffs using an owner dashboard.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> a deliverable or output; a campaign or content asset; a channel asset.</p>
+</section>
+<section>
+<h2>F: FRAME (context and limits)</h2>
+<p>
+<strong>Score: 5/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"budget"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Frame: use existing customer interviews and the current budget.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> an audience, persona or segment; constraints or assumptions; context or current state.</p>
+</section>
+<section>
+<h2>T: TIMELINE (when it happens)</h2>
+<p>
+<strong>Score: 8/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"each week"</li>
+<li>"through December"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Timeline: review the plan each week through December.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> a date; a quarter or financial year; a duration with a number.</p>
+<p>Timeline recognises review cadence and month horizons separately from exact dates. It also counts dates, quarters (such as Q1) and durations with a number (such as 30 days). A cadence or horizon still needs a dated milestone. Words such as by, plan, quarter, month or milestone are not dates and are not scored.</p>
+<p>How the labelled lines of the plan count. Counted toward the dimension they name: "Timeline", "Owner" and "Success". Read for all five areas: "Character", "Result", "Artifact" and "Frame".</p>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>This review supports a list of planning gaps, not approval of the growth target. Compare sales throughput and onboarding capacity over the same agreed period before choosing “A reviewable rollout plan”. The conclusion needs review if the observed conversion, available selling weeks, delivery capacity or pilot acceptance condition changes.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: resolve “A reviewable rollout plan” by asking the plan owner to show which assumption makes the customer target feasible; keep approval open until that calculation is reviewed.</p>
+<p>CEO: ask the delivery owner to reconcile the delivery capacity in the plan with the customer target in the plan; approve only the volume that can be onboarded in the agreed period.</p>
+<p>CMO: check “Frame: use existing customer interviews and the current budget” with the budget owner against the cost and timing of the proposed channels before committing spend.</p>
+<p>CRO: verify the conversion evidence in the plan against completed deals; calculate demos needed for the customer target in the plan only after confirming a positive, usable conversion rate. A zero or unmeasured rate does not support a finite demo target.</p>
+<p>Demand generation head: work backwards from the customer target in the plan to required qualified demos; compare with the sales team's accepted weekly capacity before adding outreach.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</main>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">12 of 12 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<h1>CRAFT review: launch plan</h1>
+<p>
+<strong>Document Length:</strong> 334 characters
+<strong>Words (estimate):</strong> ~67, from the character count</p>
+<p>
+<strong>Written for:</strong> Operations and product leads.</p>
+<p>
+<strong>Meant to drive:</strong> A reviewable rollout plan.</p>
+<h2>Overall Score: 28/50 (56%), rated NEEDS WORK</h2>
+<p>The plan is clear on Character (who runs it) and Timeline (when it happens). It has little or nothing yet on Result (what success looks like). The scores come from a keyword check of the lines that describe your own plan, not a reading of the whole plan, so check each gap against your document. Lines that describe your customers, market or product (Audience, Buyer roles, Message, Proof, How we differ) are not scored as your owner, goal, deliverables or dates; they count only toward Frame.</p>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Score</th>
+<th scope="col">Status</th>
+<th scope="col">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>C</strong>haracter (who)</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+<td data-label="Assessment">Clear ownership</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>R</strong>esult (what success is)</th>
+<td data-label="Score">0/10</td>
+<td data-label="Status">No</td>
+<td data-label="Assessment">No measurable goals</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>A</strong>rtifact (what is produced)</th>
+<td data-label="Score">5/10</td>
+<td data-label="Status">Note</td>
+<td data-label="Assessment">Some deliverables</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>F</strong>rame (context)</th>
+<td data-label="Score">5/10</td>
+<td data-label="Status">Note</td>
+<td data-label="Assessment">Partial context</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">
+<strong>T</strong>imeline (when)</th>
+<td data-label="Score">8/10</td>
+<td data-label="Status">Yes</td>
+<td data-label="Assessment">Cadence or horizon; dated milestone needed</td>
+</tr>
+</tbody>
+</table>
+<h2>What to fix first</h2>
+<ol>
+<li>
+<strong>No measurable result.</strong> (Result 0/10) State one goal with a number and a date, such as a count of meetings, a pipeline value or a number of deals.</li>
+<li>
+<strong>No channel is named.</strong> (Frame 5/10) Say where the first conversations come from (outbound, events, partners, referrals, paid, content), and who is reached first. (Frame 5/10 counts your Audience and Buyer lines, not a channel or a budget.)</li>
+<li>
+<strong>Artifact is partly covered.</strong> (Artifact 5/10) The plan has a named document or tool; it does not have a deliverable or output, a campaign or content asset and a channel asset.</li>
+<li>
+<strong>Dated milestone needed.</strong> (Timeline 8/10) The plan includes a review cadence or month horizon. Agree one dated milestone and its accountable owner; the cadence does not establish that deadline.</li>
+</ol>
+<h2>Sector Check</h2>
+<p>
+<em>Sector: SaaS (from your choice). This is not part of the score.</em>
+</p>
+<p>Deals in this sector are decided like this: the budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. No role in your plan matches the usual deciders: none matches Head of the function that uses it, VP Operations, Head of IT, Chief Financial Officer and Head of Procurement.</p>
+<p>The sector measures time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use and time saved per user; your plan uses the words for none of them. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Words this buyer uses: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.</p>
+<h2>Risks in your plan</h2>
+<p>No risk is named in the plan. Name the top two and how you would respond to each.</p>
+<h2>Dimension by dimension</h2>
+<h3>C: CHARACTER (who runs it)</h3>
+<p>
+<strong>Score: 10/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"owner"</li>
+<li>"product lead"</li>
+<li>"lead"</li>
+<li>"team leads"</li>
+</ul>
+<p>
+<strong>Your plan's own lines:</strong>
+</p>
+<blockquote>
+<p>Result: reduce missed handoffs using an owner dashboard.
+Owner: product lead.
+Character: Operations team leads.</p>
+</blockquote>
+<h3>R: RESULT (what success looks like)</h3>
+<p>
+<strong>Score: 0/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>None</li>
+</ul>
+<p>
+<strong>Not found:</strong> a KPI, metric or goal; a target with a number.</p>
+<h3>A: ARTIFACT (what gets produced)</h3>
+<p>
+<strong>Score: 5/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"dashboard"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Result: reduce missed handoffs using an owner dashboard.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> a deliverable or output; a campaign or content asset; a channel asset.</p>
+<h3>F: FRAME (context and limits)</h3>
+<p>
+<strong>Score: 5/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"budget"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Frame: use existing customer interviews and the current budget.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> an audience, persona or segment; constraints or assumptions; context or current state.</p>
+<h3>T: TIMELINE (when it happens)</h3>
+<p>
+<strong>Score: 8/10</strong>
+</p>
+<p>
+<strong>Words matched:</strong>
+</p>
+<ul>
+<li>"each week"</li>
+<li>"through December"</li>
+</ul>
+<p>
+<strong>Your plan's own line:</strong>
+</p>
+<blockquote>
+<p>Timeline: review the plan each week through December.</p>
+</blockquote>
+<p>
+<strong>Not found:</strong> a date; a quarter or financial year; a duration with a number.</p>
+<p>Timeline recognises review cadence and month horizons separately from exact dates. It also counts dates, quarters (such as Q1) and durations with a number (such as 30 days). A cadence or horizon still needs a dated milestone. Words such as by, plan, quarter, month or milestone are not dates and are not scored.</p>
+<p>How the labelled lines of the plan count. Counted toward the dimension they name: "Timeline", "Owner" and "Success". Read for all five areas: "Character", "Result", "Artifact" and "Frame".</p>
+<h2>Reading the answer</h2>
+<p>This review supports a list of planning gaps, not approval of the growth target. Compare sales throughput and onboarding capacity over the same agreed period before choosing “A reviewable rollout plan”. The conclusion needs review if the observed conversion, available selling weeks, delivery capacity or pilot acceptance condition changes.</p>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: resolve “A reviewable rollout plan” by asking the plan owner to show which assumption makes the customer target feasible; keep approval open until that calculation is reviewed.</p>
+<p>CEO: ask the delivery owner to reconcile the delivery capacity in the plan with the customer target in the plan; approve only the volume that can be onboarded in the agreed period.</p>
+<p>CMO: check “Frame: use existing customer interviews and the current budget” with the budget owner against the cost and timing of the proposed channels before committing spend.</p>
+<p>CRO: verify the conversion evidence in the plan against completed deals; calculate demos needed for the customer target in the plan only after confirming a positive, usable conversion rate. A zero or unmeasured rate does not support a finite demo target.</p>
+<p>Demand generation head: work backwards from the customer target in the plan to required qualified demos; compare with the sales team's accepted weekly capacity before adding outreach.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</div>

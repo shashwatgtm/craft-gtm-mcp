@@ -1,0 +1,194 @@
+# Churn discovery kit: Approval tracking for operations teams
+
+*Sector: SaaS (from your choice). Business model: SaaS subscription (from your charging answer).*
+Billing cadence: not supplied.
+
+## First evidence and capacity decisions
+Reported observations: None confirmed in the supplied notes.
+Unestablished causes: No additional cause evidence supplied; do not extrapolate observations to other departures.
+First task: reconstruct one recent departure with the customer and account records; no cause is established yet. Owner and review date: confirm.
+Second task: investigate each departure whose cause is unknown; compare interview notes and service history, including evidence that contradicts the reported cause. Keep unknown cases separate. Owner and review date: confirm.
+Team size was supplied; confirm hours available before allocating personal, scaled or automated coverage.
+## Where you stand
+This is written for Operations teams (customers of Approval tracking for operations teams), on a SaaS subscription model, with small (1 to 3) customer success team size (supplied; confirm available time). You report churn of 3% monthly customer churn. If it holds, that is about 30.6% of customers lost in a year, compounded (each month's loss applies only to the customers still left, so it is lower than the monthly rate times twelve, 36%). It reads LOW against the example thresholds of this tool (above 8% a month is critical, above 5% high, above 3% moderate). The thresholds are illustrations, so judge the rate against your own history.
+
+Confirm which buyer roles, approval steps and billing terms actually apply to this account before choosing a renewal intervention. They were not established by the segment label. In SaaS: Renewals follow usage and the value the customer can show: prepare a usage and outcome summary before the renewal talk.
+
+## What to find out first
+
+No churn reasons were given, so this kit is a short plan to find them: ask the customers who cancelled, look at your own data for the pattern, then treat the likely reasons below as questions to test, not as findings. Start with the most recent departures and the largest ones.
+
+## Step 1: ask the customers who left
+
+Send this within a week of the departure. The options are the likely reasons listed further down; they are hypotheses to test, so keep "Other" open.
+
+```
+Subject: A short question about your decision
+
+Hello,
+
+Thank you for the time you spent with Approval tracking for operations teams. To help us improve, would you tell us the main reason you decided to cancel?
+
+Please describe the reason in your own words first. If helpful, you can then select any options that fit:
+- Customers never reached first value
+- The price grew faster than the value
+- Another tool covered the use case
+- The champion left
+- A concern from the sale came back: we already have a tool for this
+- A concern from the sale came back: the price grows as we grow
+- A concern from the sale came back: switching cost
+- A concern from the sale came back: security and IT review
+- Other (please say what)
+
+Any further feedback is welcome.
+
+Thank you,
+The Approval tracking for operations teams team
+```
+
+## Step 2: a short interview for the larger losses
+
+1. Thank you for the time. I am trying to understand what we could have done better.
+2. Walk me through how you came to the decision to cancel: when did you first start thinking about it?
+3. What was the final trigger?
+4. While you used Approval tracking for operations teams, how did time to value and adoption by the target team change for you, if at all? What records support that?
+5. If you could change one thing about us, what would it be?
+6. Which alternatives, if any, did you consider? What tradeoffs mattered, including reasons to stay?
+7. Which parts of the experience worked well or poorly? Can you describe a specific example?
+8. Is there anything that would bring you back?
+9. What would you tell someone considering Approval tracking for operations teams?
+
+## Step 3: look at your own data first
+
+- Login frequency in the weeks before each departure
+- Which features the customers who left did not use
+- Support ticket volume and tone
+- Time since the last meaningful action
+- NPS or CSAT where you have it
+
+You said you can track "Weekly usage": start with those.
+
+You already do "Monthly calls": ask each departed customer whether they reached them, and what they thought.
+
+## The likely reasons to test
+
+These are common for a SaaS subscription model in SaaS, in no order of likelihood. For each: the signal that points to it and a first step if it proves true.
+
+### 1. Customers never reached first value
+
+**Signal:** Accounts with no key action in the first weeks, setup left unfinished.
+**First step if true:** Restart onboarding with a named quick win and a date.
+
+### 2. The price grew faster than the value
+
+**Signal:** Requests to downgrade or to renegotiate at renewal.
+**First step if true:** Align the pricing metric with the value the customer gets and show the price at their next stage of growth.
+
+### 3. Another tool covered the use case
+
+**Signal:** Mentions of another tool in calls or tickets.
+**First step if true:** Show where your product sits in the tools they already use and what the other tool leaves manual.
+
+### 4. The champion left
+
+**Signal:** Primary contact changed, the new stakeholder asks for the basics again.
+**First step if true:** Find the new champion and restate the value in their terms.
+
+### 5. A concern from the sale came back: we already have a tool for this
+
+**Signal:** Someone raises "we already have a tool for this" again in a review, a ticket or a renewal talk, or asks for the earlier answer to be repeated.
+**First step if true:** Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week.
+
+### 6. A concern from the sale came back: the price grows as we grow
+
+**Signal:** Someone raises "the price grows as we grow" again in a review, a ticket or a renewal talk, or asks for the earlier answer to be repeated.
+**First step if true:** Align the pricing metric with the value the buyer gets and show the price at the next stage of growth.
+
+### 7. A concern from the sale came back: switching cost
+
+**Signal:** Someone raises "switching cost" again in a review, a ticket or a renewal talk, or asks for the earlier answer to be repeated.
+**First step if true:** Show the migration plan, what moves automatically and the time to first value.
+
+### 8. A concern from the sale came back: security and IT review
+
+**Signal:** Someone raises "security and IT review" again in a review, a ticket or a renewal talk, or asks for the earlier answer to be repeated.
+**First step if true:** State what the product reads and stores, offer the security documentation up front and name the integrations available today.
+
+## After the first answers
+
+Return with the reasons you heard, keeping each customer’s words and source separate, and this becomes a playbook with a signal, an owner, a timing and a draft message for each one.
+
+## Health score
+
+The weights below are illustrations to adapt to your data.
+
+| Signal | Weight | Where it comes from | Read it as |
+|--------|--------|---------------------|------------|
+| login frequency | 25% | to add: you did not name a matching data signal | how often the people who do the daily work sign in, by role |
+| feature adoption | 30% | to add: you did not name a matching data signal | accounts that reach first value and the share still active after the first renewal period |
+| support tickets | 15% | to add: you did not name a matching data signal | tickets and escalations, and whether the same problem returns |
+| billing health | 10% | to add: you did not name a matching data signal | late or disputed invoices and requests to downgrade |
+| engagement trend | 20% | to add: you did not name a matching data signal | the trend in time to value and adoption by the target team, as the customer reports it |
+
+You said you can track "Weekly usage". "Weekly usage" is not matched to a signal above: add it as signals, or use it in your reviews.
+
+The score is the sum of each signal scaled 0 to 100 and multiplied by its weight. Read scores from 0 through 30 as red, above 30 through 70 as yellow and above 70 through 100 as green. Within those example bands: critical at 30 or below, at risk above 30 through 50, monitor above 50 through 70, and healthy above 70. Confirm the signal definitions and account evidence before selecting an intervention. Missing signals do not establish a healthy account. These bands are illustrations.
+
+## How the team's time is split
+
+A starting split for small (1 to 3) capacity (an illustration to adapt): 20% personal contact (calls, custom solutions, executive involvement), 30% one-to-many contact (webinars, office hours, community) and 50% automated contact (email sequences, in-product messages, self-serve help).
+
+## When to reach out
+
+| Touchpoint | When | What happens | Goal |
+|------------|------|--------------|------|
+| Onboarding check | Day 7 | Check that the first users are active, take a first reading of time to value, and agree one verifiable first task | Activate |
+| First value review | Day 30 | Review time to value and adoption by the target team against the baseline agreed at the start | Confirm value |
+| Expansion probe | Day 60 | Look for a second use case | Deepen |
+| Business review | Day 90 | Review results with the head of the function that uses it | Renew signal |
+| Pre-renewal | 60 days before renewal | Renewal conversation with the head of the function that uses it, with time to value before and after | Retain |
+| At risk | When the health score or an alert triggers | A step from the list above | Save |
+
+The days are illustrations: set your own.
+
+## Measures to watch
+
+| Measure | Now | Where to read it |
+|---------|-----|------------------|
+| Churn | 3% monthly customer churn | Billing system |
+| Health score coverage | not supplied | CS platform |
+| Response to outreach | not supplied | Email and call tracking |
+| Save rate (at risk to retained) | not supplied | CS platform |
+| Time to first value | not supplied | Product analytics |
+
+Set your own target for each measure once you have a first reading.
+
+## What to expect at renewal in SaaS
+
+Buyers in SaaS often raise: we already have a tool for this; the price grows as we grow; switching cost; security and IT review. They use words such as onboarding, time to value, renewal, integration, admin controls and single sign on; use the same words in your messages.
+
+---
+
+## Reading the answer
+
+This investigation supports checking account records for “Operations teams”. It does not establish a cause of churn or justify a discount. Keep the charging model separate from the customer's renewal process. The conclusion needs review if comparable retained and departed accounts show a different pattern, or an agreed intervention test changes the observed behaviour.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the customer research owner to contrast the reported departure reasons for “Operations teams” with retained accounts; choose an intervention only after the behaviour is confirmed.
+
+CEO: have the retention owner verify the denominator and period behind “3% monthly customer churn”; set the review date and cost limit before authorizing a test.
+
+CMO: compare promises made to “Operations teams” with the work customers actually complete; ask customer success to confirm a mismatch before revising messaging.
+
+CRO: ask account owners to reconstruct one departure in “Operations teams” from customer notes and service records; confirm the cause before offering a discount or a workflow change.
+
+Demand generation head: check “Weekly usage” with the retention owner against the acquisition cohort; stop expanding a segment only when the account evidence supports that choice.
+
+**To sharpen this, give:**
+- the churn reasons, in the customers’ own words (it would change this kit, which would become a playbook with a signal, a step, an owner and a draft message for each reason)
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

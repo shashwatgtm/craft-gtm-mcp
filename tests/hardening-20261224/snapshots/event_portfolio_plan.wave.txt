@@ -1,0 +1,57 @@
+Target stage: Sales accepted leads
+
+Period: next quarter
+
+Currency: USD
+
+Planned accepted: 3
+
+Gap to event share: 7
+
+Decision: 3 planned accepted opportunities against 10 required; gap 7\. 3 accepted per event implies 4 total events, 3 extra\. Confirm the maximum deliverable event count before committing spend\. Decision owner: Unknown; name the event delivery decision owner\.
+
+# Event portfolio and plan
+
+## Funnel from your figures
+
+
+| Type | Contacts | Relevant | First stage | Accepted | Cost | Cost per accepted |
+| --- | --- | --- | --- | --- | --- | --- |
+| Roundtable plan | 12 | 12 | 6 | 3 | 15,000 | 5,000 |
+
+## Dates and plan fields
+
+
+| Type | Date check | Method status | Fields |
+| --- | --- | --- | --- |
+| Roundtable plan | 2026\-11\-20 is Friday; supplied weekday: Friday; time zone: UTC | Planning details to confirm | \[User to add: business\-outcome topic\]; \[User to add: audience roles and target\-account list\]; \[User to add: why the topic matters now\]; \[User to add: discussion format and takeaways\]; \[User to add: approved co\-host and written list guarantee if a vendor supplies guests\] |
+
+## Backwards plan
+
+Events needed: 4\. Contacts needed: 40\. Relevant contacts needed: 40\. First\-stage leads needed: 20\. Missing rates reused from Roundtable plan; explicit backward values take precedence\.
+
+## Missing inputs
+
+
+## Timeline from your dates
+
+Item 1 / Task: Check attendance
+
+Item 1 / Owner: Coordinator
+
+Item 1 / Date: 2026\-11\-15
+
+Item 1 / Complete: No
+
+Item 1 / Days From Plan: 15
+
+Item 1 / Status: PLANNED
+
+## Limits
+
+- Only supplied data was assessed\. No page was fetched, model called, message sent or fact independently verified\.
+- All arithmetic uses your supplied figures\. No benchmark, default conversion or invented phase boundary is used\.
+- Displayed numbers are rounded to two decimal places; underlying calculations retain precision\. Confirm the accepted stage, currency and period before interpreting the plan\.
+- Calendar arithmetic checks dates and weekdays; it does not verify an event exists or account for holidays\.
+- Analyst day, own mid\-sized event and large programmes have incomplete Calculation methods; the missing plans stay visible\.
+- No invitations, bookings, posts or messages are sent\.

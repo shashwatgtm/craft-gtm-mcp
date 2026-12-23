@@ -1,0 +1,140 @@
+# Product-Market Fit Scorecard
+## Approval tracking for operations teams
+
+**Market Segment:** SMB SaaS
+**Time in Market:** 6 to 12 months
+**Analysis Date:** Not supplied; confirm when the metric snapshot was taken.
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+---
+
+## Overall PMF Assessment
+
+| Stage | Score | Status |
+|-------|-------|--------|
+| **These two facts disagree** | **8.2/10** | No verdict |
+
+Based on 5 of 5 dimensions.
+These two facts disagree: monthly churn of 2% means keeping about 78.5% of customers over a year, but retention rate is given as 92%. Confirm which figure is right before reading any fit score.
+The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.
+It is a rule score from the figures you supplied, not proof of product-market fit.
+
+**Figures read for the scores:** Monthly churn: "Monthly churn 2%"; NPS: "NPS 45, "; LTV: "LTV $3000, "; CAC: "CAC $500, "; retention: "retention 92%"; activation: "activation 70%".
+
+---
+
+## Dimension Scores
+
+Each score and status compares your value with an example benchmark. Benchmark ranges: the example ranges for the SMB SaaS market segment.
+
+### 1. Customer Retention (Churn)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Monthly Churn | 2% (about 21.5% a year) | 7/10 | Monthly example: healthy up to 5%, excellent up to 3% | GOOD |
+
+**Analysis:** 2% a month is within this market's example range, but it compounds to about 21.5% of customers lost in a year, so it is not rated excellent. A monthly churn of 2% compounds to about 21.5% of customers lost in a year (1 − (1 − 2 / 100)^12).
+
+---
+
+### 2. Customer Satisfaction (NPS)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| NPS Score | 45 | 7/10 | healthy from 40, excellent from 60 | GOOD |
+
+**Analysis:** 45 meets the healthy benchmark of 40 (Example figure: replace with your own)
+
+
+---
+
+### 3. Unit Economics (LTV:CAC)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| LTV | $3,000 | - | - | - |
+| CAC | $500 | - | - | - |
+| LTV:CAC Ratio | 6.0x | 9/10 | healthy from 3x, excellent from 4x | EXCELLENT |
+
+**Analysis:** 6.0x is above the excellent mark of 4x (Example figure: replace with your own)
+
+---
+
+### 4. Retention Rate
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Retention Rate | 92% | 9/10 | healthy from 85%, excellent from 92% | EXCELLENT |
+
+**Analysis:** 92% is exactly at the excellent mark of 92% (Example figure: replace with your own)
+
+This comparison uses the selected market's example retention ranges. Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
+
+---
+
+### 5. Activation
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Activation Rate | 70% | 9/10 | healthy from 50%, excellent from 70% | EXCELLENT |
+
+**Analysis:** 70% is exactly at the excellent mark of 70% (Example figure: replace with your own)
+
+---
+
+## Additional Metrics Detected
+
+None found in your text (MRR, ARR, ACV, DAU, MAU, trial conversion or revenue growth).
+
+
+
+---
+
+## Customer Feedback You Gave
+
+| Feedback (as you wrote it) | Signal | Next step |
+|---|---|---|
+| "Setup takes two days" | Note | Name the systems and people involved, and offer a staged plan with a rollback point for each stage. |
+
+---
+
+## Priority Actions
+
+No priority action was triggered by the supplied figures. Check each dimension, its period and customer evidence before deciding whether to scale.
+
+---
+
+## Sector Reading
+
+### Sector notes: SaaS
+- **What this sector measures:** time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use, time saved per user.
+- **Words this buyer uses:** onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.
+- **A proof point that lands:** One team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.
+
+---
+
+## Data Gaps to Fill
+
+All scored metrics were provided. Their source and periods still need confirmation.
+
+---
+
+*Scorecard generated using the CRAFT GTM framework*
+*Benchmark ranges: the example ranges for the SMB SaaS market segment. Time in market (6 to 12 months) does not change the benchmarks or scores.*
+
+## Reading the answer
+
+This score supports a comparison of “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with example benchmark rules. It does not establish fit beyond the sample. Any assumed time in market is not evidence of product maturity. The conclusion needs review if verified cohort size, retention period, acquisition cost or a more comparable benchmark changes the comparison.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the research owner which observation would contradict fit for “Approval tracking for operations teams”; check losses and nonusers before treating a favourable score as validation.
+
+CEO: ask finance to reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” over consistent periods; hold increased spending until the source and cohort are checked.
+
+CMO: check whether the benchmark for “smb saas” matches the actual buyer, stage and charging model; report mismatches instead of choosing the most favourable score.
+
+CRO: have customer success reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with renewals and lost accounts; distinguish logo retention from revenue retention before changing sales targets.
+
+Demand generation head: have the analytics owner separate acquisition and activation cohorts for “Approval tracking for operations teams”; rerun with observed retention before scaling the next cohort.
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

@@ -1,0 +1,122 @@
+# CRAFT review: launch plan
+
+**Document Length:** 334 characters
+**Words (estimate):** ~67, from the character count
+
+**Written for:** Operations and product leads.
+
+**Meant to drive:** A reviewable rollout plan.
+
+## Overall Score: 28/50 (56%), rated NEEDS WORK
+
+The plan is clear on Character (who runs it) and Timeline (when it happens). It has little or nothing yet on Result (what success looks like). The scores come from a keyword check of the lines that describe your own plan, not a reading of the whole plan, so check each gap against your document. Lines that describe your customers, market or product (Audience, Buyer roles, Message, Proof, How we differ) are not scored as your owner, goal, deliverables or dates; they count only toward Frame.
+
+| Dimension | Score | Status | Assessment |
+|-----------|-------|--------|------------|
+| **C**haracter (who) | 10/10 | Yes | Clear ownership |
+| **R**esult (what success is) | 0/10 | No | No measurable goals |
+| **A**rtifact (what is produced) | 5/10 | Note | Some deliverables |
+| **F**rame (context) | 5/10 | Note | Partial context |
+| **T**imeline (when) | 8/10 | Yes | Cadence or horizon; dated milestone needed |
+
+## What to fix first
+
+1. **No measurable result.** (Result 0/10) State one goal with a number and a date, such as a count of meetings, a pipeline value or a number of deals.
+2. **No channel is named.** (Frame 5/10) Say where the first conversations come from (outbound, events, partners, referrals, paid, content), and who is reached first. (Frame 5/10 counts your Audience and Buyer lines, not a channel or a budget.)
+3. **Artifact is partly covered.** (Artifact 5/10) The plan has a named document or tool; it does not have a deliverable or output, a campaign or content asset and a channel asset.
+4. **Dated milestone needed.** (Timeline 8/10) The plan includes a review cadence or month horizon. Agree one dated milestone and its accountable owner; the cadence does not establish that deadline.
+
+## Sector Check
+
+*Sector: SaaS (from your choice). This is not part of the score.*
+
+Deals in this sector are decided like this: the budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. No role in your plan matches the usual deciders: none matches Head of the function that uses it, VP Operations, Head of IT, Chief Financial Officer and Head of Procurement.
+
+The sector measures time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use and time saved per user; your plan uses the words for none of them. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Words this buyer uses: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.
+
+## Risks in your plan
+
+No risk is named in the plan. Name the top two and how you would respond to each.
+
+## Dimension by dimension
+
+### C: CHARACTER (who runs it)
+**Score: 10/10**
+
+**Words matched:**
+- "owner"
+- "product lead"
+- "lead"
+- "team leads"
+
+**Your plan's own lines:**
+> Result: reduce missed handoffs using an owner dashboard.
+> Owner: product lead.
+> Character: Operations team leads.
+
+### R: RESULT (what success looks like)
+**Score: 0/10**
+
+**Words matched:**
+- None
+
+**Not found:** a KPI, metric or goal; a target with a number.
+
+### A: ARTIFACT (what gets produced)
+**Score: 5/10**
+
+**Words matched:**
+- "dashboard"
+
+**Your plan's own line:**
+> Result: reduce missed handoffs using an owner dashboard.
+
+**Not found:** a deliverable or output; a campaign or content asset; a channel asset.
+
+### F: FRAME (context and limits)
+**Score: 5/10**
+
+**Words matched:**
+- "budget"
+
+**Your plan's own line:**
+> Frame: use existing customer interviews and the current budget.
+
+**Not found:** an audience, persona or segment; constraints or assumptions; context or current state.
+
+### T: TIMELINE (when it happens)
+**Score: 8/10**
+
+**Words matched:**
+- "each week"
+- "through December"
+
+**Your plan's own line:**
+> Timeline: review the plan each week through December.
+
+**Not found:** a date; a quarter or financial year; a duration with a number.
+
+Timeline recognises review cadence and month horizons separately from exact dates. It also counts dates, quarters (such as Q1) and durations with a number (such as 30 days). A cadence or horizon still needs a dated milestone. Words such as by, plan, quarter, month or milestone are not dates and are not scored.
+
+How the labelled lines of the plan count. Counted toward the dimension they name: "Timeline", "Owner" and "Success". Read for all five areas: "Character", "Result", "Artifact" and "Frame".
+
+## Reading the answer
+
+This review supports a list of planning gaps, not approval of the growth target. Compare sales throughput and onboarding capacity over the same agreed period before choosing “A reviewable rollout plan”. The conclusion needs review if the observed conversion, available selling weeks, delivery capacity or pilot acceptance condition changes.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: resolve “A reviewable rollout plan” by asking the plan owner to show which assumption makes the customer target feasible; keep approval open until that calculation is reviewed.
+
+CEO: ask the delivery owner to reconcile the delivery capacity in the plan with the customer target in the plan; approve only the volume that can be onboarded in the agreed period.
+
+CMO: check “Frame: use existing customer interviews and the current budget” with the budget owner against the cost and timing of the proposed channels before committing spend.
+
+CRO: verify the conversion evidence in the plan against completed deals; calculate demos needed for the customer target in the plan only after confirming a positive, usable conversion rate. A zero or unmeasured rate does not support a finite demo target.
+
+Demand generation head: work backwards from the customer target in the plan to required qualified demos; compare with the sales team's accepted weekly capacity before adding outreach.
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

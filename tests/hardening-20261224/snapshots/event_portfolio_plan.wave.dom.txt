@@ -1,0 +1,169 @@
+<h1 id="title">Event Portfolio Plan</h1>
+<main id="sections">
+<section>
+<h2>Tool result</h2>
+<p>Target stage: Sales accepted leads</p>
+<p>Period: next quarter</p>
+<p>Currency: USD</p>
+<p>Planned accepted: 3</p>
+<p>Gap to event share: 7</p>
+<p>Decision: 3 planned accepted opportunities against 10 required; gap 7. 3 accepted per event implies 4 total events, 3 extra. Confirm the maximum deliverable event count before committing spend. Decision owner: Unknown; name the event delivery decision owner.</p>
+</section>
+<section>
+<h2>Funnel from your figures</h2>
+<table class="evidence-ledger">
+<caption>Funnel from your figures table</caption>
+<thead>
+<tr>
+<th scope="col">Type</th>
+<th scope="col">Contacts</th>
+<th scope="col">Relevant</th>
+<th scope="col">First stage</th>
+<th scope="col">Accepted</th>
+<th scope="col">Cost</th>
+<th scope="col">Cost per accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Type">Roundtable plan</th>
+<td data-label="Contacts">12</td>
+<td data-label="Relevant">12</td>
+<td data-label="First stage">6</td>
+<td data-label="Accepted">3</td>
+<td data-label="Cost">15,000</td>
+<td data-label="Cost per accepted">5,000</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Dates and plan fields</h2>
+<table class="evidence-ledger">
+<caption>Dates and plan fields table</caption>
+<thead>
+<tr>
+<th scope="col">Type</th>
+<th scope="col">Date check</th>
+<th scope="col">Method status</th>
+<th scope="col">Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Type">Roundtable plan</th>
+<td data-label="Date check">2026-11-20 is Friday; supplied weekday: Friday; time zone: UTC</td>
+<td data-label="Method status">Planning details to confirm</td>
+<td data-label="Fields">[User to add: business-outcome topic]; [User to add: audience roles and target-account list]; [User to add: why the topic matters now]; [User to add: discussion format and takeaways]; [User to add: approved co-host and written list guarantee if a vendor supplies guests]</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Backwards plan</h2>
+<p>Events needed: 4. Contacts needed: 40. Relevant contacts needed: 40. First-stage leads needed: 20. Missing rates reused from Roundtable plan; explicit backward values take precedence.</p>
+</section>
+<section>
+<h2>Timeline from your dates</h2>
+<p>Item 1 / Task: Check attendance</p>
+<p>Item 1 / Owner: Coordinator</p>
+<p>Item 1 / Date: 2026-11-15</p>
+<p>Item 1 / Complete: No</p>
+<p>Item 1 / Days From Plan: 15</p>
+<p>Item 1 / Status: PLANNED</p>
+</section>
+<section>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>All arithmetic uses your supplied figures. No benchmark, default conversion or invented phase boundary is used.</li>
+<li>Displayed numbers are rounded to two decimal places; underlying calculations retain precision. Confirm the accepted stage, currency and period before interpreting the plan.</li>
+<li>Calendar arithmetic checks dates and weekdays; it does not verify an event exists or account for holidays.</li>
+<li>Analyst day, own mid-sized event and large programmes have incomplete Calculation methods; the missing plans stay visible.</li>
+<li>No invitations, bookings, posts or messages are sent.</li>
+</ul>
+</section>
+</main>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">6 of 6 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<p>Target stage: Sales accepted leads</p>
+<p>Period: next quarter</p>
+<p>Currency: USD</p>
+<p>Planned accepted: 3</p>
+<p>Gap to event share: 7</p>
+<p>Decision: 3 planned accepted opportunities against 10 required; gap 7. 3 accepted per event implies 4 total events, 3 extra. Confirm the maximum deliverable event count before committing spend. Decision owner: Unknown; name the event delivery decision owner.</p>
+<h1>Event portfolio and plan</h1>
+<h2>Funnel from your figures</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Type</th>
+<th scope="col">Contacts</th>
+<th scope="col">Relevant</th>
+<th scope="col">First stage</th>
+<th scope="col">Accepted</th>
+<th scope="col">Cost</th>
+<th scope="col">Cost per accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Type">Roundtable plan</th>
+<td data-label="Contacts">12</td>
+<td data-label="Relevant">12</td>
+<td data-label="First stage">6</td>
+<td data-label="Accepted">3</td>
+<td data-label="Cost">15,000</td>
+<td data-label="Cost per accepted">5,000</td>
+</tr>
+</tbody>
+</table>
+<h2>Dates and plan fields</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Type</th>
+<th scope="col">Date check</th>
+<th scope="col">Method status</th>
+<th scope="col">Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Type">Roundtable plan</th>
+<td data-label="Date check">2026-11-20 is Friday; supplied weekday: Friday; time zone: UTC</td>
+<td data-label="Method status">Planning details to confirm</td>
+<td data-label="Fields">[User to add: business-outcome topic]; [User to add: audience roles and target-account list]; [User to add: why the topic matters now]; [User to add: discussion format and takeaways]; [User to add: approved co-host and written list guarantee if a vendor supplies guests]</td>
+</tr>
+</tbody>
+</table>
+<h2>Backwards plan</h2>
+<p>Events needed: 4. Contacts needed: 40. Relevant contacts needed: 40. First-stage leads needed: 20. Missing rates reused from Roundtable plan; explicit backward values take precedence.</p>
+<h2>Missing inputs</h2>
+<h2>Timeline from your dates</h2>
+<p>Item 1 / Task: Check attendance</p>
+<p>Item 1 / Owner: Coordinator</p>
+<p>Item 1 / Date: 2026-11-15</p>
+<p>Item 1 / Complete: No</p>
+<p>Item 1 / Days From Plan: 15</p>
+<p>Item 1 / Status: PLANNED</p>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>All arithmetic uses your supplied figures. No benchmark, default conversion or invented phase boundary is used.</li>
+<li>Displayed numbers are rounded to two decimal places; underlying calculations retain precision. Confirm the accepted stage, currency and period before interpreting the plan.</li>
+<li>Calendar arithmetic checks dates and weekdays; it does not verify an event exists or account for holidays.</li>
+<li>Analyst day, own mid-sized event and large programmes have incomplete Calculation methods; the missing plans stay visible.</li>
+<li>No invitations, bookings, posts or messages are sent.</li>
+</ul>
+</div>

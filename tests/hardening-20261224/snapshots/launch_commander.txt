@@ -1,0 +1,130 @@
+# Launch plan: Approval owner dashboard
+*Feature launch | 2026-12-01 | team small (2 to 5) | budget bootstrap*
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+## The plan in brief
+Approval owner dashboard is launched as a feature launch to Existing operations users, reached through Product notification and existing customer email. The launch date is 2026-12-01. No confirmed assessment date was supplied, so overdue status is unknown. In SaaS a group decides (the budget owner of the function signs), so the plan adds a committee briefing, a proof point and answers to the usual objections to the usual launch tasks.
+
+## What is being launched
+Approval owner dashboard is the launch. No description was given, so the messages below are built from the sector and the segments.
+
+## Goals and how each is measured
+
+| Goal | What it counts | Where to read it |
+|------|----------------|------------------|
+| Have users complete an approval handoff | Other measure | The source you name for this goal |
+
+## Who the launch speaks to
+The launch lead should confirm the buyer and approver before choosing whom to brief. Proof to collect from one customer in each segment: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Next step to ask for: Book a working session on the buyer's own data or process, then start a pilot with success measures agreed first.
+
+Problems to test in the first conversations: customers who sign up but take too long to reach first value; pricing that does not follow the value the customer gets; a tool that is one more login for teams that already use many. Questions to ask in any segment:
+
+- What does a new user have to do before they get value, and how long does it take today?
+- Which tools would this replace or connect to?
+- Who owns the number this would move?
+
+### Existing operations users
+
+For Existing operations users, say in the words that segment uses what Approval owner dashboard changes for its work. The launch lead should confirm who approves a purchase in Existing operations users before briefing the segment, then record the named contact and the evidence they require. Bring a result from one customer in this segment (Existing operations users), with its source and date, before you ask for the next step.
+
+Words this buyer uses, to use in the copy: onboarding, time to value, renewal, integration, admin controls and single sign on.
+
+## Channels and budget
+You can use Product notification and existing customer email. At a bootstrap budget, prepare and verify the message for Product notification and prepare and verify the message for existing customer email.
+
+## Confirm remaining delivery capacity
+Assessment date not supplied or not confirmed. Add an Assessment date line in the goal notes to assess overdue work or date the remaining work.
+Capacity unknown. Confirm completed tasks, owners and available tasks per day. The reference schedule does not establish feasibility.
+## Timeline
+
+*Task dates are suggestions spread across each phase: move them to fit your launch day.*
+
+### Prep
+**2026-10-20 to 2026-11-03** | Focus: planning
+
+- **Positioning** (Lead, due 2026-10-20): Write one paragraph on who Approval owner dashboard is for (Existing operations users), the problem it addresses and how to compare it with what they use today. Completion unknown
+- **Key messages** (Lead, due 2026-10-22): One message for each of Existing operations users, in the words that buyer uses, with a proof point behind each. Completion unknown
+- **Content brief** (Content owner, due 2026-10-24): Decide what to publish for Existing operations users on Product notification and existing customer email, and tie each piece to one of the goals. Completion unknown
+- **Channel selection** (Team, due 2026-10-27): Confirm Product notification and existing customer email, who owns each one and which goal it serves. Completion unknown
+- **Brief the buying committee** (Sales, due 2026-10-29): Brief the buyers named under Who the launch speaks to on Approval owner dashboard: what it does, what it replaces and what a first step asks of them. Completion unknown
+- **Write the migration plan and the time to first value for a new customer** (Lead, due 2026-10-31). Completion unknown
+
+### Build
+**2026-11-10 to 2026-11-17** | Focus: create assets
+
+- **Landing page update** (Content owner, due 2026-11-10): Update the page so a visitor from Existing operations users sees what Approval owner dashboard does and one clear next step. Completion unknown
+- **Email sequences** (Team, due 2026-11-11): A short email sequence with one version for each of Existing operations users, each ending in one clear next step. Completion unknown
+- **Help docs** (Team, due 2026-11-12): A guide for the first use of Approval owner dashboard, with the steps in the order a new user takes them. Completion unknown
+- **Show where the product sits in the tools the buyer already uses** (Team, due 2026-11-13). Completion unknown
+- **Prepare the proof point** (Content owner, due 2026-11-14): Collect the proof described under Who the launch speaks to from one customer in each segment, with its source and date. Completion unknown
+- **Prepare the pricing explanation for the next stage of the buyer's growth** (Team, due 2026-11-15). Completion unknown
+
+### Launch
+**2026-11-24 to 2026-12-01** | Focus: go live
+
+- **Announcement email** (Team, due 2026-11-24): Tell existing users and named accounts in Existing operations users what Approval owner dashboard adds and what to do first. Completion unknown
+- **In-app notification** (Team, due 2026-11-26): A short in-product message that points existing users to Approval owner dashboard. Completion unknown
+- **Prepare sales answers to the usual objections** (Sales, due 2026-11-28): Prepare answers to "We already have a tool for this", "The price grows as we grow" and "Switching cost", using the responses under Risks and how to meet them. Completion unknown
+
+### Follow-up
+**2026-12-02 to 2026-12-15** | Focus: drive adoption
+
+- **Adoption tracking** (Team, due 2026-12-02): Agree the launch outcome and its evidence source before assigning follow-up metrics. Completion unknown
+- **Feature tips** (Team, due 2026-12-05): Short how-to messages that show customers the parts of Approval owner dashboard they have not tried. Completion unknown
+- **Success stories** (Team, due 2026-12-08): Ask the first customers for a result you can show, with its source and date, before it is used anywhere. Completion unknown
+- **Feedback loop** (Team, due 2026-12-11): A weekly look at what customers say, with one owner and a short list of changes. Completion unknown
+
+## Risks and how to meet them
+
+| Risk | Response | Owner |
+|------|----------|-------|
+| The launch date slips | Keep a buffer week before 2026-12-01 | Lead |
+| We already have a tool for this | Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week | Sales |
+| The price grows as we grow | Align the pricing metric with the value the buyer gets and show the price at the next stage of growth | Sales |
+| Switching cost | Show the migration plan, what moves automatically and the time to first value | Sales |
+| Security and IT review | State what the product reads and stores, offer the security documentation up front and name the integrations available today | Sales |
+| A technical problem on launch day | Have a rollback plan written and the person who can run it named | Engineering |
+| A competitor reacts | Update the battle cards before launch day and brief sales | Sales |
+| Awareness is lower than planned | Keep part of the bootstrap budget back for a second push | Team |
+
+## Pre-launch checklist
+
+- [ ] Positioning for Existing operations users agreed
+- [ ] Assets ready for Product notification and existing customer email
+- [ ] Sales trained and support documentation ready
+- [ ] Tracking in place for each goal in the goals table
+- [ ] Rollback plan written
+- [ ] One owner named for the weeks after launch
+- [ ] Time to first value measured
+- [ ] Pricing explained for growth
+- [ ] Integrations with the buyer's main tools tested
+- [ ] References from similar customers
+
+---
+
+## Reading the answer
+
+The launch outcome is undecided. Agree an observable outcome and confirm capacity before dating work. The conclusion needs review if the date, capacity or buyer acceptance check changes.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: have the launch owner agree acceptance with “Existing operations users” before counting commitments.
+
+CEO: have delivery confirm available hours for a team of 2 to 5 by “2026-12-01”; cut scope if short.
+
+CMO: have owners of “Product notification, existing customer email” verify each claim and destination before release.
+
+CRO: have sales and the launch owner agree an observable outcome for “Existing operations users”; record buyer acceptance before assigning a target.
+
+Demand generation head: have sales agree the outcome and reachable audience on “Product notification, existing customer email”; check both before scheduling outreach.
+
+**To sharpen this, give:**
+- the buyer approver (it would change the buyer briefing)
+- a pipeline or adoption target (it would change follow up tracking)
+- a sourced, dated customer result in these segments (it would change the proof to use)
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.
