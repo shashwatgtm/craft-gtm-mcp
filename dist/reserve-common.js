@@ -1,5 +1,5 @@
 import { describeSchema, renderReport } from "./reserve-presentation.js";
-import { escapeDeep } from "./escape-inputs.js";
+import { cleanDeep, escapeDeep } from "./escape-inputs.js";
 export const text = { type: "string", maxLength: 8000 };
 export const num = (minimum = 0, maximum = Number.MAX_VALUE) => ({
     type: "number",
@@ -138,6 +138,7 @@ export function callReserveTool(name, args) {
             content: [{ type: "text", text: "Unknown reserve tool." }],
         };
     const entry = registry[name], schema = entry.tool.inputSchema;
+    args = cleanDeep(args);
     const input = args && typeof args === "object" ? args : {};
     const missing = (schema.required ?? []).find((k) => schema.properties?.[k].type === "string" &&
         !schema.properties[k].enum &&
