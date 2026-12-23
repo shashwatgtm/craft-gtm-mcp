@@ -45,6 +45,7 @@ const COUNTRY_SEEDS:[RegionId,string,string[]][]=[
  ['india','IN',['India','Indian market']],
  ['southeast-asia','SG',['Singapore']],['southeast-asia','ID',['Indonesia']],['southeast-asia','MY',['Malaysia']],['southeast-asia','PH',['Philippines']],
  ['middle-east','AE',['United Arab Emirates','UAE']],['middle-east','SA',['Saudi Arabia']],['middle-east','QA',['Qatar']],['middle-east','BH',['Bahrain']],['middle-east','OM',['Oman']],['middle-east','KW',['Kuwait']],
+ ['middle-east','TN',['Tunisia']],['middle-east','DZ',['Algeria']],
  ['middle-east','EG',['Egypt']],['middle-east','MA',['Morocco']],['middle-east','NG',['Nigeria']],['middle-east','KE',['Kenya']],
  ['uk','GB',['United Kingdom','UK','Britain']],
  ['western-europe','DE',['Germany','German market']],['western-europe','FR',['France']],['western-europe','NL',['Netherlands']],['western-europe','BE',['Belgium']],['western-europe','AT',['Austria']],['western-europe','CH',['Switzerland']],['western-europe','LU',['Luxembourg']],
@@ -71,12 +72,14 @@ const OUTSIDE:[string,string[]][]=[
 const OUT_OF_SCOPE_CODES=new Set([...OUT_OF_SCOPE.map(x=>x[1]),...OUTSIDE.map(x=>x[0])]);
 const OUTSIDE_NAME=new Map<string,string>([...OUT_OF_SCOPE.map(x=>[x[1],x[2][0]] as [string,string]),...OUTSIDE.map(x=>[x[0],x[1][0]] as [string,string])]);
 // Owner approved wording, 5 Nov 2026, for a named country outside the six regions. General questions only, no country rule.
+const NO_SOURCED_NOTE='No sourced note is available for this market and industry combination. No other country has been substituted.';
 const GENERAL_ADVICE=['Who decides and approves:','Which country, legal entity and activity are in scope, and who approves the budget, risk and the purchase?','','Sector rules to check:','Which sector regulator, licence or registration applies to the buyer and to this activity in that country?','','Data and privacy:','Which data protection law and regulator apply to this buyer, and where will its data be processed and stored?','','Procurement and payment:','What procurement route, invoice currency, acceptance terms and payment schedule has this buyer confirmed?','','Proof to prepare:','What sample workflow and acceptance evidence will the buyer approve?'];
 // Seeds make the named region reader usable before sourced data lands. They are only geography,
 // never legal applicability. Authored country hints extend this list without replacing it.
 const EXTRA_SEEDS:[RegionId,string,string,Clue['kind']][]=[
  ['india','IN','Bengaluru','city'],['india','IN','Bangalore','city'],['india','IN','Mumbai','city'],['india','IN','New Delhi','city'],['india','IN','INR','currency'],['india','IN','Indian rupee','currency'],['india','IN','Reserve Bank of India','regulator'],['india','IN','RBI','regulator'],
  ['southeast-asia','SG','SGD','currency'],['southeast-asia','SG','Singapore dollar','currency'],['southeast-asia','SG','Monetary Authority of Singapore','regulator'],['southeast-asia','SG','MAS','regulator'],['southeast-asia','ID','Jakarta','city'],
+ ['middle-east','TN','Tunis','city'],['middle-east','DZ','Algiers','city'],
  ['middle-east','AE','Dubai','city'],['middle-east','AE','Abu Dhabi','city'],['middle-east','AE','AED','currency'],['middle-east','SA','Riyadh','city'],['middle-east','SA','SAR','currency'],['middle-east','SA','Saudi Central Bank','regulator'],
  ['uk','GB','London','city'],['uk','GB','GBP','currency'],['uk','GB','pound sterling','currency'],['uk','GB','Financial Conduct Authority','regulator'],['uk','GB','FCA','regulator'],
  ['western-europe','DE','Berlin','city'],['western-europe','DE','Munich','city'],['western-europe','DE','BaFin','regulator'],['western-europe','NL','Amsterdam','city'],
@@ -355,8 +358,16 @@ export function regionNotes(args:unknown):string {
   const state=match.jurisdictions.find(j=>j.startsWith('US-'));
   const stateName=state?Object.entries(US_STATES).find(([,code])=>'US-'+code===state)?.[0]:undefined;
   out.push('',`### ${choice.name}${countryName&&countryName!==choice.name?' · '+countryName:''}${stateName?' · '+stateName:''}`);
+  if(!country && match.region_id==='north-america'){
+   out.push('We read North America as the United States only. Canada and Mexico are outside scope. Which buyer country applies?');
+   continue;
+  }
   if(!country)out.push('Which buyer country applies? Country specific rules are omitted until you name it.');
   if(!data){out.push('Regional industry notes are awaiting source review. Confirm the buyer country and approval requirements before using regional advice.');continue;}
+  if(country && !data.reader_hints.countries.some(c=>c.code===country)){
+   out.push(NO_SOURCED_NOTE,'',...GENERAL_ADVICE);
+   continue;
+  }
   const vertical=data.verticals.find(x=>x.vertical_id===match.vertical_id),subtype=match.subtype_id?data.subtypes.find(x=>x.subtype_id===match.subtype_id):undefined;
   let shown=0,sourced=0;
   const levels:RegionContext[]=[data.defaults,...(vertical?[vertical.context]:[]),...(subtype?[subtype.context]:[])];
@@ -366,7 +377,7 @@ export function regionNotes(args:unknown):string {
    const fresh=notes.filter(n=>{if(printedTexts.has(n.text))return false;printedTexts.add(n.text);return true;});
    if(fresh.length)out.push('',LABELS[field]+':',...fresh.map(n=>renderNote(n,match.countries)));
   }
-  if(!sourced)out.push('No sourced note is available for this market and industry combination. No other country has been substituted.');
+  if(!sourced)out.push(NO_SOURCED_NOTE);
   if(!match.vertical_id)out.push('Describe what you sell to add the matching industry and subtype checks.');
   const pending=[...(vertical?.pending_topics||[]),...(subtype?.pending_topics||[])];
   if(pending.length)out.push('This regional data file still has source gaps. Confirm the country and activity specific evidence before using it. No conclusion is drawn on unverified topics.');
