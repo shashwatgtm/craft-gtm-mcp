@@ -1,3 +1,3 @@
 // Generated at build time. Committed builds must use current.
-export const BUILD_PROFILE = { profile: "current", payload: "meta", domainEnabled: false, buildHash: "fbb3ae185628" };
+export const BUILD_PROFILE = { profile: "current", payload: "meta", domainEnabled: false, buildHash: "937e6cc9c57e" };
 //# sourceMappingURL=build-profile.js.map

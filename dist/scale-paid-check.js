@@ -653,6 +653,9 @@ export function generateScalePaidCheck(input) {
     });
     // Section 10: Metric definitions
     const rawMetrics = Array.isArray(input.metrics) ? input.metrics : [];
+    if (rawMetrics.some(m => typeof m?.name !== "string" || !m.name.trim() || !Number.isFinite(m.value))) {
+        return refusal("Give each metric a name and a numeric value.");
+    }
     const metricNotes = rawMetrics.map((m) => {
         const hasCounts = m.counts === "customers" || m.counts === "revenue";
         const hasPeriod = m.period === "month" || m.period === "year";
