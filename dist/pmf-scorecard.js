@@ -1,7 +1,7 @@
 import { readCustomerCountFrom } from './customer-count.js';
 import { missingInput } from './missing-input.js';
 import { satisfactionEvidence } from './satisfaction-evidence.js';
-import { suppliedAssessmentDate } from './supplied-date.js';
+import { readAssessmentDate } from './supplied-date.js';
 import { explainSector } from './verticals.js';
 import { pmfBenchmarkNotice, frictionReading, readSignal } from './text-signals.js';
 import { exampleDefaults, PMF_RULES, pmfCall, surveyIsBorderline, yearlyLoss } from './pmf-rules.js';
@@ -11,6 +11,7 @@ import { readContext, sectorNotes, answerFor, splitItems, q, andList, capEcho, l
 import { MODEL_MEASURES } from './sector-playbooks.js';
 export function generatePMFScorecard(args) {
     const benchmarkNotice = pmfBenchmarkNotice(args, text => { const r = explainSector({ seller: [text] }); return { id: r.vertical?.id, name: r.vertical?.name, source: r.source }; });
+    const assessment = readAssessmentDate(args.current_metrics);
     const metrics = parseMetrics(args.current_metrics);
     const reading = readPMFMetrics(args.current_metrics, args.product);
     const scoringEvidence = reading.evidence.filter(line => !/^(?:mrr|monthly recurring revenue|arr|annual recurring revenue|acv|annual contract value|average contract value):/i.test(line));
@@ -43,7 +44,8 @@ export function generatePMFScorecard(args) {
         `Paid channel share of new ARR ${paidShare === undefined ? 'not given' : pct(paidShare) + '%'}${paidShare !== undefined && paidShare > r.paidShareRisk ? ` (risk above ${r.paidShareRisk}%)` : ''}`,
     ].join('. ') + '.';
     const money = (key, value) => {
-        const amount = value.toLocaleString('en-US'), currency = reading.currencies[key];
+        const currency = reading.currencies[key];
+        const amount = value.toLocaleString('en-US', { minimumFractionDigits: currency === 'EUR' && !Number.isInteger(value) ? 2 : 0 });
         return currency === '$' ? '$' + amount : currency ? currency + ' ' + amount : amount + ' (currency not supplied)';
     };
     const marketType = args.target_market || 'other';
@@ -115,7 +117,8 @@ export function generatePMFScorecard(args) {
         const verdict = disagreement ? 'These two facts disagree' : 'Too early to call';
         const issues = readerIssues.map(issue => '- ' + issue.replace(/^([A-Za-z]+):/, (_match, key) => `${metricNames[key] || key}:`)).join('\n');
         const heading = disagreement ? '# Product Market Fit Scorecard\n\n## ' : '# ';
-        return `${heading}${verdict}\n\n**Rule that fired:** ${disagreement ? 'Some of the supplied facts conflict. Confirm the value, unit and period.' : 'Confirm the unread figures before using them to make a decision.'}\n\n${exampleDefaults}\n\n**Risk line:** ${riskLine}\n\n### Cannot score these metrics\n\n**Unread inputs**\n\n${issues}`;
+        const dateNotice = assessment.correction ? assessment.correction + '\n\n' : '';
+        return dateNotice + `${heading}${verdict}\n\n**Rule that fired:** ${disagreement ? 'Some of the supplied facts conflict. Confirm the value, unit and period.' : 'Confirm the unread figures before using them to make a decision.'}\n\n${exampleDefaults}\n\n**Risk line:** ${riskLine}\n\n### Cannot score these metrics\n\n**Unread inputs**\n\n${issues}`;
     }
     const survey = satisfaction.issue ? undefined : satisfaction.share;
     const borderlineSurvey = survey !== undefined && surveyIsBorderline(survey);
@@ -297,7 +300,6 @@ export function generatePMFScorecard(args) {
                 && !/\bassessment date\b/i.test(item) && readCustomerCountFrom(item) === undefined
                 && !reading.segments.some(segment => item.toLowerCase().includes(segment.name.toLowerCase())))])];
     const productHead = capEcho(args.product, 120);
-    const assessmentDate = suppliedAssessmentDate(args.current_metrics);
     const suppressOverall = call.verdict === 'Too early to call' || call.verdict === 'These two facts disagree';
     const shownScore = (row) => row.label === 'MISSING' ? 'Not scored' : row.score + '/10';
     const shownStatus = (row, given) => row.label === 'MISSING' ? (given ? 'Not scored: period needed' : 'Not given') : row.label;
@@ -331,7 +333,7 @@ ${benchmarkNotice}## ${productHead.short}
 
 ${productHead.capped ? `**Product (as you wrote it):** ${args.product.trim()}\n\n` : ''}**Market Segment:** ${cap(readableChoice(marketType))}
 ${args.time_in_market ? `**Time in Market:** ${describeChoice(args.time_in_market, args.time_in_market)}` : missingInput('time_in_market', 'how long your product has been in market')}
-${assessmentDate ? `**Analysis Date:** ${assessmentDate.toISOString().slice(0, 10)}` : missingInput('analysis date', 'the date the metrics were measured')}
+${assessment.date ? `**Analysis Date:** ${assessment.date.toISOString().slice(0, 10)}` : assessment.correction || missingInput('analysis date', 'the date the metrics were measured')}
 ${reading.customerCount === undefined ? '' : 'Customer count read: ' + reading.customerCount.toLocaleString('en-US') + '. It is not scored.'}
 
 ${ctx.line}
@@ -376,7 +378,7 @@ ${dimensionHeader}
 ${survey !== undefined ? `
 ### Very disappointed survey
 
-${pct(survey)}% very disappointed ${borderlineSurvey ? `is in the borderline band (${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%) around` : surveyComparison} the ${r.surveyLine}% comparison line. Confirm the sample and survey wording. The survey alone does not establish fit.
+${pct(survey)}% very disappointed ${surveyComparison} the ${r.surveyLine}% comparison line.${borderlineSurvey ? ` The result stays in the borderline band (${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%).` : ''} Confirm the sample and survey wording. The survey alone does not establish fit.
 ` : ""}
 ---
 
@@ -399,7 +401,7 @@ ${retentionRows.length ? retentionRows.map(row => `| ${row.label} | ${pct(row.va
 
 **Analysis:** ${retentionRows.map(row => row.rating.analysis).join(' ') || retentionScore.analysis}
 
-Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
+${generalRetention !== undefined && months && !reading.retentionMonths ? 'Confirm the retention period before comparing this figure with churn. ' : ''}Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
 
 ${segmentRows.length ? `### Retention by segment
 

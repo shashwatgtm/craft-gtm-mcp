@@ -136,20 +136,23 @@ export function readPMFMetrics(rawInput, product = '') {
         ['activationRate', 'activation(?:\\s+rates?)?', 0, 100],
         ['payback', '(?:cac|customer acquisition cost)\\s+payback(?:\\s+period)?|payback(?:\\s+period)?', 0, Infinity],
     ];
+    const nextMeasure = new RegExp('\\b(?:' + definitions.map(([, label]) => label).join('|') + ')\\b', 'i');
     for (const [key, label, min, max] of definitions) {
         const money = ['ltv', 'cac', 'mrr', 'arr', 'acv'].includes(key);
+        // Read the complete monetary amount before interpreting currency specific separators.
+        const number = money ? '[+-]?\\d+(?:[.,]\\d+)*' : SCALAR;
         const unit = money ? '(?:' + currencies + ')?' : '\\$?';
         const suffix = money ? `(?:\\s*(${MONEY_SUFFIX})\\b)?` : '()';
-        const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*' + unit + '\\s*(' + SCALAR + ')' + suffix + '\\s*(%)?' + (money ? '\\s*(?:' + currencies + ')?' : key === 'payback' ? '\\s*(?:months?|mos?\\.?|years?)\\b' : ''), 'gi');
+        const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*' + unit + '\\s*(' + number + ')' + suffix + '\\s*(%)?' + (money ? '\\s*(?:' + currencies + ')?' : key === 'payback' ? '\\s*(?:months?|mos?\\.?|years?)\\b' : ''), 'gi');
         const matches = [...raw.matchAll(pattern)];
         if (money) {
-            const reversed = new RegExp(`(?<![\\w./])((?:${currencies})?\\s*${SCALAR}(?:\\s*(?:${MONEY_SUFFIX})\\b)?\\s*(?:${currencies})?)\\s+(?:in\\s+)?(${label})\\b(?!\\s*[:=]|\\s+(?:is|was|of)\\b)`, 'gi');
+            const reversed = new RegExp(`(?<![\\w./])((?:${currencies})?\\s*${number}(?:\\s*(?:${MONEY_SUFFIX})\\b)?\\s*(?:${currencies})?)\\s+(?:in\\s+)?(${label})\\b(?!\\s*[:=]|\\s+(?:is|was|of)\\b)`, 'gi');
             for (const m of raw.matchAll(reversed)) {
                 // A comma at the end belongs to the preceding amount, not the next metric.
                 // Keep grouping commas inside numbers such as 1,500,000.
                 if (m[1].trimEnd().endsWith(','))
                     continue;
-                const amount = new RegExp(`(${SCALAR})(?:\\s*(${MONEY_SUFFIX})\\b)?`, 'i').exec(m[1]);
+                const amount = new RegExp(`(${number})(?:\\s*(${MONEY_SUFFIX})\\b)?`, 'i').exec(m[1]);
                 if (!amount)
                     continue;
                 const fake = Object.assign([m[0], m[2], amount[1], amount[2]], { index: m.index });
@@ -182,7 +185,10 @@ export function readPMFMetrics(rawInput, product = '') {
                 result.issues.push(`${key}: the fact was not clear; confirm the observed value. Read: "${sentence}".`);
                 continue;
             }
-            let value = Number(match[2].replace(/,/g, ''));
+            const units = money ? [...new Set((match[0].match(new RegExp(currencies, 'gi')) || []).map(currencyName))] : [];
+            const amount = match[2];
+            const euroGrouping = units[0] === 'EUR' && /^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(amount);
+            let value = Number(euroGrouping ? amount.replaceAll('.', '').replace(',', '.') : amount.replaceAll(',', ''));
             const multiplier = (match[3] ?? '').toLowerCase().replace(/s$/, '');
             if (multiplier)
                 value *= MAGNITUDES[multiplier];
@@ -201,7 +207,6 @@ export function readPMFMetrics(rawInput, product = '') {
                 continue;
             }
             if (money) {
-                const units = [...new Set((match[0].match(new RegExp(currencies, 'gi')) || []).map(currencyName))];
                 const prior = result.currencies[key];
                 if (units.length > 1 || (prior && units.length && prior !== units[0])) {
                     result.issues.push(`${key}: conflicting currency units; confirm one amount and currency before comparison.`);
@@ -212,9 +217,11 @@ export function readPMFMetrics(rawInput, product = '') {
             }
             if (key === 'churn' || key === 'retentionRate') {
                 // Read the period only in this metric's clause, never from a neighbouring measure.
-                const clause = (before.split(/,(?!\d)/).pop() + match[0] + after).trim();
+                const prefix = before.split(/,(?!\d)|%|\b(?:and|with|churn|retention)\b/i).pop() ?? '';
+                const suffix = after.split(nextMeasure)[0].split(/\d+(?:\.\d+)?\s*%/)[0];
+                const clause = (prefix + match[0] + suffix).trim();
                 const periods = [
-                    [12, /\b(?:annual(?:ly)?|yearly|per year|a year|(?:over|in|during) (?:twelve|12) months)\b/i],
+                    [12, /\b(?:annual(?:ly)?|yearly|per year|a year|(?:twelve|12)[ -]month|(?:over|in|during) (?:twelve|12) months)\b/i],
                     [3, /\b(?:quarterly|per quarter|(?:over|in|during) (?:three|3) months)\b/i],
                     [1, /\b(?:monthly|per month|a month|(?:over|in|during) (?:one|a|1) month)\b/i],
                 ];
@@ -269,12 +276,15 @@ export function readPMFMetrics(rawInput, product = '') {
 }
 export function retentionConflict(reading, preLaunch) {
     const { churn, retentionRate, arr, mrr, nrr, grr } = reading.values;
-    if (reading.churnMonths && (reading.retentionMonths === 12 || reading.retentionMonths === undefined) && churn !== undefined && retentionRate !== undefined) {
-        const retention = 100 - yearlyLoss(churn, reading.churnMonths);
-        // Keep the live ten point check when no period was supplied, and the tighter annual comparison for explicitly matched periods.
-        const gap = reading.retentionMonths === 12 ? PMF_RULES.retentionRoundingPoints : PMF_RULES.retentionGapWithoutPeriod;
+    // Compare customer retention only over its stated period. Revenue can change independently.
+    const months = reading.retentionMonths;
+    if (reading.churnMonths && months && churn !== undefined && retentionRate !== undefined) {
+        const retention = months === 12 ? 100 - yearlyLoss(churn, reading.churnMonths)
+            : 100 * (1 - churn / 100) ** (months / reading.churnMonths);
+        const period = months === 12 ? 'yearly' : months === 3 ? 'quarterly' : 'monthly';
+        const gap = months === 12 ? PMF_RULES.retentionRoundingPoints : PMF_RULES.shortTermRetentionGap;
         if (Math.abs(retentionRate - retention) > gap) {
-            return `The churn you gave implies about ${Number(retention.toFixed(1))}% yearly customer retention, but you gave ${retentionRate}%. The gap is greater than ${gap} percentage point${gap === 1 ? '' : 's'}. Confirm that the two numbers use the same customers and period.`;
+            return `The churn you gave implies about ${Number(retention.toFixed(1))}% ${period} customer retention, but you gave ${retentionRate}%. The gap is greater than ${gap} percentage point${gap === 1 ? '' : 's'}. Confirm that the two numbers use the same customers and period.`;
         }
     }
     if (preLaunch && ((arr ?? 0) > 0 || (mrr ?? 0) > 0))

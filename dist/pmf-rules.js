@@ -13,7 +13,7 @@ export const PMF_RULES = {
     surveyBorderlineLow: 35,
     surveyBorderlineHigh: 45,
     retentionRoundingPoints: 1,
-    retentionGapWithoutPeriod: 10,
+    shortTermRetentionGap: 10,
 };
 const r = PMF_RULES;
 export const exampleDefaults = `These thresholds are example defaults. Replace them with your own targets before deciding. The examples use GRR of ${r.minGrr}%, NRR of ${r.minNrr}%, ${r.minCustomers} paying customers, a ${r.segmentGap} point gap in segment retention, ${r.maxYearlyChurn}% yearly churn, ${r.maxScalePayback} months for CAC payback and a survey band of ${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%.`;
