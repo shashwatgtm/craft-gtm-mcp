@@ -204,7 +204,7 @@ const one = (n: number): string => (Math.round(n * 10) / 10).toFixed(1).replace(
 const months = (n: number): string => `${(Math.round(n * 10) / 10).toFixed(1)} months`;
 const pct = (n: number): string => `${one(n)}%`;
 const points = (n: number): string => `${one(n)} ${Math.abs(Math.round(n * 10) / 10) === 1 ? "point" : "points"}`;
-const count = (n: number): string => (Math.round(n * 10) / 10).toLocaleString("en-US", { maximumFractionDigits: 1 });
+const count = (n: number): string => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const round4 = (n: number | null | undefined): number | null => (n === null || n === undefined || !Number.isFinite(n) ? null : Math.round(n * 10000) / 10000);
 const stripDashes = (s: string): string => s.replace(/\s*[\u2014\u2013]\s*/g, ", ");
 const miss = (needs: string): string => `Missing: needs ${needs}`;
