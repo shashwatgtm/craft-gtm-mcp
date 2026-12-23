@@ -6,19 +6,21 @@ import { McpError, ErrorCode, } from "@modelcontextprotocol/sdk/types.js";
 import { widgetPayload } from "./widget-model.js";
 import { WIDGET_HTML } from "./widget-document.js";
 import { WIDGETS } from "./widget-registry.js";
-const uri = (name) => `ui://helix-wave3-${BUILD_PROFILE.buildHash}/${name}.html`;
-export function attachWidgets(server) {
-    const selected = BUILD_PROFILE.profile === "wave" ? WIDGETS : Object.fromEntries(Object.entries(WIDGETS).filter(([name]) => name === null));
-    if (!Object.keys(selected).length)
-        return;
-    server.registerCapabilities({ resources: {} });
+import { LEGACY_PANEL_ADDRESSES } from "./legacy-panel-addresses.js";
+// Wave answers carry plainText and sections for WIDGET_HTML. The shared view
+// expects helixResults, so keep these tools on their existing renderer.
+const uri = (name) => `ui://helix/${name}/v1.html`;
+const panelNames = new Map(Object.keys(WIDGETS).map(name => [uri(name), name]));
+for (const alias of LEGACY_PANEL_ADDRESSES)
+    panelNames.set(alias.uri, alias.name);
+function attachWaveTools(server) {
     const register = server.setRequestHandler.bind(server);
     server.setRequestHandler = ((schema, handler) => register(schema, async (request, extra) => {
         const result = await handler(request, extra);
         if (request.method === "tools/list")
             return {
                 ...result,
-                tools: result.tools.map((t) => Object.prototype.hasOwnProperty.call(selected, t.name)
+                tools: result.tools.map((t) => Object.hasOwn(WIDGETS, t.name)
                     ? {
                         ...t,
                         outputSchema: widgetTextSchema(t.outputSchema),
@@ -36,7 +38,7 @@ export function attachWidgets(server) {
             };
         if (request.method === "tools/call" &&
             !result.isError &&
-            Object.prototype.hasOwnProperty.call(selected, request.params.name)) {
+            Object.hasOwn(WIDGETS, request.params.name)) {
             const text = result.content
                 ?.filter((c) => c.type === "text")
                 .map((c) => c.text)
@@ -53,17 +55,24 @@ export function attachWidgets(server) {
         }
         return result;
     }));
+}
+// Only wave advertises these panels. Cached addresses must survive a profile change.
+export function attachWidgets(server) {
+    const wave = BUILD_PROFILE.profile === "wave";
+    if (wave)
+        attachWaveTools(server);
+    server.registerCapabilities({ resources: {} });
     const listWidgets = async () => ({
-        resources: Object.entries(selected).map(([name, title]) => ({
+        resources: wave ? Object.entries(WIDGETS).map(([name, title]) => ({
             uri: uri(name),
             name: title + " result",
             mimeType: "text/html;profile=mcp-app",
-            description: name === "tam_sam_som_calculator" ? "Market sizing result; recalculate when the host enables tool calls." : "Result view with the complete source text.",
-        })),
+            description: "Result view with the complete source text.",
+        })) : [],
     });
     const readWidget = async (request) => {
-        const entry = Object.entries(selected).find(([name]) => uri(name) === request.params.uri);
-        if (!entry)
+        const name = panelNames.get(request.params.uri);
+        if (!name)
             throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
         return {
             contents: [
@@ -77,7 +86,7 @@ export function attachWidgets(server) {
                             ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? { domain: WIDGET_ORIGIN } : {}),
                             csp: { connectDomains: [], resourceDomains: [] },
                         },
-                        "openai/widgetDescription": entry[1] + " result with source text and table views.",
+                        "openai/widgetDescription": WIDGETS[name] + " result with source text and table views.",
                         "openai/widgetPrefersBorder": true,
                         ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? { "openai/widgetDomain": WIDGET_ORIGIN } : {}),
                         "openai/widgetCSP": { connect_domains: [], resource_domains: [] },
