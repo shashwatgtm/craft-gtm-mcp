@@ -1,12 +1,18 @@
-/** Deterministic metric reader. Never score a target, negation or conflicting pair as an observed fact. */
 export interface MetricReading {
     values: Record<string, number>;
     currencies: Record<string, string>;
     evidence: string[];
     issues: string[];
-    retentionIsNet: boolean;
-    retentionBasis?: 'logo' | 'gross_revenue' | 'net_revenue' | 'unspecified';
+    unread: string[];
+    segments: {
+        name: string;
+        grr: number;
+    }[];
+    paidCustomerCount?: number;
+    customerCount?: number;
     churnMonths?: number;
+    retentionMonths?: number;
 }
-export declare function readPMFMetrics(rawInput: string): MetricReading;
+export declare function readPMFMetrics(rawInput: string, product?: string): MetricReading;
+export declare function retentionConflict(reading: MetricReading, preLaunch: boolean): string | undefined;
 //# sourceMappingURL=pmf-metrics.d.ts.map
