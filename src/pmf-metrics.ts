@@ -58,7 +58,9 @@ export function readPMFMetrics(rawInput: string): MetricReading {
   for (const [key, label, min, max] of definitions) {
     const money = ['ltv','cac','mrr','arr','acv'].includes(key);
     const unit = money ? '(?:'+currency+')?' : '\\$?';
-    const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*'+unit+'\\s*([+-]?\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:([kmb])\\b)?\\s*(%)?'+(money?'\\s*(?:'+currency+')?':''), 'gi');
+    // Capture the complete amount before interpreting its separators in the stated currency.
+    const number = money ? '\\d+(?:[.,]\\d+)*' : '\\d[\\d,]*(?:\\.\\d+)?';
+    const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*'+unit+'\\s*([+-]?'+number+')\\s*(?:([kmb])\\b)?\\s*(%)?'+(money?'\\s*(?:'+currency+')?':''), 'gi');
     const matches = [...raw.matchAll(pattern)];
     // Common percentage-first forms remain scoped to the named measure.
     if (!matches.length && ['churn','retentionRate','grossRetention','activationRate'].includes(key)) {
@@ -80,7 +82,10 @@ export function readPMFMetrics(rawInput: string): MetricReading {
       if (/\b(?:not|never|no longer|aim)\b/i.test(before.slice(-55)) || unobserved.test(before.slice(-55)) || unobserved.test(after) || (refersToMetric && unobserved.test(following))) {
         result.issues.push(`${key}: the fact was not clear; confirm the observed value. Read: "${sentence}".`); continue;
       }
-      let value = Number(match[2].replace(/,/g,''));
+      const units = money ? [...new Set((match[0].match(new RegExp(currency,'gi')) || []).map(currencyName))] : [];
+      const amount = match[2];
+      const euroGrouping = units[0] === 'EUR' && /^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(amount);
+      let value = Number(euroGrouping ? amount.replaceAll('.', '').replace(',', '.') : amount.replaceAll(',', ''));
       const suffix = (match[3] ?? '').toLowerCase();
       if (suffix) value *= ({k:1e3,m:1e6,b:1e9} as Record<string,number>)[suffix];
       const net = /\bnrr\b|\bnet\b/i.test(match[1]);
@@ -92,7 +97,6 @@ export function readPMFMetrics(rawInput: string): MetricReading {
         result.issues.push(`${key}: conflicting values or bases; give one confirmed measure and period. Read: "${match[0]}".`);continue;
       }
       if (money) {
-        const units = [...new Set((match[0].match(new RegExp(currency,'gi')) || []).map(currencyName))];
         const prior = result.currencies[key];
         if (units.length > 1 || (prior && units.length && prior !== units[0])) {
           result.issues.push(`${key}: conflicting currency units; confirm one amount and currency before comparison.`);continue;

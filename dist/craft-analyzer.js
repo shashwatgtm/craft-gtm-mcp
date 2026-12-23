@@ -78,7 +78,7 @@ export function generateCRAFTAnalyzer(args) {
         matters.push({ title: 'The goal is not traced to activity', detail: `${qc(planGoal.text, 150)} is a result, but no win rate, meeting count or stage conversion is stated, so it cannot be traced back to the work that would produce it. Work backwards from the goal: deals needed, opportunities needed, meetings needed.` });
     if (analysis.timeline.groupsFound.some(g => ['a review cadence', 'a month horizon'].includes(g)) && !analysis.timeline.groupsFound.includes('a date'))
         matters.push({ title: 'Dated milestone needed', detail: 'The plan includes a review cadence or month horizon. Agree one dated milestone and its accountable owner; the cadence does not establish that deadline.' });
-    if (analysis.timeline.found.length === 0)
+    if (!analysis.invalidDates.length && analysis.timeline.found.length === 0)
         matters.push({ title: 'No dates', detail: `${/\bnext quarter\b/i.test(ownText) ? 'The plan says "next quarter" but gives no date or duration' : analysis.timelineWords.length ? `Only the words ${andList(analysis.timelineWords.slice(0, 3).map((w) => q(w)))} appear` : 'No period or date appears'}.${planGoal ? ` The goal ${qc(planGoalSummary || planGoal.text, 110)} has no end date: say by when it must be won, and put a date on the first meeting, the pilot or first delivery, and the review.` : ' Put a date on the first meeting, the pilot or first delivery, and the review.'}` });
     if (!analysis.frame.groupsFound.includes('a budget or resources'))
         matters.push({ title: 'No budget or headcount', detail: 'State what money and people the plan has, so the goal can be checked against what it costs.' });
@@ -152,7 +152,7 @@ ${args.intended_audience ? `**Written for:** ${args.intended_audience}.` : planA
 
 ## Overall Score: ${totalScore}/${maxScore} (${percentage}%), rated ${rating}
 
-${verdict} The scores come from a keyword check of the lines that describe your own plan, not a reading of the whole plan, so check each gap against your document. Lines that describe your customers, market or product (Audience, Buyer roles, Message, Proof, How we differ) are not scored as your owner, goal, deliverables or dates; they count only toward Frame.
+${analysis.invalidDates.map(date => date + ' is not a real date. Correct it before scheduling. This date earned no timeline points.\n\n').join('')}${verdict} The scores come from a keyword check of the lines that describe your own plan, not a reading of the whole plan, so check each gap against your document. Lines that describe your customers, market or product (Audience, Buyer roles, Message, Proof, How we differ) are not scored as your owner, goal, deliverables or dates; they count only toward Frame.
 
 | Dimension | Score | Status | Assessment |
 |-----------|-------|--------|------------|

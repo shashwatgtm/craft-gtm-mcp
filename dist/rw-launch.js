@@ -1,4 +1,4 @@
-import { suppliedAssessmentDate } from './supplied-date.js';
+import { exactCalendarDate, monthIndex, readAssessmentDate } from './supplied-date.js';
 import { sizeReading, hasSignal, readSignal, SIGNALS, launchGoalReading, securityIncident, statedGoalCount, launchFollowup, launchAcquisitionPaused } from './text-signals.js';
 // Run 22 (writer cg-w2): the rewritten launch_commander, retention_playbook and crisis_planner.
 // Each tool writes a finished draft from the user's own inputs: every input is used where it matters, in clean sentences, nothing is invented
@@ -543,11 +543,6 @@ function goalNeeds(goals, segs, ctxBuyer) {
     void ctxBuyer;
     return { lines, deals };
 }
-const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-function monthIndex(name) {
-    const key = name.toLowerCase();
-    return monthNames.findIndex(month => month === key || month.slice(0, 3) === key || (month === 'september' && key === 'sept'));
-}
 export function parseLaunchDate(input) {
     const text = (input ?? '').trim();
     if (!text || /^(?:TBD|to be determined|unknown|not set|none)$/i.test(text))
@@ -561,22 +556,11 @@ export function parseLaunchDate(input) {
         if (i !== -1)
             return { date: new Date(Date.UTC(parseInt(month[2]), i, 15)), exact: false, label: `${month[1]} ${month[2]}` };
     }
-    const dayFirst = text.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
-    const monthFirst = text.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
-    const named = dayFirst || monthFirst;
-    let iso = text;
-    if (named) {
-        const monthNumber = monthIndex(named[dayFirst ? 2 : 1]) + 1;
-        const day = named[dayFirst ? 1 : 2];
-        iso = `${named[3]}-${String(monthNumber).padStart(2, '0')}-${day.padStart(2, '0')}`;
-    }
-    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
-        // Round trip in UTC because Date accepts some impossible days by rolling into the next month.
-        const date = new Date(iso + 'T00:00:00Z');
-        if (Number.isFinite(+date) && formatDate(date) === iso)
-            return { date, exact: true, label: text };
-        return { date: null, exact: false, label: '', correction: `${text} is not a real date. What launch date did you intend?` };
-    }
+    const date = exactCalendarDate(text);
+    if (date)
+        return { date, exact: true, label: text };
+    if (date === null)
+        return { date: null, exact: false, label: '', correction: text + ' is not a real date. What launch date did you intend?' };
     return { date: null, exact: false, label: '', correction: 'I could not read the launch date. What launch date did you intend?' };
 }
 const weeksLabel = (days) => {
@@ -590,6 +574,7 @@ export function writeLaunchPlan(args) {
     const teamSize = args.team_size || 'small_2_5';
     const budgetLevel = args.budget_level || 'moderate';
     const when = parseLaunchDate(args.launch_date);
+    const { date: assessed, correction: assessmentCorrection } = readAssessmentDate(args.goals);
     // the segments are comma separated, as the input says: a semicolon stays inside a segment
     const segs = splitTopLevel(args.target_segments, false).map(upper1);
     const segList = listOf(segs);
@@ -597,7 +582,7 @@ export function writeLaunchPlan(args) {
     if (launchAcquisitionPaused(goalText))
         return `# Launch acquisition on hold
 
-The supplied goal pauses acquisition: ${q(goalText)}.
+${assessmentCorrection ? assessmentCorrection + '\n\n' : ''}The supplied goal pauses acquisition: ${q(goalText)}.
 
 For ${q(args.product_feature)}, keep outreach to ${q(args.target_segments)} on hold. ${when.correction ?? (when.label ? `The proposed launch date ${q(when.label)} does not override this instruction.` : 'A launch date still needs confirmation after readiness is established.')}
 
@@ -612,7 +597,6 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
     const goals = splitPhrases(goalText).length ? splitPhrases(goalText) : [goalText.trim()];
     const capacityClause = args.goals.split(/[;\n]/).find(l => /^(?:Confirmed capacity|Delivery capacity):\s*\d+\s*tasks?\s*(?:per day|\/day)\s*$/i.test(l.trim()));
     const taskCapacity = capacityClause ? Number(capacityClause.match(/:\s*(\d+)/)?.[1]) : 0;
-    const assessed = suppliedAssessmentDate(args.goals);
     let remainingIndex = 0;
     const ctx = readContext({ model: args.business_model, vertical: args.industry, sector: args.your_sector }, { seller: [args.product_feature], context: [args.goals], buyer: [args.target_segments] });
     const pb = ctx.v ? playbookFor(ctx.v) : null;
@@ -726,6 +710,8 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
     out.push(`*${facts.join(' | ')}*`);
     if (when.correction)
         out.push('', when.correction);
+    if (assessmentCorrection)
+        out.push('', assessmentCorrection);
     out.push('');
     out.push(readLine(ctx, model));
     out.push('');
@@ -902,7 +888,8 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
     // ---- timeline ----
     if (dated || taskCapacity > 0) {
         out.push('## Confirm remaining delivery capacity');
-        out.push(assessed ? `Assessment date: ${assessed.toISOString().slice(0, 10)}. ${dated ? `Launch date stays ${when.label} unless you explicitly change it.` : 'Confirm a launch date; relative weeks are a reference only.'}` : 'Assessment date not supplied or not confirmed. Add an Assessment date line in the goal notes to assess overdue work or date the remaining work.');
+        if (!assessmentCorrection)
+            out.push(assessed ? `Assessment date: ${assessed.toISOString().slice(0, 10)}. ${dated ? `Launch date stays ${when.label} unless you explicitly change it.` : 'Confirm a launch date; relative weeks are a reference only.'}` : 'Assessment date not supplied or not confirmed. Add an Assessment date line in the goal notes to assess overdue work or date the remaining work.');
         out.push(taskCapacity > 0 ? `Confirmed delivery capacity: ${taskCapacity} tasks per day. The remaining dates below are conditional on confirming which tasks are still open; confirm estimates and dependencies before committing.` : 'Capacity unknown. Confirm completed tasks, owners and available tasks per day. The reference schedule does not establish feasibility.');
     }
     else

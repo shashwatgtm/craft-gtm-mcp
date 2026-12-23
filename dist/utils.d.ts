@@ -63,6 +63,7 @@ export interface CRAFTAnalysis {
     artifact: CRAFTDimension;
     frame: CRAFTDimension;
     timeline: CRAFTDimension;
+    invalidDates: string[];
     timelineWords: string[];
     risks: Array<{
         line: string;

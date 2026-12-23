@@ -1,5 +1,5 @@
 import { satisfactionEvidence } from './satisfaction-evidence.js';
-import { suppliedAssessmentDate } from './supplied-date.js';
+import { readAssessmentDate } from './supplied-date.js';
 import { explainSector } from './verticals.js';
 import { pmfBenchmarkNotice, frictionReading, readSignal } from './text-signals.js';
 import { readPMFMetrics } from './pmf-metrics.js';
@@ -18,11 +18,13 @@ export function generatePMFScorecard(args: {
   your_sector?: string;
 }): string {
   const benchmarkNotice = pmfBenchmarkNotice(args, text => { const r = explainSector({seller:[text]}); return {id:r.vertical?.id,name:r.vertical?.name,source:r.source}; });
+  const assessment = readAssessmentDate(args.current_metrics);
+  const dateNotice = assessment.correction ? assessment.correction + '\n\n' : '';
   const metrics = parseMetrics(args.current_metrics);
   const reading = readPMFMetrics(args.current_metrics);
   const scoringEvidence = reading.evidence.filter(line => !/^(?:mrr|monthly recurring revenue|arr|annual recurring revenue|acv|annual contract value|average contract value):/i.test(line));
   const metricNames: Record<string,string> = {churn:'Churn',nps:'NPS',ltv:'Lifetime value',cac:'Customer acquisition cost',mrr:'Monthly recurring revenue',arr:'Annual recurring revenue',acv:'Annual contract value',retentionRate:'Retention',activationRate:'Activation',ltvCacRatio:'Lifetime value to acquisition cost ratio'};
-  if (reading.issues.length) return benchmarkNotice + '# Cannot score these metrics\n\n' + reading.issues.map(x => '- ' + x.replace(/^([A-Za-z]+):/, (_match,key:string) => `${metricNames[key] || key}:`)).join('\n') + '\n\nConfirm the observed figures and their periods before a fit decision.';
+  if (reading.issues.length) return benchmarkNotice + dateNotice + '# Cannot score these metrics\n\n' + reading.issues.map(x => '- ' + x.replace(/^([A-Za-z]+):/, (_match,key:string) => `${metricNames[key] || key}:`)).join('\n') + '\n\nConfirm the observed figures and their periods before a fit decision.';
   for (const key of ['churn','nps','ltv','cac','mrr','arr','acv','retentionRate','activationRate','ltvCacRatio'] as const) delete metrics[key];
   Object.assign(metrics, reading.values);
   metrics.retentionIsNet = reading.retentionIsNet;
@@ -31,7 +33,8 @@ export function generatePMFScorecard(args: {
   delete (metrics as unknown as Record<string, unknown>).grossRetention;
   if (metrics.ltv !== undefined && metrics.cac !== undefined && metrics.cac > 0) metrics.ltvCacRatio = metrics.ltv / metrics.cac;
   const money = (key: string, value: number) => {
-    const amount = value.toLocaleString('en-US'), currency = reading.currencies[key];
+    const currency = reading.currencies[key];
+    const amount = value.toLocaleString('en-US', { minimumFractionDigits: currency === 'EUR' && !Number.isInteger(value) ? 2 : 0 });
     return currency === '$' ? '$' + amount : currency ? currency + ' ' + amount : amount + ' (currency not supplied)';
   };
   const marketType = args.target_market || 'other';
@@ -99,7 +102,7 @@ export function generatePMFScorecard(args: {
   // Activation measures the first use of a software subscription: it is not scored for services, connectivity or investment.
   const activationApplies = !(ctx.model === 'services' || ctx.model === 'connectivity' || ctx.model === 'investment');
   const satisfaction = satisfactionEvidence(args.current_metrics);
-  if (satisfaction.issue) return benchmarkNotice + "# Cannot score these metrics\n\n" + satisfaction.issue;
+  if (satisfaction.issue) return benchmarkNotice + dateNotice + "# Cannot score these metrics\n\n" + satisfaction.issue;
   // Stop-the-harm S3 (22 Nov 2026): a band, not a cliff. 35% to 45% reads "borderline", so the verdict word cannot flip
   // between 39% and 41%. The survey is one input; it cannot block or grant the verdict on its own.
   const surveyBand = satisfaction.share === undefined ? null : satisfaction.share > 45 ? 'meets' : satisfaction.share >= 35 ? 'borderline' : 'below';
@@ -326,7 +329,7 @@ export function generatePMFScorecard(args: {
 
 ${productHead.capped ? `**Product (as you wrote it):** ${args.product.trim()}\n\n` : ''}**Market Segment:** ${cap(readableChoice(marketType))}
 **Time in Market:** ${describeChoice(args.time_in_market, maturity)}
-**Analysis Date:** ${suppliedAssessmentDate(args.current_metrics)?.toISOString().slice(0,10) || 'Not supplied; confirm when the metric snapshot was taken.'}
+**Analysis Date:** ${assessment.date?.toISOString().slice(0,10) || assessment.correction || 'Not supplied; confirm when the metric snapshot was taken.'}
 
 ${ctx.line}
 
