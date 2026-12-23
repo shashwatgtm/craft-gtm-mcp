@@ -13,7 +13,7 @@ export const PMF_RULES = {
   surveyBorderlineLow: 35,
   surveyBorderlineHigh: 45,
   retentionRoundingPoints: 1,
-  retentionGapWithoutPeriod: 10,
+  shortTermRetentionGap: 10,
 };
 interface DecisionFacts {
   dimensions: number;

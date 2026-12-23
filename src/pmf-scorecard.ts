@@ -386,7 +386,7 @@ ${dimensionHeader}
 ${survey !== undefined ? `
 ### Very disappointed survey
 
-${pct(survey)}% very disappointed ${borderlineSurvey ? `is in the borderline band (${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%) around` : surveyComparison} the ${r.surveyLine}% comparison line. Confirm the sample and survey wording. The survey alone does not establish fit.
+${pct(survey)}% very disappointed ${surveyComparison} the ${r.surveyLine}% comparison line.${borderlineSurvey ? ` The result stays in the borderline band (${r.surveyBorderlineLow}% to ${r.surveyBorderlineHigh}%).` : ''} Confirm the sample and survey wording. The survey alone does not establish fit.
 ` : ""}
 ---
 
@@ -409,7 +409,7 @@ ${retentionRows.length ? retentionRows.map(row => `| ${row.label} | ${pct(row.va
 
 **Analysis:** ${retentionRows.map(row => row.rating.analysis).join(' ') || retentionScore.analysis}
 
-Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
+${generalRetention !== undefined && months && !reading.retentionMonths ? 'Confirm the retention period before comparing this figure with churn. ' : ''}Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
 
 ${segmentRows.length ? `### Retention by segment
 
