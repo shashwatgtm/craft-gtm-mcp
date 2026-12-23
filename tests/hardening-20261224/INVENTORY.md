@@ -221,7 +221,7 @@ Run `node --test tests/hardening-20261224/*.test.mjs` after a current build. The
 
 ## `segment_and_seat_cut_check`
 
-**Output**  Text and a structured object with `tool`, `stage`, `confirmed`, `confirmation_evidence`, `segments` and `handoffs`. In `waiting_for_confirmation` the rows hold the proposed split. In `worked` the result adds `gross_margin_percent`, `tracks_expansion`, `comparison` and `warnings`. Rows include pricing, retention, payback, capacity, seat cuts, sizing and motion.
+**Output**  Text and a structured object with `tool`, `stage`, `confirmed`, `confirmation_evidence`, `segments` and `handoffs`. In `waiting_for_confirmation` the rows hold the proposed split. In `worked` the result adds `gross_margin_percent`, `tracks_expansion`, `comparison` and `warnings`. Rows include pricing, retention, payback, capacity, seat cuts, sizing and motion. Only literal true releases a confirmation gate. Invalid flag types are refused by hosted MCP and leave the related calculations on hold in the direct server.
 
 **Panels**  Confirmation of split, win rate and seat cut, draft handoffs and next step. After confirmation the report shows comparisons, pricing risk, inputs, each segment, later years, retention signals, handoffs, next action and reading guide. No widget.
 

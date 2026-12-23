@@ -96,6 +96,27 @@ function disposition(result, expected, path) {
   assert.equal(Boolean(refused), expected === 'reject', 'expected ' + expected);
 }
 
+// The hosted handler rejects a wrong type. The shared server also has a
+// stricter semantic rule for confirmations: only literal true unlocks sums.
+function withheld(result, key) {
+  assert.ok(!result.isError);
+  const { confirmed, stage, segments } = result.structuredContent;
+  assert.equal(confirmed[key], false, 'invalid confirmation');
+  if (key === 'segment_split') {
+    assert.equal(stage, 'waiting_for_confirmation');
+    for (const row of segments) assert.equal(row.seller_capacity, undefined);
+  } else {
+    assert.equal(stage, 'worked');
+    for (const row of segments) {
+      if (key === 'seat_cut') assert.equal(row.seat_cut.state, 'waiting');
+      if (key === 'win_rate') {
+        assert.equal(row.seller_capacity.win_rate_percent_used, null);
+        assert.equal(row.seller_capacity.opportunities_for_target, null);
+      }
+    }
+  }
+}
+
 export function matrix({ call }, tool) {
   const { name, inputSchema } = tool;
   const base = inputs[name];
@@ -103,7 +124,17 @@ export function matrix({ call }, tool) {
     const { path } = field;
     for (const [rule, value, expected, http] of cases(field, base)) {
       test(name + ' ' + path.join('.') + ' ' + rule, async () => {
-        const result = await (http ? hosted : call)(name, mutate(base, path, value));
+        const args = mutate(base, path, value);
+        const flag = path[0] === 'confirmed' && path.length === 2;
+        if (flag) {
+          const direct = await call(name, args);
+          check(tool, direct);
+          withheld(direct, path[1]);
+          const copy = structuredClone(direct);
+          copy.structuredContent.confirmed[path[1]] = true;
+          assert.throws(() => withheld(copy, path[1]), /invalid confirmation/);
+        }
+        const result = await (http || flag ? hosted : call)(name, args);
         check(tool, result);
         disposition(result, expected, path);
         // Invert each required outcome or put unsafe data back on the wire.

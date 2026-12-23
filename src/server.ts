@@ -82,6 +82,9 @@ function checkValue(schema: SchemaNode, holder: Record<string, unknown> | unknow
   const box = holder as Record<string | number, unknown>;
   const value = box[key];
   if (value === undefined || value === null) return;
+  // The segment check returns a confirmation prompt and withholds the
+  // corresponding sums unless each attestation is literally true.
+  if (schema.type === "boolean" && path.startsWith("confirmed.")) return;
   if ((schema.type === "string" && typeof value !== "string") ||
       (schema.type === "boolean" && typeof value !== "boolean") ||
       (schema.type === "array" && !Array.isArray(value)) ||
