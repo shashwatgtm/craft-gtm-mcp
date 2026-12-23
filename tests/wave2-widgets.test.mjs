@@ -1,6 +1,7 @@
 import {BUILD_PROFILE} from '../dist/build-profile.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {parseSections,splitRow,widgetPayload} from '../dist/widget-model.js';import {WIDGET_HTML} from '../dist/widget-document.js';import {WIDGETS} from '../dist/widget-registry.js';
-// Result widget (branch feat/widgets-20261105) adds one resource of its own, tested in helix-results.test.mjs.
+import { LEGACY_PANEL_ADDRESSES } from '../dist/legacy-panel-addresses.js';
+import { readFileSync } from 'node:fs';
 const HELIX_RESULTS_URI='ui://helix/results/v1.html';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';import {InMemoryTransport} from '@modelcontextprotocol/sdk/inMemory.js';
 const entry=process.env.WAVE_SERVER_ENTRY||'server';const mod=await import(`../dist/${entry}.js`);const createServer=mod.createServer??mod.default?.createServer;
@@ -24,20 +25,49 @@ test('metadata and resources over local MCP preserve current and wave widgets', 
     );
     assert.equal(resources.filter(resource => resource.uri === HELIX_RESULTS_URI).length, 1);
     assert.equal(resources.length, waveNames.length + 1);
-    for (const name of waveNames) {
-      const tool = tools.find(tool => tool.name === name);
-      assert.ok(tool, name);
-      assert.match(tool._meta.ui.resourceUri, new RegExp(`^ui://helix-wave3-[a-f0-9]{12}/${name}[.]html$`));
-      const { contents: [widget] } = await client.readResource({uri: tool._meta.ui.resourceUri});
+    const expected = new Map(sharedNames.map(name => [name, HELIX_RESULTS_URI]));
+    for (const name of waveNames) expected.set(name, `ui://helix/${name}/v1.html`);
+    assert.deepEqual(resources.map(r => r.uri).sort(), [...new Set(expected.values())].sort());
+    for (const {name, _meta} of tools) {
+      assert.equal(_meta?.ui?.resourceUri, expected.get(name), name);
+      assert.equal(_meta?.['openai/outputTemplate'], expected.get(name), name);
+    }
+    for (const name of expected.keys()) assert.ok(tools.some(t => t.name === name), name);
+    const shared = await client.readResource({uri: HELIX_RESULTS_URI});
+    assert.equal(shared.contents[0].uri, HELIX_RESULTS_URI);
+    for (const [name, title] of Object.entries(WIDGETS)) {
+      const uri = `ui://helix/${name}/v1.html`;
+      const { contents: [widget] } = await client.readResource({uri});
+      assert.equal(widget.uri, uri);
       assert.equal(widget.mimeType, 'text/html;profile=mcp-app');
       assert.equal(widget.text, WIDGET_HTML);
+      assert.equal(widget._meta['openai/widgetDescription'], title + ' result with source text and table views.');
       assert.deepEqual(widget._meta.ui.csp, {connectDomains: [], resourceDomains: []});
     }
-    await assert.rejects(() => client.readResource({uri: 'ui://helix-wave2/unknown.html'}));
+    for (const {uri, name} of LEGACY_PANEL_ADDRESSES) {
+      const fixed = await client.readResource({uri: `ui://helix/${name}/v1.html`});
+      assert.deepEqual(await client.readResource({uri}), {contents: [{...fixed.contents[0], uri}]});
+    }
+    for (const uri of [
+      'ui://helix-wave2/unknown.html',
+      'ui://helix/unknown/v1.html',
+      'ui://helix-wave3-cda89208e55a/unknown.html',
+      LEGACY_PANEL_ADDRESSES[0].uri + '?suffix',
+    ]) await assert.rejects(() => client.readResource({uri}), {code: -32602});
   } finally {
     await client.close();
     await server.close();
   }
+});
+
+test('every wave address recorded in the release check remains a permanent alias', () => {
+  const report = readFileSync(new URL('../RELEASE-CHECK-20261223.md', import.meta.url), 'utf8');
+  const recorded = new Set(report.match(/ui:\/\/helix-wave3-[a-f0-9]{12}\/\w+\.html/g));
+  assert.equal(recorded.size, 5);
+  const aliases = new Set(LEGACY_PANEL_ADDRESSES.map(alias => alias.uri));
+  assert.equal(aliases.size, LEGACY_PANEL_ADDRESSES.length);
+  for (const uri of recorded) assert.ok(aliases.has(uri), uri);
+  for (const {uri, name} of LEGACY_PANEL_ADDRESSES) assert.ok(uri.endsWith('/' + name + '.html'), uri);
 });
 
 import {createHash} from 'node:crypto';

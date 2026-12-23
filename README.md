@@ -45,6 +45,18 @@ Or add to your Claude Desktop config:
 }
 ```
 
+## Check panel addresses
+
+From the repository root, run the following command with the full URL of a running HTTP MCP server.
+
+```bash
+scripts/check-panel-addresses http://127.0.0.1:3000/mcp
+```
+
+The checker calls `tools/list`, then calls `resources/read` for each distinct panel in either metadata field and every permanent alias. It exits with a nonzero status on an error, a missing panel or empty HTML. It does not call any tools.
+
+The default build advertises only `ui://helix/results/v1.html`. Wave also uses `ui://helix/<tool>/v1.html` for its five panels that render sections and tables. All profiles can read those paths and the old addresses in [the permanent alias list](src/legacy-panel-addresses.ts). After adding an alias, run `npm run build` to refresh the copy in `dist` used by the checker.
+
 ## Tools and inputs
 
 Tool names and input formats were checked against `tools/list` of craft-gtm-mcp 2.2.25 on 17 November 2026. Query `tools/list` for current descriptions.
