@@ -1,3 +1,4 @@
+import { missingInput } from './missing-input.js';
 import { satisfactionEvidence } from './satisfaction-evidence.js';
 import { suppliedAssessmentDate } from './supplied-date.js';
 import { explainSector } from './verticals.js';
@@ -21,7 +22,7 @@ export function generatePMFScorecard(args: {
   const metrics = parseMetrics(args.current_metrics);
   const reading = readPMFMetrics(args.current_metrics);
   const scoringEvidence = reading.evidence.filter(line => !/^(?:mrr|monthly recurring revenue|arr|annual recurring revenue|acv|annual contract value|average contract value):/i.test(line));
-  const metricNames: Record<string,string> = {churn:'Churn',nps:'NPS',ltv:'Lifetime value',cac:'Customer acquisition cost',mrr:'Monthly recurring revenue',arr:'Annual recurring revenue',acv:'Annual contract value',retentionRate:'Retention',activationRate:'Activation',ltvCacRatio:'Lifetime value to acquisition cost ratio'};
+  const metricNames: Record<string,string> = {churn:'Churn',nps:'NPS',ltv:'Lifetime value',cac:'Customer acquisition cost',mrr:'Monthly recurring revenue',arr:'Annual recurring revenue',acv:'Annual contract value',grossRetention:'Gross revenue retention',retentionRate:'Retention',activationRate:'Activation',ltvCacRatio:'Lifetime value to acquisition cost ratio'};
   if (reading.issues.length) return benchmarkNotice + '# Cannot score these metrics\n\n' + reading.issues.map(x => '- ' + x.replace(/^([A-Za-z]+):/, (_match,key:string) => `${metricNames[key] || key}:`)).join('\n') + '\n\nConfirm the observed figures and their periods before a fit decision.';
   for (const key of ['churn','nps','ltv','cac','mrr','arr','acv','retentionRate','activationRate','ltvCacRatio'] as const) delete metrics[key];
   Object.assign(metrics, reading.values);
@@ -35,7 +36,6 @@ export function generatePMFScorecard(args: {
     return currency === '$' ? '$' + amount : currency ? currency + ' ' + amount : amount + ' (currency not supplied)';
   };
   const marketType = args.target_market || 'other';
-  const maturity = args.time_in_market || '1_2_years';
 
   // Define benchmarks by market type
   const benchmarks: Record<string, Record<string, { low: number; medium: number; high: number }>> = {
@@ -188,7 +188,7 @@ export function generatePMFScorecard(args: {
   // Stop-the-harm S3 and S4 (22 Nov 2026): the verdict word. Facts that cannot both be true get no verdict; fewer than
   // three scored dimensions, or fewer than 30 customers, give "Too early to call" in the headline, never "Yes".
   const disagreements: string[] = [];
-  const retentionForPair = useGross ? grossRetention : (!metrics.retentionIsNet ? metrics.retentionRate : undefined);
+  const retentionForPair = metrics.retentionIsNet ? undefined : metrics.retentionRate;
   if (monthlyChurn !== undefined && retentionForPair !== undefined && metrics.churn !== undefined) {
     const keptInAYear = (1 - monthlyChurn / 100) ** 12 * 100;
     if (Math.abs(keptInAYear - retentionForPair) > 10) {
@@ -321,12 +321,32 @@ export function generatePMFScorecard(args: {
   const shownStatus = (row: { label: string }, given: boolean): string => row.label === 'MISSING' ? (given ? 'Not scored: period needed' : 'Not given') : row.label;
   const dimensionHeader = `| Metric | Your Value | Score | Benchmark (${EXAMPLE_FIGURES.replace(/\.$/, '')}) | Status |`;
 
+  const assessmentDate = suppliedAssessmentDate(args.current_metrics);
+  const overallAssessment = !scoredDimensions.length
+    ? missingInput('current_metrics', 'at least one observed metric, such as monthly churn, NPS, retention, activation or the ratio of lifetime value to acquisition cost')
+    : `| Stage | Score | Status |
+|-------|-------|--------|
+| **${pmfStage}** | **${overallScore}/10** | ${verdictWord} |`;
+  const dataGaps = [
+    metrics.churn === undefined
+        ? missingInput('churn rate', 'observed churn and whether it is monthly, quarterly or annual')
+        : !months ? missingInput('churn measurement period', 'whether the observed churn is monthly, quarterly or annual') : '',
+    metrics.nps === undefined ? missingInput('NPS', 'the observed net promoter score and survey sample') : '',
+    ltvCacScore.label === 'MISSING' ? missingInput('lifetime value to acquisition cost ratio', 'both observed costs in the same currency, or their measured ratio') : '',
+    retentionValue === undefined ? missingInput('retention rate', 'the observed retention rate, its period and whether it counts customers or revenue') : '',
+    activationApplies && metrics.activationRate === undefined ? missingInput('activation rate', 'the observed share of eligible users who reached the first action that shows value') : '',
+  ].filter(Boolean);
+  // Keep the established data checklist for complete scoring evidence with a directly supplied ratio.
+  const ratioDetails = [
+    metrics.ltv === undefined ? '- [ ] Customer LTV calculation' : '',
+    metrics.cac === undefined ? '- [ ] Customer Acquisition Cost' : '',
+  ].filter(Boolean);
   return benchmarkNotice + `# Product-Market Fit Scorecard
 ## ${productHead.short}
 
 ${productHead.capped ? `**Product (as you wrote it):** ${args.product.trim()}\n\n` : ''}**Market Segment:** ${cap(readableChoice(marketType))}
-**Time in Market:** ${describeChoice(args.time_in_market, maturity)}
-**Analysis Date:** ${suppliedAssessmentDate(args.current_metrics)?.toISOString().slice(0,10) || 'Not supplied; confirm when the metric snapshot was taken.'}
+${args.time_in_market ? `**Time in Market:** ${describeChoice(args.time_in_market, args.time_in_market)}` : missingInput('time_in_market', 'how long your product has been in market')}
+${assessmentDate ? `**Analysis Date:** ${assessmentDate.toISOString().slice(0, 10)}` : missingInput('analysis date', 'the date the metrics were measured')}
 
 ${ctx.line}
 
@@ -334,14 +354,12 @@ ${ctx.line}
 
 ## Overall PMF Assessment
 
-| Stage | Score | Status |
-|-------|-------|--------|
-| **${pmfStage}** | **${scoredDimensions.length ? overallScore + '/10' : 'Not scored'}** | ${verdictWord} |
+${overallAssessment}
 
 ${basis}
 ${pmfAnalysis}
-The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.
-It is a rule score from the figures you supplied, not proof of product-market fit.
+${!scoredDimensions.length ? '' : `The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.
+It is a rule score from the figures you supplied, not proof of product-market fit.`}
 
 **Figures read for the scores:** ${scoringEvidence.length ? scoringEvidence.join('; ') + '.' : 'No confirmed values were read for the scoring dimensions.'}
 
@@ -426,14 +444,7 @@ ${recommendations.length > 0 ? recommendations.map((r, i) => `${i + 1}. ${r}`).j
 
 ${ctx.v ? `## Sector Reading\n\n${sectorNotes(ctx.v, 'metrics')}\n\n---\n\n` : ''}## Data Gaps to Fill
 
-${[
-  metrics.churn === undefined ? '- [ ] Churn rate (monthly or annual)' : !months ? '- [ ] Measurement period for the supplied churn rate' : null,
-  metrics.nps === undefined ? '- [ ] NPS score (survey customers)' : null,
-  metrics.ltv === undefined ? '- [ ] Customer LTV calculation' : null,
-  metrics.cac === undefined ? '- [ ] Customer Acquisition Cost' : null,
-  retentionValue === undefined ? '- [ ] Retention/renewal rate' : null,
-  activationApplies && metrics.activationRate === undefined ? '- [ ] Activation rate (the first action that shows a customer got value)' : null
-].filter(Boolean).join('\n') || 'All scored metrics were provided. Their source and periods still need confirmation.'}
+${dataGaps.length ? dataGaps.join('\n\n') : ratioDetails.join('\n') || 'All scored metrics were provided. Their source and periods still need confirmation.'}
 
 ---
 
