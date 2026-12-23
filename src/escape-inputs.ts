@@ -391,9 +391,8 @@ export function cleanDeep<T>(value: T): T {
   if (typeof value === "string") return value.replace(HIDDEN, "").replace(HIDDEN_MORE, "") as unknown as T;
   if (Array.isArray(value)) return value.map((v) => cleanDeep(v)) as unknown as T;
   if (value && typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) out[k] = cleanDeep(v);
-    return out as T;
+    // Preserve every own key for schema validation, including "__proto__".
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cleanDeep(v)])) as T;
   }
   return value;
 }

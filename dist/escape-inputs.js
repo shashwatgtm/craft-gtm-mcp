@@ -399,10 +399,8 @@ export function cleanDeep(value) {
     if (Array.isArray(value))
         return value.map((v) => cleanDeep(v));
     if (value && typeof value === "object") {
-        const out = {};
-        for (const [k, v] of Object.entries(value))
-            out[k] = cleanDeep(v);
-        return out;
+        // Preserve every own key for schema validation, including "__proto__".
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cleanDeep(v)]));
     }
     return value;
 }
