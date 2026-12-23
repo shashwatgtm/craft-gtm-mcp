@@ -216,6 +216,11 @@ export function generateScalePaidCheck(input) {
             rejectedRows.push({ id: rawId, index: idx, reason: "monthly_fee must be a positive amount" });
             return;
         }
+        if (row.monthly_starts != null && (!Array.isArray(row.monthly_starts) ||
+            row.monthly_starts.some(n => !Number.isFinite(n) || n < 0))) {
+            rejectedRows.push({ id: rawId, index: idx, reason: "monthly starts must be a list of nonnegative counts" });
+            return;
+        }
         if (seenIds.has(rawId)) {
             rejectedRows.push({ id: rawId, index: idx, reason: "id repeats (duplicate id)" });
             return;
