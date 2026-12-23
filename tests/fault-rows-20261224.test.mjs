@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { parseHTML } from 'linkedom';
 import { call } from './overnight-reader-helper.mjs';
 import { callReserveTool } from '../dist/reserve-tools.js';
 import { createServer } from '../dist/server.js';
@@ -90,7 +92,29 @@ const amounts = [
   ['EUR 1.000.000', '1,000,000', '€10,000,000'],
   ['EUR 10000', '10,000', '€100,000'],
 ];
+const page = readFileSync(new URL('../public/tools/scale-paid-check/index.html', import.meta.url), 'utf8');
+const calculator = readFileSync(new URL('../public/assets/scale-paid-check.js', import.meta.url), 'utf8');
+
+function payback(cac, arr) {
+  const { window, document } = parseHTML(page);
+  runInNewContext(calculator, { window, document });
+  const cost = document.getElementById('sp-cac');
+  cost.value = cac;
+  document.getElementById('sp-arr').value = arr;
+  cost.dispatchEvent(new window.Event('input'));
+  return document.querySelector('#sp-out .sp-big')?.textContent;
+}
+
 for (const [input, amount, total] of amounts) {
+  // Use a fixed counterpart in euros so a parsing error cannot cancel out in the ratio.
+  const value = Number(amount.replaceAll(',', ''));
+  test('L01-013 Scale Paid Check page CAC ' + input, () => {
+    assert.equal(payback(input, 'EUR 12'), 'Payback: ' + value.toFixed(1) + ' months');
+  });
+  test('L01-013 Scale Paid Check page ARR ' + input, () => {
+    assert.equal(payback('EUR 1000000', input), 'Payback: ' + (12000000 / value).toFixed(1) + ' months');
+  });
+
   for (const metric of ['LTV', 'CAC', 'MRR', 'ARR', 'ACV']) {
     test('L01-013 pmf_scorecard.current_metrics ' + metric + ' ' + input, async () => {
       const current_metrics = 'NPS: 60; ' + metric + ': ' + input;
