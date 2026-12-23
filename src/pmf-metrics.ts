@@ -150,18 +150,20 @@ export function readPMFMetrics(rawInput: string, product = ''): MetricReading {
   ];
   for (const [key, label, min, max] of definitions) {
     const money = ['ltv', 'cac', 'mrr', 'arr', 'acv'].includes(key);
+    // Read the complete monetary amount before interpreting currency specific separators.
+    const number = money ? '[+-]?\\d+(?:[.,]\\d+)*' : SCALAR;
     const unit = money ? '(?:' + currencies + ')?' : '\\$?';
     const suffix = money ? `(?:\\s*(${MONEY_SUFFIX})\\b)?` : '()';
-    const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*' + unit + '\\s*(' + SCALAR + ')' + suffix + '\\s*(%)?' + (money ? '\\s*(?:' + currencies + ')?' : key === 'payback' ? '\\s*(?:months?|mos?\\.?|years?)\\b' : ''), 'gi');
+    const pattern = new RegExp('\\b(' + label + ')\\b\\s*(?::|=|is|of|was)?\\s*' + unit + '\\s*(' + number + ')' + suffix + '\\s*(%)?' + (money ? '\\s*(?:' + currencies + ')?' : key === 'payback' ? '\\s*(?:months?|mos?\\.?|years?)\\b' : ''), 'gi');
     const matches: {index: number; [n: number]: string}[] = [...raw.matchAll(pattern)];
     if (money) {
-      const reversed = new RegExp(`(?<![\\w./])((?:${currencies})?\\s*${SCALAR}(?:\\s*(?:${MONEY_SUFFIX})\\b)?\\s*(?:${currencies})?)\\s+(?:in\\s+)?(${label})\\b(?!\\s*[:=]|\\s+(?:is|was|of)\\b)`, 'gi');
+      const reversed = new RegExp(`(?<![\\w./])((?:${currencies})?\\s*${number}(?:\\s*(?:${MONEY_SUFFIX})\\b)?\\s*(?:${currencies})?)\\s+(?:in\\s+)?(${label})\\b(?!\\s*[:=]|\\s+(?:is|was|of)\\b)`, 'gi');
       for (const m of raw.matchAll(reversed)) {
         // A comma at the end belongs to the preceding amount, not the next metric.
         // Keep grouping commas inside numbers such as 1,500,000.
         if (m[1].trimEnd().endsWith(','))
           continue;
-        const amount = new RegExp(`(${SCALAR})(?:\\s*(${MONEY_SUFFIX})\\b)?`, 'i').exec(m[1]);
+        const amount = new RegExp(`(${number})(?:\\s*(${MONEY_SUFFIX})\\b)?`, 'i').exec(m[1]);
         if (!amount) continue;
         const fake = Object.assign([m[0], m[2], amount[1], amount[2]], {index: m.index});
         if (!matches.some(prior => prior.index <= m.index && prior.index + prior[0].length > m.index))
@@ -193,7 +195,10 @@ export function readPMFMetrics(rawInput: string, product = ''): MetricReading {
         result.issues.push(`${key}: the fact was not clear; confirm the observed value. Read: "${sentence}".`);
         continue;
       }
-      let value = Number(match[2].replace(/,/g, ''));
+      const units = money ? [...new Set((match[0].match(new RegExp(currencies, 'gi')) || []).map(currencyName))] : [];
+      const amount = match[2];
+      const euroGrouping = units[0] === 'EUR' && /^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(amount);
+      let value = Number(euroGrouping ? amount.replaceAll('.', '').replace(',', '.') : amount.replaceAll(',', ''));
       const multiplier = (match[3] ?? '').toLowerCase().replace(/s$/, '');
       if (multiplier)
         value *= MAGNITUDES[multiplier];
@@ -212,7 +217,6 @@ export function readPMFMetrics(rawInput: string, product = ''): MetricReading {
         continue;
       }
       if (money) {
-        const units = [...new Set((match[0].match(new RegExp(currencies, 'gi')) || []).map(currencyName))];
         const prior = result.currencies[key];
         if (units.length > 1 || (prior && units.length && prior !== units[0])) {
           result.issues.push(`${key}: conflicting currency units; confirm one amount and currency before comparison.`);

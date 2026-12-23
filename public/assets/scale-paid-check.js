@@ -5,11 +5,16 @@
   var ids=['sp-cac','sp-arr','sp-limit','sp-margin'];
   function num(id){
     var el=document.getElementById(id);
-    var s=(el&&el.value||'').replace(/\s/g,'').replace(/^[^\d.\-]*[A-Za-z]\.(?=\d)/,'').replace(/^[^\d.\-]+/,'').replace(/%$/,'');
+    var raw=(el&&el.value||'').trim();
+    var euro=(id==='sp-cac'||id==='sp-arr') && /^(?:EUR|€)\s*\d/i.test(raw);
+    var s=raw.replace(/\s/g,'').replace(/^[^\d.\-]*[A-Za-z]\.(?=\d)/,'').replace(/^[^\d.\-]+/,'').replace(/%$/,'');
     // "Rs." and "INR." lose their dot with the prefix. A comma before 1 or 2 final digits is a decimal comma (950,50 or 3.000,50).
-    // Dot grouping such as 12.000 could mean twelve or twelve thousand, so it gets no answer rather than a wrong one.
+    // Only an explicit euro label resolves ambiguous grouping such as 12.000.
     if(/^\d+(\.\d{3})*,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');
-    else if(/^\d{1,3}(\.\d{3})+$/.test(s))return null;
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)){
+      if(!euro)return null;
+      s=s.replace(/\./g,'');
+    }
     else s=s.replace(/,/g,'');
     if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return null;
     var n=parseFloat(s);

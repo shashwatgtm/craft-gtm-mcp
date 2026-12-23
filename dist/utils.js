@@ -1,3 +1,4 @@
+import { exactCalendarDate } from './supplied-date.js';
 import { readSignal, SIGNALS } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
 // ============================================================================
@@ -468,6 +469,8 @@ const FRAME_GROUPS = [
 ];
 // Timeline: only concrete time references count: a date, a quarter or half-year code, a financial-year code, or a duration with a number.
 // Words such as by, plan, quarter, month, day, deadline or milestone are not dates and are not scored; "may" is not a month unless a day or year goes with it.
+// Remove the entire invalid date before matching shorter clues such as "Feb 2027".
+const PLAN_DATE = new RegExp(String.raw `\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s+${MONTH}\s+\d{4}|${MONTH}\s+\d{1,2},?\s+\d{4})\b`, 'gi');
 const TIMELINE_GROUPS = [
     { label: 'a review cadence', patterns: [/\b(?:each|every)\s+week\b|\bweekly\b/gi] },
     { label: 'a month horizon', patterns: [new RegExp(`\\b(?:through|until|by|during)\\s+${MONTH}\\b`, 'gi')] },
@@ -558,16 +561,24 @@ export function planSegments(content) {
 export function analyzeCRAFTDimensions(content) {
     const lines = planSegments(content);
     const ownLines = lines.filter((l) => !isMarketLine(l));
-    const make = (groups, unit, base, onlyOwn = true) => {
-        const r = scoreGroups(onlyOwn ? ownLines : lines, groups);
+    const invalidDates = new Set();
+    const timelineLines = ownLines.map(line => line.replace(PLAN_DATE, text => {
+        if (exactCalendarDate(text) !== null)
+            return text;
+        invalidDates.add(text);
+        return ' ';
+    }));
+    const make = (groups, unit, base, input = ownLines) => {
+        const r = scoreGroups(input, groups);
         return { found: r.found, score: Math.min(10, r.found.length * unit + (r.found.length > 0 ? base : 0)), gaps: [], evidence: r.evidence, groupsFound: r.groupsFound, groupsMissing: r.groupsMissing };
     };
     const analysis = {
         character: make(CHARACTER_GROUPS, 2, 4),
         result: make(RESULT_GROUPS, 2, 4),
         artifact: make(ARTIFACT_GROUPS, 1, 4),
-        frame: make(FRAME_GROUPS, 1, 4, false),
-        timeline: make(TIMELINE_GROUPS, 2, 4),
+        frame: make(FRAME_GROUPS, 1, 4, lines),
+        timeline: make(TIMELINE_GROUPS, 2, 4, timelineLines),
+        invalidDates: [...invalidDates],
         timelineWords: [],
         risks: [],
     };

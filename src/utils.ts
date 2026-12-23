@@ -1,3 +1,4 @@
+import { exactCalendarDate } from './supplied-date.js';
 import { readSignal, SIGNALS } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
 // ============================================================================
@@ -456,6 +457,7 @@ export interface CRAFTAnalysis {
   artifact: CRAFTDimension;
   frame: CRAFTDimension;
   timeline: CRAFTDimension;
+  invalidDates: string[];
   timelineWords: string[];    // structure words (milestone, phase, timeline ...) that are not dates: named, never scored
   risks: Array<{ line: string; answered: boolean }>; // lines that name a risk, and whether the plan answers it
 }
@@ -522,6 +524,10 @@ const FRAME_GROUPS: Group[] = [
 ];
 // Timeline: only concrete time references count: a date, a quarter or half-year code, a financial-year code, or a duration with a number.
 // Words such as by, plan, quarter, month, day, deadline or milestone are not dates and are not scored; "may" is not a month unless a day or year goes with it.
+// Remove the entire invalid date before matching shorter clues such as "Feb 2027".
+const PLAN_DATE = new RegExp(
+  String.raw`\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s+${MONTH}\s+\d{4}|${MONTH}\s+\d{1,2},?\s+\d{4})\b`, 'gi',
+);
 const TIMELINE_GROUPS: Group[] = [
   { label: 'a review cadence', patterns: [/\b(?:each|every)\s+week\b|\bweekly\b/gi] },
   { label: 'a month horizon', patterns: [new RegExp(`\\b(?:through|until|by|during)\\s+${MONTH}\\b`, 'gi')] },
@@ -606,16 +612,23 @@ export function planSegments(content: string): string[] {
 export function analyzeCRAFTDimensions(content: string): CRAFTAnalysis {
   const lines = planSegments(content);
   const ownLines = lines.filter((l) => !isMarketLine(l));
-  const make = (groups: Group[], unit: number, base: number, onlyOwn = true): CRAFTDimension => {
-    const r = scoreGroups(onlyOwn ? ownLines : lines, groups);
+  const invalidDates = new Set<string>();
+  const timelineLines = ownLines.map(line => line.replace(PLAN_DATE, text => {
+    if (exactCalendarDate(text) !== null) return text;
+    invalidDates.add(text);
+    return ' ';
+  }));
+  const make = (groups: Group[], unit: number, base: number, input = ownLines): CRAFTDimension => {
+    const r = scoreGroups(input, groups);
     return { found: r.found, score: Math.min(10, r.found.length * unit + (r.found.length > 0 ? base : 0)), gaps: [], evidence: r.evidence, groupsFound: r.groupsFound, groupsMissing: r.groupsMissing };
   };
   const analysis: CRAFTAnalysis = {
     character: make(CHARACTER_GROUPS, 2, 4),
     result: make(RESULT_GROUPS, 2, 4),
     artifact: make(ARTIFACT_GROUPS, 1, 4),
-    frame: make(FRAME_GROUPS, 1, 4, false),
-    timeline: make(TIMELINE_GROUPS, 2, 4),
+    frame: make(FRAME_GROUPS, 1, 4, lines),
+    timeline: make(TIMELINE_GROUPS, 2, 4, timelineLines),
+    invalidDates: [...invalidDates],
     timelineWords: [],
     risks: [],
   };
