@@ -360,7 +360,7 @@ function escapePieceOnce(piece) {
     for (let i = 0; i < d.length; i++)
         if (had[i] > kinds[i])
             kinds[i] = had[i];
-    return write(d, kinds);
+    return escapeComparison(write(d, kinds));
 }
 // For a tool that cuts typed text (at "!", ".", "?" or at a length): a piece that ends in a lone backslash kept the backslash of an
 // escape whose character was cut away; that backslash would escape the tool's own next character, so it is dropped. A piece
