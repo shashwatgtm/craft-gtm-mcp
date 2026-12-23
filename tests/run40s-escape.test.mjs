@@ -90,10 +90,18 @@ test("the escape pass: every escaped value is inert by itself (unit)", () => {
 });
 
 // Correctness above is independent of machine scheduling and performance below.
+const timingInputs = ["[](", "\\`<!", "\n- ", "www.a@b.c ", "\t#", "#", "##x", "&#", ":a", "1", "-", "=", "$", "_"].map((unit) => unit.repeat(Math.ceil(200000 / unit.length)));
+const budgetMs = 250;
 test("the escape pass: large adversarial inputs stay within the CPU budget", async () => {
-  const inputs = ["[](", "\\`<!", "\n- ", "www.a@b.c ", "\t#", "#", "##x", "&#", ":a", "1", "-", "=", "$", "_"].map((unit) => unit.repeat(Math.ceil(200000 / unit.length)));
   await assertCpuBudget(new URL(G ? "../netlify/lib/escape-inputs.js" : "../dist/escape-inputs.js", import.meta.url),
-    "escapeText", inputs, 250);
+    "escapeText", timingInputs, budgetMs);
+});
+
+test("the escape pass: CPU budget rejects three passes over each input", async () => {
+  await assert.rejects(
+    assertCpuBudget(new URL("./helpers/slow-escape.mjs", import.meta.url), "slowEscapeText", timingInputs, budgetMs),
+    { code: "ERR_ASSERTION", message: /^CPU budget exceeded relative to reference:/ },
+  );
 });
 
 test("no tool repeats live markup from any text field (MCP)", async () => {
