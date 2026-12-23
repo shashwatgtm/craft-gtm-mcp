@@ -1,0 +1,19 @@
+{
+  "definitions": "c0a3f59568c95cc5285f72ec54f94b28f457a054d0b8fe019a9917988daf83e8",
+  "serverInfo": {
+    "name": "craft-gtm-mcp",
+    "version": "2.2.25"
+  },
+  "answers": {
+    "pmf_scorecard": "b8fbbbb641f8efc7d610e67145979140969baa2bced3f8f460bcc709399c0eab",
+    "launch_commander": "f4f2c6b09215f94d7595060742bf22bc6d785818141eccd5b0c87c9c8f43a98e",
+    "customer_interview_kit": "acfca945a6fd36bbed284ce50b3e20705fe4c428696a0594493994e2589a946c",
+    "retention_playbook": "5724ff29beb2541036dd0c06384eb036b88b64df1629dee469b464452c9fe6df",
+    "partner_architect": "fa8d7e9da4377ba39a0fe5459f3361686adb83b5173f1370a8f8e157af81c4d9",
+    "crisis_planner": "7ffafb0b1463d50e26dc63492e7e89c8a2a25aace74b36754217389606ffbeec",
+    "competitive_intel": "d5c51f151763700d40c719d0dc87ad19ec75bef996ab03e10474bbddef24cc23",
+    "craft_gtm_analyzer": "178970b6516efbd3182e793e7f63299fbd67501eb390077bf089fa6b545726ee",
+    "scale_paid_check": "79ebe76606352e1b104653f88935193d25f1f1ba2e2fc638ec81f121f7aee8fa",
+    "segment_and_seat_cut_check": "a3656070aaa599a9aa1e1a9496951a2a63313fb6ef0013f829b5ab7ce628cf66"
+  }
+}
