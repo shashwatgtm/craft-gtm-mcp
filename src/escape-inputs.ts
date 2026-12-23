@@ -212,7 +212,8 @@ function scan(s: string, emit: (i: number, kind: number) => void): void {
     }
     // Run 40S3 fix round (GTM Alpha auditor F2): U+1FEF (Greek varia) is a backtick after NFC, which pandoc applies before it
     // reads the text, so it is escaped as a backtick is (in readers without NFC the backslash stays visible before it)
-    if (ALWAYS.has(ch) || c === 0x1fef) {
+    const templateBrace = (ch === "{" || ch === "}") && (s[i - 1] === ch || s[i + 1] === ch);
+    if (templateBrace || ALWAYS.has(ch) || c === 0x1fef) {
       emit(i, 1);
       continue;
     }
