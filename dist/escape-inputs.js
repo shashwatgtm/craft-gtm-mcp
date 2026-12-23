@@ -297,12 +297,16 @@ function write(s, kinds) {
     }
     return out + s.slice(from);
 }
+// Break a quoted SQL comparison without changing ordinary equations.
+export function escapeComparison(s) {
+    return s.replace(/(['"]\s*(?:or|and)\s+['"\d]+\s*)=/gi, "$1\\=");
+}
 export function escapeMarkup(s) {
     const kinds = new Uint8Array(s.length);
     scan(s, (i, k) => {
         kinds[i] = k;
     });
-    return write(s, kinds);
+    return escapeComparison(write(s, kinds));
 }
 // Run 40S2 (40S-2, 40S-3; the HANDOFF's helper): every tool calls this on each piece of caller text it cuts, joins or changes
 // case, right before the piece enters its template. The piece is read back into its typed characters (each backslash pair of

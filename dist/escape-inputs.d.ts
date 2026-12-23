@@ -1,3 +1,4 @@
+export declare function escapeComparison(s: string): string;
 export declare function escapeMarkup(s: string): string;
 export declare function escapePiece(piece: string): string;
 export declare function dropLoneBackslash(piece: string): string;

@@ -1,5 +1,5 @@
 // Generated copies live in the five permitted reserve-tool homes. Edit this hub source.
-import { quoteIfInstruction } from "./escape-inputs.js";
+import { escapeComparison, quoteIfInstruction } from "./escape-inputs.js";
 const descriptions = {
     accepted: "Number of accepted leads you want the backward plan to reach.",
     accepted_rate: "Your percentage of first-stage leads that reach the accepted stage, from 0 to 100; do not invent a rate.",
@@ -253,14 +253,14 @@ function plain(value) {
         .replace(/\brenewal_save_plan\b/g, "the renewal review")
         .replace(/\baccount_health_check\b/g, "the account health review");
 }
-const escape = (value) => quoteIfInstruction(plain(value)
+const escape = (value) => quoteIfInstruction(escapeComparison(plain(value)
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "")
     .replace(/[\u2013\u2014]/g, " - ")
     .replace(/\r?\n/g, " ")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/[\\`*_{}\[\]()#+.!|>~\-]/g, (c) => "\\" + c));
+    .replace(/[\\`*_{}\[\]()#+.!|>~\-]/g, (c) => "\\" + c)));
 function lines(value, prefix = "") {
     if (Array.isArray(value))
         return value.length
