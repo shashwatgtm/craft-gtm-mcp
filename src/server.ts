@@ -82,6 +82,13 @@ function checkValue(schema: SchemaNode, holder: Record<string, unknown> | unknow
   const box = holder as Record<string | number, unknown>;
   const value = box[key];
   if (value === undefined || value === null) return;
+  if ((schema.type === "string" && typeof value !== "string") ||
+      (schema.type === "boolean" && typeof value !== "boolean") ||
+      (schema.type === "array" && !Array.isArray(value)) ||
+      (schema.type === "object" && (typeof value !== "object" || Array.isArray(value)))) {
+    problems.push(`${path} must be ${schema.type === "string" ? "text" : schema.type === "boolean" ? "true or false" : schema.type === "array" ? "a list" : "an object"}`);
+    return;
+  }
   if (schema.properties && typeof value === "object" && !Array.isArray(value)) {
     for (const [k, p] of Object.entries(schema.properties)) checkValue(p, value as Record<string, unknown>, k, path ? `${path}.${k}` : k, problems);
     return;
@@ -138,7 +145,7 @@ function checkRequiredInputs(
     }
     // Bypass checkValue on customers and metrics for scale_paid_check so row-level and metric-level checks in spec sections 2 and 10 handle bad rows without rejecting the whole call.
     for (const [k, p] of Object.entries((tool.inputSchema as unknown as SchemaNode).properties ?? {})) {
-      if (name === "scale_paid_check" && (k === "customers" || k === "metrics")) continue;
+      if (name === "scale_paid_check" && (k === "customers" || k === "metrics") && Array.isArray(args[k])) continue;
       checkValue(p, args, k, k, problems);
     }
   }
