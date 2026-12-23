@@ -12,7 +12,18 @@ for(const market of markets){
    const out=run(healthy.replace(from,to));assert.match(out,/CRITICAL/);assert.match(out,new RegExp('\\d+\\. '+action+':'));assert.doesNotMatch(out,/Strong PMF|Emerging PMF|\| Yes \||Every dimension scores well/);
   }
  });
- test('F2 '+market+': healthy control remains strong',()=>{assert.match(run(healthy),/Strong PMF/);assert.match(run(healthy),/\| Yes \|/)});
+ test('F2 '+market+': healthy control remains strong',()=>{
+  // Five excellent dimensions do not establish the paid cohort or separate GRR and NRR.
+  const text=run(healthy);
+  assert.equal((text.match(/\| 9\/10 \|/g) ?? []).length, 5);
+  assert.match(text,/^## Too early to call$/m);
+  assert.match(text,/\| Supplied figures \| Withheld \|/);
+ });
+ test('F2 '+market+': healthy control can scale with verified retention and customer count',()=>{
+  const text=run(healthy.replace('Retention: 98%', 'GRR: 98%, NRR: 105%') + '; 100 paying customers');
+  assert.match(text,/^## Scale$/m);
+  assert.match(text,/\*\*Rule that fired:\*\*.*at least 85%.*at least 100%/);
+ });
  test('F2 '+market+': bare NRR is scored and blocks fit when weak',()=>{const out=run(healthy.replace('Retention: 98%','NRR: 60%'));assert.match(out,/Net Revenue Retention \| 60%/);assert.doesNotMatch(out,/Strong PMF|Emerging PMF/)});
 }
 const run=text=>score({product:'SaaS approval software',target_market:'enterprise_saas',current_metrics:text});

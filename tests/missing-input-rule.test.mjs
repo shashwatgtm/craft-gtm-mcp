@@ -122,7 +122,7 @@ test('missing fields preserve the supplied gross and net retention and customer 
   }));
   assert.match(text, /Customer count read: 15/);
   assert.match(text, /Gross Revenue Retention \| 89%/);
-  assert.match(text, /Net revenue retention you gave: 96%/);
+  assert.match(text, /Net Revenue Retention \| 96%[^\n]+BELOW 100%/);
   assert.doesNotMatch(text, /MISSING: retention rate/);
   assert.match(text, /MISSING: NPS/);
 });
@@ -147,10 +147,11 @@ test('a count after its label blocks a fit verdict even with strong metrics', as
     current_metrics: 'Customers: 12. NRR 121%, monthly churn 0.5%, NPS 64, activation 80%, LTV:CAC 5x',
   });
   assert.match(answer(result), /Customer count read: 12\./);
-  assert.match(answer(result), /\| Too early to call \|/);
+  assert.match(answer(result), /^## Too early to call$/m);
+  assert.match(answer(result), /\| Supplied figures \| Withheld \|/);
+  assert.doesNotMatch(answer(result), /^## Scale$/m);
   assert.doesNotMatch(answer(result), /\| Yes \|/);
 });
-
 test('an incomplete spending decision cannot authorize a capped test for a small cohort', async () => {
   const seed = cases.find(entry => entry.tool === 'scale_paid_check');
   for (const omitted of [['stop_line'], ['payback_line_months'], ['stop_line', 'payback_line_months']]) {
