@@ -375,7 +375,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
   let segmentLabelsMerged = false;
 
   rawCustomers.forEach((row, idx) => {
-    const rawId = typeof row?.id === "string" ? row.id.trim() : String(row?.id ?? `row_${idx + 1}`);
+    const rawId = typeof row?.id === "string" ? row.id.trim() : "";
     const signed = typeof row?.signed === "string" ? row.signed.trim() : "";
     const stopped = row?.stopped !== undefined && row?.stopped !== null && String(row.stopped).trim() !== ""
       ? String(row.stopped).trim()
@@ -387,6 +387,14 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
 
     if (!rawId) {
       rejectedRows.push({ id: `row_${idx + 1}`, index: idx, reason: "id is missing" });
+      return;
+    }
+    if (typeof row.segment !== "string" || !row.segment.trim()) {
+      rejectedRows.push({ id: rawId, index: idx, reason: "segment is missing" });
+      return;
+    }
+    if (row.monthly_fee == null || !["number", "string"].includes(typeof row.monthly_fee)) {
+      rejectedRows.push({ id: rawId, index: idx, reason: "monthly_fee must be a positive amount" });
       return;
     }
     if (seenIds.has(rawId)) {
@@ -436,7 +444,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
       return;
     }
 
-    const label = typeof row.segment === "string" && row.segment.trim() ? row.segment.trim() : "Unsegmented";
+    const label = row.segment.trim();
     const segmentKey = label.toLowerCase();
     const segment = segmentLabels.get(segmentKey) ?? label;
     if (segment !== label) segmentLabelsMerged = true;
