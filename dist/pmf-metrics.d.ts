@@ -7,6 +7,7 @@ export interface MetricReading {
     retentionIsNet: boolean;
     retentionBasis?: 'logo' | 'gross_revenue' | 'net_revenue' | 'unspecified';
     churnMonths?: number;
+    retentionMonths?: number;
 }
 export declare function readPMFMetrics(rawInput: string): MetricReading;
 //# sourceMappingURL=pmf-metrics.d.ts.map

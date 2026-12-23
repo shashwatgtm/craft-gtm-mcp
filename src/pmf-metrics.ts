@@ -1,6 +1,6 @@
 import { readSignal } from './text-signals.js';
 /** Deterministic metric reader. Never score a target, negation or conflicting pair as an observed fact. */
-export interface MetricReading { values: Record<string, number>; currencies: Record<string, string>; evidence: string[]; issues: string[]; retentionIsNet: boolean; retentionBasis?: 'logo' | 'gross_revenue' | 'net_revenue' | 'unspecified'; churnMonths?: number }
+export interface MetricReading { values: Record<string, number>; currencies: Record<string, string>; evidence: string[]; issues: string[]; retentionIsNet: boolean; retentionBasis?: 'logo' | 'gross_revenue' | 'net_revenue' | 'unspecified'; churnMonths?: number; retentionMonths?: number }
 const WORD_NUM: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
   ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
@@ -41,9 +41,13 @@ export function readPMFMetrics(rawInput: string): MetricReading {
   // A ratio owns its entire span: its CAC token is never an acquisition cost.
   const ratioLabel = 'ltv\\s*(?:-\\s*to\\s*-|to|/|:)\\s*cac(?:\\s+ratio)?';
   const ratioSpans = [...raw.matchAll(new RegExp('\\b'+ratioLabel+'\\b\\s*(?::|=|is|of|was)?\\s*([+-]?\\d+(?:\\.\\d+)?)', 'gi'))].map(m => [m.index!, m.index! + m[0].length]);
+  const periodPrefix = '(?:(?:monthly|annual|yearly|quarterly)\\s+)?';
+  const churnLabel = periodPrefix + '(?:logo\\s+)?churn(?:\\s+rates?)?';
+  const retentionLabel = periodPrefix + '(?:(?:net revenue|net|customer|logo)\\s+)?(?<!gross\\s)(?<!gross revenue\\s)retention(?:\\s+rates?)?|nrr';
+  const nextMeasure = new RegExp('\\b(?:' + churnLabel + '|' + retentionLabel + '|nps|activation|ltv|cac|mrr|arr|acv)\\b', 'i');
   const definitions: [string, string, number, number][] = [
     ['ltvCacRatio', ratioLabel, 0, Infinity],
-    ['churn', '(?:(?:monthly|annual|yearly|quarterly)\\s+)?(?:logo\\s+)?churn(?:\\s+rates?)?', 0, 100],
+    ['churn', churnLabel, 0, 100],
     ['nps', '(?:nps|net promoter score)', -100, 100],
     ['ltv', '(?:ltv|(?:customer )?lifetime value)', 0, Infinity], ['cac', '(?:cac|customer acquisition cost)', 0, Infinity],
     ['mrr', '(?:mrr|monthly recurring revenue)', 0, Infinity],
@@ -52,7 +56,7 @@ export function readPMFMetrics(rawInput: string): MetricReading {
     // Stop-the-harm S4 (22 Nov 2026): gross retention (GRR) is its own measure, so a typed GRR is scored and never
     // read as a second, conflicting value of net revenue retention.
     ['grossRetention', '(?:gross revenue retention|gross retention|grr)(?:\\s+rates?)?', 0, 100],
-    ['retentionRate', '(?:(?:net revenue|net|customer|logo)\\s+)?(?<!gross\\s)(?<!gross revenue\\s)retention(?:\\s+rates?)?|nrr', 0, Infinity],
+    ['retentionRate', retentionLabel, 0, Infinity],
     ['activationRate', 'activation(?:\\s+rates?)?', 0, 100],
   ];
   for (const [key, label, min, max] of definitions) {
@@ -99,19 +103,23 @@ export function readPMFMetrics(rawInput: string): MetricReading {
         }
         if (units[0]) result.currencies[key] = units[0];
       }
-      if (key === 'churn') {
-        // Read the period only in this metric's clause, never from a neighbouring measure.
-        const clause = (before.split(/,(?!\d)/).pop() + match[0] + after).trim();
+      if (key === 'churn' || (key === 'retentionRate' && !net)) {
+        // A period belongs to one measure. In "monthly churn 3% and retention 92%"
+        // the second figure has no period, even though both share a sentence.
+        const periodKey = key === 'churn' ? 'churnMonths' : 'retentionMonths';
+        const prefix = before.split(/,(?!\d)|%|\b(?:and|with|churn|retention)\b/i).pop() ?? '';
+        const suffix = after.split(nextMeasure)[0].split(/\d+(?:\.\d+)?\s*%/)[0];
+        const clause = (prefix + match[0] + suffix).trim();
         const periods: [number, RegExp][] = [
-          [12, /\b(?:annual(?:ly)?|yearly|per year|a year|(?:over|in|during) (?:twelve|12) months)\b/i],
+          [12, /\b(?:annual(?:ly)?|yearly|per year|a year|(?:twelve|12)[ -]month|(?:over|in|during) (?:twelve|12) months)\b/i],
           [3, /\b(?:quarterly|per quarter|(?:over|in|during) (?:three|3) months)\b/i],
           [1, /\b(?:monthly|per month|a month|(?:over|in|during) (?:one|a|1) month)\b/i],
         ];
         const found = periods.filter(([,pattern]) => readSignal(clause, pattern).state === 'affirmed').map(([months]) => months);
-        if (found.length > 1 || (result.churnMonths !== undefined && found.length && result.churnMonths !== found[0])) {
-          result.issues.push('churn: conflicting periods; give one confirmed measure and period.');
+        if (found.length > 1 || (result[periodKey] !== undefined && found.length && result[periodKey] !== found[0])) {
+          result.issues.push(`${key}: conflicting periods; give one confirmed measure and period.`);
         }
-        result.churnMonths = found[0];
+        if (found.length) result[periodKey] = found[0];
       }
       result.values[key]=value;
       if (key==='retentionRate') {
@@ -121,6 +129,12 @@ export function readPMFMetrics(rawInput: string): MetricReading {
       }
       result.evidence.push(`${match[1]}: "${match[0]}"`);
     }
+  }
+  // Keep the general retention field available to readers when GRR is the
+  // only measure. Never overwrite an explicit logo or net retention value.
+  if (result.values.grossRetention !== undefined && result.values.retentionRate === undefined) {
+    result.values.retentionRate = result.values.grossRetention;
+    result.retentionBasis = 'gross_revenue';
   }
   if (result.values.ltv !== undefined && result.values.cac !== undefined) {
     const ltvCurrency=result.currencies.ltv, cacCurrency=result.currencies.cac;

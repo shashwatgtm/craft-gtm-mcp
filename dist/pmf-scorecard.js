@@ -95,7 +95,13 @@ export function generatePMFScorecard(args) {
     // Stop-the-harm S3 (22 Nov 2026): a band, not a cliff. 35% to 45% reads "borderline", so the verdict word cannot flip
     // between 39% and 41%. The survey is one input; it cannot block or grant the verdict on its own.
     const surveyBand = satisfaction.share === undefined ? null : satisfaction.share > 45 ? 'meets' : satisfaction.share >= 35 ? 'borderline' : 'below';
-    const disappointmentScore = satisfaction.share === undefined ? null : { score: surveyBand === 'meets' ? 7 : surveyBand === 'borderline' ? 5 : 3, label: surveyBand === 'meets' ? "MEETS 40% LINE" : surveyBand === 'borderline' ? "BORDERLINE" : "CRITICAL", analysis: `${satisfaction.share}% very disappointed ${surveyBand === 'meets' ? "is above" : surveyBand === 'borderline' ? "is in the borderline band (35% to 45%) around" : "is below"} the 40% comparison line. This survey signal alone does not prove or rule out fit.` };
+    const disappointmentScore = satisfaction.share === undefined ? null : {
+        score: surveyBand === 'meets' ? 7 : surveyBand === 'borderline' ? 5 : 3,
+        label: surveyBand === 'meets' ? "MEETS 40% LINE" : surveyBand === 'borderline' ? "BORDERLINE" : "CRITICAL",
+        analysis: `${satisfaction.share}% very disappointed ${satisfaction.share < 40 ? 'is below' : 'meets'} the 40% comparison line.`
+            + (surveyBand === 'borderline' ? ' The score stays in the borderline band (35% to 45%).' : '')
+            + ' This survey signal alone does not prove or rule out fit.'
+    };
     const dimensionCount = (activationApplies ? 5 : 4) + (disappointmentScore ? 1 : 0);
     // Score each dimension
     const months = reading.churnMonths;
@@ -119,9 +125,9 @@ export function generatePMFScorecard(args) {
     // Stop-the-harm S4 (22 Nov 2026): when gross retention is given beside net revenue retention, gross is scored (it shows the
     // loss without expansion) and net is shown beside it. Net revenue retention under 100% is never rated good or excellent.
     const netRetention = metrics.retentionIsNet ? metrics.retentionRate : undefined;
-    const useGross = grossRetention !== undefined && (metrics.retentionRate === undefined || metrics.retentionIsNet);
+    const useGross = grossRetention !== undefined && (reading.retentionBasis === 'gross_revenue' || metrics.retentionIsNet);
     const retentionValue = useGross ? grossRetention : metrics.retentionRate;
-    const retentionLabel = useGross ? 'Gross Revenue Retention' : reading.retentionBasis === 'logo' ? 'Logo Retention' : reading.retentionBasis === 'gross_revenue' ? 'Gross Revenue Retention' : metrics.retentionIsNet ? 'Net Revenue Retention' : 'Retention Rate';
+    const retentionLabel = useGross ? 'Gross Revenue Retention' : reading.retentionBasis === 'logo' ? 'Logo Retention' : metrics.retentionIsNet ? 'Net Revenue Retention' : 'Retention Rate';
     let retentionScore = scoreMetric(retentionValue, b.retention, true, undefined, '%');
     if (!useGross && netRetention !== undefined && netRetention < 100 && retentionScore.score > 5) {
         retentionScore = { score: 5, label: 'BELOW 100%', analysis: `Net revenue retention of ${pct(netRetention)}% is under 100%: revenue from existing customers is shrinking, so it is not rated good or excellent.` };
@@ -180,11 +186,19 @@ export function generatePMFScorecard(args) {
     // Stop-the-harm S3 and S4 (22 Nov 2026): the verdict word. Facts that cannot both be true get no verdict; fewer than
     // three scored dimensions, or fewer than 30 customers, give "Too early to call" in the headline, never "Yes".
     const disagreements = [];
-    const retentionForPair = useGross ? grossRetention : (!metrics.retentionIsNet ? metrics.retentionRate : undefined);
-    if (monthlyChurn !== undefined && retentionForPair !== undefined && metrics.churn !== undefined) {
-        const keptInAYear = (1 - monthlyChurn / 100) ** 12 * 100;
-        if (Math.abs(keptInAYear - retentionForPair) > 10) {
-            disagreements.push(`${churnLabel.toLowerCase()} of ${pct(metrics.churn)}% means keeping about ${keptInAYear.toFixed(1)}% of customers over a year, but ${retentionLabel.toLowerCase()} is given as ${pct(retentionForPair)}%`);
+    // Compare customer counts over the stated retention period. Revenue retention
+    // includes changes in spend and cannot be inferred from customer churn.
+    const retentionMonths = reading.retentionMonths;
+    if (metrics.churn !== undefined && monthlyChurn !== undefined && retentionValue !== undefined && !useGross && !metrics.retentionIsNet) {
+        if (retentionMonths) {
+            const kept = (1 - monthlyChurn / 100) ** retentionMonths * 100;
+            if (Math.abs(kept - retentionValue) > 10) {
+                const period = retentionMonths === 12 ? 'a year' : retentionMonths === 3 ? 'a quarter' : 'a month';
+                disagreements.push(`${churnLabel.toLowerCase()} of ${pct(metrics.churn)}% means keeping about ${kept.toFixed(1)}% of customers over ${period}, but ${retentionLabel.toLowerCase()} is given as ${pct(retentionValue)}%`);
+            }
+        }
+        else {
+            pmfAnalysis += ' Confirm the retention period before comparing this figure with churn.';
         }
     }
     if ((args.time_in_market || '').toLowerCase() === 'pre_launch' && ((metrics.arr ?? 0) > 0 || (metrics.mrr ?? 0) > 0)) {
@@ -361,7 +375,7 @@ Each score and status compares your value with an example benchmark. ${rangeNote
 ### 1. Customer Retention (Churn)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : months === 1 && yearlyChurn !== undefined ? ` (about ${yearlyChurn.toFixed(1)}% a year)` : '') : 'NOT PROVIDED'} | ${shownScore(churnScore)} | ${months ? `Monthly example: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%` : 'Period needed before comparison'} | ${shownStatus(churnScore, metrics.churn !== undefined)} |
+| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : '') : 'NOT PROVIDED'} | ${shownScore(churnScore)} | ${months ? `Monthly example: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%` : 'Period needed before comparison'} | ${shownStatus(churnScore, metrics.churn !== undefined)} |
 
 **Analysis:** ${churnPeriodNote || churnScore.analysis}${yearlyChurnNote}
 
