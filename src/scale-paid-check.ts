@@ -1381,6 +1381,14 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput): ScalePaidChe
     },
   };
 
+  // JSON would silently turn a nonfinite sum into null while the answer shows infinity.
+  const hasOverflow = (v: unknown): boolean => typeof v === "number"
+    ? !Number.isFinite(v)
+    : v !== null && typeof v === "object" && Object.values(v).some(hasOverflow);
+  if (hasOverflow(structuredContent)) {
+    return refusal("These numbers are too large for reliable sums. Check the amounts and units.");
+  }
+
   return {
     text: finalText,
     structuredContent,
