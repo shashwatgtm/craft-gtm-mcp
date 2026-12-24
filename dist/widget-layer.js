@@ -13,6 +13,14 @@ const uri = (name) => `ui://helix/${name}/v1.html`;
 const panelNames = new Map(Object.keys(WIDGETS).map(name => [uri(name), name]));
 for (const alias of LEGACY_PANEL_ADDRESSES)
     panelNames.set(alias.uri, alias.name);
+function panelName(address) {
+    const exact = panelNames.get(address);
+    if (exact)
+        return exact;
+    // Draft Wave 3 builds used a source hash. Match the raw URI without normalizing paths.
+    const match = /^ui:\/\/helix-wave3-[0-9a-f]{12}\/([^/]+)\.html$/.exec(address);
+    return match && Object.hasOwn(WIDGETS, match[1]) ? match[1] : undefined;
+}
 function attachWaveTools(server) {
     const register = server.setRequestHandler.bind(server);
     server.setRequestHandler = ((schema, handler) => register(schema, async (request, extra) => {
@@ -71,7 +79,7 @@ export function attachWidgets(server) {
         })) : [],
     });
     const readWidget = async (request) => {
-        const name = panelNames.get(request.params.uri);
+        const name = panelName(request.params.uri);
         if (!name)
             throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
         return {
