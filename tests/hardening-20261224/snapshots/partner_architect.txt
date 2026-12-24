@@ -1,0 +1,114 @@
+# Partner program for Our team
+
+## First referral pilot
+No existing partner evidence was supplied.
+Qualify one introduction: the buyer confirms an approval or workflow problem, the relevant decision role and permission for contact. Record the introduction source, date and CRM owner; agree attribution before outreach. Review the pilot after the first introduction with the partner and owner, using acceptance, buyer response and support time. Continue only when qualification and attribution are agreed.
+
+**Commercial confirmation:** Commission rate and margin constraint are unconfirmed. No payment terms are proposed.
+
+This is a referral partner program for Operations workflow software. A typical deal is 12000 annual. The currency was not given. You can support partners at a moderate level.
+
+**Your stated goal:** "Introduce teams with approval handoff problems"
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+## How the program works
+
+Partners introduce leads and your own team runs the sale, which asks less of a partner and reaches further.
+
+With moderate capacity, give your top partners one to one support and put the others on self serve with office hours.
+
+## Partners That Fit This Sector
+
+These are kinds of company, not names: pick the ones that already advise or sell to your buyers.
+
+In SaaS, referral partners are usually agencies and consultants who advise the same buyer and ERP and CRM consultants who recommend tools in their projects. Buyers adopt tools that fit the systems and advisers they already trust, so partners who work inside those systems shorten the sale.
+
+Between them they reach the people who decide: the budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations.
+
+Words your buyers use, for partner materials: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review. A joint proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.
+
+## Partner tiers
+
+Every rate, amount, deal count and fund size in the tiers and tables below is an example to replace with your own.
+
+### Tier 1: Referrer
+
+- **To qualify:** sign referral agreement; submit first referral.
+- **Benefits:** unique referral link; basic tracking dashboard.
+- **Partner earns:** Terms for Referrer await commercial confirmation
+- **Support:** self-serve portal.
+
+### Tier 2: Advocate
+
+- **To qualify:** 3+ qualified referrals/quarter; optional: brief training.
+- **Benefits:** priority referral processing; monthly reports; swag kit.
+- **Partner earns:** Terms for Advocate await commercial confirmation
+- **Support:** monthly email updates, annual appreciation event.
+
+## Commercial terms to confirm
+
+Review the commercial confirmation above.
+A deal amount alone does not establish margin or support capacity. Confirm the payment basis, unit cost, retained margin and attribution window before proposing commission.
+
+## Targets and KPIs
+
+No closed partner deal target was supplied. Keep a partner recruitment goal separate from a won revenue target. A worked example at your deal size: 10 closed partner-sourced deals are 120,000 in annual contract value, as an example. This multiplication does not predict wins or cash collected.
+
+| Metric | What it measures |
+|--------|------------------|
+| Referrals submitted | Referrals partners send you |
+| Referral-to-opportunity rate | Share of referrals that become qualified opportunities |
+| Referral revenue | Revenue from closed referred deals |
+| Active referrers | Partners who referred at least once in the period |
+
+Track all of them in your CRM or partner portal.
+
+## The first 90 days
+
+Proposed milestones, subject to partner agreement and pilot evidence. Dates do not promise a signed agreement, a launch or a sale.
+
+- **Days 0 to 7, welcome and set up:** the partner signs the agreement, gets portal access and a digital welcome kit, and has a kickoff call (where it applies).
+- **Days 7 to 30, enable:** training materials are reviewed, sales materials are in use, and the partner walks through the objections buyers in SaaS raise: we already have a tool for this, the price grows as we grow and switching cost. The first prospect is identified.
+- **Days 30 to 60, activate:** the first referral or lead is submitted, a pipeline starts to build and a regular cadence is set.
+- **Days 60 to 90, review:** check whether a qualified deal has closed, then reconcile attribution, collected payment and agreed terms before any commission. Review buyer response and support time even if no deal has closed. Expand only if the pilot evidence supports it.
+
+## Recruitment email
+
+```
+Subject: Referral partnership with Our team
+
+Hello,
+
+I am writing from Our team about Operations workflow software. Our goal is introduce teams with approval handoff problems. Many buyers in SaaS are dealing with customers who sign up but take too long to reach first value, and we would like to check whether Operations workflow software fits the work your clients need to do. The people who decide on this are usually Head of the function that uses it, VP Operations and Head of IT. Our team would run the sale after an accepted introduction. Before any referral, we would agree qualification, attribution and any fee in writing.
+
+Would you be open to a 15-minute call to explore fit?
+
+The Our team partnerships team
+```
+
+---
+
+## Reading the answer
+
+This plan supports qualifying partners for “Introduce teams with approval handoff problems”. Recruitment is not closed revenue. Example tiers and economics are not agreed commercial terms. The conclusion needs review if a qualified introduction produces a buyer accepted next step, or delivery cost and attribution evidence change the proposed economics.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the partnership owner to show one credible introduction route for “Introduce teams with approval handoff problems”; qualify access before adding partners to a target count.
+
+CEO: check “moderate” with the support owner against the pilot workload; approve capacity and terms before promising partner service levels.
+
+CMO: verify “No existing partner evidence supplied” with the partnership owner before describing the motion as successful; keep introductions and paid accounts separate.
+
+CRO: trace the outcome of each introduction in “No existing partner evidence supplied” with the account owner; agree a buyer qualification check before requesting the next introduction.
+
+Demand generation head: test partner invitations around “Operations workflow software”; have sales confirm the buyer need and “12000 annual” before counting a sourced opportunity.
+
+To sharpen this, give:
+- existing partners, with qualified referrals, agreements and closed outcomes for the same period (it would change which tier each partner starts in)
+- a numeric partner target, such as deals or pipeline for the year (it would change the target of referrals submitted)
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

@@ -1,0 +1,424 @@
+<h1 id="title">Product Market Fit Scorecard</h1>
+<div id="result">
+<p>Product market fit compares the supplied metrics with the server’s stated example benchmarks. It is not a probability or permission to scale.</p>
+<section>
+<h2>Priority Actions</h2>
+<p>No priority action was triggered by the supplied figures. Check each dimension, its period and customer evidence before deciding whether to scale.</p>
+</section>
+<section>
+<h2>Overall PMF Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Score</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stage">These two facts disagree</td>
+<td data-label="Score">8.2/10</td>
+<td data-label="Status">No verdict</td>
+</tr>
+</tbody>
+</table>
+<p>Based on 5 of 5 dimensions.</p>
+<p>These two facts disagree: monthly churn of 2% means keeping about 78.5% of customers over a year, but retention rate is given as 92%. Confirm which figure is right before reading any fit score.</p>
+<p>The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.</p>
+<p>It is a rule score from the figures you supplied, not proof of product-market fit.</p>
+<p>Figures read for the scores: Monthly churn: "Monthly churn 2%"; NPS: "NPS 45, "; LTV: "LTV $3000, "; CAC: "CAC $500, "; retention: "retention 92%"; activation: "activation 70%".</p>
+</section>
+<details>
+<summary>All metrics, assumptions and feedback</summary>
+<section>
+<h2>Product-Market Fit Scorecard</h2>
+</section>
+<section>
+<h2>Approval tracking for operations teams</h2>
+<p>Market Segment: SMB SaaS</p>
+<p>Time in Market: 6 to 12 months</p>
+<p>Analysis Date: Not supplied; confirm when the metric snapshot was taken.</p>
+<p>*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*</p>
+</section>
+<section>
+<h2>Overall PMF Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Score</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stage">These two facts disagree</td>
+<td data-label="Score">8.2/10</td>
+<td data-label="Status">No verdict</td>
+</tr>
+</tbody>
+</table>
+<p>Based on 5 of 5 dimensions.</p>
+<p>These two facts disagree: monthly churn of 2% means keeping about 78.5% of customers over a year, but retention rate is given as 92%. Confirm which figure is right before reading any fit score.</p>
+<p>The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.</p>
+<p>It is a rule score from the figures you supplied, not proof of product-market fit.</p>
+<p>Figures read for the scores: Monthly churn: "Monthly churn 2%"; NPS: "NPS 45, "; LTV: "LTV $3000, "; CAC: "CAC $500, "; retention: "retention 92%"; activation: "activation 70%".</p>
+</section>
+<section>
+<h2>Dimension Scores</h2>
+<p>Each score and status compares your value with an example benchmark. Benchmark ranges: the example ranges for the SMB SaaS market segment.</p>
+</section>
+<section>
+<h2>1. Customer Retention (Churn)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Your Value</th>
+<th>Score</th>
+<th>Benchmark (Example figures: replace with your own)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">Monthly Churn</td>
+<td data-label="Your Value">2% (about 21.5% a year)</td>
+<td data-label="Score">7/10</td>
+<td data-label="Benchmark (Example figures: replace with your own)">Monthly example: healthy up to 5%, excellent up to 3%</td>
+<td data-label="Status">GOOD</td>
+</tr>
+</tbody>
+</table>
+<p>Analysis: 2% a month is within this market's example range, but it compounds to about 21.5% of customers lost in a year, so it is not rated excellent. A monthly churn of 2% compounds to about 21.5% of customers lost in a year (1 − (1 − 2 / 100)^12).</p>
+</section>
+<section>
+<h2>2. Customer Satisfaction (NPS)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Your Value</th>
+<th>Score</th>
+<th>Benchmark (Example figures: replace with your own)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">NPS Score</td>
+<td data-label="Your Value">45</td>
+<td data-label="Score">7/10</td>
+<td data-label="Benchmark (Example figures: replace with your own)">healthy from 40, excellent from 60</td>
+<td data-label="Status">GOOD</td>
+</tr>
+</tbody>
+</table>
+<p>Analysis: 45 meets the healthy benchmark of 40 (Example figure: replace with your own)</p>
+</section>
+<section>
+<h2>3. Unit Economics (LTV:CAC)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Your Value</th>
+<th>Score</th>
+<th>Benchmark (Example figures: replace with your own)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">LTV</td>
+<td data-label="Your Value">$3,000</td>
+<td data-label="Score">-</td>
+<td data-label="Benchmark (Example figures: replace with your own)">-</td>
+<td data-label="Status">-</td>
+</tr>
+<tr>
+<td data-label="Metric">CAC</td>
+<td data-label="Your Value">$500</td>
+<td data-label="Score">-</td>
+<td data-label="Benchmark (Example figures: replace with your own)">-</td>
+<td data-label="Status">-</td>
+</tr>
+<tr>
+<td data-label="Metric">LTV:CAC Ratio</td>
+<td data-label="Your Value">6.0x</td>
+<td data-label="Score">9/10</td>
+<td data-label="Benchmark (Example figures: replace with your own)">healthy from 3x, excellent from 4x</td>
+<td data-label="Status">EXCELLENT</td>
+</tr>
+</tbody>
+</table>
+<p>Analysis: 6.0x is above the excellent mark of 4x (Example figure: replace with your own)</p>
+</section>
+<section>
+<h2>4. Retention Rate</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Your Value</th>
+<th>Score</th>
+<th>Benchmark (Example figures: replace with your own)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">Retention Rate</td>
+<td data-label="Your Value">92%</td>
+<td data-label="Score">9/10</td>
+<td data-label="Benchmark (Example figures: replace with your own)">healthy from 85%, excellent from 92%</td>
+<td data-label="Status">EXCELLENT</td>
+</tr>
+</tbody>
+</table>
+<p>Analysis: 92% is exactly at the excellent mark of 92% (Example figure: replace with your own)</p>
+<p>This comparison uses the selected market's example retention ranges. Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.</p>
+</section>
+<section>
+<h2>5. Activation</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Your Value</th>
+<th>Score</th>
+<th>Benchmark (Example figures: replace with your own)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">Activation Rate</td>
+<td data-label="Your Value">70%</td>
+<td data-label="Score">9/10</td>
+<td data-label="Benchmark (Example figures: replace with your own)">healthy from 50%, excellent from 70%</td>
+<td data-label="Status">EXCELLENT</td>
+</tr>
+</tbody>
+</table>
+<p>Analysis: 70% is exactly at the excellent mark of 70% (Example figure: replace with your own)</p>
+</section>
+<section>
+<h2>Additional Metrics Detected</h2>
+<p>None found in your text (MRR, ARR, ACV, DAU, MAU, trial conversion or revenue growth).</p>
+</section>
+<section>
+<h2>Customer Feedback You Gave</h2>
+<table>
+<thead>
+<tr>
+<th>Feedback (as you wrote it)</th>
+<th>Signal</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feedback (as you wrote it)">"Setup takes two days"</td>
+<td data-label="Signal">Note</td>
+<td data-label="Next step">Name the systems and people involved, and offer a staged plan with a rollback point for each stage.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Priority Actions</h2>
+<p>No priority action was triggered by the supplied figures. Check each dimension, its period and customer evidence before deciding whether to scale.</p>
+</section>
+<section>
+<h2>Sector Reading</h2>
+</section>
+<section>
+<h2>Sector notes: SaaS</h2>
+<p>- What this sector measures: time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use, time saved per user.</p>
+<p>- Words this buyer uses: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.</p>
+<p>- A proof point that lands: One team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.</p>
+</section>
+<section>
+<h2>Data Gaps to Fill</h2>
+<p>All scored metrics were provided. Their source and periods still need confirmation.</p>
+<p>*Scorecard generated using the CRAFT GTM framework*</p>
+<p>*Benchmark ranges: the example ranges for the SMB SaaS market segment. Time in market (6 to 12 months) does not change the benchmarks or scores.*</p>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>This score supports a comparison of “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with example benchmark rules. It does not establish fit beyond the sample. Any assumed time in market is not evidence of product maturity. The conclusion needs review if verified cohort size, retention period, acquisition cost or a more comparable benchmark changes the comparison.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: ask the research owner which observation would contradict fit for “Approval tracking for operations teams”; check losses and nonusers before treating a favourable score as validation.</p>
+<p>CEO: ask finance to reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” over consistent periods; hold increased spending until the source and cohort are checked.</p>
+<p>CMO: check whether the benchmark for “smb saas” matches the actual buyer, stage and charging model; report mismatches instead of choosing the most favourable score.</p>
+<p>CRO: have customer success reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with renewals and lost accounts; distinguish logo retention from revenue retention before changing sales targets.</p>
+<p>Demand generation head: have the analytics owner separate acquisition and activation cohorts for “Approval tracking for operations teams”; rerun with observed retention before scaling the next cohort.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</details>
+</div>
+<section id="controls">
+<div id="role-controls">
+<h2>Your next action</h2>
+<label for="role">Your role</label>
+<select id="role">
+<option>Founder</option>
+<option>CEO</option>
+<option>CMO</option>
+<option>CRO</option>
+<option>Demand generation head</option>
+</select>
+<p id="role-action">
+</p>
+<p>Use the input specific action above with this responsibility. Ask in the conversation to revise the inputs and run the same tool again.</p>
+</div>
+<button id="copy" type="button">Copy full server response</button>
+</section>
+<details id="full-panel">
+<summary>Full server response</summary>
+<pre id="full"># Product-Market Fit Scorecard
+## Approval tracking for operations teams
+
+**Market Segment:** SMB SaaS
+**Time in Market:** 6 to 12 months
+**Analysis Date:** Not supplied; confirm when the metric snapshot was taken.
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+---
+
+## Overall PMF Assessment
+
+| Stage | Score | Status |
+|-------|-------|--------|
+| **These two facts disagree** | **8.2/10** | No verdict |
+
+Based on 5 of 5 dimensions.
+These two facts disagree: monthly churn of 2% means keeping about 78.5% of customers over a year, but retention rate is given as 92%. Confirm which figure is right before reading any fit score.
+The score is the average of the dimensions scored below (missing data is left out), each judged against an example benchmark.
+It is a rule score from the figures you supplied, not proof of product-market fit.
+
+**Figures read for the scores:** Monthly churn: "Monthly churn 2%"; NPS: "NPS 45, "; LTV: "LTV $3000, "; CAC: "CAC $500, "; retention: "retention 92%"; activation: "activation 70%".
+
+---
+
+## Dimension Scores
+
+Each score and status compares your value with an example benchmark. Benchmark ranges: the example ranges for the SMB SaaS market segment.
+
+### 1. Customer Retention (Churn)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Monthly Churn | 2% (about 21.5% a year) | 7/10 | Monthly example: healthy up to 5%, excellent up to 3% | GOOD |
+
+**Analysis:** 2% a month is within this market's example range, but it compounds to about 21.5% of customers lost in a year, so it is not rated excellent. A monthly churn of 2% compounds to about 21.5% of customers lost in a year (1 − (1 − 2 / 100)^12).
+
+---
+
+### 2. Customer Satisfaction (NPS)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| NPS Score | 45 | 7/10 | healthy from 40, excellent from 60 | GOOD |
+
+**Analysis:** 45 meets the healthy benchmark of 40 (Example figure: replace with your own)
+
+
+---
+
+### 3. Unit Economics (LTV:CAC)
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| LTV | $3,000 | - | - | - |
+| CAC | $500 | - | - | - |
+| LTV:CAC Ratio | 6.0x | 9/10 | healthy from 3x, excellent from 4x | EXCELLENT |
+
+**Analysis:** 6.0x is above the excellent mark of 4x (Example figure: replace with your own)
+
+---
+
+### 4. Retention Rate
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Retention Rate | 92% | 9/10 | healthy from 85%, excellent from 92% | EXCELLENT |
+
+**Analysis:** 92% is exactly at the excellent mark of 92% (Example figure: replace with your own)
+
+This comparison uses the selected market's example retention ranges. Confirm a matching cohort, measurement period and retention basis before treating the comparison as decision evidence.
+
+---
+
+### 5. Activation
+| Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
+|--------|-----------|-------|-----------|--------|
+| Activation Rate | 70% | 9/10 | healthy from 50%, excellent from 70% | EXCELLENT |
+
+**Analysis:** 70% is exactly at the excellent mark of 70% (Example figure: replace with your own)
+
+---
+
+## Additional Metrics Detected
+
+None found in your text (MRR, ARR, ACV, DAU, MAU, trial conversion or revenue growth).
+
+
+
+---
+
+## Customer Feedback You Gave
+
+| Feedback (as you wrote it) | Signal | Next step |
+|---|---|---|
+| "Setup takes two days" | Note | Name the systems and people involved, and offer a staged plan with a rollback point for each stage. |
+
+---
+
+## Priority Actions
+
+No priority action was triggered by the supplied figures. Check each dimension, its period and customer evidence before deciding whether to scale.
+
+---
+
+## Sector Reading
+
+### Sector notes: SaaS
+- **What this sector measures:** time to value, adoption by the target team, renewal rate, expansion revenue, support load, seats in active use, time saved per user.
+- **Words this buyer uses:** onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review.
+- **A proof point that lands:** One team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.
+
+---
+
+## Data Gaps to Fill
+
+All scored metrics were provided. Their source and periods still need confirmation.
+
+---
+
+*Scorecard generated using the CRAFT GTM framework*
+*Benchmark ranges: the example ranges for the SMB SaaS market segment. Time in market (6 to 12 months) does not change the benchmarks or scores.*
+
+## Reading the answer
+
+This score supports a comparison of “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with example benchmark rules. It does not establish fit beyond the sample. Any assumed time in market is not evidence of product maturity. The conclusion needs review if verified cohort size, retention period, acquisition cost or a more comparable benchmark changes the comparison.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the research owner which observation would contradict fit for “Approval tracking for operations teams”; check losses and nonusers before treating a favourable score as validation.
+
+CEO: ask finance to reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” over consistent periods; hold increased spending until the source and cohort are checked.
+
+CMO: check whether the benchmark for “smb saas” matches the actual buyer, stage and charging model; report mismatches instead of choosing the most favourable score.
+
+CRO: have customer success reconcile “Monthly churn 2%, NPS 45, CAC $500, LTV $3000, retention 92%, activation 70%” with renewals and lost accounts; distinguish logo retention from revenue retention before changing sales targets.
+
+Demand generation head: have the analytics owner separate acquisition and activation cohorts for “Approval tracking for operations teams”; rerun with observed retention before scaling the next cohort.
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</pre>
+</details>

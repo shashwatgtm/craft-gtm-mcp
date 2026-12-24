@@ -1,0 +1,98 @@
+# Battle cards: Approval tracking
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+**What you sell:** Approval tracking for operations teams.
+
+## Where you stand
+
+The alternatives you named: Shared spreadsheet; internal workflow.
+
+**Seller claims to test:** approval history.
+
+## Comparison evidence to confirm
+
+| Named alternative | Buyer criterion | Your supplied evidence | Alternative supplied evidence | Conclusion |
+| --- | --- | --- | --- | --- |
+| Shared spreadsheet | Unknown; agree the buyer's criterion | Seller claim, unverified: approval history | Supplied notes, unverified: The spreadsheet is familiar | Not established; compare both options on the same buyer task and retain the source |
+| internal workflow | Unknown; agree the buyer's criterion | Seller claim, unverified: approval history | Unknown | Not established; compare both options on the same buyer task and retain the source |
+
+**Recent wins:** faster handoffs.
+
+**You lose when:** manual setup.
+
+**Recent losses:** no migration budget.
+
+## Against Shared spreadsheet
+
+**What you know about Shared spreadsheet:** The spreadsheet is familiar.
+
+**Against Shared spreadsheet, lead with:** approval history.
+
+**Where Shared spreadsheet may be ahead:** Your own gaps that it can use: manual setup.
+
+**Questions to ask the buyer about Shared spreadsheet:**
+1. How well does Shared spreadsheet work for you today, measured by time to value over the last quarter?
+2. What does a new user have to do before they get value, and how long does it take today?
+3. Which tools would this replace or connect to?
+
+**Why not Shared spreadsheet? What to say:**
+
+> "Comparing us with Shared spreadsheet is fair, and I would rather answer it than dodge it. Against Shared spreadsheet, our unverified seller claim is: approval history. Which point would you want to check first against Shared spreadsheet?"
+
+## Against internal workflow
+
+**Questions to ask the buyer about internal workflow:**
+1. How well does your current setup work for you today, measured by adoption by the target team over the last quarter?
+2. Who owns the number this would move?
+3. Where do people drop off: setup, adoption or renewal?
+
+**Comparison conversation:**
+
+> "We have not established an advantage over internal workflow. Which task should we compare with internal workflow using the same inputs and acceptance measure? Let us record where internal workflow works well, what remains unresolved and whether a change would justify its disruption."
+
+## Objection handlers
+
+### "Cost of switching"
+
+**Approach:** Show the migration plan, what moves automatically and the time to first value.
+
+**What to say:**
+
+> "I understand that budget matters. Let us agree what the problem costs you today, then compare the price with that. What would it cost your team to leave this problem unsolved?"
+
+### Objections SaaS buyers often raise that you did not list
+
+- **We already have a tool for this:** Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week.
+- **The price grows as we grow:** Align the pricing metric with the value the buyer gets and show the price at the next stage of growth.
+- **Security and IT review:** State what the product reads and stores, offer the security documentation up front and name the integrations available today.
+
+## Who decides in SaaS
+
+The budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.
+
+---
+
+## Reading the answer
+
+This comparison supports buyer tests of “Shared spreadsheet, internal workflow”. The proposed strengths remain claims, including any explicitly unmeasured result. A comparison table does not establish superiority. The conclusion needs review if the buyer observes a different result under the same workload or confirms a different switching constraint.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the product owner to demonstrate “Approval history” with a recorded before and after task; hold any advantage claim without that evidence.
+
+CEO: ask the delivery owner to cost the disruption in “Cost of switching”; agree a reversible trial before approving a switch.
+
+CMO: compare “Approval history” with the original source and its measurement limits before putting the claim in copy.
+
+CRO: ask the buyer to test each option in “Shared spreadsheet, internal workflow” separately on the same task and acceptance measure; record where the current option wins.
+
+Demand generation head: use “Cost of switching” to screen a small account sample with sales; check whether the objection recurs before changing targeting.
+
+To sharpen this, give:
+- competitor details about internal workflow (it would change the weak points and the questions on that card)
+- the deals you met and won against each alternative (it would change a win rate for each alternative)
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

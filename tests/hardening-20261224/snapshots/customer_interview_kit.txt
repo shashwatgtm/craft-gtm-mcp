@@ -1,0 +1,199 @@
+# Customer Interview Kit
+
+## Five questions to test the supplied hypothesis
+Hypothesis to test, not a fact: "Teams miss approval deadlines".
+1. Walk me through the last incident or task, if any, from the first signal until it ended. What happened, and what record could we look at?
+2. At each handoff, who sent what to whom, and what happened next?
+3. How did people decide who owned the next action? Describe what you observed, including where ownership was clear.
+4. How did you handle a similar situation before this process or product? What was different, if anything?
+5. Tell me about a case that does not fit this hypothesis. What happened differently, and what would make you reject the hypothesis?
+
+| Evidence record | Exact quote | Source and date | What it changes |
+| --- | --- | --- | --- |
+| Supports the hypothesis | Not collected | Unknown | Keep the observation separate from the interpretation |
+| Contradicts the hypothesis | Not collected | Unknown | Revise or reject the hypothesis when warranted |
+| Unresolved | Not collected | Unknown | Name the next observation needed |
+
+## Optional full interview guide
+Select follow ups only after the five neutral questions. Do not treat the hypothesis as established.
+## DISCOVERY Interview
+
+**Target Persona:** Operations lead
+**Product Context:** Approval tracking for operations teams
+**Industry:** SaaS
+**Complexity Level:** moderate
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+---
+
+## Pre-Interview Checklist
+
+- [ ] Reviewed persona's LinkedIn/background
+- [ ] Know the measures this person is judged on (time to value, adoption by the target team and renewal rate) and use them as the buyer does
+- [ ] Agreed whether the participant permits recording and how notes may be used
+- [ ] Tested recording equipment if recording is permitted
+- [ ] Prepared note-taking template
+- [ ] Sent calendar invite with clear agenda
+- [ ] Confirmed interview timing (45-60 min recommended)
+- [ ] Prepared incentive (if applicable)
+
+---
+
+## Interview Objectives
+
+1. Understand the current reality and challenges of: Operations lead
+2. Identify unmet needs and pain points
+3. Gather stories and quotes for internal use
+4. Validate/invalidate key hypotheses
+
+---
+
+## Opening (5 min)
+
+*Build rapport before diving into questions*
+
+- Tell me about your role (Operations lead). What does a typical week look like?
+- What are your top 3 priorities this quarter?
+- What part of this work takes the most effort today, if any?
+
+**Industry-specific opener:** "How do you measure time to value today, and how much does it vary?"
+
+---
+
+## Core Questions (25-30 min)
+
+### Main Line of Inquiry
+
+1. Walk me through the last time you did this work, start to finish. What happened?
+2. What, if anything, slowed it down or went wrong?
+3. If something did go wrong, what have you tried? What worked and what didn't?
+4. What would "perfect" look like for you?
+5. Who else is affected or involved: Head of the function that uses it, VP Operations and Head of IT?
+
+### Moderate-Level Technical Questions
+
+1. Walk me through your typical workflow with the product.
+2. What integrations are most important to you?
+3. How do you measure success with tools like this?
+
+### Industry-Specific Questions (SaaS)
+
+1. What does a new user have to do before they get value, and how long does it take today?
+2. Which tools would this replace or connect to?
+3. Who owns the number this would move?
+4. Where do people drop off: setup, adoption or renewal?
+5. Who must approve a new tool (IT, security, finance), and what do they look for?
+6. Who takes part in this decision, and who has the final say? Check whether any of these roles are involved: Head of the function that uses it, VP Operations and Head of IT.
+
+### Questions for an operations leader (Operations lead)
+
+1. Walk me through a normal day and a day when volumes or plans changed. What, if anything, became harder or stopped working?
+2. Which numbers do you look at every morning, and who produces them?
+3. Where, if anywhere, is work repeated or done by hand? What caused that in the last example?
+4. What would your team need to change or learn to use a new tool, if anything? What would make the change worthwhile or unacceptable?
+
+
+*Buying roles to check with the participant: Head of the function that uses it, VP Operations, Head of IT, Chief Financial Officer, Head of Procurement. The interviewer should record who actually owns the problem, approves spending and reviews a change; titles alone do not establish authority.*
+
+*Words this buyer uses: onboarding, time to value, renewal, integration, admin controls, single sign on, seats, trial, usage, security review. Use them where they are true for the person you interview.*
+
+---
+
+## Probing Questions (Use as needed)
+
+*Follow the energy: when they light up or seem frustrated, probe deeper*
+
+- Pick something they just said that sounded important and ask: "Can you tell me more about that?"
+- Why is that important to you specifically?
+- What happens if this problem isn't solved?
+- How much time or money does this cost you currently, and where is that written down?
+
+**Silence technique:** After an answer, wait 3-5 seconds. They often add the most valuable insights in the silence.
+
+---
+
+## Closing (5 min)
+
+- Which step, if any, would you change first, and which would you leave alone?
+- What evidence would make you keep the current approach rather than try a new one?
+
+**Always end with:** "Is there anything I should have asked but didn't?"
+
+
+---
+
+## Hypothesis Validation Questions
+
+
+### Hypothesis 1: "Teams miss approval deadlines"
+
+| To Validate | Ask |
+|-------------|-----|
+| Open without the hypothesis | "Walk me through how this works for you today. What, if anything, slows it down?" |
+| Test it, after they have described the work | "Some teams say: 'Teams miss approval deadlines'. How close is that to your experience, if at all?" |
+| Understand severity, only if they confirm it | "What does it cost you (time, rework, money or risk), and who feels it first?" |
+| Find a real case, only if they confirm it | "Tell me about the last time it happened. What did you do, and who was involved?" |
+| Find counter-evidence | "What would make this NOT true for you, and where have you seen the opposite?" |
+
+
+
+---
+
+## Interview record to collect
+
+The interviewer should record the date, duration and participant role for this discovery interview with Operations lead. None of those records is created by this guide.
+
+Keep each exact quote with its source and context. Separate what the person observed from your interpretation. Record both evidence for the hypothesis and observations that contradict it; a blank record is not confirmation.
+
+Before the next synthesis meeting, the research owner should check the notes against the recording, where permission allows. Give each follow up an owner, due date and specific observation to collect. The decision owner should state which finding would change the hypothesis before using the interview to justify a plan.
+
+---
+
+## Synthesis Framework
+
+After conducting multiple interviews, map findings to:
+
+### ICP Signals
+Tally the Count column as "interviews that said it, out of the interviews you ran".
+| Signal | Count | Implication |
+|--------|-------|-------------|
+| Most common pain point | Not counted | Check the interview sample before using in messaging |
+| Most common objection | Not counted | Confirm the objection before drafting a response |
+| Most requested feature | Not counted | Product input to validate |
+
+### Persona Insights
+| Attribute | Pattern | Source Quotes |
+|-----------|---------|---------------|
+| Goals | Not recorded | Confirm with the participant before drawing a conclusion |
+| Challenges | Not recorded | Confirm with the participant before drawing a conclusion |
+| Decision criteria | Not recorded | Confirm with the participant before drawing a conclusion |
+| Information sources | Not recorded | Confirm with the participant before drawing a conclusion |
+
+---
+
+*Interview kit generated for discovery interviews using the CRAFT GTM framework*
+*Customized for SaaS at moderate complexity level*
+
+Suggested timings, lengths and counts: adjust them to your own.
+
+## Reading the answer
+
+These questions support testing “Approval tracking for operations teams”. They are not customer observations, and a small interview sample cannot establish prevalence. The conclusion needs review if a recent customer example contradicts the hypothesis or identifies a different owner of the work.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the researcher to seek an example that contradicts “Approval tracking for operations teams”; decide what evidence would end this investigation before collecting more favourable stories.
+
+CEO: confirm the decision and research time allowed for “discovery” with the research owner; review evidence before funding a wider intervention.
+
+CMO: recruit people matching “Operations lead” and people who rejected the approach; check that the sample is not only enthusiastic customers.
+
+CRO: ask “Operations lead” to walk through the last relevant case and who approved it; record whether a step stalled and why, without suggesting an answer.
+
+Demand generation head: test invitations for “Operations lead” with the researcher; check role and recent experience before counting a completed interview.
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

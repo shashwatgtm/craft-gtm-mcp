@@ -1,0 +1,46 @@
+Mode: Based on all requested inputs
+
+Primary: Ecosystem and account\-based selling
+
+Secondary: Inbound and outbound demand
+
+Scores: example diagnostic, not a performance forecast
+
+Next: test the motion against your own evidence
+
+# GTM motion diagnostic
+
+| Measure | Result |
+| --- | --- |
+| Ecosystem and account\-based selling | 9 (Example figure) |
+| Product\-led growth | 5 (Example figure) |
+| Inbound and outbound demand | 7 (Example figure) |
+| Community and customer advocacy | 4 (Example figure) |
+
+## Adjustment trace
+
+
+| Rule | Change | Running score |
+| --- | --- | --- |
+| Cycle &gt; 90 | Ecosystem and account\-based selling: 2; Inbound and outbound demand: \-1 | Ecosystem and account\-based selling: 7; Product\-led growth: 5; Inbound and outbound demand: 5; Community and customer advocacy: 4 |
+| TAM &lt; 500 | Ecosystem and account\-based selling: 2; Inbound and outbound demand: \-1 | Ecosystem and account\-based selling: 9; Product\-led growth: 5; Inbound and outbound demand: 4; Community and customer advocacy: 4 |
+| Majority outbound | Inbound and outbound demand: 2 | Ecosystem and account\-based selling: 9; Product\-led growth: 5; Inbound and outbound demand: 6; Community and customer advocacy: 4 |
+| Source geography adjustment: US/EU | Inbound and outbound demand: 1 | Ecosystem and account\-based selling: 9; Product\-led growth: 5; Inbound and outbound demand: 7; Community and customer advocacy: 4 |
+
+## Actions to review
+
+Map the buying roles in your supplied target accounts\. Review which partner relationships already support those accounts\. Inspect your supplied pipeline conversion gaps by source\.
+
+## Warnings and missing inputs
+
+
+## Existing work to review
+
+None supplied
+
+## Limits
+
+- Only supplied data was assessed\. No page was fetched, model called, message sent or fact independently verified\.
+- Example implementation convention: apply all additive signals, then bound 1 to 10 and apply industry cap last\. Referral priority begins at 80%\. Unknown NRR is never estimated\. Geography adjustments are inherited source heuristics, not verified market facts\.
+- Source stage defaults and adjustment weights are illustrative diagnostic conventions, not empirical benchmarks\.
+- A tie remains open unless the caller supplies the lower\-complexity choice\. No budget, hiring or channel action is taken\.

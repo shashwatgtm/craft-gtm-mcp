@@ -1,0 +1,76 @@
+# Crisis response plan: Our team
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+## The plan in brief
+This plan is for Our team, a SaaS company with B2B SMB customers, medium (business data) data sensitivity and a startup (under 50) team. It covers the 1 crisis you named: "Service outage". The compliance items you listed (Incident reporting) are named in the steps that need them. Every time in this plan (minutes, hours, days) is an example to replace with your own.
+
+## Who runs the response
+
+The incident commander is the CEO or founder. The core team is always activated: CTO (for a technical issue) and Head of Customer. The extended team is brought in as needed: Legal counsel (external) and PR consultant (external).
+
+The plan names roles, not people, because no names were given: before a crisis, write down a person, a deputy, a phone number and an email for each role, and keep the list where the team can reach it when systems are down. Measure every incident by time to detect, time to restore, customers affected and messages sent. Counsel confirms which of Incident reporting apply to each incident. In every crisis, tell employees the facts and what not to say outside, before the media can.
+
+## Playbooks
+
+### Service outage
+
+**Possible impact to verify:** an outage stops customers' daily work in the product, and their own customers or teams see the effect.
+
+**Severity levels** (the response time is the time to respond, an example to replace)
+
+| Level | What it means | Respond within | Escalate to |
+|-------|---------------|----------------|-------------|
+| SEV-1 | A complete outage for all customers | 15 minutes | CEO or founder |
+| SEV-2 | A major function down for many customers | 30 minutes | CTO (for a technical issue) |
+| SEV-3 | Degraded performance | 1 hour | Engineering lead |
+
+**First fifteen minutes**
+1. Acknowledge on the status page, or to your customers' service owners: "Investigating reports of a problem with the service of Our team".
+2. Assemble the incident room: engineering, support and account owners.
+3. Start the diagnosis and name the owner of the fix.
+4. Brief the support and account teams, so they are ready for the volume.
+
+**While it lasts**
+
+| After | Update | Channel |
+|-------|--------|---------|
+| 15 minutes | Share confirmed impact and unknowns. Use "Identified" only after the incident lead verifies the cause | Status page |
+| 30 minutes | Say what is being investigated or fixed and when the next update is due. Do not imply a fix has started unless it has | Status page, and a direct update from the account owner |
+| 60 minutes | Progress, or a revised time | Status page and an email to affected customers |
+| Every 30 minutes | A further update until it is resolved | Status page |
+
+**Who to tell**
+
+- **Customers** (Customer communications): the status page and an email; say which functions are affected, the workaround if there is one, and the time of the next update.
+- **The customers' own support teams** (Customer communications): a note through the channel agreed in advance; say what their users will see and what to tell them.
+
+## Rules for every message
+
+Be fast with the first facts and honest about what you do not yet know. Acknowledge the impact before you explain it. Be specific, because vague statements erode trust. Use one spokesperson and one set of facts.
+
+---
+
+## Reading the answer
+
+This is a proposed response for “Our team”. It supports incident verification and ownership, not a finding of exposure. Team roles and company size used as defaults are planning assumptions, not confirmed staffing. The conclusion needs review if incident logs establish different impact, recovery status or exposure; a sensitivity category alone does not confirm a breach.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the incident lead to separate confirmed impact from unknowns in “Service outage”; approve no public assurance before the logs support it.
+
+CEO: confirm an available incident lead for “Our team” and the recovery decision they own; check staffing before using the proposed team structure.
+
+CMO: reconcile every customer update for “Our team” with the incident lead's latest timestamped record; remove any unsupported exposure claim.
+
+CRO: ask account owners for “small business customers” to verify whether any customer is still unable to complete the critical workflow or has recovered; record the confirmed scope and next update without inventing affected account counts.
+
+Demand generation head: ask the incident lead whether campaigns for “Our team” should pause; verify recovery before resuming claims about service availability.
+
+**To sharpen this, give:**
+- what the company sells, in the company input, as the name followed by a short description (it would change which crises and which words are used, and who is on the team)
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.

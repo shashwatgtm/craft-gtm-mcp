@@ -1,5 +1,5 @@
 import { describeSchema, renderReport } from "./reserve-presentation.js";
-import { escapeDeep } from "./escape-inputs.js";
+import { cleanDeep, escapeDeep } from "./escape-inputs.js";
 import type { Tool, CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 export type Row = Record<string, any>;
 export type Schema = {
@@ -193,6 +193,7 @@ export function callReserveTool(name: string, args: unknown): CallToolResult {
     };
   const entry = registry[name],
     schema = entry.tool.inputSchema as Schema;
+  args = cleanDeep(args);
   const input = args && typeof args === "object" ? (args as Row) : {};
   const missing = (schema.required ?? []).find(
     (k) =>

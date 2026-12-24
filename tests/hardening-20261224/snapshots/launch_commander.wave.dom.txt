@@ -1,0 +1,452 @@
+<h1 id="title">Launch Commander</h1>
+<main id="sections">
+<section>
+<h2>Launch plan: Approval owner dashboard</h2>
+<p>
+<em>Feature launch | 2026-12-01 | team small (2 to 5) | budget bootstrap</em>
+</p>
+<p>
+<em>Sector: SaaS (from your choice). Business model: software subscription (from your answer).</em>
+</p>
+</section>
+<section>
+<h2>The plan in brief</h2>
+<p>Approval owner dashboard is launched as a feature launch to Existing operations users, reached through Product notification and existing customer email. The launch date is 2026-12-01. No confirmed assessment date was supplied, so overdue status is unknown. In SaaS a group decides (the budget owner of the function signs), so the plan adds a committee briefing, a proof point and answers to the usual objections to the usual launch tasks.</p>
+</section>
+<section>
+<h2>What is being launched</h2>
+<p>Approval owner dashboard is the launch. No description was given, so the messages below are built from the sector and the segments.</p>
+</section>
+<section>
+<h2>Goals and how each is measured</h2>
+<table class="evidence-ledger">
+<caption>Goals and how each is measured table</caption>
+<thead>
+<tr>
+<th scope="col">Goal</th>
+<th scope="col">What it counts</th>
+<th scope="col">Where to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Goal">Have users complete an approval handoff</th>
+<td data-label="What it counts">Other measure</td>
+<td data-label="Where to read it">The source you name for this goal</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Who the launch speaks to</h2>
+<p>The launch lead should confirm the buyer and approver before choosing whom to brief. Proof to collect from one customer in each segment: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Next step to ask for: Book a working session on the buyer's own data or process, then start a pilot with success measures agreed first.</p>
+<p>Problems to test in the first conversations: customers who sign up but take too long to reach first value; pricing that does not follow the value the customer gets; a tool that is one more login for teams that already use many. Questions to ask in any segment:</p>
+<ul>
+<li>What does a new user have to do before they get value, and how long does it take today?</li>
+<li>Which tools would this replace or connect to?</li>
+<li>Who owns the number this would move?</li>
+</ul>
+</section>
+<section>
+<h2>Existing operations users</h2>
+<p>For Existing operations users, say in the words that segment uses what Approval owner dashboard changes for its work. The launch lead should confirm who approves a purchase in Existing operations users before briefing the segment, then record the named contact and the evidence they require. Bring a result from one customer in this segment (Existing operations users), with its source and date, before you ask for the next step.</p>
+<p>Words this buyer uses, to use in the copy: onboarding, time to value, renewal, integration, admin controls and single sign on.</p>
+</section>
+<section>
+<h2>Channels and budget</h2>
+<p>You can use Product notification and existing customer email. At a bootstrap budget, prepare and verify the message for Product notification and prepare and verify the message for existing customer email.</p>
+</section>
+<section>
+<h2>Confirm remaining delivery capacity</h2>
+<p>Assessment date not supplied or not confirmed. Add an Assessment date line in the goal notes to assess overdue work or date the remaining work.
+Capacity unknown. Confirm completed tasks, owners and available tasks per day. The reference schedule does not establish feasibility.</p>
+</section>
+<section>
+<h2>Timeline</h2>
+<p>
+<em>Task dates are suggestions spread across each phase: move them to fit your launch day.</em>
+</p>
+</section>
+<section>
+<h2>Prep</h2>
+<p>
+<strong>2026-10-20 to 2026-11-03</strong> | Focus: planning</p>
+<ul>
+<li>
+<strong>Positioning</strong> (Lead, due 2026-10-20): Write one paragraph on who Approval owner dashboard is for (Existing operations users), the problem it addresses and how to compare it with what they use today. Completion unknown</li>
+<li>
+<strong>Key messages</strong> (Lead, due 2026-10-22): One message for each of Existing operations users, in the words that buyer uses, with a proof point behind each. Completion unknown</li>
+<li>
+<strong>Content brief</strong> (Content owner, due 2026-10-24): Decide what to publish for Existing operations users on Product notification and existing customer email, and tie each piece to one of the goals. Completion unknown</li>
+<li>
+<strong>Channel selection</strong> (Team, due 2026-10-27): Confirm Product notification and existing customer email, who owns each one and which goal it serves. Completion unknown</li>
+<li>
+<strong>Brief the buying committee</strong> (Sales, due 2026-10-29): Brief the buyers named under Who the launch speaks to on Approval owner dashboard: what it does, what it replaces and what a first step asks of them. Completion unknown</li>
+<li>
+<strong>Write the migration plan and the time to first value for a new customer</strong> (Lead, due 2026-10-31). Completion unknown</li>
+</ul>
+</section>
+<section>
+<h2>Build</h2>
+<p>
+<strong>2026-11-10 to 2026-11-17</strong> | Focus: create assets</p>
+<ul>
+<li>
+<strong>Landing page update</strong> (Content owner, due 2026-11-10): Update the page so a visitor from Existing operations users sees what Approval owner dashboard does and one clear next step. Completion unknown</li>
+<li>
+<strong>Email sequences</strong> (Team, due 2026-11-11): A short email sequence with one version for each of Existing operations users, each ending in one clear next step. Completion unknown</li>
+<li>
+<strong>Help docs</strong> (Team, due 2026-11-12): A guide for the first use of Approval owner dashboard, with the steps in the order a new user takes them. Completion unknown</li>
+<li>
+<strong>Show where the product sits in the tools the buyer already uses</strong> (Team, due 2026-11-13). Completion unknown</li>
+<li>
+<strong>Prepare the proof point</strong> (Content owner, due 2026-11-14): Collect the proof described under Who the launch speaks to from one customer in each segment, with its source and date. Completion unknown</li>
+<li>
+<strong>Prepare the pricing explanation for the next stage of the buyer's growth</strong> (Team, due 2026-11-15). Completion unknown</li>
+</ul>
+</section>
+<section>
+<h2>Launch</h2>
+<p>
+<strong>2026-11-24 to 2026-12-01</strong> | Focus: go live</p>
+<ul>
+<li>
+<strong>Announcement email</strong> (Team, due 2026-11-24): Tell existing users and named accounts in Existing operations users what Approval owner dashboard adds and what to do first. Completion unknown</li>
+<li>
+<strong>In-app notification</strong> (Team, due 2026-11-26): A short in-product message that points existing users to Approval owner dashboard. Completion unknown</li>
+<li>
+<strong>Prepare sales answers to the usual objections</strong> (Sales, due 2026-11-28): Prepare answers to "We already have a tool for this", "The price grows as we grow" and "Switching cost", using the responses under Risks and how to meet them. Completion unknown</li>
+</ul>
+</section>
+<section>
+<h2>Follow-up</h2>
+<p>
+<strong>2026-12-02 to 2026-12-15</strong> | Focus: drive adoption</p>
+<ul>
+<li>
+<strong>Adoption tracking</strong> (Team, due 2026-12-02): Agree the launch outcome and its evidence source before assigning follow-up metrics. Completion unknown</li>
+<li>
+<strong>Feature tips</strong> (Team, due 2026-12-05): Short how-to messages that show customers the parts of Approval owner dashboard they have not tried. Completion unknown</li>
+<li>
+<strong>Success stories</strong> (Team, due 2026-12-08): Ask the first customers for a result you can show, with its source and date, before it is used anywhere. Completion unknown</li>
+<li>
+<strong>Feedback loop</strong> (Team, due 2026-12-11): A weekly look at what customers say, with one owner and a short list of changes. Completion unknown</li>
+</ul>
+</section>
+<section>
+<h2>Risks and how to meet them</h2>
+<table class="evidence-ledger">
+<caption>Risks and how to meet them table</caption>
+<thead>
+<tr>
+<th scope="col">Risk</th>
+<th scope="col">Response</th>
+<th scope="col">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Risk">The launch date slips</th>
+<td data-label="Response">Keep a buffer week before 2026-12-01</td>
+<td data-label="Owner">Lead</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">We already have a tool for this</th>
+<td data-label="Response">Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">The price grows as we grow</th>
+<td data-label="Response">Align the pricing metric with the value the buyer gets and show the price at the next stage of growth</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Switching cost</th>
+<td data-label="Response">Show the migration plan, what moves automatically and the time to first value</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Security and IT review</th>
+<td data-label="Response">State what the product reads and stores, offer the security documentation up front and name the integrations available today</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">A technical problem on launch day</th>
+<td data-label="Response">Have a rollback plan written and the person who can run it named</td>
+<td data-label="Owner">Engineering</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">A competitor reacts</th>
+<td data-label="Response">Update the battle cards before launch day and brief sales</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Awareness is lower than planned</th>
+<td data-label="Response">Keep part of the bootstrap budget back for a second push</td>
+<td data-label="Owner">Team</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Pre-launch checklist</h2>
+<ul>
+<li>
+<span aria-label="Not completed">☐ </span>Positioning for Existing operations users agreed</li>
+<li>
+<span aria-label="Not completed">☐ </span>Assets ready for Product notification and existing customer email</li>
+<li>
+<span aria-label="Not completed">☐ </span>Sales trained and support documentation ready</li>
+<li>
+<span aria-label="Not completed">☐ </span>Tracking in place for each goal in the goals table</li>
+<li>
+<span aria-label="Not completed">☐ </span>Rollback plan written</li>
+<li>
+<span aria-label="Not completed">☐ </span>One owner named for the weeks after launch</li>
+<li>
+<span aria-label="Not completed">☐ </span>Time to first value measured</li>
+<li>
+<span aria-label="Not completed">☐ </span>Pricing explained for growth</li>
+<li>
+<span aria-label="Not completed">☐ </span>Integrations with the buyer's main tools tested</li>
+<li>
+<span aria-label="Not completed">☐ </span>References from similar customers</li>
+</ul>
+<hr>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>The launch outcome is undecided. Agree an observable outcome and confirm capacity before dating work. The conclusion needs review if the date, capacity or buyer acceptance check changes.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: have the launch owner agree acceptance with “Existing operations users” before counting commitments.</p>
+<p>CEO: have delivery confirm available hours for a team of 2 to 5 by “2026-12-01”; cut scope if short.</p>
+<p>CMO: have owners of “Product notification, existing customer email” verify each claim and destination before release.</p>
+<p>CRO: have sales and the launch owner agree an observable outcome for “Existing operations users”; record buyer acceptance before assigning a target.</p>
+<p>Demand generation head: have sales agree the outcome and reachable audience on “Product notification, existing customer email”; check both before scheduling outreach.</p>
+<p>
+<strong>To sharpen this, give:</strong>
+</p>
+<ul>
+<li>the buyer approver (it would change the buyer briefing)</li>
+<li>a pipeline or adoption target (it would change follow up tracking)</li>
+<li>a sourced, dated customer result in these segments (it would change the proof to use)</li>
+</ul>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</main>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">17 of 17 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<h1>Launch plan: Approval owner dashboard</h1>
+<p>
+<em>Feature launch | 2026-12-01 | team small (2 to 5) | budget bootstrap</em>
+</p>
+<p>
+<em>Sector: SaaS (from your choice). Business model: software subscription (from your answer).</em>
+</p>
+<h2>The plan in brief</h2>
+<p>Approval owner dashboard is launched as a feature launch to Existing operations users, reached through Product notification and existing customer email. The launch date is 2026-12-01. No confirmed assessment date was supplied, so overdue status is unknown. In SaaS a group decides (the budget owner of the function signs), so the plan adds a committee briefing, a proof point and answers to the usual objections to the usual launch tasks.</p>
+<h2>What is being launched</h2>
+<p>Approval owner dashboard is the launch. No description was given, so the messages below are built from the sector and the segments.</p>
+<h2>Goals and how each is measured</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Goal</th>
+<th scope="col">What it counts</th>
+<th scope="col">Where to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Goal">Have users complete an approval handoff</th>
+<td data-label="What it counts">Other measure</td>
+<td data-label="Where to read it">The source you name for this goal</td>
+</tr>
+</tbody>
+</table>
+<h2>Who the launch speaks to</h2>
+<p>The launch lead should confirm the buyer and approver before choosing whom to brief. Proof to collect from one customer in each segment: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named. Next step to ask for: Book a working session on the buyer's own data or process, then start a pilot with success measures agreed first.</p>
+<p>Problems to test in the first conversations: customers who sign up but take too long to reach first value; pricing that does not follow the value the customer gets; a tool that is one more login for teams that already use many. Questions to ask in any segment:</p>
+<ul>
+<li>What does a new user have to do before they get value, and how long does it take today?</li>
+<li>Which tools would this replace or connect to?</li>
+<li>Who owns the number this would move?</li>
+</ul>
+<h3>Existing operations users</h3>
+<p>For Existing operations users, say in the words that segment uses what Approval owner dashboard changes for its work. The launch lead should confirm who approves a purchase in Existing operations users before briefing the segment, then record the named contact and the evidence they require. Bring a result from one customer in this segment (Existing operations users), with its source and date, before you ask for the next step.</p>
+<p>Words this buyer uses, to use in the copy: onboarding, time to value, renewal, integration, admin controls and single sign on.</p>
+<h2>Channels and budget</h2>
+<p>You can use Product notification and existing customer email. At a bootstrap budget, prepare and verify the message for Product notification and prepare and verify the message for existing customer email.</p>
+<h2>Confirm remaining delivery capacity</h2>
+<p>Assessment date not supplied or not confirmed. Add an Assessment date line in the goal notes to assess overdue work or date the remaining work.
+Capacity unknown. Confirm completed tasks, owners and available tasks per day. The reference schedule does not establish feasibility.</p>
+<h2>Timeline</h2>
+<p>
+<em>Task dates are suggestions spread across each phase: move them to fit your launch day.</em>
+</p>
+<h3>Prep</h3>
+<p>
+<strong>2026-10-20 to 2026-11-03</strong> | Focus: planning</p>
+<ul>
+<li>
+<strong>Positioning</strong> (Lead, due 2026-10-20): Write one paragraph on who Approval owner dashboard is for (Existing operations users), the problem it addresses and how to compare it with what they use today. Completion unknown</li>
+<li>
+<strong>Key messages</strong> (Lead, due 2026-10-22): One message for each of Existing operations users, in the words that buyer uses, with a proof point behind each. Completion unknown</li>
+<li>
+<strong>Content brief</strong> (Content owner, due 2026-10-24): Decide what to publish for Existing operations users on Product notification and existing customer email, and tie each piece to one of the goals. Completion unknown</li>
+<li>
+<strong>Channel selection</strong> (Team, due 2026-10-27): Confirm Product notification and existing customer email, who owns each one and which goal it serves. Completion unknown</li>
+<li>
+<strong>Brief the buying committee</strong> (Sales, due 2026-10-29): Brief the buyers named under Who the launch speaks to on Approval owner dashboard: what it does, what it replaces and what a first step asks of them. Completion unknown</li>
+<li>
+<strong>Write the migration plan and the time to first value for a new customer</strong> (Lead, due 2026-10-31). Completion unknown</li>
+</ul>
+<h3>Build</h3>
+<p>
+<strong>2026-11-10 to 2026-11-17</strong> | Focus: create assets</p>
+<ul>
+<li>
+<strong>Landing page update</strong> (Content owner, due 2026-11-10): Update the page so a visitor from Existing operations users sees what Approval owner dashboard does and one clear next step. Completion unknown</li>
+<li>
+<strong>Email sequences</strong> (Team, due 2026-11-11): A short email sequence with one version for each of Existing operations users, each ending in one clear next step. Completion unknown</li>
+<li>
+<strong>Help docs</strong> (Team, due 2026-11-12): A guide for the first use of Approval owner dashboard, with the steps in the order a new user takes them. Completion unknown</li>
+<li>
+<strong>Show where the product sits in the tools the buyer already uses</strong> (Team, due 2026-11-13). Completion unknown</li>
+<li>
+<strong>Prepare the proof point</strong> (Content owner, due 2026-11-14): Collect the proof described under Who the launch speaks to from one customer in each segment, with its source and date. Completion unknown</li>
+<li>
+<strong>Prepare the pricing explanation for the next stage of the buyer's growth</strong> (Team, due 2026-11-15). Completion unknown</li>
+</ul>
+<h3>Launch</h3>
+<p>
+<strong>2026-11-24 to 2026-12-01</strong> | Focus: go live</p>
+<ul>
+<li>
+<strong>Announcement email</strong> (Team, due 2026-11-24): Tell existing users and named accounts in Existing operations users what Approval owner dashboard adds and what to do first. Completion unknown</li>
+<li>
+<strong>In-app notification</strong> (Team, due 2026-11-26): A short in-product message that points existing users to Approval owner dashboard. Completion unknown</li>
+<li>
+<strong>Prepare sales answers to the usual objections</strong> (Sales, due 2026-11-28): Prepare answers to "We already have a tool for this", "The price grows as we grow" and "Switching cost", using the responses under Risks and how to meet them. Completion unknown</li>
+</ul>
+<h3>Follow-up</h3>
+<p>
+<strong>2026-12-02 to 2026-12-15</strong> | Focus: drive adoption</p>
+<ul>
+<li>
+<strong>Adoption tracking</strong> (Team, due 2026-12-02): Agree the launch outcome and its evidence source before assigning follow-up metrics. Completion unknown</li>
+<li>
+<strong>Feature tips</strong> (Team, due 2026-12-05): Short how-to messages that show customers the parts of Approval owner dashboard they have not tried. Completion unknown</li>
+<li>
+<strong>Success stories</strong> (Team, due 2026-12-08): Ask the first customers for a result you can show, with its source and date, before it is used anywhere. Completion unknown</li>
+<li>
+<strong>Feedback loop</strong> (Team, due 2026-12-11): A weekly look at what customers say, with one owner and a short list of changes. Completion unknown</li>
+</ul>
+<h2>Risks and how to meet them</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Risk</th>
+<th scope="col">Response</th>
+<th scope="col">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Risk">The launch date slips</th>
+<td data-label="Response">Keep a buffer week before 2026-12-01</td>
+<td data-label="Owner">Lead</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">We already have a tool for this</th>
+<td data-label="Response">Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">The price grows as we grow</th>
+<td data-label="Response">Align the pricing metric with the value the buyer gets and show the price at the next stage of growth</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Switching cost</th>
+<td data-label="Response">Show the migration plan, what moves automatically and the time to first value</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Security and IT review</th>
+<td data-label="Response">State what the product reads and stores, offer the security documentation up front and name the integrations available today</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">A technical problem on launch day</th>
+<td data-label="Response">Have a rollback plan written and the person who can run it named</td>
+<td data-label="Owner">Engineering</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">A competitor reacts</th>
+<td data-label="Response">Update the battle cards before launch day and brief sales</td>
+<td data-label="Owner">Sales</td>
+</tr>
+<tr>
+<th scope="row" data-label="Risk">Awareness is lower than planned</th>
+<td data-label="Response">Keep part of the bootstrap budget back for a second push</td>
+<td data-label="Owner">Team</td>
+</tr>
+</tbody>
+</table>
+<h2>Pre-launch checklist</h2>
+<ul>
+<li>
+<span aria-label="Not completed">☐ </span>Positioning for Existing operations users agreed</li>
+<li>
+<span aria-label="Not completed">☐ </span>Assets ready for Product notification and existing customer email</li>
+<li>
+<span aria-label="Not completed">☐ </span>Sales trained and support documentation ready</li>
+<li>
+<span aria-label="Not completed">☐ </span>Tracking in place for each goal in the goals table</li>
+<li>
+<span aria-label="Not completed">☐ </span>Rollback plan written</li>
+<li>
+<span aria-label="Not completed">☐ </span>One owner named for the weeks after launch</li>
+<li>
+<span aria-label="Not completed">☐ </span>Time to first value measured</li>
+<li>
+<span aria-label="Not completed">☐ </span>Pricing explained for growth</li>
+<li>
+<span aria-label="Not completed">☐ </span>Integrations with the buyer's main tools tested</li>
+<li>
+<span aria-label="Not completed">☐ </span>References from similar customers</li>
+</ul>
+<hr>
+<h2>Reading the answer</h2>
+<p>The launch outcome is undecided. Agree an observable outcome and confirm capacity before dating work. The conclusion needs review if the date, capacity or buyer acceptance check changes.</p>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: have the launch owner agree acceptance with “Existing operations users” before counting commitments.</p>
+<p>CEO: have delivery confirm available hours for a team of 2 to 5 by “2026-12-01”; cut scope if short.</p>
+<p>CMO: have owners of “Product notification, existing customer email” verify each claim and destination before release.</p>
+<p>CRO: have sales and the launch owner agree an observable outcome for “Existing operations users”; record buyer acceptance before assigning a target.</p>
+<p>Demand generation head: have sales agree the outcome and reachable audience on “Product notification, existing customer email”; check both before scheduling outreach.</p>
+<p>
+<strong>To sharpen this, give:</strong>
+</p>
+<ul>
+<li>the buyer approver (it would change the buyer briefing)</li>
+<li>a pipeline or adoption target (it would change follow up tracking)</li>
+<li>a sourced, dated customer result in these segments (it would change the proof to use)</li>
+</ul>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</div>

@@ -1,4 +1,6 @@
 // Generated copies live in the five permitted reserve-tool homes. Edit this hub source.
+import { escapeComparison, quoteIfInstruction } from "./escape-inputs.js";
+
 const descriptions: Record<string, string> = {
   accepted: "Number of accepted leads you want the backward plan to reach.",
   accepted_rate:
@@ -380,7 +382,7 @@ function plain(value: unknown): string {
     .replace(/\brenewal_save_plan\b/g, "the renewal review")
     .replace(/\baccount_health_check\b/g, "the account health review");
 }
-const escape = (value: unknown) =>
+const escape = (value: unknown) => quoteIfInstruction(escapeComparison(
   plain(value)
     .replace(
       /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,
@@ -391,7 +393,7 @@ const escape = (value: unknown) =>
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/[\\`*_{}\[\]()#+.!|>~\-]/g, (c) => "\\" + c);
+    .replace(/[\\`*_{}\[\]()#+.!|>~\-]/g, (c) => "\\" + c)));
 function lines(value: any, prefix = ""): string[] {
   if (Array.isArray(value))
     return value.length

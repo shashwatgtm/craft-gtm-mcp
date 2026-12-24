@@ -1,0 +1,207 @@
+<h1 id="title">GTM Motion Diagnostic</h1>
+<main id="sections">
+<section>
+<h2>Tool result</h2>
+<p>Mode: Based on all requested inputs</p>
+<p>Primary: Ecosystem and account-based selling</p>
+<p>Secondary: Inbound and outbound demand</p>
+<p>Scores: example diagnostic, not a performance forecast</p>
+<p>Next: test the motion against your own evidence</p>
+</section>
+<section aria-label="Key figures" class="result-strip">
+<h2>Key figures</h2>
+<dl class="result-metrics">
+<div class="result-metric">
+<dt>E</dt>
+<dd>9</dd>
+<p class="example-label">Example figure</p>
+</div>
+<div class="result-metric">
+<dt>P</dt>
+<dd>5</dd>
+<p class="example-label">Example figure</p>
+</div>
+<div class="result-metric">
+<dt>I</dt>
+<dd>7</dd>
+<p class="example-label">Example figure</p>
+</div>
+<div class="result-metric">
+<dt>C</dt>
+<dd>4</dd>
+<p class="example-label">Example figure</p>
+</div>
+</dl>
+</section>
+<section>
+<h2>GTM motion diagnostic</h2>
+<table class="evidence-ledger">
+<caption>GTM motion diagnostic table</caption>
+<thead>
+<tr>
+<th scope="col">Measure</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Measure">Ecosystem and account-based selling</th>
+<td data-label="Result">9 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Product-led growth</th>
+<td data-label="Result">5 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Inbound and outbound demand</th>
+<td data-label="Result">7 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Community and customer advocacy</th>
+<td data-label="Result">4 (Example figure)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Adjustment trace</h2>
+<table class="evidence-ledger">
+<caption>Adjustment trace table</caption>
+<thead>
+<tr>
+<th scope="col">Rule</th>
+<th scope="col">Change</th>
+<th scope="col">Running score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Rule">Cycle &gt; 90</th>
+<td data-label="Change">Ecosystem and account-based selling: 2; Inbound and outbound demand: -1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 7; Product-led growth: 5; Inbound and outbound demand: 5; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">TAM &lt; 500</th>
+<td data-label="Change">Ecosystem and account-based selling: 2; Inbound and outbound demand: -1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 4; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">Majority outbound</th>
+<td data-label="Change">Inbound and outbound demand: 2</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 6; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">Source geography adjustment: US/EU</th>
+<td data-label="Change">Inbound and outbound demand: 1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 7; Community and customer advocacy: 4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Actions to review</h2>
+<p>Map the buying roles in your supplied target accounts. Review which partner relationships already support those accounts. Inspect your supplied pipeline conversion gaps by source.</p>
+</section>
+<section>
+<h2>Existing work to review</h2>
+<p>None supplied</p>
+</section>
+<section>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>Example implementation convention: apply all additive signals, then bound 1 to 10 and apply industry cap last. Referral priority begins at 80%. Unknown NRR is never estimated. Geography adjustments are inherited source heuristics, not verified market facts.</li>
+<li>Source stage defaults and adjustment weights are illustrative diagnostic conventions, not empirical benchmarks.</li>
+<li>A tie remains open unless the caller supplies the lower-complexity choice. No budget, hiring or channel action is taken.</li>
+</ul>
+</section>
+</main>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">7 of 7 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<p>Mode: Based on all requested inputs</p>
+<p>Primary: Ecosystem and account-based selling</p>
+<p>Secondary: Inbound and outbound demand</p>
+<p>Scores: example diagnostic, not a performance forecast</p>
+<p>Next: test the motion against your own evidence</p>
+<h1>GTM motion diagnostic</h1>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Measure</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Measure">Ecosystem and account-based selling</th>
+<td data-label="Result">9 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Product-led growth</th>
+<td data-label="Result">5 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Inbound and outbound demand</th>
+<td data-label="Result">7 (Example figure)</td>
+</tr>
+<tr>
+<th scope="row" data-label="Measure">Community and customer advocacy</th>
+<td data-label="Result">4 (Example figure)</td>
+</tr>
+</tbody>
+</table>
+<h2>Adjustment trace</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Rule</th>
+<th scope="col">Change</th>
+<th scope="col">Running score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Rule">Cycle &gt; 90</th>
+<td data-label="Change">Ecosystem and account-based selling: 2; Inbound and outbound demand: -1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 7; Product-led growth: 5; Inbound and outbound demand: 5; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">TAM &lt; 500</th>
+<td data-label="Change">Ecosystem and account-based selling: 2; Inbound and outbound demand: -1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 4; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">Majority outbound</th>
+<td data-label="Change">Inbound and outbound demand: 2</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 6; Community and customer advocacy: 4</td>
+</tr>
+<tr>
+<th scope="row" data-label="Rule">Source geography adjustment: US/EU</th>
+<td data-label="Change">Inbound and outbound demand: 1</td>
+<td data-label="Running score">Ecosystem and account-based selling: 9; Product-led growth: 5; Inbound and outbound demand: 7; Community and customer advocacy: 4</td>
+</tr>
+</tbody>
+</table>
+<h2>Actions to review</h2>
+<p>Map the buying roles in your supplied target accounts. Review which partner relationships already support those accounts. Inspect your supplied pipeline conversion gaps by source.</p>
+<h2>Warnings and missing inputs</h2>
+<h2>Existing work to review</h2>
+<p>None supplied</p>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>Example implementation convention: apply all additive signals, then bound 1 to 10 and apply industry cap last. Referral priority begins at 80%. Unknown NRR is never estimated. Geography adjustments are inherited source heuristics, not verified market facts.</li>
+<li>Source stage defaults and adjustment weights are illustrative diagnostic conventions, not empirical benchmarks.</li>
+<li>A tie remains open unless the caller supplies the lower-complexity choice. No budget, hiring or channel action is taken.</li>
+</ul>
+</div>

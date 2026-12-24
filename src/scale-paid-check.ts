@@ -378,7 +378,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   let segmentLabelsMerged = false;
 
   rawCustomers.forEach((row, idx) => {
-    const rawId = typeof row?.id === "string" ? row.id.trim() : String(row?.id ?? `row_${idx + 1}`);
+    const rawId = typeof row?.id === "string" ? row.id.trim() : "";
     const signed = typeof row?.signed === "string" ? row.signed.trim() : "";
     const stopped = row?.stopped !== undefined && row?.stopped !== null && String(row.stopped).trim() !== ""
       ? String(row.stopped).trim()
@@ -390,6 +390,19 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
 
     if (!rawId) {
       rejectedRows.push({ id: `row_${idx + 1}`, index: idx, reason: "id is missing" });
+      return;
+    }
+    if (typeof row.segment !== "string" || !row.segment.trim()) {
+      rejectedRows.push({ id: rawId, index: idx, reason: "segment is missing" });
+      return;
+    }
+    if (row.monthly_fee == null || !["number", "string"].includes(typeof row.monthly_fee)) {
+      rejectedRows.push({ id: rawId, index: idx, reason: "monthly_fee must be a positive amount" });
+      return;
+    }
+    if (row.monthly_starts != null && (!Array.isArray(row.monthly_starts) ||
+        row.monthly_starts.some(n => !Number.isFinite(n) || n < 0))) {
+      rejectedRows.push({ id: rawId, index: idx, reason: "monthly starts must be a list of nonnegative counts" });
       return;
     }
     if (seenIds.has(rawId)) {
@@ -439,7 +452,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
       return;
     }
 
-    const label = typeof row.segment === "string" && row.segment.trim() ? row.segment.trim() : "Unsegmented";
+    const label = row.segment.trim();
     const segmentKey = label.toLowerCase();
     const segment = segmentLabels.get(segmentKey) ?? label;
     if (segment !== label) segmentLabelsMerged = true;
@@ -854,6 +867,9 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
 
   // Section 10: Metric definitions
   const rawMetrics = Array.isArray(input.metrics) ? input.metrics : [];
+  if (rawMetrics.some(m => typeof m?.name !== "string" || !m.name.trim() || !Number.isFinite(m.value))) {
+    return refusal("Give each metric a name and a numeric value.");
+  }
   const metricNotes = rawMetrics.map((m) => {
     const hasCounts = m.counts === "customers" || m.counts === "revenue";
     const hasPeriod = m.period === "month" || m.period === "year";
@@ -1388,6 +1404,14 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
       capped_test_groups: cappedTestGroups,
     },
   };
+
+  // JSON would silently turn a nonfinite sum into null while the answer shows infinity.
+  const hasOverflow = (v: unknown): boolean => typeof v === "number"
+    ? !Number.isFinite(v)
+    : v !== null && typeof v === "object" && Object.values(v).some(hasOverflow);
+  if (hasOverflow(structuredContent)) {
+    return refusal("These numbers are too large for reliable sums. Check the amounts and units.");
+  }
 
   return {
     text: finalText,

@@ -1,0 +1,425 @@
+# Scale Paid Check: Answer Card
+
+Base verdict: **Pass**. Both latest signing quarters pass your checks.
+- **Operations: Not enough data yet.** 2 customers with a full year of history. Too few customers to read.
+- **seasonal: Not enough data yet.** 0 customers with a full year of history. Too few customers to read.
+- **steady: Not enough data yet.** 1 customer with a full year of history. Too few customers to read.
+- **untagged: Not enough data yet.** 1 customer with a full year of history. Too few customers to read.
+
+## Check this first
+
+- Rows received: 2
+- Rows used: 2
+- Rows rejected: 0
+- Customers paying on 2026-09-30: 2 of 2 used rows
+- Monthly recurring revenue (MRR) on 2026-09-30: $900 across 2 paying customers
+- Earliest signed: 2025-01-12
+- Latest signed: 2025-05-12
+
+### Rejected rows
+- None (0 of 2 rows rejected).
+
+### Pending and paused customers
+- R1 (stopped 2026-07-12, 80 days before 2026-09-30): pending: stopped under 90 days ago (counted as paying everywhere).
+- R1 (stopped 2026-07-12, resumed 2026-08-12): pause: came back (counted as kept from 2026-08-12).
+
+### Your decision lines
+- Your keep line: 80% of customers still paying at month 12.
+- Your payback line: 12 months.
+- You supplied both decision lines. No defaults used.
+
+### Metric definitions
+- Churn: 2 (counts customers, period month)
+
+## Cohort table
+
+| Signing quarter | Customers | Month 3 | Month 6 | Month 9 | Month 12 | Revenue kept at month 12 (revenue kept at starting fees, no expansion) | Cohort sensitivity |
+|---|---:|---|---|---|---|---|---|
+| 2025-Q1 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% ($500 of $500, revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
+| 2025-Q2 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% ($400 of $400, revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
+
+## Groups table
+
+12-month window: 2025-09-30 to 2026-09-30. Whole window base: 2 customers paying on 2025-09-30; 0 of 2 lost in window; 2 of 2 (100%) kept on 2026-09-30.
+
+| Group | Type | Window base | Lost in window | Kept in window | Kept share | Share of window losses | Share of window base | Group line test | Losses to fail | Verdict |
+|---|---|---:|---:|---:|---|---|---|---|:---:|---|
+| Operations | segment | 2 | 0 | 2 | 2 of 2 (100%) | no window losses | 2 of 2 (100%) | too few customers to read | n/a | **Not enough data yet** (too few customers to read) |
+| seasonal | tag | 0 | 0 | 0 | no customers in this window | no window losses | 0 of 2 (0%) | too few customers to read | n/a | **Not enough data yet** (too few customers to read) |
+| steady | tag | 1 | 0 | 1 | 1 of 1 (100%) | no window losses | 1 of 2 (50%) | too few customers to read | n/a | **Not enough data yet** (too few customers to read) |
+| untagged | tag | 1 | 0 | 1 | 1 of 1 (100%) | no window losses | 1 of 2 (50%) | too few customers to read | n/a | **Not enough data yet** (too few customers to read) |
+
+- **Operations:** 2 customers in window base (under 5): too few customers to read, no verdict.
+- **seasonal:** 0 customers in window base (under 5): too few customers to read, no verdict.
+- **steady:** 1 customers in window base (under 5): too few customers to read, no verdict.
+- **untagged:** 1 customers in window base (under 5): too few customers to read, no verdict.
+
+## Money
+
+Months seen across all 2 used rows (from 2025-01-12 to 2026-09-30): 20 months. Gross margin: 70%. Payback line: 12 months.
+
+### All customers (whole base) (2 of 2 kept in window)
+- Average monthly fee: $450 across 2 window-base customers
+- Monthly margin: $315 ($450 x 70% gross margin)
+- Monthly churn (c): 0.00% per month (from 2 of 2 kept)
+- Months seen: 20 months
+- Capped LTV (20-month cap): $6,300
+- Required paid CAC for 12-month payback line: $3,780
+- Paid-only CAC: $600; payback months: 1.9 months; capped LTV to paid CAC: 10.50x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 11.67x
+- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+
+### Operations (2 of 2 kept in window)
+- Average monthly fee: $450 across 2 window-base customers
+- Monthly margin: $315 ($450 x 70% gross margin)
+- Monthly churn (c): 0.00% per month (from 2 of 2 kept)
+- Months seen: 20 months
+- Capped LTV (20-month cap): $6,300
+- Required paid CAC for 12-month payback line: $3,780
+- Paid-only CAC: $600; payback months: 1.9 months; capped LTV to paid CAC: 10.50x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 11.67x
+- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+
+### steady (1 of 1 kept in window)
+- Average monthly fee: $500 across 1 window-base customers
+- Monthly margin: $350 ($500 x 70% gross margin)
+- Monthly churn (c): 0.00% per month (from 1 of 1 kept)
+- Months seen: 20 months
+- Capped LTV (20-month cap): $7,000
+- Required paid CAC for 12-month payback line: $4,200
+- Paid-only CAC: $600; payback months: 1.7 months; capped LTV to paid CAC: 11.67x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 12.96x
+- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 12 or more opportunities: run a second capped quarter. 3 or fewer: stop. In between: fix the list or the message and repeat once.
+
+### untagged (1 of 1 kept in window)
+- Average monthly fee: $400 across 1 window-base customers
+- Monthly margin: $280 ($400 x 70% gross margin)
+- Monthly churn (c): 0.00% per month (from 1 of 1 kept)
+- Months seen: 20 months
+- Capped LTV (20-month cap): $5,600
+- Required paid CAC for 12-month payback line: $3,360
+- Paid-only CAC: $600; payback months: 2.1 months; capped LTV to paid CAC: 9.33x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 10.37x
+- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 15 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+
+
+## Stop rule
+
+Base verdict: **Pass** (evaluated on the two latest mature cohorts: 2025-Q1 and 2025-Q2).
+- **Cohort 2025-Q1** (1 customers):
+  - Line test: 1 of 1 (100%) still paying at month 12 against 80% stop line: **Pass**.
+  - Shape test: lost in months 1 to 6 = 0 (1 at start to 1 at month 6), lost in months 7 to 12 = 0 (1 at month 6 to 1 at month 12): **Pass**.
+  - One customer moves this cohort 100.0 points.
+- **Cohort 2025-Q2** (1 customers):
+  - Line test: 1 of 1 (100%) still paying at month 12 against 80% stop line: **Pass**.
+  - Shape test: lost in months 1 to 6 = 0 (1 at start to 1 at month 6), lost in months 7 to 12 = 0 (1 at month 6 to 1 at month 12): **Pass**.
+  - One customer moves this cohort 100.0 points.
+
+## First draft: responses to each churn reason
+
+# Retention playbook: Operations
+
+*Sector: not clear from your inputs (name the industry for sector notes). Business model: SaaS subscription (from your charging answer).*
+Billing cadence: not supplied.
+
+## First evidence and capacity decisions
+Reported observations: "Slow setup".
+Unestablished causes: No additional cause evidence supplied; do not extrapolate observations to other departures.
+First task: validate one reported cause with the affected customer before choosing an intervention. Owner and review date: confirm.
+Second task: investigate each departure whose cause is unknown; compare interview notes and service history, including evidence that contradicts the reported cause. Keep unknown cases separate. Owner and review date: confirm.
+Capacity: unknown. Confirm the responsible people and available time before allocating personal, scaled or automated coverage.
+## Where you stand
+This is written for Operations, on a SaaS subscription model, with unknown customer success capacity. You report churn of 0.0% monthly. If it holds, that is about 0% of customers lost in a year, compounded (each month's loss applies only to the customers still left, so it is lower than the monthly rate times twelve, 0%). It reads LOW against the example thresholds of this tool (above 8% a month is critical, above 5% high, above 3% moderate). The thresholds are illustrations, so judge the rate against your own history.
+
+Confirm which buyer roles, approval steps and billing terms actually apply to this account before choosing a renewal intervention. They were not established by the segment label.
+
+## Why customers leave, and what to do about each reason
+
+Each reason gets a signal to watch, a first step, an owner and a draft message. The measure of success is the same for all of them: the share of customers who got the step and are still customers after the next billing period. Use a result from a similar customer that you can show. Add a result to a draft only if you hold it.
+
+### Reason 1: "Slow setup"
+
+**Signal to watch:** "Slow setup" raised by a customer.
+**First step:** Personal outreach and a root cause review.
+**Owner and timing:** Account owner, with capacity confirmed; within two days of the signal.
+
+Draft message:
+
+```
+Subject: A quick check-in
+
+Hello,
+
+I wanted to reach out personally because your feedback matters to us.
+
+Could you describe a recent experience with our service, including anything that worked well or remained unresolved? We would like to check the records with you before proposing a next step.
+
+Do you have ten minutes this week?
+
+Your account team
+```
+
+## Health score
+
+The weights below are illustrations to adapt to your data.
+
+| Signal | Weight | Where it comes from | Read it as |
+|--------|--------|---------------------|------------|
+| login frequency | 25% | to add: you did not name a matching data signal | how often the people who do the daily work sign in, by role |
+| feature adoption | 30% | to add: you did not name a matching data signal | how much of the product the customer uses, across its teams |
+| support tickets | 15% | to add: you did not name a matching data signal | tickets and escalations, and whether the same problem returns |
+| billing health | 10% | to add: you did not name a matching data signal | late or disputed invoices and requests to downgrade |
+| engagement trend | 20% | to add: you did not name a matching data signal | the trend in the results the customer reports |
+
+You said you can track "monthly starts", "stop dates" and "monthly fee". "monthly starts", "stop dates" and "monthly fee" are not matched to a signal above: add them as signals, or use them in your reviews.
+
+The score is the sum of each signal scaled 0 to 100 and multiplied by its weight. Read scores from 0 through 30 as red, above 30 through 70 as yellow and above 70 through 100 as green. Within those example bands: critical at 30 or below, at risk above 30 through 50, monitor above 50 through 70, and healthy above 70. Confirm the signal definitions and account evidence before selecting an intervention. Missing signals do not establish a healthy account. These bands are illustrations.
+
+## How the team's time is split
+
+Coverage split withheld until capacity and the first validation and investigation tasks are agreed.
+## When to reach out
+
+| Touchpoint | When | What happens | Goal |
+|------------|------|--------------|------|
+| Onboarding check | Day 7 | Check that the first users are active, and agree one verifiable first task | Activate |
+| First value review | Day 30 | Review the success measures against the baseline agreed at the start | Confirm value |
+| Expansion probe | Day 60 | Look for a second use case | Deepen |
+| Business review | Day 90 | Review results with the sponsor | Renew signal |
+| Pre-renewal | 60 days before renewal | Renewal conversation with the sponsor | Retain |
+| At risk | When the health score or an alert triggers | A step from the list above | Save |
+
+The days are illustrations: set your own.
+
+## Measures to watch
+
+| Measure | Now | Where to read it |
+|---------|-----|------------------|
+| Churn | 0.0% monthly | Billing system |
+| Health score coverage | not supplied | CS platform |
+| Response to outreach | not supplied | Email and call tracking |
+| Save rate (at risk to retained) | not supplied | CS platform |
+| Time to first value | not supplied | Product analytics |
+
+Set your own target for each measure once you have a first reading.
+
+---
+
+**To sharpen this, give:**
+- what you already do to keep customers (it would change the comparison with each reason, which shows what is covered and what is not)
+- the product or company name (it would change the title and the drafts, which now say "our service")
+- the customer success team size and available hours; no capacity has been assumed (it would change the split between personal, one-to-many and automated contact)
+- your industry (it would change the sector measures, objections and renewal habits, which are now left out)
+
+
+## First draft: churn interview guide
+
+Call every customer lost in the window: 0 customers.
+
+# Customer Interview Kit
+
+## Five questions to test the supplied hypothesis
+Hypothesis to test, not a fact: "Customers leave because Slow setup".
+1. Walk me through the last incident or task, if any, from the first signal until it ended. What happened, and what record could we look at?
+2. At each handoff, who sent what to whom, and what happened next?
+3. How did people decide who owned the next action? Describe what you observed, including where ownership was clear.
+4. How did you handle a similar situation before this process or product? What was different, if anything?
+5. Tell me about a case that does not fit this hypothesis. What happened differently, and what would make you reject the hypothesis?
+
+| Evidence record | Exact quote | Source and date | What it changes |
+| --- | --- | --- | --- |
+| Supports the hypothesis | Not collected | Unknown | Keep the observation separate from the interpretation |
+| Contradicts the hypothesis | Not collected | Unknown | Revise or reject the hypothesis when warranted |
+| Unresolved | Not collected | Unknown | Name the next observation needed |
+
+## Optional full interview guide
+Select follow ups only after the five neutral questions. Do not treat the hypothesis as established.
+## CHURN Interview
+
+**Target Persona:** Operations lead
+**Product Context:** Approval tracking for operations teams
+**Industry:** not stated (generic questions are used: set industry or name the sector)
+**Complexity Level:** moderate (assumed, not supplied)
+
+*Sector: not clear from your inputs (name the industry for sector notes). Business model: not stated. Tell us how you charge and the plan will adjust.*
+
+Any priced offer below requires a written quote and buyer agreement.
+
+---
+
+## Pre-Interview Checklist
+
+- [ ] Reviewed persona's LinkedIn/background
+- [ ] Agreed whether the participant permits recording and how notes may be used
+- [ ] Tested recording equipment if recording is permitted
+- [ ] Prepared note-taking template
+- [ ] Sent calendar invite with clear agenda
+- [ ] Confirmed interview timing (45-60 min recommended)
+- [ ] Prepared incentive (if applicable)
+
+---
+
+## Interview Objectives
+
+1. Understand the current reality and challenges of: Operations lead
+2. Understand true reasons for leaving
+3. Gather stories and quotes for internal use
+4. Validate/invalidate key hypotheses
+
+---
+
+## Opening (5 min)
+
+*Build rapport before diving into questions*
+
+- I appreciate you taking the time despite deciding to leave. Your feedback is invaluable.
+- Can you tell me about your experience with us overall?
+- When did you first start thinking about leaving?
+
+**Industry-specific opener:** "How much of a challenge is time for you?"
+
+---
+
+## Core Questions (25-30 min)
+
+### Main Line of Inquiry
+
+1. What was the primary reason you decided to cancel?
+2. Were there any secondary reasons?
+3. What did you switch to, if anything? Which tradeoffs influenced that choice?
+4. Was there anything we could have done to keep you?
+5. Did you feel you got value from the product?
+
+### Moderate-Level Technical Questions
+
+1. Walk me through your typical workflow with the product.
+2. What integrations are most important to you?
+3. How do you measure success with tools like this?
+
+### Industry-Specific Questions (not stated (generic questions are used: set industry or name the sector))
+
+1. How do you currently handle workflow?
+2. What's your process for efficiency?
+3. How do Decision maker and End user collaborate on this?
+4. What ROI challenges have you faced?
+
+### Questions for an operations leader (Operations lead)
+
+1. Walk me through a normal day and a day when volumes or plans changed. What, if anything, became harder or stopped working?
+2. Which numbers do you look at every morning, and who produces them?
+3. Where, if anywhere, is work repeated or done by hand? What caused that in the last example?
+4. What would your team need to change or learn to use a new tool, if anything? What would make the change worthwhile or unacceptable?
+
+
+---
+
+## Probing Questions (Use as needed)
+
+*Follow the energy: when they light up or seem frustrated, probe deeper*
+
+- They gave a main reason for leaving. Ask: "When did that first become a problem?"
+- Did you reach out to support about this? What happened?
+- What would have needed to change for you to stay?
+- How did you make the final decision? Who was involved?
+- Looking back, what should we have done differently?
+
+**Silence technique:** After an answer, wait 3-5 seconds. They often add the most valuable insights in the silence.
+
+---
+
+## Closing (5 min)
+
+- Is there any scenario where you'd consider coming back?
+- What should we tell other customers who have similar concerns?
+- Is there anything else you want us to know?
+
+**Always end with:** "Is there anything I should have asked but didn't?"
+
+
+---
+
+## Hypothesis Validation Questions
+
+
+### Hypothesis 1: "Customers leave because Slow setup"
+
+| To Validate | Ask |
+|-------------|-----|
+| Open without the hypothesis | "Walk me through how this works for you today. What, if anything, slows it down?" |
+| Test it, after they have described the work | "Some teams say: 'Customers leave because Slow setup'. How close is that to your experience, if at all?" |
+| Understand severity, only if they confirm it | "What does it cost you (time, rework, money or risk), and who feels it first?" |
+| Find a real case, only if they confirm it | "Tell me about the last time it happened. What did you do, and who was involved?" |
+| Find counter-evidence | "What would make this NOT true for you, and where have you seen the opposite?" |
+
+
+
+---
+
+## Interview record to collect
+
+The interviewer should record the date, duration and participant role for this churn interview with Operations lead. None of those records is created by this guide.
+
+Keep each exact quote with its source and context. Separate what the person observed from your interpretation. Record both evidence for the hypothesis and observations that contradict it; a blank record is not confirmation.
+
+Before the next synthesis meeting, the research owner should check the notes against the recording, where permission allows. Give each follow up an owner, due date and specific observation to collect. The decision owner should state which finding would change the hypothesis before using the interview to justify a plan.
+
+---
+
+## Synthesis Framework
+
+After conducting multiple interviews, map findings to:
+
+### ICP Signals
+Tally the Count column as "interviews that said it, out of the interviews you ran".
+| Signal | Count | Implication |
+|--------|-------|-------------|
+| Most common pain point | Not counted | Check the interview sample before using in messaging |
+| Most common objection | Not counted | Confirm the objection before drafting a response |
+| Most requested feature | Not counted | Product input to validate |
+
+### Persona Insights
+| Attribute | Pattern | Source Quotes |
+|-----------|---------|---------------|
+| Goals | Not recorded | Confirm with the participant before drawing a conclusion |
+| Challenges | Not recorded | Confirm with the participant before drawing a conclusion |
+| Decision criteria | Not recorded | Confirm with the participant before drawing a conclusion |
+| Information sources | Not recorded | Confirm with the participant before drawing a conclusion |
+
+---
+
+*Interview kit generated for churn interviews using the CRAFT GTM framework*
+*Customized for not stated (generic questions are used: set industry or name the sector) at moderate complexity level*
+
+Suggested timings, lengths and counts: adjust them to your own.
+
+## Handoff
+
+Inputs used for the retention draft and interview guide:
+- Retention draft, customer group: "Operations"
+- Business model: "saas subscription"
+- Current churn rate: "0.0% monthly"
+- Churn reasons: "Slow setup"
+- Available data: "monthly starts, stop dates, monthly fee"
+- Interview type: "churn"
+- Product: "Approval tracking for operations teams"
+- Person to interview: "Operations lead"
+- Hypothesis 1: "Customers leave because Slow setup"
+
+## Dated next steps
+
+- Week 1, by 2026-10-07 (2026-09-30 + 7 days): share the table and the stop line with whoever signs the paid budget.
+- By 2026-10-28 (2026-09-30 + 28 days): finish the interviews (0 customers lost in the window).
+- At 2026-11-04 (2026-09-30 + 35 days): start a capped test, but only for a group with Small capped test (none currently).
+- At 2026-12-29 (2026-09-30 + 90 days): decide again, and someone signs for keeping any hold.
+
+## Your next action
+
+Founder: By 2026-10-07, put the cohort table and the 80% month-12 stop line in front of everyone who approves budget, and check why customers stayed.
+CEO: Hold paid expansion on any group below the stop line, require a named executive signature at 2026-12-29 to keep or lift any hold, and approve paid scale only where the group passes (no group passes paid payback today).
+CMO: Keep paid acquisition off groups that fail the stop line, and if a group runs a capped test at 2026-11-04, judge it on cost per sales-accepted opportunity rather than top-line lead volume.
+CRO: Have sales acceptance check every opportunity against the passing group profile, review why customers stayed, and keep seasonal or failing-group deals out of the capped test count.
+Demand generation head: Build the targeting list for the passing group only from pre-signup signals before 2026-11-04, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.
+
+## Reading the answer
+
+The conclusion needs review if younger cohorts cross 12 months of history after 2026-09-30, if paused or stopped accounts resume payment, or if audited paid CAC and gross margin differ from the figures supplied (2 of 2 customer rows used).

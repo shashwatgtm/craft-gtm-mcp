@@ -1,0 +1,221 @@
+<h1 id="title">Competitive Intel</h1>
+<div id="result">
+<section>
+<h2>Battle cards: Approval tracking</h2>
+<p>*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*</p>
+<p>What you sell: Approval tracking for operations teams.</p>
+</section>
+<section>
+<h2>Where you stand</h2>
+<p>The alternatives you named: Shared spreadsheet; internal workflow.</p>
+<p>Seller claims to test: approval history.</p>
+</section>
+<section>
+<h2>Comparison evidence to confirm</h2>
+<table>
+<thead>
+<tr>
+<th>Named alternative</th>
+<th>Buyer criterion</th>
+<th>Your supplied evidence</th>
+<th>Alternative supplied evidence</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Named alternative">Shared spreadsheet</td>
+<td data-label="Buyer criterion">Unknown; agree the buyer's criterion</td>
+<td data-label="Your supplied evidence">Seller claim, unverified: approval history</td>
+<td data-label="Alternative supplied evidence">Supplied notes, unverified: The spreadsheet is familiar</td>
+<td data-label="Conclusion">Not established; compare both options on the same buyer task and retain the source</td>
+</tr>
+<tr>
+<td data-label="Named alternative">internal workflow</td>
+<td data-label="Buyer criterion">Unknown; agree the buyer's criterion</td>
+<td data-label="Your supplied evidence">Seller claim, unverified: approval history</td>
+<td data-label="Alternative supplied evidence">Unknown</td>
+<td data-label="Conclusion">Not established; compare both options on the same buyer task and retain the source</td>
+</tr>
+</tbody>
+</table>
+<p>Recent wins: faster handoffs.</p>
+<p>You lose when: manual setup.</p>
+<p>Recent losses: no migration budget.</p>
+</section>
+<section>
+<h2>Against Shared spreadsheet</h2>
+<p>What you know about Shared spreadsheet: The spreadsheet is familiar.</p>
+<p>Against Shared spreadsheet, lead with: approval history.</p>
+<p>Where Shared spreadsheet may be ahead: Your own gaps that it can use: manual setup.</p>
+<p>Questions to ask the buyer about Shared spreadsheet:</p>
+<p>1. How well does Shared spreadsheet work for you today, measured by time to value over the last quarter?</p>
+<p>2. What does a new user have to do before they get value, and how long does it take today?</p>
+<p>3. Which tools would this replace or connect to?</p>
+<p>Why not Shared spreadsheet? What to say:</p>
+<p>&gt; "Comparing us with Shared spreadsheet is fair, and I would rather answer it than dodge it. Against Shared spreadsheet, our unverified seller claim is: approval history. Which point would you want to check first against Shared spreadsheet?"</p>
+</section>
+<section>
+<h2>Against internal workflow</h2>
+<p>Questions to ask the buyer about internal workflow:</p>
+<p>1. How well does your current setup work for you today, measured by adoption by the target team over the last quarter?</p>
+<p>2. Who owns the number this would move?</p>
+<p>3. Where do people drop off: setup, adoption or renewal?</p>
+<p>Comparison conversation:</p>
+<p>&gt; "We have not established an advantage over internal workflow. Which task should we compare with internal workflow using the same inputs and acceptance measure? Let us record where internal workflow works well, what remains unresolved and whether a change would justify its disruption."</p>
+</section>
+<section>
+<h2>Objection handlers</h2>
+</section>
+<section>
+<h2>"Cost of switching"</h2>
+<p>Approach: Show the migration plan, what moves automatically and the time to first value.</p>
+<p>What to say:</p>
+<p>&gt; "I understand that budget matters. Let us agree what the problem costs you today, then compare the price with that. What would it cost your team to leave this problem unsolved?"</p>
+</section>
+<section>
+<h2>Objections SaaS buyers often raise that you did not list</h2>
+<p>- We already have a tool for this: Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week.</p>
+<p>- The price grows as we grow: Align the pricing metric with the value the buyer gets and show the price at the next stage of growth.</p>
+<p>- Security and IT review: State what the product reads and stores, offer the security documentation up front and name the integrations available today.</p>
+</section>
+<section>
+<h2>Who decides in SaaS</h2>
+<p>The budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.</p>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>This comparison supports buyer tests of “Shared spreadsheet, internal workflow”. The proposed strengths remain claims, including any explicitly unmeasured result. A comparison table does not establish superiority. The conclusion needs review if the buyer observes a different result under the same workload or confirms a different switching constraint.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: ask the product owner to demonstrate “Approval history” with a recorded before and after task; hold any advantage claim without that evidence.</p>
+<p>CEO: ask the delivery owner to cost the disruption in “Cost of switching”; agree a reversible trial before approving a switch.</p>
+<p>CMO: compare “Approval history” with the original source and its measurement limits before putting the claim in copy.</p>
+<p>CRO: ask the buyer to test each option in “Shared spreadsheet, internal workflow” separately on the same task and acceptance measure; record where the current option wins.</p>
+<p>Demand generation head: use “Cost of switching” to screen a small account sample with sales; check whether the objection recurs before changing targeting.</p>
+<p>To sharpen this, give:</p>
+<p>- competitor details about internal workflow (it would change the weak points and the questions on that card)</p>
+<p>- the deals you met and won against each alternative (it would change a win rate for each alternative)</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</div>
+<section id="controls">
+<div hidden id="role-controls">
+<h2>Your next action</h2>
+<label for="role">Your role</label>
+<select id="role">
+<option>Founder</option>
+<option>CEO</option>
+<option>CMO</option>
+<option>CRO</option>
+<option>Demand generation head</option>
+</select>
+<p id="role-action">
+</p>
+<p>Use the input specific action above with this responsibility. Ask in the conversation to revise the inputs and run the same tool again.</p>
+</div>
+<button id="copy" type="button">Copy full server response</button>
+</section>
+<details id="full-panel">
+<summary>Full server response</summary>
+<pre id="full"># Battle cards: Approval tracking
+
+*Sector: SaaS (from your choice). Business model: software subscription (from your answer).*
+
+**What you sell:** Approval tracking for operations teams.
+
+## Where you stand
+
+The alternatives you named: Shared spreadsheet; internal workflow.
+
+**Seller claims to test:** approval history.
+
+## Comparison evidence to confirm
+
+| Named alternative | Buyer criterion | Your supplied evidence | Alternative supplied evidence | Conclusion |
+| --- | --- | --- | --- | --- |
+| Shared spreadsheet | Unknown; agree the buyer's criterion | Seller claim, unverified: approval history | Supplied notes, unverified: The spreadsheet is familiar | Not established; compare both options on the same buyer task and retain the source |
+| internal workflow | Unknown; agree the buyer's criterion | Seller claim, unverified: approval history | Unknown | Not established; compare both options on the same buyer task and retain the source |
+
+**Recent wins:** faster handoffs.
+
+**You lose when:** manual setup.
+
+**Recent losses:** no migration budget.
+
+## Against Shared spreadsheet
+
+**What you know about Shared spreadsheet:** The spreadsheet is familiar.
+
+**Against Shared spreadsheet, lead with:** approval history.
+
+**Where Shared spreadsheet may be ahead:** Your own gaps that it can use: manual setup.
+
+**Questions to ask the buyer about Shared spreadsheet:**
+1. How well does Shared spreadsheet work for you today, measured by time to value over the last quarter?
+2. What does a new user have to do before they get value, and how long does it take today?
+3. Which tools would this replace or connect to?
+
+**Why not Shared spreadsheet? What to say:**
+
+&gt; "Comparing us with Shared spreadsheet is fair, and I would rather answer it than dodge it. Against Shared spreadsheet, our unverified seller claim is: approval history. Which point would you want to check first against Shared spreadsheet?"
+
+## Against internal workflow
+
+**Questions to ask the buyer about internal workflow:**
+1. How well does your current setup work for you today, measured by adoption by the target team over the last quarter?
+2. Who owns the number this would move?
+3. Where do people drop off: setup, adoption or renewal?
+
+**Comparison conversation:**
+
+&gt; "We have not established an advantage over internal workflow. Which task should we compare with internal workflow using the same inputs and acceptance measure? Let us record where internal workflow works well, what remains unresolved and whether a change would justify its disruption."
+
+## Objection handlers
+
+### "Cost of switching"
+
+**Approach:** Show the migration plan, what moves automatically and the time to first value.
+
+**What to say:**
+
+&gt; "I understand that budget matters. Let us agree what the problem costs you today, then compare the price with that. What would it cost your team to leave this problem unsolved?"
+
+### Objections SaaS buyers often raise that you did not list
+
+- **We already have a tool for this:** Map the overlap honestly and compare what people can do in their daily work in each, using one real team and one real week.
+- **The price grows as we grow:** Align the pricing metric with the value the buyer gets and show the price at the next stage of growth.
+- **Security and IT review:** State what the product reads and stores, offer the security documentation up front and name the integrations available today.
+
+## Who decides in SaaS
+
+The budget owner of the function signs; the team lead who feels the problem champions; end users adopt it; finance, IT and security review cost, access controls and integrations. A proof point that lands: one team or a cohort of customers before and after, on adoption, time saved or retention, with the period and the owner named.
+
+---
+
+## Reading the answer
+
+This comparison supports buyer tests of “Shared spreadsheet, internal workflow”. The proposed strengths remain claims, including any explicitly unmeasured result. A comparison table does not establish superiority. The conclusion needs review if the buyer observes a different result under the same workload or confirms a different switching constraint.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the product owner to demonstrate “Approval history” with a recorded before and after task; hold any advantage claim without that evidence.
+
+CEO: ask the delivery owner to cost the disruption in “Cost of switching”; agree a reversible trial before approving a switch.
+
+CMO: compare “Approval history” with the original source and its measurement limits before putting the claim in copy.
+
+CRO: ask the buyer to test each option in “Shared spreadsheet, internal workflow” separately on the same task and acceptance measure; record where the current option wins.
+
+Demand generation head: use “Cost of switching” to screen a small account sample with sales; check whether the objection recurs before changing targeting.
+
+To sharpen this, give:
+- competitor details about internal workflow (it would change the weak points and the questions on that card)
+- the deals you met and won against each alternative (it would change a win rate for each alternative)
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</pre>
+</details>
