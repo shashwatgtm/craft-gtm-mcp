@@ -22,11 +22,12 @@ const call = async (name, args) => {
 // Part 1: tool text in plain sentence case
 // Real acronyms stay in capitals. Anything else of three or more capital letters is an ALL-CAPS word and fails.
 const ACRONYMS = new Set(["MRR", "ARR", "ACV", "NPS", "CAC", "LTV", "DAU", "MAU", "GTM", "SLA", "QBR", "TBD", "ISO", "SOC", "GDPR", "CRAFT", "PMF", "ICP", "PII", "CRM", "KPI", "ROI", "USD", "YYYY"]);
+const FORMAT_ACRONYMS = new Set(["JSON"]);
 const textsOf = (tools) => {
   const out = [];
   for (const t of tools) {
     out.push([t.name + " (description)", t.description]);
-    for (const [k, p] of Object.entries(t.inputSchema.properties || {})) out.push([t.name + "." + k, p.description || ""]);
+    for (const [k, p] of Object.entries(t.inputSchema.properties || {})) out.push([t.name + "." + k, p.description || "", true]);
   }
   return out;
 };
@@ -34,10 +35,11 @@ const textsOf = (tools) => {
 test("tools/list: no ALL-CAPS word in any tool description or field hint (real acronyms excepted)", async () => {
   const tl = await rpc("tools/list", {});
   const bad = [];
-  for (const [where, text] of textsOf(tl.result.tools)) {
+  for (const [where, text, fieldHint = false] of textsOf(tl.result.tools)) {
     for (const m of text.matchAll(/\b[A-Z]{3,}\b(?:\s+[A-Z]{3,}\b)*/g)) {
       const words = m[0].split(/\s+/);
-      if (words.length > 1 || !ACRONYMS.has(words[0])) bad.push(where + ": " + m[0]);
+      const format = fieldHint && FORMAT_ACRONYMS.has(words[0]);
+      if (words.length > 1 || (!ACRONYMS.has(words[0]) && !format)) bad.push(where + ": " + m[0]);
     }
   }
   assert.deepEqual(bad, []);
