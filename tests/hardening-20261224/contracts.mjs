@@ -9,7 +9,7 @@ const textRules = {
   customer_interview_kit: ['# Customer Interview Kit', '## Pre-Interview Checklist'],
   launch_commander: ['# Launch plan', '## What is being launched'],
   partner_architect: ['# Partner program', '## How the program works'],
-  pmf_scorecard: ['# Product-Market Fit Scorecard', '## Overall PMF Assessment'],
+  pmf_scorecard: ['# Product Market Fit Scorecard', '## Overall PMF Assessment'],
   retention_playbook: ['## First evidence and capacity', '## Where you stand'],
   scale_paid_check: ['# Scale Paid Check: Answer Card', '## Check this first', '## Cohort table'],
   gtm_motion_diagnostic: ['# GTM motion diagnostic', '## Adjustment trace'],
