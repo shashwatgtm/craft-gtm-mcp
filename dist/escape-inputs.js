@@ -21,7 +21,7 @@
 // or "data:text/..." becomes the words "[link removed]" (escaped like the rest); a text that tries to give the assistant an
 // instruction is quoted as the caller's own (“...”).
 // Line breaks, spaces and tabs are kept as typed (a backslash cannot escape them). No figures, no sector knowledge (B82).
-const HIDDEN = /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const HIDDEN = /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g;
 const HIDDEN_MORE = /[\u00ad\u034f\u061c\u180e\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/gu;
 // ---- schemes written with tabs, newlines, entities or case changes (the run 22 rule, unchanged) ----
 const SEP = "(?:[\\s\\u0000-\\u001f]|&(?:Tab|NewLine);|&#0{0,10}(?:9|10|13);?|&#x0{0,10}(?:9|a|d);?){0,12}";
@@ -219,7 +219,8 @@ function scan(s, emit) {
         }
         // Run 40S3 fix round (GTM Alpha auditor F2): U+1FEF (Greek varia) is a backtick after NFC, which pandoc applies before it
         // reads the text, so it is escaped as a backtick is (in readers without NFC the backslash stays visible before it)
-        if (ALWAYS.has(ch) || c === 0x1fef) {
+        const templateBrace = (ch === "{" || ch === "}") && (s[i - 1] === ch || s[i + 1] === ch);
+        if (templateBrace || ALWAYS.has(ch) || c === 0x1fef) {
             emit(i, 1);
             continue;
         }
@@ -296,12 +297,16 @@ function write(s, kinds) {
     }
     return out + s.slice(from);
 }
+// Break a quoted SQL comparison without changing ordinary equations.
+export function escapeComparison(s) {
+    return s.replace(/(['"]\s*(?:or|and)\s+['"\d]+\s*)=/gi, "$1\\=");
+}
 export function escapeMarkup(s) {
     const kinds = new Uint8Array(s.length);
     scan(s, (i, k) => {
         kinds[i] = k;
     });
-    return write(s, kinds);
+    return escapeComparison(write(s, kinds));
 }
 // Run 40S2 (40S-2, 40S-3; the HANDOFF's helper): every tool calls this on each piece of caller text it cuts, joins or changes
 // case, right before the piece enters its template. The piece is read back into its typed characters (each backslash pair of
@@ -355,7 +360,7 @@ function escapePieceOnce(piece) {
     for (let i = 0; i < d.length; i++)
         if (had[i] > kinds[i])
             kinds[i] = had[i];
-    return write(d, kinds);
+    return escapeComparison(write(d, kinds));
 }
 // For a tool that cuts typed text (at "!", ".", "?" or at a length): a piece that ends in a lone backslash kept the backslash of an
 // escape whose character was cut away; that backslash would escape the tool's own next character, so it is dropped. A piece
@@ -394,10 +399,8 @@ export function cleanDeep(value) {
     if (Array.isArray(value))
         return value.map((v) => cleanDeep(v));
     if (value && typeof value === "object") {
-        const out = {};
-        for (const [k, v] of Object.entries(value))
-            out[k] = cleanDeep(v);
-        return out;
+        // Preserve every own key for schema validation, including "__proto__".
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cleanDeep(v)]));
     }
     return value;
 }
