@@ -7,7 +7,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "3efae6dffe85a281a1e1bb33d614b24b82106f0254576bbba567643c45630baf"
+    "sha256": "c604f950d2732a91d189371ec9e09898b336f68ea36d83f6744d77a3e1a26bb3"
   },
   {
     "tool": "pmf_scorecard",
@@ -17,7 +17,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "cd5c668c0b6a39695f71c022c37139aeba29cf5e6e22ccfcf762978a949cead7"
+    "sha256": "292fce2d3a4f407cdbbb6b78b212662dcbdafa86dcee61f88f6aebe148687955"
   },
   {
     "tool": "pmf_scorecard",
@@ -27,7 +27,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "4e315636ccc59dc7f4d3092dc91181bb085d5e7489adb82f91f74bb3fb04243a"
+    "sha256": "0baf9db58e07765fcd93241a80ff4e460037e0705fffbb503dc667028ac3ccce"
   },
   {
     "tool": "launch_commander",
@@ -81,7 +81,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "fc9ed43b272773365916d57bf6e7a7d85a3f312bee4d9af06f49fa5fa9d1b643"
+    "sha256": "1ea2de8db176337958bb36fd2d4cc15f0bb53aab20234ca3dc3a4e5fb820b7b6"
   },
   {
     "tool": "customer_interview_kit",
@@ -90,7 +90,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "ebddf79b1af057e4321e10e329a9662ea607199718e98a0f74adf579457964d2"
+    "sha256": "f7e8e14a1f09556a96bcf24ad80621b5bbd7e63d565c48182f8f3d4af6e87967"
   },
   {
     "tool": "customer_interview_kit",
@@ -99,7 +99,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We do not sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "e94089f0db9e7e040bd52111bd9ab5972737c82355ae439c6fd7d99736ec768a"
+    "sha256": "df9ef9911800d6060edfb7402779630402f70177c376f85d6c53bfca29efab9c"
   },
   {
     "tool": "retention_playbook",
@@ -185,7 +185,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet."
     },
-    "sha256": "1e92bb03dd6a3b39fec8ee72538bbd4a90c031450042e73979e91a7364b7a7c1"
+    "sha256": "b4e517f50ee1dff46a25d7c049c9c10a7c6badd85423998e74cbe1896b965805"
   },
   {
     "tool": "crisis_planner",
@@ -196,7 +196,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet. We sell in India."
     },
-    "sha256": "f90e4112ae81eff63adb0c19d7a5b05750be1b88fa24308cb2c4f7917da668fc"
+    "sha256": "a3404c09c99b96dcdb8cd7e58430a5a7d0ce046e330a39abdb23fa82ba947e40"
   },
   {
     "tool": "crisis_planner",
@@ -207,7 +207,7 @@
       "data_sensitivity": "high_pii_financial",
       "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet. We do not sell in India."
     },
-    "sha256": "acaffef1d01189d5d8d64e9d1febee73774002dbf1f1cb3e2311236141d6cd48"
+    "sha256": "a7fb87c5a0e0dc12f9a69d4e50c26d9faf0a493d1b40a66a65aec1ce3fc7c614"
   },
   {
     "tool": "competitive_intel",
