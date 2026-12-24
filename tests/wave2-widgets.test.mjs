@@ -61,8 +61,11 @@ test('metadata and resources over local MCP preserve current and wave widgets', 
 });
 
 test('every wave address recorded in the release check remains a permanent alias', () => {
-  const report = readFileSync(new URL('../RELEASE-CHECK-20261223.md', import.meta.url), 'utf8');
-  const recorded = new Set(report.match(/ui:\/\/helix-wave3-[a-f0-9]{12}\/\w+\.html/g));
+  const fixture = new URL('./fixtures/legacy-panel-addresses-20261223.json', import.meta.url);
+  const {addresses} = JSON.parse(readFileSync(fixture, 'utf8'));
+  assert.equal(addresses.length, 5);
+  for (const uri of addresses) assert.match(uri, /^ui:\/\/helix-wave3-[a-f0-9]{12}\/\w+\.html$/);
+  const recorded = new Set(addresses);
   assert.equal(recorded.size, 5);
   const aliases = new Set(LEGACY_PANEL_ADDRESSES.map(alias => alias.uri));
   assert.equal(aliases.size, LEGACY_PANEL_ADDRESSES.length);

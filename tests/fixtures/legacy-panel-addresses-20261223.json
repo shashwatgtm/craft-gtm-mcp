@@ -1,0 +1,10 @@
+{
+  "source": "RELEASE-CHECK-20261223.md at aeca04e69989017724dba4115c4e2bcf129c010d",
+  "addresses": [
+    "ui://helix-wave3-cda89208e55a/event_portfolio_plan.html",
+    "ui://helix-wave3-cda89208e55a/gtm_motion_diagnostic.html",
+    "ui://helix-wave3-cda89208e55a/launch_commander.html",
+    "ui://helix-wave3-cda89208e55a/partner_architect.html",
+    "ui://helix-wave3-cda89208e55a/craft_gtm_analyzer.html"
+  ]
+}
