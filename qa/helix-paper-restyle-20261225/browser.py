@@ -1,5 +1,5 @@
 """Run from the project root with Python Playwright and system Chromium.
-Pass a local release checkout with dist and dependencies, then a new output folder.
+Pass an e3ef6294 release checkout with dist and dependencies, then a new output folder.
 Both servers run in memory. Chromium uses local files and no external services.
 """
 import argparse
@@ -50,6 +50,42 @@ DOM = """() => {
 }"""
 
 
+def expected_header(snapshot):
+    """Apply only B2 to the release snapshot. The hidden notice must match exactly."""
+    for key in ('text', 'visible'):
+        assert snapshot[key][0] == 'Helix GTM Consulting'
+        snapshot[key][0:1] = ['h', 'Helix GTM Consulting', 'All tools', 'Guides', 'Work with Shashwat']
+    snapshot['links'][:0] = [['A', url, '_blank', None] for url in (
+        'https://tools.gtmhelix.com/tools/', 'https://gtmhelix.com/guides/',
+        'https://gtmhelix.com/lets-get-started/')]
+    assert snapshot['sections'][0][0] == 'HEADER'
+    snapshot['sections'].insert(1, ['NAV', '', 'Helix GTM Consulting', None])
+
+
+def check_parts(page, panel, width):
+    marks = page.locator('.hx9-mark').evaluate_all("""els => els.map(el => {
+        const s = getComputedStyle(el);
+        return [el.innerText, el.getAttribute('aria-hidden'), s.width, s.height, s.borderRadius,
+                s.color, s.backgroundColor, s.fontFamily, s.fontStyle, s.fontWeight, s.fontSize];
+    })""")
+    size, font = ('34px', '26px') if width <= 900 else ('40px', '30px')
+    expected = ['h', 'true', size, size, '9px', 'rgb(255, 255, 255)', 'rgb(193, 18, 31)',
+                'Georgia, "DejaVu Serif", serif', 'italic', '700', font]
+    assert marks == [expected] * (1 if panel else 2), marks
+    if panel:
+        style = page.evaluate("""() => {
+          const get = selector => getComputedStyle(document.querySelector(selector));
+          const footer = get('footer'), contact = get('header .contact');
+          return [footer.color, footer.backgroundColor, contact.color, contact.backgroundColor,
+                  [...document.querySelectorAll('thead th')].every(el => {
+                    const s = getComputedStyle(el);
+                    return s.color === footer.color && s.backgroundColor === footer.backgroundColor;
+                  })];
+        }""")
+        assert style == ['rgb(29, 20, 22)', 'rgb(243, 234, 223)', 'rgb(255, 253, 249)',
+                         'rgb(100, 18, 32)', True], style
+
+
 def capture(page, root, name, url, panel, width, filename):
     directory = root / 'public'
     headers = (directory / '_headers').read_text().split('Content-Security-Policy: ')[1].splitlines()[0]
@@ -58,8 +94,6 @@ def capture(page, root, name, url, panel, width, filename):
     def local(route):
         req = route.request
         parsed = urlsplit(req.url)
-        if parsed.hostname != urlsplit(ORIGIN).hostname:
-            return route.abort()
         if panel and req.is_navigation_request():
             return route.fulfill(body=panel['html'], content_type='text/html; charset=utf-8')
         file = (directory / unquote(parsed.path.lstrip('/'))).resolve()
@@ -80,13 +114,14 @@ def capture(page, root, name, url, panel, width, filename):
         if 'Content Security Policy' not in msg.text:
             return
         # Both builds block this optional image. Report it without its tracking parameters.
-        if msg.text.startswith("Loading the image 'https://www.googletagmanager.com/a?v=3&t=l&"):
+        if msg.text.startswith(("Loading the image 'https://www.googletagmanager.com/a?v=3&t=l&",
+                                "Loading the image 'https://www.googletagmanager.com/td?")):
             print(name, width, 'The image policy blocked the tag manager beacon.')
         else:
             errors.append(msg.text.split('?', 1)[0][:160])
 
     try:
-        page.route('**/*', local)
+        page.route(ORIGIN + '/**', local)
         page.on('pageerror', on_error)
         page.on('console', on_console)
         page.goto(ORIGIN + url, wait_until='load')
@@ -106,13 +141,14 @@ def capture(page, root, name, url, panel, width, filename):
         after = page.evaluate(DOM)
         layout = page.evaluate("() => document.documentElement.scrollWidth")
         if filename:
+            check_parts(page, panel, width)
             filename.parent.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=filename, full_page=True, animations='disabled', timeout=300000)
         if errors or (filename and layout > width):
             raise RuntimeError(f'{name} at {width} px, scroll width {layout}, browser errors {errors}')
         return before, after
     finally:
-        page.unroute('**/*', local)
+        page.unroute(ORIGIN + '/**', local)
         page.remove_listener('pageerror', on_error)
         page.remove_listener('console', on_console)
 
@@ -158,7 +194,7 @@ def main():
             page.set_default_timeout(120000)
             page.context.route('**/*', lambda route: route.abort())
             tabs.append(page)
-        for name, url in pages.items():
+        for name, url in sorted(pages.items(), key=lambda item: item[0] not in ("home", "wave-event-portfolio-plan", "results-pmf-scorecard")):
             group = 'widgets' if name in views[1] else 'pages'
             for width in WIDTHS:
                 case = f'{name}-{width}'
@@ -167,8 +203,11 @@ def main():
                     capture(tabs[i], roots[i], name, url, views[i].get(name), width, output if i else None)
                     for i in range(2)
                 ]
+                if group == 'widgets':
+                    for snapshot in before:
+                        expected_header(snapshot)
                 changed = {k for i in [0, 1] for k, v in before[i].items() if after[i][k] != v}
-                if changed - {'notices'}:
+                if changed:
                     failed = True
                 print(case, 'changes', sorted(changed), flush=True)
                 reports[group][case] = {
