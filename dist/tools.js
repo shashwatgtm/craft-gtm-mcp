@@ -17,6 +17,10 @@ const industryProp = {
     description: "Optional: your own company's sector, so the answer uses the usual buyers, measures and objections for what you sell. Leave it out and the tool reads the sector from your other inputs and names what it read. Format is text using one of the listed labels. For example, \"logistics_tech\".",
     enum: [...Object.keys(SECTOR_CHOICES), "other"]
 };
+const currencyProp = {
+    type: "string",
+    description: "Optional: your own currency for all amounts. Supply its three letter code or currency symbol as text. No amounts are converted."
+};
 export const tools = [
     {
         name: "pmf_scorecard",
@@ -294,6 +298,7 @@ export const tools = [
                     description: "How customers are billed. Format is text using one of the listed labels. For example, \"monthly\".",
                     enum: ["monthly", "annual"]
                 },
+                currency: currencyProp,
                 as_of: { type: "string", description: "The date the list was pulled (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
                 customers: {
                     type: "array",
@@ -306,7 +311,7 @@ export const tools = [
                             id: { type: "string", description: "An ID, never a name. Format is text. For example, \"account-001\"." },
                             signed: { type: "string", description: "Signing date (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
                             segment: { type: "string", description: "Segment label. Format is text. For example, \"manufacturers with 200 to 500 employees\"." },
-                            monthly_fee: { type: "number", description: "Monthly fee at signing (annual contracts: the yearly fee divided by 12). Format is a JSON number. For example, 24000." },
+                            monthly_fee: { type: "number", description: "Monthly fee at signing in your own currency (annual contracts: the yearly fee divided by 12). Format is a JSON number. For example, 24000." },
                             stopped: { type: "string", description: "Optional: the first date a payment was due and not paid (for annual contracts, the renewal date they did not renew), YYYY-MM-DD. Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
                             resumed: { type: "string", description: "Optional: date they paid again, if they came back (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
                             monthly_starts: {
@@ -345,9 +350,9 @@ export const tools = [
                 stop_line: { type: "number", description: "Optional (default 0.80): share of a cohort that must still pay at month 12. 0.80 is Shashwat's example line for a $36,000 contract, not a benchmark. Format is a JSON number." },
                 payback_line_months: { type: "number", description: "Optional (default 12): the longest acceptable paid payback in months. 12 is Shashwat's example line for a $36,000 contract, not a benchmark. Format is a JSON number." },
                 gross_margin: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): gross margin needed for the money section. Format is a JSON number. For example, 0.8." },
-                paid_cac: { type: "number", description: "Optional: paid-only CAC. Format is a JSON number. For example, 24000." },
-                blended_cac: { type: "number", description: "Optional: blended CAC, shown for contrast only. Format is a JSON number. For example, 24000." },
-                test_cap: { type: "number", description: "Optional: all-in budget for a capped test. Format is a JSON number. For example, 12." },
+                paid_cac: { type: "number", description: "Optional: paid CAC in your own currency. Format is a JSON number. For example, 24000." },
+                blended_cac: { type: "number", description: "Optional: blended CAC in your own currency, shown for contrast only. Format is a JSON number. For example, 24000." },
+                test_cap: { type: "number", description: "Optional: total budget for a capped test in your own currency. Format is a JSON number. For example, 12." },
                 win_rate_floor: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): a win rate the buyer is confident paid can reach. Format is a JSON number. For example, 0.8." },
                 win_rate_target: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): the highest win rate the buyer would believe. Format is a JSON number. For example, 0.8." },
                 churn_reasons: { type: "string", description: "Reasons in customers' words, comma or line separated. Format is text. For example, \"implementation delays and unclear ownership\"." },
@@ -358,7 +363,7 @@ export const tools = [
     },
     {
         "name": "segment_and_seat_cut_check",
-        "description": "Helps you decide which customer segment to back, and whether your pricing is safe if AI cuts seats: it takes each segment's ACV, sales cycle, accounts, deal source and CAC, its logo, gross and net retention, how you charge in your own words, and your seller ramp, cost and qualified demand, and returns one page per segment with payback, gross profit per dollar of CAC, seller capacity after ramp and cycle, and the renewal if customers cut a share of seats. Ask the person to confirm the segment split, their own win rate and what customers can cut before marking each as confirmed; anything not confirmed or not given is shown as missing, never guessed. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of scale_paid_check when you need segment economics, seller capacity and seat-reduction scenarios.",
+        "description": "Helps you decide which customer segment to back, and whether your pricing is safe if AI cuts seats: it takes each segment's ACV, sales cycle, accounts, deal source and CAC, its logo, gross and net retention, how you charge in your own words, and your seller ramp, cost and qualified demand, and returns one page per segment with payback, gross profit per unit of CAC, seller capacity after ramp and cycle, and the renewal if customers cut a share of seats. Ask the person to confirm the segment split, their own win rate and what customers can cut before marking each as confirmed; anything not confirmed or not given is shown as missing, never guessed. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of scale_paid_check when you need segment economics, seller capacity and seat-reduction scenarios.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -366,6 +371,7 @@ export const tools = [
                     "type": "string",
                     "description": "What you sell, in one line. Format is text. For example, \"invoice review service\"."
                 },
+                "currency": currencyProp,
                 "gross_margin_percent": {
                     "type": "number",
                     "description": "Gross margin as a percent (for example 72). Needed for payback and every profit sum. Format is a JSON number.",
@@ -398,7 +404,7 @@ export const tools = [
                             },
                             "acv": {
                                 "type": "number",
-                                "description": "Average contract value per year, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Average contract value per year, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "sales_cycle_days": {
@@ -417,7 +423,7 @@ export const tools = [
                             },
                             "cac": {
                                 "type": "number",
-                                "description": "Cost to win one customer in this segment, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Cost to win one customer in this segment, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "logo_retention_percent": {
@@ -498,7 +504,7 @@ export const tools = [
                             },
                             "seller_loaded_cost_per_year": {
                                 "type": "number",
-                                "description": "Full yearly cost of one seller, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Full yearly cost of one seller, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "ramped_deals_per_seller_per_year": {
@@ -535,17 +541,17 @@ export const tools = [
                             },
                             "buyer_cost_per_seat_per_year": {
                                 "type": "number",
-                                "description": "Optional: what one seat costs the buyer in a year, in salary and overhead, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Optional: what one seat costs the buyer in a year, in salary and overhead, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "usage_price_per_unit": {
                                 "type": "number",
-                                "description": "Optional: a price per unit of work you want to test, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Optional: a price per unit of work you want to test, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "run_cost_per_unit": {
                                 "type": "number",
-                                "description": "Optional: your cost to run one unit of work, in dollars. Format is a JSON number. For example, 24000.",
+                                "description": "Optional: your cost to run one unit of work, in your own currency. Format is a JSON number. For example, 24000.",
                                 "minimum": 0
                             },
                             "gross_retention_gate_percent": {
@@ -586,17 +592,17 @@ export const tools = [
                             },
                             "sizing_tam": {
                                 "type": "number",
-                                "description": "Optional: TAM in dollars from the sizing calculator on ICP Intelligence. Format is a JSON number. For example, 12.",
+                                "description": "Optional: TAM in your own currency from the sizing calculator on ICP Intelligence. Format is a JSON number. For example, 12.",
                                 "minimum": 0
                             },
                             "sizing_sam": {
                                 "type": "number",
-                                "description": "Optional: SAM in dollars from the sizing calculator. Format is a JSON number. For example, 12.",
+                                "description": "Optional: SAM in your own currency from the sizing calculator. Format is a JSON number. For example, 12.",
                                 "minimum": 0
                             },
                             "sizing_som": {
                                 "type": "number",
-                                "description": "Optional: year one SOM in dollars from the sizing calculator. Format is a JSON number. For example, 12.",
+                                "description": "Optional: year one SOM in your own currency from the sizing calculator. Format is a JSON number. For example, 12.",
                                 "minimum": 0
                             },
                             "sizing_year_one_customers": {

@@ -170,6 +170,18 @@ function checkRequiredInputs(name, args) {
     }
     return null;
 }
+// A single currency symbol is a complete unit. For that value only, use
+// the evidence guard's closed choice treatment, as punctuation alone
+// would otherwise be classified as a blank answer.
+function checkEvidence(name, args) {
+    const schema = listedTools.find(t => t.name === name)?.inputSchema;
+    const unit = typeof args?.currency === "string" ? args.currency.trim() : "";
+    if (!/^\p{Sc}$/u.test(unit))
+        return guardInputs(args, schema);
+    return guardInputs(args, {
+        ...schema, properties: { ...schema?.properties, currency: { type: "string", enum: [unit] } }
+    });
+}
 export function createServer() {
     const server = new Server({
         name: SERVER_NAME,
@@ -193,7 +205,7 @@ export function createServer() {
         // Bypass sectorChoiceNotice, withReadingGuide and holdBuyerCopy for scale_paid_check so customers/metrics arrays are not rewritten by copy wrappers and spec section 13 text order holds; keep guardInputs and softwareAdvice. Region does not affect this calculation.
         if (name === "scale_paid_check") {
             let typed = cleanDeep(request.params.arguments);
-            const inputEvidence = guardInputs(typed, listedTools.find(t => t.name === name)?.inputSchema);
+            const inputEvidence = checkEvidence(name, typed);
             typed = inputEvidence.args;
             const problem = checkRequiredInputs(name, typed);
             if (problem || inputEvidence.stop) {
@@ -225,7 +237,7 @@ export function createServer() {
         // copy wrappers stay off it; the input guard, the required input check, the software policy and escaping stay on.
         if (name === "segment_and_seat_cut_check") {
             let typed = cleanDeep(request.params.arguments);
-            const inputEvidence = guardInputs(typed, listedTools.find(t => t.name === name)?.inputSchema);
+            const inputEvidence = checkEvidence(name, typed);
             typed = inputEvidence.args;
             const problem = checkRequiredInputs(name, typed);
             if (problem || inputEvidence.stop) {

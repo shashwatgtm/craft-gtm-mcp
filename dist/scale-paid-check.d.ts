@@ -14,6 +14,7 @@ export interface ScalePaidMetricItem {
     period?: "month" | "year" | string;
 }
 export interface ScalePaidCheckInput {
+    currency?: string;
     product: string;
     business_model: string;
     billing_term: "monthly" | "annual";

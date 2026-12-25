@@ -1,3 +1,4 @@
+import { checkMoney } from "./check-money.js";
 import { missingInput } from './missing-input.js';
 import { generateRetentionPlaybook } from "./retention-playbook.js";
 import { generateCustomerInterviewKit } from "./interview-kit.js";
@@ -20,6 +21,7 @@ export interface ScalePaidMetricItem {
 }
 
 export interface ScalePaidCheckInput {
+  currency?: string;
   product: string;
   business_model: string;
   billing_term: "monthly" | "annual";
@@ -255,10 +257,6 @@ export function addDays(d: string, deltaDays: number): string {
   return `${year}-${pad2(month)}-${pad2(day)}`;
 }
 
-function formatMoney(n: number): string {
-  return `$${Math.round(n).toLocaleString("en-US")}`;
-}
-
 /** Remove any em-dash or en-dash from chained tool text so buyer-facing output has no dashes. */
 function stripDashes(s: string): string {
   return s.replace(/\s*[\u2014\u2013]\s*/g, ", ");
@@ -325,6 +323,7 @@ function keptPercent(share: number, line: number | null): string {
 export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   useExampleLines = true, readGroupMoney,
 }: { useExampleLines?: boolean; readGroupMoney?: (money: MoneySummary | null) => void } = {}): ScalePaidCheckResult {
+  const { currency, amount: formatMoney } = checkMoney(input?.currency);
   const rawCustomers = Array.isArray(input?.customers) ? input.customers : [];
   const rowsReceived = rawCustomers.length;
   if (rowsReceived > 2000) {
@@ -1331,6 +1330,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   const structuredContent: Record<string, unknown> = {
     as_of: asOf,
     billing_term: billingTerm,
+    currency,
     stop_line: stopLine,
     stop_line_is_default: stopLineIsDefault,
     payback_line_months: paybackLineMonths,

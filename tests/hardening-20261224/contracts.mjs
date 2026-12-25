@@ -67,8 +67,8 @@ function paid(s, text) {
     assert.ok(text.includes('Rows ' + field + ': ' + echo['rows_' + field] + '\n'), 'row count');
   }
   assert.ok(text.includes('Customers paying on ' + as_of + ': ' + echo.paying_on_as_of + ' of ' + echo.rows_used));
-  const revenue = Math.round(echo.mrr_on_as_of).toLocaleString('en-US');
-  assert.ok(text.includes('MRR) on ' + as_of + ': $' + revenue + ' across'), 'paying revenue');
+  const revenue = echo.mrr_on_as_of.toLocaleString('en-US', {maximumFractionDigits: 16});
+  assert.ok(text.includes('MRR) on ' + as_of + ': ' + (s.currency ? s.currency + ' ' + revenue : revenue + ' (currency not supplied)') + ' across'), 'paying revenue');
   assert.ok(text.includes('Base verdict: **' + verdicts[stop_rule.base_verdict] + '**'), 'base verdict');
   for (const group of groups) {
     assert.ok(text.includes('**' + group.name + ': ' + verdicts[group.verdict] + '.'), 'group verdict');

@@ -126,7 +126,7 @@ test('usage rates retain micro prices, zero run costs and loss making prices; ze
  const s={work_units_per_seat_per_year:50000000,usage_price_per_unit:0.00003,run_cost_per_unit:0};
  const r=result(s),c=r.structuredContent.segments[0].seat_cut;
  close(c.usage_rate_that_recovers_revenue,0.000024);close(c.usage_rate_that_keeps_gross_profit_before_run_cost,0.000018);
- assert.match(r.text,/\$0\.000024 a unit recovers/);assert.equal(c.usage_margin_after_run_cost,1);
+ assert.match(r.text,/0\.000024 \(currency not supplied\) a unit recovers/);assert.equal(c.usage_margin_after_run_cost,1);
  assert.equal(seg({...s,run_cost_per_unit:0.00006}).seat_cut.usage_margin_after_run_cost,-1);
  const free=seg({...s,usage_price_per_unit:0}).seat_cut;assert.equal(free.revenue_at_your_usage_price,0);assert.equal(free.usage_margin_after_run_cost,null);
 });

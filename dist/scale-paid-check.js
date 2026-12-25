@@ -1,3 +1,4 @@
+import { checkMoney } from "./check-money.js";
 import { missingInput } from './missing-input.js';
 import { generateRetentionPlaybook } from "./retention-playbook.js";
 import { generateCustomerInterviewKit } from "./interview-kit.js";
@@ -101,9 +102,6 @@ export function addDays(d, deltaDays) {
     }
     return `${year}-${pad2(month)}-${pad2(day)}`;
 }
-function formatMoney(n) {
-    return `$${Math.round(n).toLocaleString("en-US")}`;
-}
 /** Remove any em-dash or en-dash from chained tool text so buyer-facing output has no dashes. */
 function stripDashes(s) {
     return s.replace(/\s*[\u2014\u2013]\s*/g, ", ");
@@ -147,6 +145,7 @@ function keptPercent(share, line) {
         ? percent.toFixed(1) : String(Math.round(percent));
 }
 export function generateScalePaidCheck(input, { useExampleLines = true, readGroupMoney, } = {}) {
+    const { currency, amount: formatMoney } = checkMoney(input?.currency);
     const rawCustomers = Array.isArray(input?.customers) ? input.customers : [];
     const rowsReceived = rawCustomers.length;
     if (rowsReceived > 2000) {
@@ -1091,6 +1090,7 @@ export function generateScalePaidCheck(input, { useExampleLines = true, readGrou
     const structuredContent = {
         as_of: asOf,
         billing_term: billingTerm,
+        currency,
         stop_line: stopLine,
         stop_line_is_default: stopLineIsDefault,
         payback_line_months: paybackLineMonths,

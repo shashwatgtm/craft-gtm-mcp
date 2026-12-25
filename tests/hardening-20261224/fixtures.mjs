@@ -37,6 +37,7 @@ export const inputs = {
     current_interventions: 'Monthly calls', industry: 'saas', your_sector: 'saas',
   },
   scale_paid_check: {
+    currency: undefined,
     product, business_model: 'saas_subscription', billing_term: 'monthly', as_of: '2026-09-30',
     customers: [
       { id: 'R1', signed: '2025-01-12', segment: 'Operations', monthly_fee: 500,
@@ -49,6 +50,7 @@ export const inputs = {
     churn_reasons: 'Slow setup', interview_persona: 'Operations lead',
   },
   segment_and_seat_cut_check: {
+    currency: undefined,
     product, gross_margin_percent: 70, tracks_expansion: true, business_stage: 'Growth', industry: 'Software',
     segments: [{
       name: 'Operations', acv: 12000, sales_cycle_days: 45, accounts: 400,

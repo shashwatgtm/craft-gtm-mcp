@@ -12,7 +12,7 @@ Base verdict: **Pass**. Both latest signing quarters pass your checks.
 - Rows used: 2
 - Rows rejected: 0
 - Customers paying on 2026-09-30: 2 of 2 used rows
-- Monthly recurring revenue (MRR) on 2026-09-30: $900 across 2 paying customers
+- Monthly recurring revenue (MRR) on 2026-09-30: 900 (currency not supplied) across 2 paying customers
 - Earliest signed: 2025-01-12
 - Latest signed: 2025-05-12
 
@@ -35,8 +35,8 @@ Base verdict: **Pass**. Both latest signing quarters pass your checks.
 
 | Signing quarter | Customers | Month 3 | Month 6 | Month 9 | Month 12 | Revenue kept at month 12 (revenue kept at starting fees, no expansion) | Cohort sensitivity |
 |---|---:|---|---|---|---|---|---|
-| 2025-Q1 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% ($500 of $500, revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
-| 2025-Q2 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% ($400 of $400, revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
+| 2025-Q1 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% (500 (currency not supplied) of 500 (currency not supplied), revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
+| 2025-Q2 | 1 | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 1 of 1 (100%) | 100% (400 (currency not supplied) of 400 (currency not supplied), revenue kept at starting fees, no expansion) | One customer moves this cohort 100.0 points |
 
 ## Groups table
 
@@ -59,48 +59,48 @@ Base verdict: **Pass**. Both latest signing quarters pass your checks.
 Months seen across all 2 used rows (from 2025-01-12 to 2026-09-30): 20 months. Gross margin: 70%. Payback line: 12 months.
 
 ### All customers (whole base) (2 of 2 kept in window)
-- Average monthly fee: $450 across 2 window-base customers
-- Monthly margin: $315 ($450 x 70% gross margin)
+- Average monthly fee: 450 (currency not supplied) across 2 window-base customers
+- Monthly margin: 315 (currency not supplied) (450 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 2 of 2 kept)
 - Months seen: 20 months
-- Capped LTV (20-month cap): $6,300
-- Required paid CAC for 12-month payback line: $3,780
-- Paid-only CAC: $600; payback months: 1.9 months; capped LTV to paid CAC: 10.50x
-- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 11.67x
-- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+- Capped LTV (20-month cap): 6,300 (currency not supplied)
+- Required paid CAC for 12-month payback line: 3,780 (currency not supplied)
+- Paid-only CAC: 600 (currency not supplied); payback months: 1.9 months; capped LTV to paid CAC: 10.50x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): 540 (currency not supplied); capped LTV to blended CAC: 11.67x
+- Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
 
 ### Operations (2 of 2 kept in window)
-- Average monthly fee: $450 across 2 window-base customers
-- Monthly margin: $315 ($450 x 70% gross margin)
+- Average monthly fee: 450 (currency not supplied) across 2 window-base customers
+- Monthly margin: 315 (currency not supplied) (450 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 2 of 2 kept)
 - Months seen: 20 months
-- Capped LTV (20-month cap): $6,300
-- Required paid CAC for 12-month payback line: $3,780
-- Paid-only CAC: $600; payback months: 1.9 months; capped LTV to paid CAC: 10.50x
-- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 11.67x
-- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+- Capped LTV (20-month cap): 6,300 (currency not supplied)
+- Required paid CAC for 12-month payback line: 3,780 (currency not supplied)
+- Paid-only CAC: 600 (currency not supplied); payback months: 1.9 months; capped LTV to paid CAC: 10.50x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): 540 (currency not supplied); capped LTV to blended CAC: 11.67x
+- Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
 
 ### steady (1 of 1 kept in window)
-- Average monthly fee: $500 across 1 window-base customers
-- Monthly margin: $350 ($500 x 70% gross margin)
+- Average monthly fee: 500 (currency not supplied) across 1 window-base customers
+- Monthly margin: 350 (currency not supplied) (500 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 1 of 1 kept)
 - Months seen: 20 months
-- Capped LTV (20-month cap): $7,000
-- Required paid CAC for 12-month payback line: $4,200
-- Paid-only CAC: $600; payback months: 1.7 months; capped LTV to paid CAC: 11.67x
-- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 12.96x
-- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 12 or more opportunities: run a second capped quarter. 3 or fewer: stop. In between: fix the list or the message and repeat once.
+- Capped LTV (20-month cap): 7,000 (currency not supplied)
+- Required paid CAC for 12-month payback line: 4,200 (currency not supplied)
+- Paid-only CAC: 600 (currency not supplied); payback months: 1.7 months; capped LTV to paid CAC: 11.67x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): 540 (currency not supplied); capped LTV to blended CAC: 12.96x
+- Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 12 or more opportunities: run a second capped quarter. 3 or fewer: stop. In between: fix the list or the message and repeat once.
 
 ### untagged (1 of 1 kept in window)
-- Average monthly fee: $400 across 1 window-base customers
-- Monthly margin: $280 ($400 x 70% gross margin)
+- Average monthly fee: 400 (currency not supplied) across 1 window-base customers
+- Monthly margin: 280 (currency not supplied) (400 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 1 of 1 kept)
 - Months seen: 20 months
-- Capped LTV (20-month cap): $5,600
-- Required paid CAC for 12-month payback line: $3,360
-- Paid-only CAC: $600; payback months: 2.1 months; capped LTV to paid CAC: 9.33x
-- Blended CAC (shown for contrast only, do not use for paid budget decisions): $540; capped LTV to blended CAC: 10.37x
-- Capped test opportunity lines (on $5,000 budget at 10% floor and 30% target win rates): 15 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
+- Capped LTV (20-month cap): 5,600 (currency not supplied)
+- Required paid CAC for 12-month payback line: 3,360 (currency not supplied)
+- Paid-only CAC: 600 (currency not supplied); payback months: 2.1 months; capped LTV to paid CAC: 9.33x
+- Blended CAC (shown for contrast only, do not use for paid budget decisions): 540 (currency not supplied); capped LTV to blended CAC: 10.37x
+- Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 15 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
 
 
 ## Stop rule

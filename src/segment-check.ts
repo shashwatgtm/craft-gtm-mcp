@@ -1,3 +1,4 @@
+import { checkMoney } from "./check-money.js";
 // Segment and Seat Cut Check (guide 29 as one tool), first draft, 11 Nov 2026.
 // Question it answers: "Which segment should we back, and is our pricing safe if AI cuts seats?"
 // The value is exact sums on the server: retention and payback per segment on one band set, seller capacity
@@ -54,6 +55,7 @@ export interface SegmentInput {
 }
 
 export interface SegmentCheckInput {
+  currency?: string;
   product: string;
   gross_margin_percent?: number;
   tracks_expansion?: boolean;
@@ -91,7 +93,7 @@ export function retainedYears(retentionShare: number, years: number): number {
   return sum;
 }
 
-/** Cumulative gross profit per dollar of CAC by the end of a year, undiscounted, at one flat yearly retention. */
+/** Cumulative gross profit per unit of CAC by the end of a year, undiscounted, at one flat yearly retention. */
 export function grossProfitPerCacDollar(acv: number, marginShare: number, cac: number, retentionShare: number, years: number): number {
   return ((acv * marginShare) / cac) * retainedYears(retentionShare, years);
 }
@@ -197,9 +199,7 @@ export function readSeatCutBasis(sentence: string | undefined): { additional: bo
 
 // ---------- formatting (display only; every sum uses full precision) ----------
 
-const money = (n: number): string => `$${Math.round(n).toLocaleString("en-US")}`;
-const rate = (n: number): string => `$${Number(n.toPrecision(8)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 16 })}`;
-const perDollar = (n: number): string => `$${n.toFixed(2)}`;
+const perCacRatio = (n: number): string => `${n.toFixed(2)}x`;
 const one = (n: number): string => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
 const months = (n: number): string => `${(Math.round(n * 10) / 10).toFixed(1)} months`;
 const pct = (n: number): string => `${one(n)}%`;
@@ -252,6 +252,8 @@ interface Worked {
 }
 
 export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResult {
+  const { currency, amount: money } = checkMoney(input?.currency);
+  const rate = (n: number) => money(n, 2);
   const rawSegments = Array.isArray(input?.segments) ? input.segments : [];
   if (rawSegments.length < 1) return refusal("Give at least one segment with its name and numbers. Two or three segments is the usual split.");
   if (rawSegments.length > 4) return refusal(`You gave ${rawSegments.length} segments. This check reads up to 4 on one page. Merge the smallest ones or run it twice.`);
@@ -324,7 +326,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
         challenge: `${product}, sold to ${name}`,
         industry: text(input.industry) ?? null,
         business_stage: text(input.business_stage) ?? null,
-        acv_usd: given(s.acv) ?? null,
+        acv_usd: currency?.toUpperCase() === "USD" ? given(s.acv) ?? null : null,
         deal_cycle_days: given(s.sales_cycle_days) ?? null,
         nrr_percent: given(s.net_retention_percent) ?? null,
         tam_accounts: given(s.accounts) ?? null,
@@ -340,7 +342,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
       },
     };
   });
-  const showInputs = (o: Record<string, unknown>): string => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? v.toLocaleString("en-US") : `"${v}"`}`).join("; ");
+  const showInputs = (o: Record<string, unknown>): string => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? (k === "average_contract_value" || k === "acv_usd" ? money(v) : v.toLocaleString("en-US")) : `"${v}"`}`).join("; ");
 
   const splitTable = (): string[] => {
     const rows = ["| Segment | ACV | Sales cycle | Accounts | Deal source | CAC |", "|---|---|---|---|---|---|"];
@@ -384,7 +386,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
     lines.push("When the person has confirmed the split, run this check again with the split marked confirmed. Mark the win rate and the seat cut confirmed only when the person has confirmed each one. Anything not confirmed stays out of the sums.");
     return {
       text: stripDashes(lines.join("\n")),
-      structuredContent: { tool: "segment_and_seat_cut_check", stage: "waiting_for_confirmation", confirmed, confirmation_evidence: "caller_attestation_only", segments: rawSegments.map((s) => ({ name: text(s.name), acv: given(s.acv) ?? null, sales_cycle_days: given(s.sales_cycle_days) ?? null, accounts: given(s.accounts) ?? null, deal_source: text(s.deal_source) ?? null, cac: given(s.cac) ?? null })), handoffs },
+      structuredContent: { tool: "segment_and_seat_cut_check", currency, stage: "waiting_for_confirmation", confirmed, confirmation_evidence: "caller_attestation_only", segments: rawSegments.map((s) => ({ name: text(s.name), acv: given(s.acv) ?? null, sales_cycle_days: given(s.sales_cycle_days) ?? null, accounts: given(s.accounts) ?? null, deal_source: text(s.deal_source) ?? null, cac: given(s.cac) ?? null })), handoffs },
     };
   }
 
@@ -454,8 +456,8 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
         const first = change.firstLeader === "a" ? a : b, other = change.firstLeader === "a" ? b : a;
         leadChanges.push({ basis, first_leader: first.name, other: other.name, change_year: change.changeYear });
         laterNotes.push(change.changeYear === null
-          ? `On ${basis} retention, ${first.name} returns more gross profit per dollar of CAC than ${other.name} in every year to year 15.`
-          : `On ${basis} retention, ${first.name} returns more gross profit per dollar of CAC than ${other.name} at year one; ${other.name} first leads at year ${change.changeYear}. Any intervening ties do not count as a lead.`);
+          ? `On ${basis} retention, ${first.name} returns more gross profit per unit of CAC than ${other.name} in every year to year 15.`
+          : `On ${basis} retention, ${first.name} returns more gross profit per unit of CAC than ${other.name} at year one; ${other.name} first leads at year ${change.changeYear}. Any intervening ties do not count as a lead.`);
       }
     }
     if (worked.length === 2 && worked[0].perCac.gross && worked[1].perCac.gross && margin !== undefined) {
@@ -704,12 +706,12 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
   if (tracksExpansion) {
     lines.push("## Later years, for companies that track expansion");
     lines.push("");
-    lines.push("Gross profit per $1 of CAC, added up year by year at one flat retention rate, with no discounting. A planning sum, not a forecast. Read payback first; use this only if you measure expansion account by account.");
+    lines.push("Gross profit per unit of CAC, added up year by year at one flat retention rate, with no discounting. A planning sum, not a forecast. Read payback first; use this only if you measure expansion account by account.");
     lines.push("");
     lines.push(head, rule);
     for (const y of YEARS_SHOWN) {
-      lines.push(row(`By year ${y}, on gross retention`, (w) => (w.perCac.gross ? perDollar(w.perCac.gross[y]) : miss("ACV, CAC, gross margin and gross retention"))));
-      if (y > 1) lines.push(row(`By year ${y}, on net retention`, (w) => (w.perCac.net ? perDollar(w.perCac.net[y]) : miss("ACV, CAC, gross margin and net retention"))));
+      lines.push(row(`By year ${y}, on gross retention`, (w) => (w.perCac.gross ? perCacRatio(w.perCac.gross[y]) : miss("ACV, CAC, gross margin and gross retention"))));
+      if (y > 1) lines.push(row(`By year ${y}, on net retention`, (w) => (w.perCac.net ? perCacRatio(w.perCac.net[y]) : miss("ACV, CAC, gross margin and net retention"))));
     }
     lines.push("");
     for (const n of laterNotes) lines.push(`- ${n}`);
@@ -761,7 +763,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
   lines.push("Same inputs give the same page, so rerun it each quarter with new retention figures and before each renewal season with a new seat cut share, then compare line by line. Retention projections require a fresh cut outside reported retention and a share of opening ARR. Usage renewals assume unchanged work volume and rates. The motion and size lines are first drafts from other Helix tools, carried as passed and never recomputed here. The conclusion needs review if your seat cut share, retention figures or segment CAC change, or if a segment's payback moves past your gate. If gross retention sits under your gate while net retention looks sound, that is the moment for a second pair of eyes: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min");
 
   const structuredContent: Record<string, unknown> = {
-    tool: "segment_and_seat_cut_check",
+    tool: "segment_and_seat_cut_check", currency,
     stage: "worked",
     confirmed,
     confirmation_evidence: "caller_attestation_only",

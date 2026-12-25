@@ -7,7 +7,7 @@ Confirmation is reported by the calling chat. This server cannot verify that a p
 
 | Segment | ACV | Sales cycle | Accounts | Deal source | CAC |
 |---|---|---|---|---|---|
-| Operations | $12,000 | 45 days | 400 | Direct | $3,000 |
+| Operations | 12,000 (currency not supplied) | 45 days | 400 | Direct | 3,000 (currency not supplied) |
 
 Is this how last year's closed deals really divide: who signed, how they found you, the sales cycle and the contract value? If two rows look alike, they are one segment. If one row hides two kinds of buyer, split it.
 
@@ -21,8 +21,8 @@ Is this how last year's closed deals really divide: who signed, how they found y
 
 ## First drafts to run meanwhile (the only value passed on is the split)
 
-- Operations, motion: run the EPIC audit on GTM Alpha with challenge: "Approval tracking for operations teams, sold to Operations"; industry: "Software"; business stage: "Growth"; acv usd: 12,000; deal cycle days: 45; nrr percent: 104; tam accounts: 400; deal source: "Direct".
-- Operations, size: run the TAM, SAM and SOM calculator on ICP Intelligence with segment name: "Operations"; total potential companies: 400; average contract value: 12,000; icp percentage: 30; year1 market share target: 10.
+- Operations, motion: run the EPIC audit on GTM Alpha with challenge: "Approval tracking for operations teams, sold to Operations"; industry: "Software"; business stage: "Growth"; acv usd: Missing; deal cycle days: 45; nrr percent: 104; tam accounts: 400; deal source: "Direct".
+- Operations, size: run the TAM, SAM and SOM calculator on ICP Intelligence with segment name: "Operations"; total potential companies: 400; average contract value: 12,000 (currency not supplied); icp percentage: 30; year1 market share target: 10.
 
 ## What to do next
 

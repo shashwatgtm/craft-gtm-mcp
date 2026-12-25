@@ -41,6 +41,7 @@ export interface SegmentInput {
     sizing_year_one_customers?: number;
 }
 export interface SegmentCheckInput {
+    currency?: string;
     product: string;
     gross_margin_percent?: number;
     tracks_expansion?: boolean;
@@ -65,7 +66,7 @@ export declare function paybackMonths(cac: number, arr: number): number;
 export declare function paybackMonthsOnGrossProfit(cac: number, arr: number, marginShare: number): number;
 /** Sum of r^t for t = 0 to years - 1: how many "first years" of revenue a customer gives over the period. */
 export declare function retainedYears(retentionShare: number, years: number): number;
-/** Cumulative gross profit per dollar of CAC by the end of a year, undiscounted, at one flat yearly retention. */
+/** Cumulative gross profit per unit of CAC by the end of a year, undiscounted, at one flat yearly retention. */
 export declare function grossProfitPerCacDollar(acv: number, marginShare: number, cac: number, retentionShare: number, years: number): number;
 /** The first year (2 to maxYears) in which the other segment strictly leads. Ties do not count. */
 export declare function leadChangeYear(valueA: (years: number) => number, valueB: (years: number) => number, maxYears?: number): {

@@ -21,7 +21,7 @@ How to read it: these are retention and payback, not a fit score, and every segm
 |---|---|
 | Pricing unit | seats (your choice) |
 | Share of seats cut | 20% |
-| Renewal of one account | $9,600, from $12,000 |
+| Renewal of one account | 9,600 (currency not supplied), from 12,000 (currency not supplied) |
 | Logo retention after the cut | 90%, unchanged |
 | Gross retention after the cut | Missing: needs written confirmation that these additional cuts are not included in reported retention, gross retention and the share of revenue in accounts that cut |
 | Net retention after the cut | Missing: needs written confirmation that these additional cuts are not included in reported retention |
@@ -37,7 +37,7 @@ The split you confirmed:
 
 | Segment | ACV | Sales cycle | Accounts | Deal source | CAC |
 |---|---|---|---|---|---|
-| Operations | $12,000 | 45 days | 400 | Direct | $3,000 |
+| Operations | 12,000 (currency not supplied) | 45 days | 400 | Direct | 3,000 (currency not supplied) |
 
 - Gross margin used in every profit sum: 70%.
 - Segment split: the caller reports confirmation.
@@ -49,21 +49,21 @@ The split you confirmed:
 
 ### Retention and payback
 
-- Payback on CAC and ARR: 3.0 months ($3,000 CAC over $1,000 of contract revenue a month).
-- Payback on gross profit: 4.3 months ($3,000 CAC over $700 of gross profit a month, at your 70% margin).
+- Payback on CAC and ARR: 3.0 months (3,000 (currency not supplied) CAC over 1,000 (currency not supplied) of contract revenue a month).
+- Payback on gross profit: 4.3 months (3,000 (currency not supplied) CAC over 700 (currency not supplied) of gross profit a month, at your 70% margin).
 - Retention: logo 90%; gross 92%; net 104%; expansion 12 points.
 
 ### Seller capacity
 
 - Selling months left in year one: 7.5 (12, less 3 of ramp, less a 1.5 month sales cycle before the first close).
 - Deals one new seller closes in year one: 11.3 (7.5 months at 18 a year).
-- Contract value one seller books in year one: $135,000.
-- Payback on the seller's cost, per deal: 15.2 months ($120,000 over 11.3 deals, over $700 of gross profit a month per deal).
+- Contract value one seller books in year one: 135,000 (currency not supplied).
+- Payback on the seller's cost, per deal: 15.2 months (120,000 (currency not supplied) over 11.3 deals, over 700 (currency not supplied) of gross profit a month per deal).
 - Year one customer target: 12, from your own target.
 - Sellers that target needs, all hired on day one: 1.1.
-- CAC budget that target implies: $36,000 (12 customers at $3,000).
+- CAC budget that target implies: 36,000 (currency not supplied) (12 customers at 3,000 (currency not supplied)).
 - Qualified opportunities that target needs: 48, at your 25% win rate.
-- Pipeline value that target needs: $576,000.
+- Pipeline value that target needs: 576,000 (currency not supplied).
 - Sellers your qualified demand can carry: 1.7 (10 qualified opportunities a month, and one ramped seller needs 6 a month).
 - Wins that demand supports in year one: 18.8 (10 a month over 7.5 selling months, at your win rate).
 - How to read it: this is year one, not a full year. Ramp and the sales cycle cut it, and qualified demand sets the ceiling. Count only qualified opportunities really assigned to sellers. Size the team from this, never from a market share.
@@ -72,17 +72,17 @@ The split you confirmed:
 
 - What you bill on, in your words: "Per seat". Read as: seats (your choice).
 - What a customer can cut, and when: "Seats at renewal".
-- Renewal of one account if 20% of seats go: on seats $9,600; on usage $12,000, because that bill follows the work done and not the seat count; on your pricing $9,600.
+- Renewal of one account if 20% of seats go: on seats 9,600 (currency not supplied); on usage 12,000 (currency not supplied), because that bill follows the work done and not the seat count; on your pricing 9,600 (currency not supplied).
 - Across the base: Missing: needs written confirmation that these additional cuts are not included in reported retention, the share of revenue in accounts that would cut, and the pricing unit.
-- Seats: 20 at $600 each; 4 cut; revenue lost $2,400 a year.
-- The usage rate that replaces it: those seats did 800 units of work a year, so $3.00 a unit recovers the revenue, and $2.10 plus your run cost keeps the gross profit. That is a floor, not a price.
-- The buyer's side: 4 fewer seats saves the buyer $160,000 a year, $200.00 a unit. Your price sits between the floor and that.
-- At your $4.00 a unit: $3,200 a year, 1.3 times what the cut seats paid, and 2% of the buyer's saving; margin 75% after run cost. Count retries and failed attempts in run cost.
+- Seats: 20 at 600 (currency not supplied) each; 4 cut; revenue lost 2,400 (currency not supplied) a year.
+- The usage rate that replaces it: those seats did 800 units of work a year, so 3.00 (currency not supplied) a unit recovers the revenue, and 2.10 (currency not supplied) plus your run cost keeps the gross profit. That is a floor, not a price.
+- The buyer's side: 4 fewer seats saves the buyer 160,000 (currency not supplied) a year, 200.00 (currency not supplied) a unit. Your price sits between the floor and that.
+- At your 4.00 (currency not supplied) a unit: 3,200 (currency not supplied) a year, 1.3 times what the cut seats paid, and 2% of the buyer's saving; margin 75% after run cost. Count retries and failed attempts in run cost.
 - Contract terms that limit a seat cut: a platform fee (revenue no seat count moves), a minimum commit or seat floor (a limit on the cut), a multi year term (time to move the account), and a usage meter in the first contract (revenue that rises with AI use).
 
 ### Size (first draft from the sizing calculator on ICP Intelligence)
 
-- TAM $4,800,000; SAM $1,440,000; SOM in year one $144,000; customers needed 12. These are the calculator's figures, carried as you passed them.
+- TAM 4,800,000 (currency not supplied); SAM 1,440,000 (currency not supplied); SOM in year one 144,000 (currency not supplied); customers needed 12. These are the calculator's figures, carried as you passed them.
 - How to read it: the calculator multiplies the counts you give it and brings none of its own. Its pipeline line uses an example win rate of one in three; the opportunity and pipeline lines above use your own rate instead. A year one share is a planning assumption, not a forecast.
 
 ### Motion (first draft from the EPIC audit on GTM Alpha)
@@ -92,19 +92,19 @@ The split you confirmed:
 
 ## Later years, for companies that track expansion
 
-Gross profit per $1 of CAC, added up year by year at one flat retention rate, with no discounting. A planning sum, not a forecast. Read payback first; use this only if you measure expansion account by account.
+Gross profit per unit of CAC, added up year by year at one flat retention rate, with no discounting. A planning sum, not a forecast. Read payback first; use this only if you measure expansion account by account.
 
 | Line | Operations |
 |---|---|
-| By year 1, on gross retention | $2.80 |
-| By year 3, on gross retention | $7.75 |
-| By year 3, on net retention | $8.74 |
-| By year 5, on gross retention | $11.93 |
-| By year 5, on net retention | $15.17 |
-| By year 7, on gross retention | $15.48 |
-| By year 7, on net retention | $22.12 |
-| By year 10, on gross retention | $19.80 |
-| By year 10, on net retention | $33.62 |
+| By year 1, on gross retention | 2.80x |
+| By year 3, on gross retention | 7.75x |
+| By year 3, on net retention | 8.74x |
+| By year 5, on gross retention | 11.93x |
+| By year 5, on net retention | 15.17x |
+| By year 7, on gross retention | 15.48x |
+| By year 7, on net retention | 22.12x |
+| By year 10, on gross retention | 19.80x |
+| By year 10, on net retention | 33.62x |
 
 ## First draft: signals to watch for your pricing unit (from the retention playbook)
 
@@ -129,8 +129,8 @@ The score is the sum of each signal scaled 0 to 100 and multiplied by its weight
 ## Steps and what passed between them
 
 - Step one, you: the segment split, confirmed. Only the split passes on: each segment's ACV and account count go to the motion and size first drafts.
-- Operations, to the EPIC audit on GTM Alpha: challenge: "Approval tracking for operations teams, sold to Operations"; industry: "Software"; business stage: "Growth"; acv usd: 12,000; deal cycle days: 45; nrr percent: 104; tam accounts: 400; deal source: "Direct".
-- Operations, to the sizing calculator on ICP Intelligence: segment name: "Operations"; total potential companies: 400; average contract value: 12,000; icp percentage: 30; year1 market share target: 10.
+- Operations, to the EPIC audit on GTM Alpha: challenge: "Approval tracking for operations teams, sold to Operations"; industry: "Software"; business stage: "Growth"; acv usd: Missing; deal cycle days: 45; nrr percent: 104; tam accounts: 400; deal source: "Direct".
+- Operations, to the sizing calculator on ICP Intelligence: segment name: "Operations"; total potential companies: 400; average contract value: 12,000 (currency not supplied); icp percentage: 30; year1 market share target: 10.
 - Step two, this server: retention, payback, seller capacity and the seat cut sums. These steps do not feed each other; each reads your inputs.
 - Operations, to the retention playbook on this server: customer segment "Operations"; business model "saas subscription"; current churn rate "1.0% monthly".
 
