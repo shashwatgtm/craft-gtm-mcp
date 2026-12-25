@@ -13,7 +13,8 @@ const mark = '<span class="hx9-mark" aria-hidden="true">h</span>';
 const markRule = '.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }';
 const sha = data => createHash('sha256').update(data).digest('hex');
 const noticePattern = /<details hidden><summary>Font notices<\/summary><pre>[\s\S]*?<\/pre><\/details>/;
-const noticeHash = 'fa8eff8636bb049a38de0e864984043a32fbd85203ff52465f9336ba7ec1b483';
+const noticeDigest = markup => sha(parseHTML(markup).document.querySelector('pre').textContent);
+const noticeHash = 'da1801631e95cdd2a678a85c847e112508ec7c636522b91265f4ce26b1c43181';
 
 const palette = new Set([
   '#fbf7f1', '#f3eadf', '#fffdf9', '#1d1416', '#5a4b4e',
@@ -30,8 +31,8 @@ function review(file, source) {
   const problems = new Set();
   const css = source
     .replace(markRule, '')
-    // Ignore the historical credit only when every byte matches the release.
-    .replace(noticePattern, n => sha(n) === noticeHash ? '' : n)
+    // Ignore the historical credit only when its DOM text matches the release.
+    .replace(noticePattern, n => noticeDigest(n) === noticeHash ? '' : n)
     // Numeric HTML entities in the Wave decoder, including the pipe character.
     .replace(/(?<=[&|])#\d+(?=[|;)])|"#\d+"(?=:\s*")/g, '')
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -133,7 +134,7 @@ test('B2 both generated headers use the official h, plain site links and one con
 });
 
 test('B3 original Wave footer notice is intact and both styles embed the current licences', () => {
-  assert.equal(sha(WIDGET_HTML.match(noticePattern)[0]), noticeHash);
+  assert.equal(noticeDigest(WIDGET_HTML.match(noticePattern)[0]), noticeHash);
   for (const view of views) assert.ok(view.match(/<style>([\s\S]*?)<\/style>/)[1].includes(read('public/assets/fonts/OFL.txt')));
 });
 

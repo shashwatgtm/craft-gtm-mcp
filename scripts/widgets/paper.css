@@ -19,6 +19,7 @@
   --ink: #1D1416;
   --muted: #5A4B4E;
   --ox: #641220;
+  --signal: #C1121F;
   --hover: #4D0D18;
   --line: #EADFD6;
   --rule: #E3D3CA;
@@ -50,6 +51,44 @@ header p {
   font-size: .9rem;
   font-weight: 600;
 }
+.site-bar, .identity, nav, .site-bar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.site-bar {
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.identity { margin-right: auto; }
+.identity p { color: var(--ink); font-size: 1rem; }
+.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }
+.hx9-mark { border-radius: 9px; }
+.site-bar a {
+  min-height: 44px;
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+}
+.site-bar nav a:hover { text-decoration: underline; }
+.site-bar .contact {
+  padding: 10px 16px;
+  background: var(--ox);
+  color: var(--cream);
+  border-radius: 10px;
+}
+.site-bar .contact:hover { background: var(--hover); }
+@media (max-width: 900px) {
+  .hx9-mark { width: 34px; height: 34px; font-size: 26px; }
+}
+@media (max-width: 680px) {
+  .site-bar { justify-content: space-between; gap: 8px; }
+  .identity { flex-basis: 100%; }
+  .site-bar a { font-size: .875rem; }
+  .site-bar .contact { padding-inline: 12px; }
+}
 h1, h2, h3, h4, h5, h6 {
   font-family: "Fraunces", serif;
   font-weight: 600;
@@ -79,7 +118,7 @@ pre { line-height: 1.7; }
 footer {
   margin-top: var(--space);
   background: var(--sand);
-  color: var(--muted);
+  color: var(--ink);
   font-size: .9rem;
   border-top: 1px solid var(--rule);
 }
@@ -140,7 +179,7 @@ a:hover, #clear-filter:hover { color: var(--hover); }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--cream); }
 caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
 td, th { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-thead th { background: var(--sand); }
+thead th { background: var(--sand); color: var(--ink); }
 .market-cards, .result-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
