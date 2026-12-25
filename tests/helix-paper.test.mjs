@@ -5,6 +5,15 @@ import test from 'node:test';
 import { HELIX_RESULTS_HTML } from '../dist/helix-results-html.js';
 import { WIDGET_HTML } from '../dist/widget-document.js';
 
+import { createHash } from 'node:crypto';
+
+// Official header from gtmhelix-main b53242a2. Only this literal rule may use white and the logo type.
+const mark = '<span class="hx9-mark" aria-hidden="true">h</span>';
+const markRule = '.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }';
+const sha = data => createHash('sha256').update(data).digest('hex');
+const noticePattern = /<details hidden><summary>Font notices<\/summary><pre>[\s\S]*?<\/pre><\/details>/;
+const noticeHash = 'fa8eff8636bb049a38de0e864984043a32fbd85203ff52465f9336ba7ec1b483';
+
 const palette = new Set([
   '#fbf7f1', '#f3eadf', '#fffdf9', '#1d1416', '#5a4b4e',
   '#641220', '#4d0d18', '#eadfd6', '#e3d3ca', '#f6e1dd',
@@ -19,6 +28,9 @@ const sky = new Set([
 function review(file, source) {
   const problems = new Set();
   const css = source
+    .replace(markRule, '')
+    // Ignore the historical credit only when every byte matches the release.
+    .replace(noticePattern, n => sha(n) === noticeHash ? '' : n)
     // Numeric HTML entities in the Wave decoder, including the pipe character.
     .replace(/(?<=[&|])#\d+(?=[|;)])|"#\d+"(?=:\s*")/g, '')
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -73,4 +85,64 @@ test('Helix Paper covers all shipped styles, script colours and both generated v
     assert.ok(fonts.length >= 2 && fonts.every(([, bytes]) => embedded.has(bytes)), module + ' uses repository fonts');
   }
   assert.deepEqual(problems, []);
+});
+
+const read = path => readFileSync(path, 'utf8');
+const views = [HELIX_RESULTS_HTML, WIDGET_HTML];
+
+test('B1 official h in every page header and footer at both sizes', () => {
+  const css = read('public/assets/helix.css');
+  assert.ok(css.includes(markRule));
+  assert.match(css, /@media \(max-width: 900px\) \{[^@]*?\.hx9-mark \{ width: 34px; height: 34px; font-size: 26px; \}/);
+  assert.ok(css.includes('--signal: #C1121F;'));
+  assert.ok(read('public/assets/helix-look.css').includes('.hx-look .hx9-mark { border-radius: 9px; }'));
+  for (const path of readdirSync('public', {recursive:true}).filter(p => p.endsWith('.html'))) {
+    const page = read('public/' + path);
+    for (const section of ['header','footer']) {
+      const area = page.match(new RegExp('<' + section + '\\b[\\s\\S]*?</' + section + '>'))?.[0];
+      assert.ok(area?.includes(mark), path + ' ' + section);
+    }
+    assert.equal(page.split(mark).length, 3, path);
+  }
+});
+
+test('B1 official favicon bytes from tools hub 0aaaf573 and main b53242a2', () => {
+  for (const [file, digest] of Object.entries({
+    'favicon.svg': '43403cc661d58cf12ec4c8bdfbf1a1f2aa8999b0cdfcb42f2cee04568a43c27b',
+    'favicon.ico': '51ca84ab6f66054702c28be90735bdf86e26c1a74dbbc10a9defb67cbaced28e',
+    'apple-touch-icon.png': 'd1caed5a0aaa89087377c923a117a8c68733725ddffe2cd2652bb4d8a3e820d3',
+  })) assert.equal(sha(readFileSync('public/' + file)), digest, file);
+});
+
+test('B2 both generated headers use the official h, plain site links and one contact action', () => {
+  for (const html of views) {
+    const header = html.match(/<header>[\s\S]*?<\/header>/)[0];
+    assert.equal(header.split(mark).length, 2);
+    assert.ok(html.includes(markRule) && html.includes('.hx9-mark { border-radius: 9px; }'));
+    assert.ok(html.includes('--signal: #C1121F;'));
+    assert.match(html, /@media \(max-width: 900px\) \{\s*\.hx9-mark \{ width: 34px; height: 34px; font-size: 26px; \}/);
+    assert.match(header, /<nav[^>]*>.*>All tools<\/a>.*>Guides<\/a><\/nav>/);
+    assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+      'https://tools.gtmhelix.com/tools/', 'https://gtmhelix.com/guides/', 'https://gtmhelix.com/lets-get-started/',
+    ]);
+    assert.equal(header.split('Work with Shashwat').length, 2);
+    assert.equal(header.split('class="contact"').length, 2);
+  }
+});
+
+test('B3 original Wave footer notice is intact and both styles embed the current licences', () => {
+  assert.equal(sha(WIDGET_HTML.match(noticePattern)[0]), noticeHash);
+  for (const view of views) assert.ok(view.match(/<style>([\s\S]*?)<\/style>/)[1].includes(read('public/assets/fonts/OFL.txt')));
+});
+
+test('M1 footer text and table headings use ink on sand for AAA contrast', () => {
+  for (const view of views) {
+    const css = view.match(/<style>([\s\S]*?)<\/style>/)[1];
+    assert.match(css, /--ink: #1D1416;/);
+    assert.match(css, /--sand: #F3EADF;/);
+    for (const selector of ['footer', 'thead th']) {
+      const rule = css.match(new RegExp('\\n' + selector + ' \\{([^}]+)\\}'))[1];
+      assert.ok(rule.includes('background: var(--sand);') && rule.includes('color: var(--ink);'));
+    }
+  }
 });
