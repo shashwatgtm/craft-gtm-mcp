@@ -191,4 +191,4 @@ Demand generation head: check “Weekly usage” with the retention owner agains
 - the churn reasons, in the customers’ own words (it would change this kit, which would become a playbook with a signal, a step, an owner and a draft message for each reason)
 
 
-Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or North America? Add it to your description and rerun.

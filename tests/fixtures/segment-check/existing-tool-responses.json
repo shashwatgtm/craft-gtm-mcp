@@ -1,5 +1,5 @@
 {
-  "source_commit": "533e9791f1fc9571434de1da9d21a1cb11ef7754",
+  "source_commit": "7a4d2dd2c1421277ed25492a1ddd588c700abee4",
   "cases": [
     {
       "tool": "pmf_scorecard",
@@ -9,7 +9,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "c604f950d2732a91d189371ec9e09898b336f68ea36d83f6744d77a3e1a26bb3"
+      "sha256": "b499e84abe344c351a1faf684b7c737ec97dfcab0147ad567716bef4411225d0"
     },
     {
       "tool": "launch_commander",
@@ -24,7 +24,7 @@
         "budget_level": "bootstrap",
         "business_model": "services"
       },
-      "sha256": "bcb02fddeb4e4b8e1d7e39df6e8798240b3c2f86f459e366f1de409d2824f981"
+      "sha256": "904313c608b0a31093db10acc1414f9a7c9ae28e8fcb517fd0b65c21093c2914"
     },
     {
       "tool": "customer_interview_kit",
@@ -33,7 +33,7 @@
         "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews.",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "1ea2de8db176337958bb36fd2d4cc15f0bb53aab20234ca3dc3a4e5fb820b7b6"
+      "sha256": "b57e0a213994357db6f212ba2622f728333e2a48e287051082b7be2bc2d7fa90"
     },
     {
       "tool": "retention_playbook",
@@ -44,7 +44,7 @@
         "product": "Dispatch planning software",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "61a9ab84256d421c474717b78b638942536e1178cfebee5b76363bec421396b5"
+      "sha256": "58969fbe79bb49caac39415e89f058e35cb8589310521b0e8a161328ab3080bc"
     },
     {
       "tool": "partner_architect",
@@ -58,7 +58,7 @@
         "existing_partners": "One integrator made two introductions but neither became a paid account.",
         "business_model": "saas"
       },
-      "sha256": "752c5502f2c9b3c0ed0204f0262ed8ff0a3721c697051d80a208edeb17e26ecf"
+      "sha256": "ea8f57f9eb9c03695abe38039ac480eeafe63e9b9a7c9a01af6f8dc31c55f17a"
     },
     {
       "tool": "crisis_planner",
@@ -69,7 +69,7 @@
         "data_sensitivity": "high_pii_financial",
         "potential_crises": "A settlement outage prevents two bank customers from closing their books. No evidence of data exposure yet."
       },
-      "sha256": "b4e517f50ee1dff46a25d7c049c9c10a7c6badd85423998e74cbe1896b965805"
+      "sha256": "66f31db3c235d5b138e5e430d53576381f2051be26812a393e544ae17b8b05c7"
     },
     {
       "tool": "competitive_intel",
@@ -79,7 +79,7 @@
         "common_objections": "Our TMS already assigns routes. Switching will disrupt peak season.",
         "your_strengths": "Dispatcher can reassign a failed delivery and notify the depot in one view. Time saved is not measured."
       },
-      "sha256": "d7dba1e1db50143da708e12b6ee1ac3e9ea49156d74180653d6c4441bc99097e"
+      "sha256": "2ee6a051b352b21b96a15b9739d0d46addf047d2e86320e00105c5a3924d4451"
     },
     {
       "tool": "craft_gtm_analyzer",
@@ -89,7 +89,7 @@
         "intended_audience": "CEO and CRO of a pre Series A logistics software business",
         "desired_outcome": "Decide whether to keep the 12 customer target or reduce launch scope"
       },
-      "sha256": "e7023fb735a87d7db12fd5e4d2ddc46963e57de868b7bcdcdd5ac7017c0505ef"
+      "sha256": "c94b3f8c2110d2cd6bdb5937e446310a545c02e46a96ec23043914c57a7410a6"
     },
     {
       "tool": "scale_paid_check",

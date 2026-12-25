@@ -5,14 +5,14 @@
     "version": "2.2.25"
   },
   "answers": {
-    "pmf_scorecard": "d07398ed6c183bb47c64ee93fc0c836532951676012ce0b1287917133f9d0b82",
-    "launch_commander": "f4f2c6b09215f94d7595060742bf22bc6d785818141eccd5b0c87c9c8f43a98e",
-    "customer_interview_kit": "acfca945a6fd36bbed284ce50b3e20705fe4c428696a0594493994e2589a946c",
-    "retention_playbook": "5724ff29beb2541036dd0c06384eb036b88b64df1629dee469b464452c9fe6df",
-    "partner_architect": "fa8d7e9da4377ba39a0fe5459f3361686adb83b5173f1370a8f8e157af81c4d9",
-    "crisis_planner": "7ffafb0b1463d50e26dc63492e7e89c8a2a25aace74b36754217389606ffbeec",
-    "competitive_intel": "d5c51f151763700d40c719d0dc87ad19ec75bef996ab03e10474bbddef24cc23",
-    "craft_gtm_analyzer": "178970b6516efbd3182e793e7f63299fbd67501eb390077bf089fa6b545726ee",
+    "pmf_scorecard": "e6af273c1c523d8ca82710ef1dde886d4694187b5e64f75ae61ed7f46b9ded90",
+    "launch_commander": "c769cc28d403831c6e22fa656971ac9552546de625981b435368fb172f21b587",
+    "customer_interview_kit": "c4f26424660ea37ad8ff23c6e3cf26718216daadaffc50db9d0a3e0036e78249",
+    "retention_playbook": "f4db3b64278ef1a4b12de047aa8bf5f0b03fde733013e92b84da813e463158c2",
+    "partner_architect": "278798787dc97b96ce64a32cb104e0bd9a71111dd107a646b9a92ea272a25dae",
+    "crisis_planner": "6113c694df84da315af0ca78edb1162c44b42f0fe68e0a69cb0c2dc4d442fc47",
+    "competitive_intel": "e8fe52645a423100d6019de32e648a4785f9d29372eeb6472723cbbad21ad02f",
+    "craft_gtm_analyzer": "aeea656572910e99d8ca48651f2be6a74c2418eb0566b3260d9d303eae06f8a7",
     "scale_paid_check": "79ebe76606352e1b104653f88935193d25f1f1ba2e2fc638ec81f121f7aee8fa",
     "segment_and_seat_cut_check": "a3656070aaa599a9aa1e1a9496951a2a63313fb6ef0013f829b5ab7ce628cf66"
   }

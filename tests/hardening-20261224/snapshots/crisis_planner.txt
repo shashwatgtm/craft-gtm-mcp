@@ -73,4 +73,4 @@ Demand generation head: ask the incident lead whether campaigns for â€œOur teamâ
 - what the company sells, in the company input, as the name followed by a short description (it would change which crises and which words are used, and who is on the team)
 
 
-Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or North America? Add it to your description and rerun.
