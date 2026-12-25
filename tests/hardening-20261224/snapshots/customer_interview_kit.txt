@@ -35,7 +35,7 @@ Select follow ups only after the five neutral questions. Do not treat the hypoth
 - [ ] Tested recording equipment if recording is permitted
 - [ ] Prepared note-taking template
 - [ ] Sent calendar invite with clear agenda
-- [ ] Confirmed interview timing (45-60 min recommended)
+- [ ] Confirmed interview timing (45 to 60 min recommended)
 - [ ] Prepared incentive (if applicable)
 
 ---
@@ -61,7 +61,7 @@ Select follow ups only after the five neutral questions. Do not treat the hypoth
 
 ---
 
-## Core Questions (25-30 min)
+## Core Questions (25 to 30 min)
 
 ### Main Line of Inquiry
 
@@ -109,7 +109,7 @@ Select follow ups only after the five neutral questions. Do not treat the hypoth
 - What happens if this problem isn't solved?
 - How much time or money does this cost you currently, and where is that written down?
 
-**Silence technique:** After an answer, wait 3-5 seconds. They often add the most valuable insights in the silence.
+**Silence technique:** After an answer, wait 3 to 5 seconds. They often add the most valuable insights in the silence.
 
 ---
 

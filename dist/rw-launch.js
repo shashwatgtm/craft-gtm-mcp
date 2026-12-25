@@ -724,7 +724,7 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
         else if (dated)
             briefParts.push(`The launch date is ${when.label}, ${days} ${plural(days, 'day', 'days')} away.`);
         else
-            briefParts.push(`${when.label} is about ${days} days away, counted to an assumed date in the middle of the period ${EXAMPLE_FIGURE}; the schedule below therefore counts in weeks before launch.`);
+            briefParts.push(`${when.label} is about ${days} ${plural(days, 'day', 'days')} away, counted to an assumed date in the middle of the period ${EXAMPLE_FIGURE}; the schedule below therefore counts in weeks before launch.`);
     }
     else if (dated)
         briefParts.push(`The launch date is ${when.label}. No confirmed assessment date was supplied, so overdue status is unknown.`);

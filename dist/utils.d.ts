@@ -34,6 +34,7 @@ export interface ParsedMetrics {
     raw: string;
 }
 export declare function parseMetrics(metricsText: string): ParsedMetrics;
+export declare function counted(value: string | number, singular: string, plural?: string): string;
 export declare function pct(n: number): string;
 export declare function roundTypedPercents(text: string): string;
 export declare function scoreMetric(value: number | undefined, benchmarks: {

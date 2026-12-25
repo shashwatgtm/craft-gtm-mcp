@@ -388,6 +388,11 @@ export function parseMetrics(metricsText: string): ParsedMetrics {
 
 // Run 20 (ledger A17-O20): a number printed as a percentage has at most one decimal and never shows float noise
 // (0.8 * 12 is 9.600000000000001 in floating point and is printed as 9.6). The score itself always uses the exact value.
+// Use the displayed count, including rounded values such as 1.0.
+export function counted(value: string | number, singular: string, plural = singular + 's'): string {
+  return `${value} ${Number(value) === 1 ? singular : plural}`;
+}
+
 export function pct(n: number): string {
   if (!Number.isFinite(n)) return String(n);
   const r = Number(n.toFixed(1));

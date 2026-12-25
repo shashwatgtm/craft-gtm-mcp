@@ -51,8 +51,8 @@ Base verdict: **Pass**. Both latest signing quarters pass your checks.
 
 - **Operations:** 2 customers in window base (under 5): too few customers to read, no verdict.
 - **seasonal:** 0 customers in window base (under 5): too few customers to read, no verdict.
-- **steady:** 1 customers in window base (under 5): too few customers to read, no verdict.
-- **untagged:** 1 customers in window base (under 5): too few customers to read, no verdict.
+- **steady:** 1 customer in window base (under 5): too few customers to read, no verdict.
+- **untagged:** 1 customer in window base (under 5): too few customers to read, no verdict.
 
 ## Money
 
@@ -81,7 +81,7 @@ Months seen across all 2 used rows (from 2025-01-12 to 2026-09-30): 20 months. G
 - Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 14 or more opportunities: run a second capped quarter. 4 or fewer: stop. In between: fix the list or the message and repeat once.
 
 ### steady (1 of 1 kept in window)
-- Average monthly fee: 500 (currency not supplied) across 1 window-base customers
+- Average monthly fee: 500 (currency not supplied) across 1 window-base customer
 - Monthly margin: 350 (currency not supplied) (500 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 1 of 1 kept)
 - Months seen: 20 months
@@ -92,7 +92,7 @@ Months seen across all 2 used rows (from 2025-01-12 to 2026-09-30): 20 months. G
 - Capped test opportunity lines (on 5,000 (currency not supplied) budget at 10% floor and 30% target win rates): 12 or more opportunities: run a second capped quarter. 3 or fewer: stop. In between: fix the list or the message and repeat once.
 
 ### untagged (1 of 1 kept in window)
-- Average monthly fee: 400 (currency not supplied) across 1 window-base customers
+- Average monthly fee: 400 (currency not supplied) across 1 window-base customer
 - Monthly margin: 280 (currency not supplied) (400 (currency not supplied) x 70% gross margin)
 - Monthly churn (c): 0.00% per month (from 1 of 1 kept)
 - Months seen: 20 months
@@ -106,11 +106,11 @@ Months seen across all 2 used rows (from 2025-01-12 to 2026-09-30): 20 months. G
 ## Stop rule
 
 Base verdict: **Pass** (evaluated on the two latest mature cohorts: 2025-Q1 and 2025-Q2).
-- **Cohort 2025-Q1** (1 customers):
+- **Cohort 2025-Q1** (1 customer):
   - Line test: 1 of 1 (100%) still paying at month 12 against 80% stop line: **Pass**.
   - Shape test: lost in months 1 to 6 = 0 (1 at start to 1 at month 6), lost in months 7 to 12 = 0 (1 at month 6 to 1 at month 12): **Pass**.
   - One customer moves this cohort 100.0 points.
-- **Cohort 2025-Q2** (1 customers):
+- **Cohort 2025-Q2** (1 customer):
   - Line test: 1 of 1 (100%) still paying at month 12 against 80% stop line: **Pass**.
   - Shape test: lost in months 1 to 6 = 0 (1 at start to 1 at month 6), lost in months 7 to 12 = 0 (1 at month 6 to 1 at month 12): **Pass**.
   - One customer moves this cohort 100.0 points.
@@ -253,7 +253,7 @@ Any priced offer below requires a written quote and buyer agreement.
 - [ ] Tested recording equipment if recording is permitted
 - [ ] Prepared note-taking template
 - [ ] Sent calendar invite with clear agenda
-- [ ] Confirmed interview timing (45-60 min recommended)
+- [ ] Confirmed interview timing (45 to 60 min recommended)
 - [ ] Prepared incentive (if applicable)
 
 ---
@@ -279,7 +279,7 @@ Any priced offer below requires a written quote and buyer agreement.
 
 ---
 
-## Core Questions (25-30 min)
+## Core Questions (25 to 30 min)
 
 ### Main Line of Inquiry
 
@@ -322,7 +322,7 @@ Any priced offer below requires a written quote and buyer agreement.
 - How did you make the final decision? Who was involved?
 - Looking back, what should we have done differently?
 
-**Silence technique:** After an answer, wait 3-5 seconds. They often add the most valuable insights in the silence.
+**Silence technique:** After an answer, wait 3 to 5 seconds. They often add the most valuable insights in the silence.
 
 ---
 

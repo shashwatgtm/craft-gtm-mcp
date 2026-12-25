@@ -485,7 +485,7 @@ ${ctx.line}${kindsNote(v, product, 'product description')}
 - [ ] Tested recording equipment if recording is permitted
 - [ ] Prepared note-taking template
 - [ ] Sent calendar invite with clear agenda
-- [ ] Confirmed interview timing (45-60 min recommended)
+- [ ] Confirmed interview timing (45 to 60 min recommended)
 - [ ] Prepared incentive (if applicable)
 
 ---
@@ -514,7 +514,7 @@ ${questions.opening.map(q => `- ${q}`).join('\n')}
 
 ---
 
-## Core Questions (25-30 min)
+## Core Questions (25 to 30 min)
 
 ### Main Line of Inquiry
 
@@ -537,7 +537,7 @@ ${v && !investing ? `\n*Buying roles to check with the participant: ${v.buyerRol
 
 ${questions.probing.map(q => `- ${q}`).join('\n')}
 
-**Silence technique:** After an answer, wait 3-5 seconds. They often add the most valuable insights in the silence.
+**Silence technique:** After an answer, wait 3 to 5 seconds. They often add the most valuable insights in the silence.
 
 ---
 

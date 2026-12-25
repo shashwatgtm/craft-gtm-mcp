@@ -1,3 +1,4 @@
+import { counted } from "./utils.js";
 export const PMF_RULES = {
   minDimensions: 3,
   minCustomers: 30,
@@ -45,7 +46,7 @@ export function pmfCall(facts: DecisionFacts) {
   // P1. No call about fit from a thin set of measures or a small paying cohort.
   const thin = [
     dimensions < r.minDimensions && `Only ${dimensions} ${dimensions === 1 ? 'dimension was' : 'dimensions were'} scored. The example uses ${r.minDimensions}.`,
-    customers !== undefined && customers < r.minCustomers && `You supplied ${customers} paying customers. The example uses ${r.minCustomers}.`,
+    customers !== undefined && customers < r.minCustomers && `You supplied ${counted(customers, "paying customer")}. The example uses ${r.minCustomers}.`,
   ].filter(Boolean);
   if (thin.length)
     return { verdict: 'Too early to call', rule: thin.join(' ') };

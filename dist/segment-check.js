@@ -1,3 +1,4 @@
+import { counted } from "./utils.js";
 import { checkMoney } from "./check-money.js";
 // Segment and Seat Cut Check (guide 29 as one tool), first draft, 11 Nov 2026.
 // Question it answers: "Which segment should we back, and is our pricing safe if AI cuts seats?"
@@ -132,7 +133,7 @@ export function readSeatCutBasis(sentence) {
 // ---------- formatting (display only; every sum uses full precision) ----------
 const perCacRatio = (n) => `${n.toFixed(2)}x`;
 const one = (n) => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
-const months = (n) => `${(Math.round(n * 10) / 10).toFixed(1)} months`;
+const months = (n) => counted((Math.round(n * 10) / 10).toFixed(1), "month");
 const pct = (n) => `${one(n)}%`;
 const points = (n) => `${one(n)} ${Math.abs(Math.round(n * 10) / 10) === 1 ? "point" : "points"}`;
 const count = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -281,7 +282,7 @@ export function generateSegmentCheck(input) {
     const splitTable = () => {
         const rows = ["| Segment | ACV | Sales cycle | Accounts | Deal source | CAC |", "|---|---|---|---|---|---|"];
         for (const s of rawSegments) {
-            rows.push(`| ${text(s.name)} | ${given(s.acv) !== undefined ? money(s.acv) : "Missing"} | ${given(s.sales_cycle_days) !== undefined ? `${count(s.sales_cycle_days)} days` : "Missing"} | ${given(s.accounts) !== undefined ? count(s.accounts) : "Missing"} | ${text(s.deal_source) ?? "Missing"} | ${given(s.cac) !== undefined ? money(s.cac) : "Missing"} |`);
+            rows.push(`| ${text(s.name)} | ${given(s.acv) !== undefined ? money(s.acv) : "Missing"} | ${given(s.sales_cycle_days) !== undefined ? `${counted(count(s.sales_cycle_days), "day")}` : "Missing"} | ${given(s.accounts) !== undefined ? count(s.accounts) : "Missing"} | ${text(s.deal_source) ?? "Missing"} | ${given(s.cac) !== undefined ? money(s.cac) : "Missing"} |`);
         }
         return rows;
     };
@@ -606,20 +607,20 @@ export function generateSegmentCheck(input) {
             lines.push(`- ${miss("seller ramp in months and the sales cycle in days")}.`);
         else {
             lines.push(`- Selling months left in year one: ${one(cap.core.sellingMonths)} (12, less ${one(cap.ramp)} of ramp, less a ${one(cap.core.cycleMonths)} month sales cycle before the first close).`);
-            lines.push(`- Deals one new seller closes in year one: ${cap.core.dealsYearOne === null ? miss("the deals a ramped seller closes in a year, from your own hiring record") : `${count(cap.core.dealsYearOne)} (${one(cap.core.sellingMonths)} months at ${count(cap.ramped)} a year)`}.`);
+            lines.push(`- Deals one new seller closes in year one: ${cap.core.dealsYearOne === null ? miss("the deals a ramped seller closes in a year, from your own hiring record") : `${count(cap.core.dealsYearOne)} (${counted(one(cap.core.sellingMonths), "month")} at ${count(cap.ramped)} a year)`}.`);
             lines.push(`- Contract value one seller books in year one: ${cap.core.acvBooked === null ? miss("ramped deals per seller and ACV") : money(cap.core.acvBooked)}.`);
-            lines.push(`- Payback on the seller's cost, per deal: ${cap.core.paybackOnSellerCostMonths === null ? (cap.core.dealsYearOne === 0 ? "No payback in this plan: no deals close in year one" : margin === 0 ? "No payback at zero gross margin" : miss("ramped deals per seller, loaded cost, ACV and gross margin")) : `${months(cap.core.paybackOnSellerCostMonths)} (${money(s.seller_loaded_cost_per_year)} over ${count(cap.core.dealsYearOne)} deals, over ${money((s.acv * margin) / 12)} of gross profit a month per deal)`}.`);
+            lines.push(`- Payback on the seller's cost, per deal: ${cap.core.paybackOnSellerCostMonths === null ? (cap.core.dealsYearOne === 0 ? "No payback in this plan: no deals close in year one" : margin === 0 ? "No payback at zero gross margin" : miss("ramped deals per seller, loaded cost, ACV and gross margin")) : `${months(cap.core.paybackOnSellerCostMonths)} (${money(s.seller_loaded_cost_per_year)} over ${counted(count(cap.core.dealsYearOne), "deal")}, over ${money((s.acv * margin) / 12)} of gross profit a month per deal)`}.`);
         }
         lines.push(`- Year one customer target: ${cap.target === undefined ? miss("your own year one customer target") : `${count(cap.target)}, from ${cap.targetSource}`}.`);
         lines.push(`- Sellers that target needs, all hired on day one: ${cap.sellersForTarget === null ? (cap.core?.dealsYearOne === 0 && cap.target !== undefined ? "The target cannot be met by sellers with no year one closes" : miss("the target and year one deals per seller")) : count(cap.sellersForTarget)}.`);
-        lines.push(`- CAC budget that target implies: ${cap.budgetForTarget === null ? miss("the target and CAC") : `${money(cap.budgetForTarget)} (${count(cap.target)} customers at ${money(s.cac)})`}.`);
+        lines.push(`- CAC budget that target implies: ${cap.budgetForTarget === null ? miss("the target and CAC") : `${money(cap.budgetForTarget)} (${counted(count(cap.target), "customer")} at ${money(s.cac)})`}.`);
         if (!confirmed.win_rate)
             lines.push("- Waiting for you: qualified opportunities needed, pipeline needed, and the sellers your demand can carry all use a win rate. They run only after a person confirms the win rate is your own.");
         else {
             lines.push(`- Qualified opportunities that target needs: ${cap.opportunitiesForTarget === null ? miss("the target and your own win rate") : `${count(cap.opportunitiesForTarget)}, at your ${pct(cap.win)} win rate`}.`);
             lines.push(`- Pipeline value that target needs: ${cap.pipelineForTarget === null ? miss("the target, your own win rate and ACV") : money(cap.pipelineForTarget)}.`);
-            lines.push(`- Sellers your qualified demand can carry: ${cap.sellersDemandCarries === null ? miss("monthly qualified demand, ramped deals per seller and your own win rate") : `${count(cap.sellersDemandCarries)} (${count(cap.demand)} qualified opportunities a month, and one ramped seller needs ${count(cap.opportunitiesPerSellerMonth)} a month)`}.`);
-            lines.push(`- Wins that demand supports in year one: ${cap.winsFromDemand === null ? miss("monthly qualified demand, ramp, cycle and your own win rate") : `${count(cap.winsFromDemand)} (${count(cap.demand)} a month over ${one(cap.core.sellingMonths)} selling months, at your win rate)`}.`);
+            lines.push(`- Sellers your qualified demand can carry: ${cap.sellersDemandCarries === null ? miss("monthly qualified demand, ramped deals per seller and your own win rate") : `${count(cap.sellersDemandCarries)} (${counted(count(cap.demand), "qualified opportunity", "qualified opportunities")} a month, and one ramped seller needs ${count(cap.opportunitiesPerSellerMonth)} a month)`}.`);
+            lines.push(`- Wins that demand supports in year one: ${cap.winsFromDemand === null ? miss("monthly qualified demand, ramp, cycle and your own win rate") : `${count(cap.winsFromDemand)} (${count(cap.demand)} a month over ${counted(one(cap.core.sellingMonths), "selling month")}, at your win rate)`}.`);
         }
         lines.push("- How to read it: this is year one, not a full year. Ramp and the sales cycle cut it, and qualified demand sets the ceiling. Count only qualified opportunities really assigned to sellers. Size the team from this, never from a market share.");
         lines.push("");
@@ -637,13 +638,13 @@ export function generateSegmentCheck(input) {
             if (c.seatsCut !== null && c.pricePerSeat !== null)
                 lines.push(`- Seats: ${count(s.seats_per_account)} at ${money(c.pricePerSeat)} each; ${count(c.seatsCut)} cut; revenue lost ${c.revenueLost === null ? miss("ACV") : money(c.revenueLost)} a year.`);
             if (c.recoverRate !== null)
-                lines.push(`- The usage rate that replaces it: those seats did ${count(c.unitsMoved)} units of work a year, so ${rate(c.recoverRate)} a unit recovers the revenue${c.keepProfitRate === null ? "" : `, and ${rate(c.keepProfitRate)} plus your run cost keeps the gross profit`}. That is a floor, not a price.`);
+                lines.push(`- The usage rate that replaces it: those seats did ${counted(count(c.unitsMoved), "unit")} of work a year, so ${rate(c.recoverRate)} a unit recovers the revenue${c.keepProfitRate === null ? "" : `, and ${rate(c.keepProfitRate)} plus your run cost keeps the gross profit`}. That is a floor, not a price.`);
             else
                 lines.push(`- The usage rate that replaces it: ${miss("seats per account and the units of work one seat does in a year")}.`);
             if (c.savingPerUnit !== null)
-                lines.push(`- The buyer's side: ${count(c.seatsCut)} fewer seats saves the buyer ${money(c.buyerSaving)} a year, ${rate(c.savingPerUnit)} a unit. Your price sits between the floor and that.`);
+                lines.push(`- The buyer's side: ${counted(count(c.seatsCut), "fewer seat")} saves the buyer ${money(c.buyerSaving)} a year, ${rate(c.savingPerUnit)} a unit. Your price sits between the floor and that.`);
             if (c.usageRevenue !== null)
-                lines.push(`- At your ${rate(c.price)} a unit: ${money(c.usageRevenue)} a year${c.timesSeatRevenue === null ? "" : `, ${one(c.timesSeatRevenue)} times what the cut seats paid`}${c.shareOfSaving === null ? "" : `, and ${pct(c.shareOfSaving * 100)} of the buyer's saving`}${c.usageMargin === null ? "" : `; margin ${pct(c.usageMargin * 100)} after run cost`}. Count retries and failed attempts in run cost.`);
+                lines.push(`- At your ${rate(c.price)} a unit: ${money(c.usageRevenue)} a year${c.timesSeatRevenue === null ? "" : `, ${counted(one(c.timesSeatRevenue), "time")} what the cut seats paid`}${c.shareOfSaving === null ? "" : `, and ${pct(c.shareOfSaving * 100)} of the buyer's saving`}${c.usageMargin === null ? "" : `; margin ${pct(c.usageMargin * 100)} after run cost`}. Count retries and failed attempts in run cost.`);
         }
         lines.push("- Contract terms that limit a seat cut: a platform fee (revenue no seat count moves), a minimum commit or seat floor (a limit on the cut), a multi year term (time to move the account), and a usage meter in the first contract (revenue that rises with AI use).");
         lines.push("");

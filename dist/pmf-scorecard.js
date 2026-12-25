@@ -1,3 +1,4 @@
+import { counted } from "./utils.js";
 import { readCustomerCountFrom } from './customer-count.js';
 import { missingInput } from './missing-input.js';
 import { satisfactionEvidence } from './satisfaction-evidence.js';
@@ -39,7 +40,7 @@ export function generatePMFScorecard(args) {
     const payback = reading.values.payback ?? calculatedPayback;
     const r = PMF_RULES;
     const riskLine = [
-        `CAC payback ${payback === undefined ? 'not given' : pct(payback) + ' months'}${reading.values.payback === undefined && calculatedPayback !== undefined ? ' (CAC divided by monthly recurring revenue per paying customer)' : ''}${payback !== undefined && payback > r.paybackRisk ? ` (risk above ${r.paybackRisk} months)` : ''}`,
+        `CAC payback ${payback === undefined ? 'not given' : counted(pct(payback), 'month')}${reading.values.payback === undefined && calculatedPayback !== undefined ? ' (CAC divided by monthly recurring revenue per paying customer)' : ''}${payback !== undefined && payback > r.paybackRisk ? ` (risk above ${r.paybackRisk} months)` : ''}`,
         `Growth ${metrics.revenueGrowth === undefined ? 'not given' : pct(metrics.revenueGrowth) + '%'}`,
         `Paid channel share of new ARR ${paidShare === undefined ? 'not given' : pct(paidShare) + '%'}${paidShare !== undefined && paidShare > r.paidShareRisk ? ` (risk above ${r.paidShareRisk}%)` : ''}`,
     ].join('. ') + '.';
@@ -393,8 +394,8 @@ ${pct(survey)}% very disappointed ${surveyComparison} the ${r.surveyLine}% compa
 ### 3. Unit Economics (LTV:CAC)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| LTV | ${metrics.ltv !== undefined ? money('ltv', metrics.ltv) : 'NOT PROVIDED'} | - | - | - |
-| CAC | ${metrics.cac !== undefined ? money('cac', metrics.cac) : 'NOT PROVIDED'} | - | - | - |
+| LTV | ${metrics.ltv !== undefined ? money('ltv', metrics.ltv) : 'NOT PROVIDED'} | not scored | not scored | not scored |
+| CAC | ${metrics.cac !== undefined ? money('cac', metrics.cac) : 'NOT PROVIDED'} | not scored | not scored | not scored |
 | LTV:CAC Ratio | ${metrics.ltvCacRatio !== undefined ? metrics.ltvCacRatio.toFixed(1) + 'x' : 'NOT PROVIDED'} | ${shownScore(ltvCacScore)} | ${bands(b.ltvCac, 'x')} | ${shownStatus(ltvCacScore, metrics.ltvCacRatio !== undefined)} |
 
 **Analysis:** ${ltvCacScore.analysis}

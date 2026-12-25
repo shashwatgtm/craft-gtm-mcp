@@ -136,16 +136,16 @@
 <tr>
 <td data-label="Metric">LTV</td>
 <td data-label="Your Value">$3,000</td>
-<td data-label="Score">-</td>
-<td data-label="Benchmark (Example figures: replace with your own)">-</td>
-<td data-label="Status">-</td>
+<td data-label="Score">not scored</td>
+<td data-label="Benchmark (Example figures: replace with your own)">not scored</td>
+<td data-label="Status">not scored</td>
 </tr>
 <tr>
 <td data-label="Metric">CAC</td>
 <td data-label="Your Value">$500</td>
-<td data-label="Score">-</td>
-<td data-label="Benchmark (Example figures: replace with your own)">-</td>
-<td data-label="Status">-</td>
+<td data-label="Score">not scored</td>
+<td data-label="Benchmark (Example figures: replace with your own)">not scored</td>
+<td data-label="Status">not scored</td>
 </tr>
 <tr>
 <td data-label="Metric">LTV:CAC Ratio</td>
@@ -348,8 +348,8 @@ Each score and status compares your value with an example benchmark. Benchmark r
 ### 3. Unit Economics (LTV:CAC)
 | Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
 |--------|-----------|-------|-----------|--------|
-| LTV | $3,000 | - | - | - |
-| CAC | $500 | - | - | - |
+| LTV | $3,000 | not scored | not scored | not scored |
+| CAC | $500 | not scored | not scored | not scored |
 | LTV:CAC Ratio | 6.0x | 9/10 | 9 from 4x, 7 from 3x, 5 from 2x, 3 below 2x | EXCELLENT |
 
 **Analysis:** 6.0x is above the excellent mark of 4x (Example figure: replace with your own)
