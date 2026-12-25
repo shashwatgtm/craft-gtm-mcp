@@ -27,8 +27,8 @@
 .hxr-body h2, .hxr-body .hxr-h2 { font-family: var(--serif); font-weight: 800;
   font-size: clamp(28px, 2.6vw, 38px); line-height: 1.02; letter-spacing: -.03em; margin: 36px 0 12px; }
 .hxr-body h2:not(.hxr-h3):not(.hxr-h4)::before, .hxr-body .hxr-h2::before { content: ""; display: block; width: 10px; height: 10px; background: var(--signal); margin: 0 0 14px; }
-.hxr-body h3, .hxr-body .hxr-h3 { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -.02em; margin: 28px 0 10px; }
-.hxr-body h4, .hxr-body .hxr-h4 { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: 0; margin: 20px 0 6px; }
+.hxr-body h3, .hxr-body .hxr-h3 { font-family: var(--serif); font-weight: 800; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -.02em; margin: 28px 0 10px; }
+.hxr-body h4, .hxr-body .hxr-h4 { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: 0; margin: 20px 0 6px; }
 .hxr-body > :first-child { margin-top: 0; }
 .hxr-body h5:not([class]), .hxr-body h6:not([class]) { font-size: 18px; font-weight: 700; margin: 16px 0 6px; }
 

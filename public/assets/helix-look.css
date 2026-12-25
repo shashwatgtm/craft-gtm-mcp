@@ -793,7 +793,7 @@ html.hx-look .gd-hub .gd-filter.lk-shut:hover .gd-pills input:checked + label sp
 .hx-look .hxr-body h2, .hx-look .hxr-body .hxr-h2 { font-family: var(--serif); font-weight: 560; font-size: clamp(25px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -.018em; }
 .hx-look .hxr-body h2:not(.hxr-h3):not(.hxr-h4)::before, .hx-look .hxr-body .hxr-h2::before { width: 28px; height: 3px; background: var(--ox); }
 .hx-look .hxr-body h3, .hx-look .hxr-body .hxr-h3 { font-family: var(--serif); font-weight: 560; font-size: clamp(20px, 1.6vw, 23px); line-height: 1.15; letter-spacing: -.012em; }
-.hx-look .hxr-body h4, .hx-look .hxr-body .hxr-h4 { font-family: var(--display); font-weight: 600; }
+.hx-look .hxr-body h4, .hx-look .hxr-body .hxr-h4 { font-family: var(--serif); font-weight: 600; }
 .hx-look .hxr-body th, .hx-look .hxr-body td { border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; }
 .hx-look .hxr-body th { font: 600 14px/1.3 var(--display); letter-spacing: 0; text-transform: none; background: #F3EADF; border-bottom: 1px solid #E3D3CA; }
 .hx-look .hxr-body blockquote { background: #F3EADF; border-left: 3px solid var(--ox); font-family: var(--display); font-size: 1em; }
