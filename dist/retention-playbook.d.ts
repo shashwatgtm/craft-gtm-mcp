@@ -7,6 +7,7 @@ export declare function generateRetentionPlaybook(args: {
     cs_team_size?: string;
     current_interventions?: string;
     product?: string;
+    billing_term?: "annual" | "monthly";
     industry?: string;
     your_sector?: string;
 }): string;

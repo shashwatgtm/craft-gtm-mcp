@@ -117,10 +117,10 @@ Base verdict: **Pass** (evaluated on the two latest mature cohorts: 2025-Q1 and 
 
 ## First draft: responses to each churn reason
 
-# Retention playbook: Operations
+# Retention playbook: Approval tracking for operations teams
 
 *Sector: not clear from your inputs (name the industry for sector notes). Business model: SaaS subscription (from your charging answer).*
-Billing cadence: not supplied.
+Billing cadence: monthly.
 
 ## First evidence and capacity decisions
 Reported observations: "Slow setup".
@@ -129,7 +129,7 @@ First task: validate one reported cause with the affected customer before choosi
 Second task: investigate each departure whose cause is unknown; compare interview notes and service history, including evidence that contradicts the reported cause. Keep unknown cases separate. Owner and review date: confirm.
 Capacity: unknown. Confirm the responsible people and available time before allocating personal, scaled or automated coverage.
 ## Where you stand
-This is written for Operations, on a SaaS subscription model, with unknown customer success capacity. You report churn of 0.0% monthly. If it holds, that is about 0% of customers lost in a year, compounded (each month's loss applies only to the customers still left, so it is lower than the monthly rate times twelve, 0%). It reads LOW against the example thresholds of this tool (above 8% a month is critical, above 5% high, above 3% moderate). The thresholds are illustrations, so judge the rate against your own history.
+This is written for Operations (customers of Approval tracking for operations teams), on a SaaS subscription model, with unknown customer success capacity. You report churn of 0% annual customer churn. That is about 0% a month, compounded (the monthly rate that, applied each month to the customers still left, adds up to your annual rate). It reads LOW against the example thresholds of this tool (above 8% a month is critical, above 5% high, above 3% moderate). The thresholds are illustrations, so judge the rate against your own history.
 
 Confirm which buyer roles, approval steps and billing terms actually apply to this account before choosing a renewal intervention. They were not established by the segment label.
 
@@ -152,11 +152,11 @@ Hello,
 
 I wanted to reach out personally because your feedback matters to us.
 
-Could you describe a recent experience with our service, including anything that worked well or remained unresolved? We would like to check the records with you before proposing a next step.
+Could you describe a recent experience with Approval tracking for operations teams, including anything that worked well or remained unresolved? We would like to check the records with you before proposing a next step.
 
 Do you have ten minutes this week?
 
-Your account team
+The Approval tracking for operations teams team
 ```
 
 ## Health score
@@ -195,7 +195,7 @@ The days are illustrations: set your own.
 
 | Measure | Now | Where to read it |
 |---------|-----|------------------|
-| Churn | 0.0% monthly | Billing system |
+| Churn | 0% annual customer churn | Billing system |
 | Health score coverage | not supplied | CS platform |
 | Response to outreach | not supplied | Email and call tracking |
 | Save rate (at risk to retained) | not supplied | CS platform |
@@ -207,7 +207,6 @@ Set your own target for each measure once you have a first reading.
 
 **To sharpen this, give:**
 - what you already do to keep customers (it would change the comparison with each reason, which shows what is covered and what is not)
-- the product or company name (it would change the title and the drafts, which now say "our service")
 - the customer success team size and available hours; no capacity has been assumed (it would change the split between personal, one-to-many and automated contact)
 - your industry (it would change the sector measures, objections and renewal habits, which are now left out)
 
@@ -397,7 +396,8 @@ Suggested timings, lengths and counts: adjust them to your own.
 Inputs used for the retention draft and interview guide:
 - Retention draft, customer group: "Operations"
 - Business model: "saas subscription"
-- Current churn rate: "0.0% monthly"
+- Billing cadence: "monthly"
+- Current churn rate: "0% annual customer churn"
 - Churn reasons: "Slow setup"
 - Available data: "monthly starts, stop dates, monthly fee"
 - Interview type: "churn"

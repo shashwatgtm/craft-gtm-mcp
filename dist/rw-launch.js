@@ -1227,7 +1227,8 @@ export function writeRetentionPlaybook(args) {
         .filter((x) => !!x).flatMap(x => x.split(/(?<=[.!?])\s+|[;\n]/))
         .filter(x => /\b(?:bill(?:ing|ed)?|licen[cs]e|true[ -]up|per seat|per transaction|retainer|management fee)\b/i.test(x));
     const ctxLine = ctx.line.replace(/Business model: [^]*$/, `Business model: ${readableChoice(choice)} (from your charging answer).*`)
-        + (billingNotes.length ? `\nBilling details you supplied: ${[...new Set(billingNotes)].map(quoted).join('; ')}.` : '\nBilling cadence: not supplied.');
+        + (args.billing_term ? `\nBilling cadence: ${args.billing_term}.` : '')
+        + (billingNotes.length ? `\nBilling details you supplied: ${[...new Set(billingNotes)].map(quoted).join('; ')}.` : args.billing_term ? '' : '\nBilling cadence: not supplied.');
     // AI native without a kind read is written for case-by-case decision AI (cost per case, human review); other AI products get the reasons as questions
     const caseAI = ctx.v?.id === 'ai-native' && !ctx.v.subtype && !/investment/i.test(ctx.v.name);
     const churn = parseChurn(args.current_churn_rate);
@@ -1267,7 +1268,9 @@ export function writeRetentionPlaybook(args) {
     stand.push(`This is written for ${headSeg ? segment : 'the segment you described'}${product && !segment.toLowerCase().includes(product.toLowerCase()) && !/customers of/i.test(segment) ? ` (customers of ${product})` : ''}, on ${aAn(modelName)} ${modelName} model, with ${args.cs_team_size ? readableChoice(csTeamSize) + ' customer success team size (supplied; confirm available time)' : 'unknown customer success capacity'}.`);
     if (headSeg === null)
         stand.push(`The segment, as you described it: ${quoted(segment)}.`);
-    if (churn.n === null)
+    if (args.billing_term && typedRate.startsWith('MISSING:'))
+        stand.push(typedRate + '.');
+    else if (churn.n === null)
         stand.push(`You gave a churn rate of ${quoted(typedRate)}, which could not be read as one explicit percentage and period (0 to 100 percent, with no denied or conflicting rates or periods), so no severity is shown.`);
     else if (churn.period === 'unstated') {
         stand.push(`You report ${typedRate}, but no period is established, so no severity is shown. Confirm the period before using an annual figure. Illustration only: if this were a monthly rate, it would imply about ${pct(churn.annual)}% of ${lossUnit} lost in a year if that monthly rate persisted. This conditional example is not your annual churn or a forecast.`);

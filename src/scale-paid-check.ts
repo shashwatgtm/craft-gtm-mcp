@@ -927,9 +927,12 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
     largestSegment = sortedSegments[0].name;
   }
 
-  const wholeBaseMonthlyChurn =
-    wholeBase > 0 && wholeKept < wholeBase ? 1 - Math.pow(wholeKept / wholeBase, 1 / 12) : 0;
-  const currentChurnRateString = `${(wholeBaseMonthlyChurn * 100).toFixed(1)}% monthly`;
+  // Pass the observed annual customer loss directly. Compounding a rounded
+  // monthly equivalent back into a year changes the measured share.
+  const serverLossSharePct = wholeBase > 0 ? (wholeLost / wholeBase) * 100 : null;
+  const currentChurnRateString = serverLossSharePct === null
+    ? "MISSING: no customers at the start of the annual window"
+    : `${serverLossSharePct}% annual customer churn`;
   const availableDataSignalsString = "monthly starts, stop dates, monthly fee";
   const churnReasonsWordForWord = input.churn_reasons;
   const individualReasons = splitChurnReasons(churnReasonsWordForWord);
@@ -937,6 +940,8 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
 
   const playbookArgs = {
     customer_segment: largestSegment,
+    product: input.product,
+    billing_term: input.billing_term,
     business_model: input.business_model,
     current_churn_rate: currentChurnRateString,
     churn_reasons: playbookChurnReasons,
@@ -944,17 +949,6 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   };
   const rawPlaybookText = generateRetentionPlaybook(playbookArgs);
   const playbookText = stripDashes(rawPlaybookText);
-
-  // Compare retention_playbook's yearly loss figure against server's whole-base window loss share
-  const serverLossSharePct = wholeBase > 0 ? (wholeLost / wholeBase) * 100 : 0;
-  const pbMatch = playbookText.match(/about\s+(\d+(?:\.\d+)?)%\s+of\s+(?:customers|volume|revenue)\s+lost\s+in\s+a\s+year/i);
-  const roundedMonthlyRate = parseFloat((wholeBaseMonthlyChurn * 100).toFixed(1));
-  const fallbackPbYearlyLoss = (1 - Math.pow(1 - roundedMonthlyRate / 100, 12)) * 100;
-  const playbookYearlyLossPct = pbMatch ? parseFloat(pbMatch[1]) : fallbackPbYearlyLoss;
-  let useServerFigureNote: string | null = null;
-  if (wholeBase > 0 && Math.abs(playbookYearlyLossPct - serverLossSharePct) >= 1) {
-    useServerFigureNote = `The server's figure, from your list, is ${Math.round(serverLossSharePct)}%; use it.`;
-  }
 
   // customer_interview_kit
   const prefixedHypothesesList = individualReasons.map((r) => `Customers leave because ${r}`);
@@ -1256,10 +1250,6 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   // 7. The two first drafts
   lines.push("## First draft: responses to each churn reason");
   lines.push("");
-  if (useServerFigureNote) {
-    lines.push(useServerFigureNote);
-    lines.push("");
-  }
   lines.push(playbookText);
   lines.push("");
 
@@ -1276,6 +1266,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
   lines.push("Inputs used for the retention draft and interview guide:");
   lines.push(`- Retention draft, customer group: "${playbookArgs.customer_segment}"`);
   lines.push(`- Business model: "${playbookArgs.business_model.replace(/_/g, " ")}"`);
+  lines.push(`- Billing cadence: "${playbookArgs.billing_term}"`);
   lines.push(`- Current churn rate: "${playbookArgs.current_churn_rate}"`);
   lines.push(`- Churn reasons: "${playbookArgs.churn_reasons}"`);
   lines.push(`- Available data: "${playbookArgs.available_data_signals}"`);
@@ -1387,8 +1378,8 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
       retention_playbook: {
         ...playbookArgs,
         server_loss_share_pct: serverLossSharePct,
-        playbook_yearly_loss_pct: playbookYearlyLossPct,
-        use_server_figure_note: useServerFigureNote,
+        playbook_yearly_loss_pct: serverLossSharePct,
+        use_server_figure_note: null,
       },
       customer_interview_kit: {
         ...interviewKitArgs,

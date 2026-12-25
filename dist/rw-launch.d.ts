@@ -26,6 +26,7 @@ export declare function writeLaunchPlan(args: {
     your_sector?: string;
 }): string;
 export declare function writeRetentionPlaybook(args: {
+    billing_term?: "annual" | "monthly";
     customer_segment: string;
     business_model: string;
     current_churn_rate: string;
