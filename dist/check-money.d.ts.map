@@ -1,1 +1,1 @@
-{"version":3,"file":"check-money.d.ts","sourceRoot":"","sources":["../src/check-money.ts"],"names":[],"mappings":"AACA,wBAAgB,UAAU,CAAC,KAAK,CAAC,EAAE,MAAM;;gBAKpB,MAAM;EAU1B"}
+{"version":3,"file":"check-money.d.ts","sourceRoot":"","sources":["../src/check-money.ts"],"names":[],"mappings":"AACA,wBAAgB,UAAU,CAAC,KAAK,CAAC,EAAE,MAAM;;gBAQpB,MAAM;cACR,MAAM;wBAFI,MAAM;EAMlC"}

@@ -253,8 +253,7 @@ interface Worked {
 }
 
 export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResult {
-  const { currency, amount: money } = checkMoney(input?.currency);
-  const rate = (n: number) => money(n, 2);
+  const { currency, amount: money, rate, labelValue } = checkMoney(input?.currency);
   const rawSegments = Array.isArray(input?.segments) ? input.segments : [];
   if (rawSegments.length < 1) return refusal("Give at least one segment with its name and numbers. Two or three segments is the usual split.");
   if (rawSegments.length > 4) return refusal(`You gave ${rawSegments.length} segments. This check reads up to 4 on one page. Merge the smallest ones or run it twice.`);
@@ -343,7 +342,7 @@ export function generateSegmentCheck(input: SegmentCheckInput): SegmentCheckResu
       },
     };
   });
-  const showInputs = (o: Record<string, unknown>): string => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? (k === "average_contract_value" || k === "acv_usd" ? money(v) : v.toLocaleString("en-US")) : `"${v}"`}`).join("; ");
+  const showInputs = (o: Record<string, unknown>): string => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? (k === "average_contract_value" || k === "acv_usd" ? labelValue(v.toLocaleString("en-US")) : v.toLocaleString("en-US")) : `"${v}"`}`).join("; ");
 
   const splitTable = (): string[] => {
     const rows = ["| Segment | ACV | Sales cycle | Accounts | Deal source | CAC |", "|---|---|---|---|---|---|"];

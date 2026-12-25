@@ -170,8 +170,7 @@ function playbookSection(playbook, heading) {
     return lines.slice(start + 1, end).join("\n").trim();
 }
 export function generateSegmentCheck(input) {
-    const { currency, amount: money } = checkMoney(input?.currency);
-    const rate = (n) => money(n, 2);
+    const { currency, amount: money, rate, labelValue } = checkMoney(input?.currency);
     const rawSegments = Array.isArray(input?.segments) ? input.segments : [];
     if (rawSegments.length < 1)
         return refusal("Give at least one segment with its name and numbers. Two or three segments is the usual split.");
@@ -278,7 +277,7 @@ export function generateSegmentCheck(input) {
             },
         };
     });
-    const showInputs = (o) => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? (k === "average_contract_value" || k === "acv_usd" ? money(v) : v.toLocaleString("en-US")) : `"${v}"`}`).join("; ");
+    const showInputs = (o) => Object.entries(o).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === null ? "Missing" : typeof v === "number" ? (k === "average_contract_value" || k === "acv_usd" ? labelValue(v.toLocaleString("en-US")) : v.toLocaleString("en-US")) : `"${v}"`}`).join("; ");
     const splitTable = () => {
         const rows = ["| Segment | ACV | Sales cycle | Accounts | Deal source | CAC |", "|---|---|---|---|---|---|"];
         for (const s of rawSegments) {

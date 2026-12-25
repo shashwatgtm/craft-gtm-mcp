@@ -4,15 +4,13 @@ export function checkMoney(input) {
     const unit = typeof input === "string" ? input.trim() : "";
     const label = unit === "\\$" ? "$" : unit;
     const currency = label && /^(?:[a-z]{3}|\p{Sc})$/iu.test(label) ? label : null;
-    const amount = (n, minimumFractionDigits = 0) => {
-        // Suppress binary rounding noise without overflowing large whole amounts
-        // or displaying a small nonzero unit price as zero.
-        const display = Number.isInteger(n) ? n : Number(n.toPrecision(15));
-        const value = display !== 0 && Math.abs(display) < 1e-16
-            ? String(display)
-            : display.toLocaleString("en-US", { minimumFractionDigits, maximumFractionDigits: 16 });
-        return currency ? `${currency} ${value}` : `${value} (currency not supplied)`;
-    };
-    return { currency, amount };
+    // Apply the label after formatting. Handoff values, amounts and unit
+    // prices each keep their original display precision.
+    const labelValue = (value) => currency ? `${currency} ${value}` : `${value} (currency not supplied)`;
+    const amount = (n) => labelValue(Math.round(n).toLocaleString("en-US"));
+    const rate = (n) => labelValue(Number(n.toPrecision(8)).toLocaleString("en-US", {
+        minimumFractionDigits: 2, maximumFractionDigits: 16,
+    }));
+    return { currency, amount, rate, labelValue };
 }
 //# sourceMappingURL=check-money.js.map
