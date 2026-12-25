@@ -155,7 +155,7 @@ export const tools = [
     },
     {
         name: "partner_architect",
-        description: "Helps you decide what partner program to run and how to start it: it takes your company, product, partner model, partner goal and deal size, and returns a partner program with tiers, example commission amounts and KPIs. The structure differs for resellers, referrals, integrations, agencies, affiliates and white label, uses your existing partners when given, and names the partner types that fit your sector's buying committee. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of launch_commander when you need a partner program with tiers, commissions and KPIs.",
+        description: "Helps you decide what partner program to run and how to start it: it takes your company, product, partner model, partner goal and deal size, and returns a partner program with tiers and KPIs. Commission terms are left for you to confirm. The structure differs for resellers, referrals, integrations, agencies, affiliates and white label, uses your existing partners when given, and names the partner types that fit your sector's buying committee. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of launch_commander when you need a partner program with tiers and KPIs.",
         inputSchema: {
             type: "object",
             properties: {
@@ -169,7 +169,7 @@ export const tools = [
                 partner_goals: { type: "string", description: "Revenue/growth targets from partners (shown as the target of the first KPI row). Format is text. For example, \"recruit three implementation partners in six months\"." },
                 your_deal_size: {
                     type: "string",
-                    description: "Average deal size as one amount (e.g., '$5000 ACV', '$5K' or '$500/month'; a range is refused). It scales the example commission amounts; the example rates are fixed. Format is text."
+                    description: "Average deal size as text. Give one amount with its currency and billing period. A range is refused. Commission terms are left for you to confirm."
                 },
                 partner_support_capacity: {
                     type: "string",
