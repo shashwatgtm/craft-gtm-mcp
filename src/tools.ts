@@ -42,7 +42,7 @@ export const tools: Tool[] = [
         },
         current_metrics: {
           type: "string",
-          description: "Your current metrics, written as text (the tool reads the figures from it). Include any of: MRR, ARR, ACV, churn rate, NPS, CAC, LTV, retention rate, activation rate, DAU/MAU, trial conversion, revenue growth. Example: 'MRR: $50K, Churn: 3%, NPS: 45, CAC: $500, LTV: $3000, Retention: 92%'. A figure that no rule scores is listed as not scored. Format is text."
+          description: "Your current metrics, written as text (the tool reads the figures from it). Include any of: MRR, ARR, ACV, churn rate, NPS, CAC, LTV, retention rate, activation rate, DAU/MAU, trial conversion, revenue growth. Give the unit and period with each value and the currency with each amount. A figure that no rule scores is listed as not scored. Format is text."
         },
         time_in_market: {
           type: "string",
@@ -61,19 +61,19 @@ export const tools: Tool[] = [
   },
   {
     name: "launch_commander",
-    description: "Helps you decide your launch plan: it takes what you are launching, the launch type, your target segments and your goals, and returns a phased launch plan with tasks, a messaging table and success metrics. Give a date for a dated timeline, or 'TBD' or a quarter such as 'Q2 2027' for a flexible plan. Tasks and messaging follow the sector and business model read from your inputs, and each goal is filed under its own metric. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of craft_gtm_analyzer when you need to create a launch plan from a product, segments and goals.",
+    description: "Helps you decide your launch plan: it takes what you are launching, the launch type, your target segments and your goals, and returns a phased launch plan with tasks, a messaging table and success metrics. Give a date for a dated timeline, or 'TBD' or a quarter and year for a flexible plan. Tasks and messaging follow the sector and business model read from your inputs, and each goal is filed under its own metric. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of craft_gtm_analyzer when you need to create a launch plan from a product, segments and goals.",
     inputSchema: {
       type: "object",
       properties: {
         product_feature: { type: "string", description: "What you're launching (product/feature name and description). Format is text. For example, \"invoice review service\"." },
-        launch_date: { type: "string", description: "Target launch date. Accepts: 'YYYY-MM-DD', 'Q1 2027', 'March 2027', or 'TBD' for planning mode. Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
+        launch_date: { type: "string", description: "Target launch date as text. Give a date in YYYY-MM-DD form, a quarter and year, a month and year, or TBD for planning mode." },
         launch_type: {
           type: "string",
           description: "Type of launch determines plan complexity. Format is text using one of the listed labels. For example, \"major_release\".",
           enum: ["major_release", "feature_launch", "beta_launch", "product_update", "market_expansion"]
         },
-        target_segments: { type: "string", description: "Target customer segments (comma-separated). Format is text. For example, \"manufacturers with 200 to 500 employees\"." },
-        goals: { type: "string", description: "Launch success metrics (for example '40 qualified meetings, $300K pipeline, 5 reference customers'). Format is text." },
+        target_segments: { type: "string", description: "Target customer segments (comma-separated). Format is text." },
+        goals: { type: "string", description: "Launch success metrics as text. Give each goal with its count, percentage or amount and currency." },
         available_channels: {
           type: "string",
           description: "Optional: Marketing channels available (comma-separated). E.g., 'email, linkedin, blog, webinar, PR, paid_ads, community'. Format is text."
@@ -131,13 +131,13 @@ export const tools: Tool[] = [
     inputSchema: {
       type: "object",
       properties: {
-        customer_segment: { type: "string", description: "Customer segment to focus on. Format is text. For example, \"manufacturers with 200 to 500 employees\"." },
+        customer_segment: { type: "string", description: "Customer segment to focus on. Format is text." },
         business_model: {
           type: "string",
           description: "Business model affects health score weighting. enterprise_contract is read further from your text when it names services, connectivity or investment. Format is text using one of the listed labels. For example, \"saas_subscription\".",
           enum: ["saas_subscription", "usage_based", "marketplace", "transactional", "freemium", "enterprise_contract", "services_contract", "connectivity_contract", "investment_mandate"]
         },
-        current_churn_rate: { type: "string", description: "Current churn rate (e.g., '5%' or '5% monthly'). Format is text." },
+        current_churn_rate: { type: "string", description: "Current churn rate as text. Give the percentage and measurement period." },
         churn_reasons: {
           type: "string",
           description: "Optional: known churn reasons, comma-separated. If you do not know them, leave this blank and you get a churn discovery kit with a framework for finding the reasons. Format is text. For example, \"implementation delays and unclear ownership\"."
@@ -165,14 +165,14 @@ export const tools: Tool[] = [
     inputSchema: {
       type: "object",
       properties: {
-        company: { type: "string", description: "Your company name. Format is text. For example, \"invoice review service\"." },
+        company: { type: "string", description: "Your company name as text." },
         product: { type: "string", description: "Product partners will sell/integrate. Format is text. For example, \"invoice review service\"." },
         partner_model: {
           type: "string",
           description: "Partner type determines program structure. Format is text using one of the listed labels. For example, \"reseller\".",
           enum: ["reseller", "referral", "integration_tech", "agency_si", "affiliate", "oem_white_label"]
         },
-        partner_goals: { type: "string", description: "Revenue/growth targets from partners (shown as the target of the first KPI row). Format is text. For example, \"recruit three implementation partners in six months\"." },
+        partner_goals: { type: "string", description: "Revenue/growth targets from partners (shown as the target of the first KPI row). Format is text." },
         your_deal_size: {
           type: "string",
           description: "Average deal size as text. Give one amount with its currency and billing period. A range is refused. Commission terms are left for you to confirm."
@@ -196,7 +196,7 @@ export const tools: Tool[] = [
     inputSchema: {
       type: "object",
       properties: {
-        company: { type: "string", description: "Company name. Format is text. For example, \"invoice review service\"." },
+        company: { type: "string", description: "Your company name as text." },
         industry: {
           type: "string",
           description: "Industry affects which crises to prioritize. Format is text using one of the listed labels. For example, \"fintech\".",
@@ -204,7 +204,7 @@ export const tools: Tool[] = [
         },
         customer_base: {
           type: "string",
-          description: "Customer type affects communication approach. Format is text using one of the listed labels. For example, \"b2b_enterprise\".",
+          description: "Customer type affects communication approach. Format is text using one of the listed labels.",
           enum: ["b2b_enterprise", "b2b_smb", "b2c_consumer", "mixed"]
         },
         data_sensitivity: {
@@ -218,10 +218,10 @@ export const tools: Tool[] = [
         },
         company_size: {
           type: "string",
-          description: "Affects response team structure. Format is text using one of the listed labels. For example, \"startup_under_50\".",
+          description: "Affects response team structure. Format is text using one of the listed labels.",
           enum: ["startup_under_50", "scaleup_50_200", "midsize_200_1000", "enterprise_1000_plus"]
         },
-        compliance_requirements: { type: "string", description: "Optional: Relevant compliance, comma-separated (for example ISO 27001, SOC 2, GDPR). Each item is named in the notification steps. Format is text." },
+        compliance_requirements: { type: "string", description: "Optional: Relevant compliance, comma-separated. Each item is named in the notification steps. Format is text." },
         business_model: businessModelProp,
         your_sector: yourSectorProp
       },
@@ -256,7 +256,7 @@ export const tools: Tool[] = [
           description: "Sales objections you hear (comma-separated). E.g., 'too expensive, missing X feature, competitor has better Y'. Format is text."
         },
         recent_wins: { type: "string", description: "Why customers chose you over competitors: used as your strengths when none are given. Format is text. For example, \"finance teams chose the documented exception process\"." },
-        recent_losses: { type: "string", description: "Why you lost deals to competitors: used as your gaps when none are given. Format is text. For example, \"two deals paused after budget review\"." },
+        recent_losses: { type: "string", description: "Why you lost deals to competitors: used as your gaps when none are given. Format is text." },
         business_model: businessModelProp,
         industry: industryProp,
         your_sector: yourSectorProp
@@ -272,7 +272,7 @@ export const tools: Tool[] = [
       properties: {
         document_content: {
           type: "string",
-          description: "The GTM document or plan to analyze. Paste the full text: the tool reads it and scores it against the framework. Format is text. For example, \"Launch invoice review services for manufacturers over six weeks, with a finance owner and weekly exception reviews.\"."
+          description: "The GTM document or plan to analyze. Paste the full text: the tool reads it and scores it against the framework. Format is text."
         },
         document_type: {
           type: "string",
@@ -305,38 +305,38 @@ export const tools: Tool[] = [
           enum: ["monthly", "annual"]
         },
         currency: currencyProp,
-        as_of: { type: "string", description: "The date the list was pulled (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
+        as_of: { type: "string", description: "The date the list was pulled (YYYY-MM-DD). Format is text in YYYY-MM-DD form." },
         customers: {
           type: "array",
-          description: "One row per customer (1 to 2000 items). Format is a JSON array. For example, [{\"id\":\"account-001\",\"signed\":\"2026-11-17\",\"segment\":\"manufacturers with 200 to 500 employees\",\"monthly_fee\":24000}].",
+          description: "One row per customer (1 to 2000 items). Format is a JSON array.",
           minItems: 1,
           maxItems: 2000,
           items: {
             type: "object",
             properties: {
-              id: { type: "string", description: "An ID, never a name. Format is text. For example, \"account-001\"." },
-              signed: { type: "string", description: "Signing date (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
-              segment: { type: "string", description: "Segment label. Format is text. For example, \"manufacturers with 200 to 500 employees\"." },
-              monthly_fee: { type: "number", description: "Monthly fee at signing in your own currency (annual contracts: the yearly fee divided by 12). Format is a JSON number. For example, 24000." },
-              stopped: { type: "string", description: "Optional: the first date a payment was due and not paid (for annual contracts, the renewal date they did not renew), YYYY-MM-DD. Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
-              resumed: { type: "string", description: "Optional: date they paid again, if they came back (YYYY-MM-DD). Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"." },
+              id: { type: "string", description: "An ID, never a name. Format is text." },
+              signed: { type: "string", description: "Signing date (YYYY-MM-DD). Format is text in YYYY-MM-DD form." },
+              segment: { type: "string", description: "Segment label. Format is text." },
+              monthly_fee: { type: "number", description: "Monthly fee at signing in your own currency (annual contracts: the yearly fee divided by 12). Format is a JSON number." },
+              stopped: { type: "string", description: "Optional: the first date a payment was due and not paid (for annual contracts, the renewal date they did not renew), YYYY-MM-DD. Format is text in YYYY-MM-DD form." },
+              resumed: { type: "string", description: "Optional: date they paid again, if they came back (YYYY-MM-DD). Format is text in YYYY-MM-DD form." },
               monthly_starts: {
                 type: "array",
-                description: "Optional: activity in each of the 12 months before as_of (or before stopped), for the seasonal tag. Format is a JSON array. For example, [12,11,14,13,12,15,14,13,12,14,15,13].",
-                items: { type: "number" , description: "Format is a JSON number. For example, 12." }
+                description: "Optional: activity in each of the 12 months before as_of (or before stopped), for the seasonal tag. Format is a JSON array.",
+                items: { type: "number" , description: "Activity count for the month. Format is a JSON number." }
               }
             },
             required: ["id", "signed", "segment", "monthly_fee"]
-          , description: "Format is a JSON object. For example, {\"id\":\"account-001\",\"signed\":\"2026-11-17\",\"segment\":\"manufacturers with 200 to 500 employees\",\"monthly_fee\":24000}." }
+          , description: "Customer record as a JSON object with an ID, signing date, segment and monthly fee." }
         },
         metrics: {
           type: "array",
-          description: "Optional: each metric with its name, value, whether it counts customers or revenue, and its period. Format is a JSON array. For example, [{\"name\":\"an approved anonymous manufacturer\",\"value\":12}].",
+          description: "Optional: each metric with its name, value, whether it counts customers or revenue, and its period. Format is a JSON array.",
           items: {
             type: "object",
             properties: {
-              name: { type: "string", description: "Metric name. Format is text. For example, \"an approved anonymous manufacturer\"." },
-              value: { type: "number", description: "Metric value. Format is a JSON number. For example, 12." },
+              name: { type: "string", description: "Name of the measure as text. Specify churn or retention when applicable." },
+              value: { type: "number", description: "Metric value in the stated unit. Give rates as percentages. Format is a JSON number." },
               counts: {
                 type: "string",
                 description: "Optional: whether the metric counts customers or revenue. Format is text using one of the listed labels. For example, \"customers\".",
@@ -349,16 +349,16 @@ export const tools: Tool[] = [
               }
             },
             required: ["name", "value"]
-          , description: "Format is a JSON object. For example, {\"name\":\"an approved anonymous manufacturer\",\"value\":12}." }
+          , description: "Metric as a JSON object with its name and numeric value." }
         },
-        stop_line: { type: "number", description: "Optional (default 0.80): share of a cohort that must still pay at month 12. 0.80 is Shashwat's example line for a $36,000 contract, not a benchmark. Format is a JSON number." },
-        payback_line_months: { type: "number", description: "Optional (default 12): the longest acceptable paid payback in months. 12 is Shashwat's example line for a $36,000 contract, not a benchmark. Format is a JSON number." },
-        gross_margin: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): gross margin needed for the money section. Format is a JSON number. For example, 0.8." },
-        paid_cac: { type: "number", description: "Optional: paid CAC in your own currency. Format is a JSON number. For example, 24000." },
-        blended_cac: { type: "number", description: "Optional: blended CAC in your own currency, shown for contrast only. Format is a JSON number. For example, 24000." },
-        test_cap: { type: "number", description: "Optional: total budget for a capped test in your own currency. Format is a JSON number. For example, 12." },
-        win_rate_floor: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): a win rate the buyer is confident paid can reach. Format is a JSON number. For example, 0.8." },
-        win_rate_target: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): the highest win rate the buyer would believe. Format is a JSON number. For example, 0.8." },
+        stop_line: { type: "number", description: "Optional: minimum share of the cohort still paying at month 12. Format is a JSON number from 0 to 1." },
+        payback_line_months: { type: "number", description: "Optional: longest acceptable paid payback in months. Format is a JSON number." },
+        gross_margin: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): gross margin needed for the money section. Format is a JSON number." },
+        paid_cac: { type: "number", description: "Optional: paid CAC in your own currency. Format is a JSON number." },
+        blended_cac: { type: "number", description: "Optional: blended CAC in your own currency, shown for contrast only. Format is a JSON number." },
+        test_cap: { type: "number", description: "Optional: total budget for a capped test in your own currency. Format is a JSON number." },
+        win_rate_floor: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): a win rate the buyer is confident paid can reach. Format is a JSON number." },
+        win_rate_target: { type: "number", minimum: 0, maximum: 1, description: "Optional (0 to 1): the highest win rate the buyer would believe. Format is a JSON number." },
         churn_reasons: { type: "string", description: "Reasons in customers' words, comma or line separated. Format is text. For example, \"implementation delays and unclear ownership\"." },
         interview_persona: { type: "string", description: "Role to interview, for the interview kit. Format is text. For example, \"finance director\"." }
       },
@@ -378,7 +378,7 @@ export const tools: Tool[] = [
         "currency": currencyProp,
         "gross_margin_percent": {
           "type": "number",
-          "description": "Gross margin as a percent (for example 72). Needed for payback and every profit sum. Format is a JSON number.",
+          "description": "Gross margin as a percent. Needed for payback and every profit sum. Format is a JSON number.",
           "minimum": 0,
           "maximum": 100
         },
@@ -396,7 +396,7 @@ export const tools: Tool[] = [
         },
         "segments": {
           "type": "array",
-          "description": "One item per customer segment (1 to 4). Split by who signs, how they find you, sales cycle and contract value. Format is a JSON array. For example, [{\"name\":\"an approved anonymous manufacturer\"}].",
+          "description": "One item per customer segment (1 to 4). Split by who signs, how they find you, sales cycle and contract value. Format is a JSON array.",
           "minItems": 1,
           "maxItems": 4,
           "items": {
@@ -404,21 +404,21 @@ export const tools: Tool[] = [
             "properties": {
               "name": {
                 "type": "string",
-                "description": "The segment in your own words (for example 'banks and insurers with 200 to 2,000 contact centre agents'). Format is text."
+                "description": "Segment label as text. Describe the buyer group and any size criteria."
               },
               "acv": {
                 "type": "number",
-                "description": "Average contract value per year, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Average contract value per year, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "sales_cycle_days": {
                 "type": "number",
-                "description": "Days from first meeting to signature. Format is a JSON number. For example, 12.",
+                "description": "Days from first meeting to signature. Format is a JSON number.",
                 "minimum": 0
               },
               "accounts": {
                 "type": "number",
-                "description": "Number of accounts that could buy in this segment. Format is a JSON number. For example, 12.",
+                "description": "Number of accounts that could buy in this segment. Format is a JSON number.",
                 "minimum": 0
               },
               "deal_source": {
@@ -427,30 +427,30 @@ export const tools: Tool[] = [
               },
               "cac": {
                 "type": "number",
-                "description": "Cost to win one customer in this segment, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Cost to win one customer in this segment, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "logo_retention_percent": {
                 "type": "number",
-                "description": "Share of customers still paying after a year, as a percent (for example 89). Format is a JSON number.",
+                "description": "Share of customers still paying after a year, as a percent. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "gross_retention_percent": {
                 "type": "number",
-                "description": "Gross revenue retention as a percent: opening revenue less churn and downgrades, over opening revenue (for example 92). It cannot pass 100. Format is a JSON number.",
+                "description": "Gross revenue retention as a percent: opening revenue less churn and downgrades, over opening revenue. It cannot pass 100. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "net_retention_percent": {
                 "type": "number",
-                "description": "Net revenue retention as a percent: gross retention plus expansion (for example 108). Format is a JSON number.",
+                "description": "Net revenue retention as a percent: gross retention plus expansion. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 300
               },
               "monthly_logo_churn_percent": {
                 "type": "number",
-                "description": "Optional: share of customers lost in a month, as a percent (for example 2.5). Used for the simple lifetime sum; left out, yearly logo retention is used. Format is a JSON number.",
+                "description": "Optional: share of customers lost in a month, as a percent. Used for the simple lifetime sum; left out, yearly logo retention is used. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
@@ -469,7 +469,7 @@ export const tools: Tool[] = [
               },
               "seat_share_of_acv_percent": {
                 "type": "number",
-                "description": "Optional, for a mix of seats and usage: the percent of the contract billed on seats (for example 60). Format is a JSON number.",
+                "description": "Optional, for a mix of seats and usage: the percent of the contract billed on seats. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
@@ -479,63 +479,63 @@ export const tools: Tool[] = [
               },
               "icp_match_percent": {
                 "type": "number",
-                "description": "Optional: percent of accounts that match your ideal customer profile, passed to the sizing first draft. Format is a JSON number. For example, 30.",
+                "description": "Optional: percent of accounts that match your ideal customer profile, passed to the sizing first draft. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "year_one_share_percent": {
                 "type": "number",
-                "description": "Optional: the year one share you assume, as a percent, passed to the sizing first draft. Format is a JSON number. For example, 30.",
+                "description": "Optional: the year one share you assume, as a percent, passed to the sizing first draft. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "win_rate_percent": {
                 "type": "number",
-                "description": "Your own win rate: the percent of qualified opportunities you win in this segment, from your closed deals (for example 33). Used only when the person has confirmed it. Format is a JSON number.",
+                "description": "Your own win rate: the percent of qualified opportunities you win in this segment, from your closed deals. Used only when the person has confirmed it. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "year_one_customer_target": {
                 "type": "number",
-                "description": "Optional: new customers you want from this segment in year one. Left out, the customer count from the sizing first draft is used. Format is a JSON number. For example, 12.",
+                "description": "Optional: new customers you want from this segment in year one. Left out, the customer count from the sizing first draft is used. Format is a JSON number.",
                 "minimum": 0
               },
               "seller_ramp_months": {
                 "type": "number",
-                "description": "Months before a new seller carries a full pipeline. Format is a JSON number. For example, 12.",
+                "description": "Months before a new seller carries a full pipeline. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 24
               },
               "seller_loaded_cost_per_year": {
                 "type": "number",
-                "description": "Full yearly cost of one seller, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Full yearly cost of one seller, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "ramped_deals_per_seller_per_year": {
                 "type": "number",
-                "description": "Deals a fully ramped seller closes in a year in this segment, from your own record. Format is a JSON number. For example, 12.",
+                "description": "Deals a fully ramped seller closes in a year in this segment, from your own record. Format is a JSON number.",
                 "minimum": 0
               },
               "monthly_qualified_demand": {
                 "type": "number",
-                "description": "Qualified opportunities assigned to sellers each month in this segment. Format is a JSON number. For example, 12.",
+                "description": "Qualified opportunities assigned to sellers each month in this segment. Format is a JSON number.",
                 "minimum": 0
               },
               "seat_cut_percent": {
                 "type": "number",
-                "description": "Optional: the percent of seats a customer could cut if AI does more of the work (for example 25). Used only when the person has confirmed it. Format is a JSON number.",
+                "description": "Optional: the percent of seats a customer could cut if AI does more of the work. Used only when the person has confirmed it. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "arr_share_cutting_percent": {
                 "type": "number",
-                "description": "Optional: the percent of this segment's revenue held by accounts that would make that cut (for example 32). Format is a JSON number.",
+                "description": "Optional: the percent of this segment's revenue held by accounts that would make that cut. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "seats_per_account": {
                 "type": "number",
-                "description": "Optional: seats in an average account. Format is a JSON number. For example, 12.",
+                "description": "Optional: seats in an average account. Format is a JSON number.",
                 "minimum": 0
               },
               "work_units_per_seat_per_year": {
@@ -545,34 +545,34 @@ export const tools: Tool[] = [
               },
               "buyer_cost_per_seat_per_year": {
                 "type": "number",
-                "description": "Optional: what one seat costs the buyer in a year, in salary and overhead, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Optional: what one seat costs the buyer in a year, in salary and overhead, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "usage_price_per_unit": {
                 "type": "number",
-                "description": "Optional: a price per unit of work you want to test, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Optional: a price per unit of work you want to test, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "run_cost_per_unit": {
                 "type": "number",
-                "description": "Optional: your cost to run one unit of work, in your own currency. Format is a JSON number. For example, 24000.",
+                "description": "Optional: your cost to run one unit of work, in your own currency. Format is a JSON number.",
                 "minimum": 0
               },
               "gross_retention_gate_percent": {
                 "type": "number",
-                "description": "Optional: your own gross retention line for releasing more money (for example 90). Format is a JSON number.",
+                "description": "Optional: your own gross retention line for releasing more money. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
               "net_retention_gate_percent": {
                 "type": "number",
-                "description": "Optional: your own net retention line (for example 100). Format is a JSON number.",
+                "description": "Optional: your own net retention line. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 300
               },
               "logo_retention_gate_percent": {
                 "type": "number",
-                "description": "Optional: your own logo retention line (for example 85). Format is a JSON number.",
+                "description": "Optional: your own logo retention line. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 100
               },
@@ -586,7 +586,7 @@ export const tools: Tool[] = [
               },
               "motion_score": {
                 "type": "number",
-                "description": "Optional: the score of that lead motion, 1 to 10. Format is a JSON number. For example, 10.",
+                "description": "Optional: the score of that lead motion, 1 to 10. Format is a JSON number.",
                 "minimum": 0,
                 "maximum": 10
               },
@@ -596,29 +596,29 @@ export const tools: Tool[] = [
               },
               "sizing_tam": {
                 "type": "number",
-                "description": "Optional: TAM in your own currency from the sizing calculator on ICP Intelligence. Format is a JSON number. For example, 12.",
+                "description": "Optional: TAM in your own currency from the sizing calculator on ICP Intelligence. Format is a JSON number.",
                 "minimum": 0
               },
               "sizing_sam": {
                 "type": "number",
-                "description": "Optional: SAM in your own currency from the sizing calculator. Format is a JSON number. For example, 12.",
+                "description": "Optional: SAM in your own currency from the sizing calculator. Format is a JSON number.",
                 "minimum": 0
               },
               "sizing_som": {
                 "type": "number",
-                "description": "Optional: year one SOM in your own currency from the sizing calculator. Format is a JSON number. For example, 12.",
+                "description": "Optional: year one SOM in your own currency from the sizing calculator. Format is a JSON number.",
                 "minimum": 0
               },
               "sizing_year_one_customers": {
                 "type": "number",
-                "description": "Optional: customers needed in year one, from the sizing calculator. Format is a JSON number. For example, 12.",
+                "description": "Optional: customers needed in year one, from the sizing calculator. Format is a JSON number.",
                 "minimum": 0
               }
             },
             "required": [
               "name"
             ]
-          , description: "Format is a JSON object. For example, {\"name\":\"an approved anonymous manufacturer\"}." }
+          , description: "Segment as a JSON object with a name and the available measures." }
         },
         "confirmed": {
           "type": "object",
