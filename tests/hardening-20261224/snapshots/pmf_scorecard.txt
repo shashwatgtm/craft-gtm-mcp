@@ -44,7 +44,7 @@ Each score and status compares your value with an example benchmark. Benchmark r
 ### 1. Customer Retention (Churn)
 | Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
 |--------|-----------|-------|-----------|--------|
-| Monthly Churn | 2% (about 21.5% a year) | 7/10 | Monthly example: healthy up to 5%, excellent up to 3% | GOOD |
+| Monthly Churn | 2% (about 21.5% a year) | 7/10 | Monthly example: 9 up to 1.5%, 7 up to 5%, 5 up to 8%, 3 above 8% | GOOD |
 
 **Analysis:** Monthly churn is above 1.5%, so the score is capped at Good. A monthly churn of 2% compounds to about 21.5% of customers lost in a year (1 − (1 − 2 / 100)^12).
 
@@ -53,7 +53,7 @@ Each score and status compares your value with an example benchmark. Benchmark r
 ### 2. Customer Satisfaction (NPS)
 | Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
 |--------|-----------|-------|-----------|--------|
-| NPS Score | 45 | 7/10 | healthy from 40, excellent from 60 | GOOD |
+| NPS Score | 45 | 7/10 | 9 from 60, 7 from 40, 5 from 25, 3 below 25. A known sample below 30 responses is not scored | GOOD |
 
 **Analysis:** 45 meets the healthy benchmark of 40 (Example figure: replace with your own)
 
@@ -64,7 +64,7 @@ Each score and status compares your value with an example benchmark. Benchmark r
 |--------|-----------|-------|-----------|--------|
 | LTV | $3,000 | - | - | - |
 | CAC | $500 | - | - | - |
-| LTV:CAC Ratio | 6.0x | 9/10 | healthy from 3x, excellent from 4x | EXCELLENT |
+| LTV:CAC Ratio | 6.0x | 9/10 | 9 from 4x, 7 from 3x, 5 from 2x, 3 below 2x | EXCELLENT |
 
 **Analysis:** 6.0x is above the excellent mark of 4x (Example figure: replace with your own)
 
@@ -73,7 +73,7 @@ Each score and status compares your value with an example benchmark. Benchmark r
 ### 4. Retention Rate
 | Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
 |--------|-----------|-------|-----------|--------|
-| Retention Rate | 92% | 9/10 | healthy from 85%, excellent from 92% | EXCELLENT |
+| Retention Rate | 92% | 9/10 | 9 from 92%, 7 from 85%, 5 from 75%, 3 below 75% | EXCELLENT |
 
 **Analysis:** 92% is exactly at the excellent mark of 92% (Example figure: replace with your own)
 
@@ -86,7 +86,7 @@ Confirm the retention period before comparing this figure with churn. Confirm a 
 ### 5. Activation
 | Metric | Your Value | Score | Benchmark (Example figures: replace with your own) | Status |
 |--------|-----------|-------|-----------|--------|
-| Activation Rate | 70% | 9/10 | healthy from 50%, excellent from 70% | EXCELLENT |
+| Activation Rate | 70% | 9/10 | 9 from 70%, 7 from 50%, 5 from 30%, 3 below 30% | EXCELLENT |
 
 **Analysis:** 70% is exactly at the excellent mark of 70% (Example figure: replace with your own)
 

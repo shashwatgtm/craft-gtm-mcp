@@ -35,10 +35,10 @@ test('Complete PMF inputs preserve live churn and show separate retention scores
     const lines = text.split('\n').filter(line => /Churn \||Retention \||retention you gave|Customer count read|compounds/.test(line));
     assert.deepEqual(lines, [
       'Customer count read: 40. It is not scored.',
-      '| Monthly Churn | 1% (about 11.4% a year) | 9/10 | Monthly example: healthy up to 3%, excellent up to 1% | EXCELLENT |',
+      '| Monthly Churn | 1% (about 11.4% a year) | 9/10 | Monthly example: 9 up to 1%, 7 up to 3%, 5 up to 5%, 3 above 5% | EXCELLENT |',
       '**Analysis:** 1% is exactly at the excellent mark of 1% (Example figure: replace with your own) A monthly churn of 1% compounds to about 11.4% of customers lost in a year (1 − (1 − 1 / 100)^12).',
-      ...(gross ? ['| Gross Revenue Retention | 90% | 7/10 | healthy from 90%, excellent from 95% | GOOD |'] : []),
-      '| Net Revenue Retention | 96% | 5/10 | at least 100% to avoid shrinking | BELOW 100% |',
+      ...(gross ? ['| Gross Revenue Retention | 90% | 7/10 | 9 from 95%, 7 from 90%, 5 from 85%, 3 below 85% | GOOD |'] : []),
+      '| Net Revenue Retention | 96% | 5/10 | 9 from 100%, 5 from 85% to below 100%, 3 below 85% | BELOW 100% |',
     ]);
   }
 });

@@ -127,15 +127,22 @@ export function generatePMFScorecard(args) {
     const months = reading.churnMonths;
     const churnLabel = months === 12 ? 'Annual Churn' : months === 3 ? 'Quarterly Churn' : months === 1 ? 'Monthly Churn' : 'Churn (period not supplied)';
     const churnRange = b.churn;
+    const excellentChurn = Math.min(churnRange.low, 1.5);
+    // Read the bands in order. The first matching bound wins, just as in scoreMetric.
+    const bands = ({ low, medium, high }, unit = '%') => `9 from ${high}${unit}, 7 from ${medium}${unit}, 5 from ${low}${unit}, 3 below ${low}${unit}`;
+    const monthlyBands = `Monthly example: 9 up to ${excellentChurn}%, 7 up to ${churnRange.medium}%, 5 up to ${churnRange.high}%, 3 above ${churnRange.high}%`;
+    const netBands = `9 from ${r.minNrr}%, 5 from ${b.retention.low}% to below ${r.minNrr}%, 3 below ${b.retention.low}%`;
     const monthlyChurn = metrics.churn === undefined || !months ? undefined
         : months === 1 ? metrics.churn : (1 - (1 - metrics.churn / 100) ** (1 / months)) * 100;
     const monthlyShown = monthlyChurn === undefined ? '' : Number(monthlyChurn.toFixed(2)).toString();
     const annualChurn = metrics.churn !== undefined && months ? yearlyLoss(metrics.churn, months) : undefined;
     const churnScore = scoreMetric(monthlyChurn, churnRange, false);
-    if (monthlyChurn !== undefined && monthlyChurn > 1.5 && churnScore.label === 'EXCELLENT') {
+    if (monthlyChurn !== undefined && monthlyChurn <= excellentChurn && excellentChurn !== churnRange.low)
+        churnScore.analysis = scoreMetric(monthlyChurn, { ...churnRange, low: excellentChurn }, false).analysis;
+    if (monthlyChurn !== undefined && monthlyChurn > excellentChurn && churnScore.label === 'EXCELLENT') {
         churnScore.label = 'GOOD';
         churnScore.score = 7;
-        churnScore.analysis = `Monthly churn is above 1.5%, so the score is capped at Good.`;
+        churnScore.analysis = `Monthly churn is above ${excellentChurn}%, so the score is capped at Good.`;
     }
     const yearlyWorking = annualChurn !== undefined && months === 1 && metrics.churn !== undefined
         ? ` A monthly churn of ${pct(metrics.churn)}% compounds to about ${annualChurn.toFixed(1)}% of customers lost in a year (1 − (1 − ${pct(metrics.churn)} / 100)^12).`
@@ -144,7 +151,7 @@ export function generatePMFScorecard(args) {
             : '';
     const churnPeriodNote = metrics.churn !== undefined && !months
         ? 'Period not supplied. This churn figure is listed but not scored; confirm whether it is monthly, quarterly or annual.'
-        : metrics.churn !== undefined && months && months > 1 ? `Your ${months === 12 ? 'annual' : 'quarterly'} churn remains ${pct(metrics.churn)}%. Monthly equivalent: (1 − (1 − ${pct(metrics.churn)} / 100)^(1/${months})) × 100 = ${monthlyShown}%. This assumes a constant monthly loss rate. The monthly equivalent is compared with the existing monthly example range: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%.` : '';
+        : metrics.churn !== undefined && months && months > 1 ? `Your ${months === 12 ? 'annual' : 'quarterly'} churn remains ${pct(metrics.churn)}%. Monthly equivalent: (1 − (1 − ${pct(metrics.churn)} / 100)^(1/${months})) × 100 = ${monthlyShown}%. This assumes a constant monthly loss rate. The monthly equivalent is compared with the existing monthly example range: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(excellentChurn)}%.` : '';
     const earlyNPS = metrics.nps !== undefined && satisfaction.sample !== undefined && satisfaction.sample < r.minNpsResponses;
     const npsScore = earlyNPS ? { score: 0, label: "EARLY SIGNAL", analysis: `NPS ${metrics.nps} from ${satisfaction.sample} ${satisfaction.sampleBasis}. Below ${r.minNpsResponses} responses, treat this as an early signal, not a status. It is not scored and is excluded from the fit average. Confirm the response count, cohort and collection period.` } : scoreMetric(metrics.nps, b.nps, true);
     const ltvCacScore = scoreMetric(metrics.ltvCacRatio, b.ltvCac, true, metrics.ltvCacRatio?.toFixed(1), 'x');
@@ -154,7 +161,8 @@ export function generatePMFScorecard(args) {
         if (label === 'Net Revenue Retention' && value !== undefined && value < r.minNrr) {
             return { score: Math.min(5, scoreMetric(value, b.retention, true).score), label: `BELOW ${r.minNrr}%`, analysis: `Net revenue retention of ${pct(value)}% is below ${r.minNrr}%. Existing customer revenue is shrinking.` };
         }
-        return scoreMetric(value, b.retention, true, undefined, '%');
+        const range = label === 'Net Revenue Retention' ? { ...b.retention, high: r.minNrr } : b.retention;
+        return scoreMetric(value, range, true, undefined, '%');
     };
     const retentionRows = [
         { label: 'Gross Revenue Retention', value: grr },
@@ -363,7 +371,7 @@ Each score and status compares your value with an example benchmark. ${rangeNote
 ### 1. Customer Retention (Churn)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : annualChurn !== undefined ? ` (about ${pct(annualChurn)}% a year)` : '') : 'NOT PROVIDED'} | ${shownScore(churnScore)} | ${months ? `Monthly example: healthy up to ${pct(churnRange.medium)}%, excellent up to ${pct(churnRange.low)}%` : 'Period needed before comparison'} | ${shownStatus(churnScore, metrics.churn !== undefined)} |
+| ${churnLabel} | ${metrics.churn !== undefined ? pct(metrics.churn) + '%' + (months && months > 1 ? ` (${monthlyShown}% monthly equivalent)` : annualChurn !== undefined ? ` (about ${pct(annualChurn)}% a year)` : '') : 'NOT PROVIDED'} | ${shownScore(churnScore)} | ${months ? monthlyBands : 'Period needed before comparison'} | ${shownStatus(churnScore, metrics.churn !== undefined)} |
 
 **Analysis:** ${churnPeriodNote || churnScore.analysis}${yearlyWorking}
 
@@ -372,7 +380,7 @@ ${dimensionHeader}
 ### 2. Customer Satisfaction (NPS)
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| NPS Score | ${metrics.nps !== undefined ? metrics.nps : 'NOT PROVIDED'} | ${earlyNPS ? 'Not scored' : shownScore(npsScore)} | ${earlyNPS ? `At least ${r.minNpsResponses} responses needed before a status` : `healthy from ${b.nps.medium}, excellent from ${b.nps.high}`} | ${shownStatus(npsScore, metrics.nps !== undefined)} |
+| NPS Score | ${metrics.nps !== undefined ? metrics.nps : 'NOT PROVIDED'} | ${earlyNPS ? 'Not scored' : shownScore(npsScore)} | ${bands(b.nps, '')}. A known sample below ${r.minNpsResponses} responses is not scored | ${shownStatus(npsScore, metrics.nps !== undefined)} |
 
 **Analysis:** ${npsScore.analysis}
 ${survey !== undefined ? `
@@ -387,7 +395,7 @@ ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
 | LTV | ${metrics.ltv !== undefined ? money('ltv', metrics.ltv) : 'NOT PROVIDED'} | - | - | - |
 | CAC | ${metrics.cac !== undefined ? money('cac', metrics.cac) : 'NOT PROVIDED'} | - | - | - |
-| LTV:CAC Ratio | ${metrics.ltvCacRatio !== undefined ? metrics.ltvCacRatio.toFixed(1) + 'x' : 'NOT PROVIDED'} | ${shownScore(ltvCacScore)} | healthy from ${b.ltvCac.medium}x, excellent from ${b.ltvCac.high}x | ${shownStatus(ltvCacScore, metrics.ltvCacRatio !== undefined)} |
+| LTV:CAC Ratio | ${metrics.ltvCacRatio !== undefined ? metrics.ltvCacRatio.toFixed(1) + 'x' : 'NOT PROVIDED'} | ${shownScore(ltvCacScore)} | ${bands(b.ltvCac, 'x')} | ${shownStatus(ltvCacScore, metrics.ltvCacRatio !== undefined)} |
 
 **Analysis:** ${ltvCacScore.analysis}
 
@@ -396,7 +404,7 @@ ${dimensionHeader}
 ### 4. ${retentionLabel}
 ${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-${retentionRows.length ? retentionRows.map(row => `| ${row.label} | ${pct(row.value)}% | ${row.rating.score}/10 | ${row.label === 'Net Revenue Retention' ? `at least ${r.minNrr}% to avoid shrinking` : `healthy from ${b.retention.medium}%, excellent from ${b.retention.high}%`} | ${row.rating.label} |`).join('\n')
+${retentionRows.length ? retentionRows.map(row => `| ${row.label} | ${pct(row.value)}% | ${row.rating.score}/10 | ${row.label === 'Net Revenue Retention' ? netBands : bands(b.retention)} | ${row.rating.label} |`).join('\n')
         : '| Retention Rate | NOT PROVIDED | Not scored | Confirm the period and basis | Not given |'}
 
 **Analysis:** ${retentionRows.map(row => row.rating.analysis).join(' ') || retentionScore.analysis}
@@ -415,7 +423,7 @@ ${segmentRows.join('\n')}
 ### 5. Activation
 ${activationApplies ? `${dimensionHeader}
 |--------|-----------|-------|-----------|--------|
-| Activation Rate | ${metrics.activationRate !== undefined ? pct(metrics.activationRate) + '%' : 'NOT PROVIDED'} | ${shownScore(activationScore)} | healthy from ${b.activation.medium}%, excellent from ${b.activation.high}% | ${shownStatus(activationScore, metrics.activationRate !== undefined)} |
+| Activation Rate | ${metrics.activationRate !== undefined ? pct(metrics.activationRate) + '%' : 'NOT PROVIDED'} | ${shownScore(activationScore)} | ${bands(b.activation)} | ${shownStatus(activationScore, metrics.activationRate !== undefined)} |
 
 **Analysis:** ${activationScore.analysis}` : `**Not applicable to this business model.** Activation measures how soon a new software customer reaches first value. It is not scored here and is left out of the average.${metrics.activationRate !== undefined ? ` You gave an activation figure of ${pct(metrics.activationRate)}%: it is shown but not scored.` : ''}`}
 
