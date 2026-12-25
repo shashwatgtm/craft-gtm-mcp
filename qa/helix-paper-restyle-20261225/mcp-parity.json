@@ -1,0 +1,131 @@
+[
+  {
+    "profile": "current",
+    "tools": 10,
+    "listBytes": 47052,
+    "listSHA256": "660f64792c45e96c076a1551b1ae93e25687277b5b0021587e18e4b550b168ee",
+    "metaChanges": [],
+    "reads": 16,
+    "compared": 4136,
+    "textDifferences": [],
+    "resultDifferences": [],
+    "byTool": {
+      "pmf_scorecard": 594,
+      "launch_commander": 339,
+      "customer_interview_kit": 343,
+      "retention_playbook": 321,
+      "partner_architect": 326,
+      "crisis_planner": 312,
+      "competitive_intel": 330,
+      "craft_gtm_analyzer": 272,
+      "scale_paid_check": 596,
+      "segment_and_seat_cut_check": 703
+    },
+    "bySource": {
+      "hardening": 10,
+      "invalidFixture": 362,
+      "additionalInvalid": 30,
+      "wave": 6,
+      "missing": 21,
+      "booking": 1,
+      "routing": 4,
+      "regression": 97,
+      "segment": 1,
+      "paid": 19,
+      "regional": 1458,
+      "echo": 79,
+      "sector": 268,
+      "release-field-scenarios": 81,
+      "field-evals": 42,
+      "hardening-20261224/current": 1657
+    },
+    "advertised": [
+      "ui://helix/results/v1.html"
+    ]
+  },
+  {
+    "profile": "slice",
+    "tools": 10,
+    "listBytes": 47052,
+    "listSHA256": "660f64792c45e96c076a1551b1ae93e25687277b5b0021587e18e4b550b168ee",
+    "metaChanges": [],
+    "reads": 16,
+    "compared": 551,
+    "textDifferences": [],
+    "resultDifferences": [],
+    "byTool": {
+      "pmf_scorecard": 44,
+      "launch_commander": 54,
+      "customer_interview_kit": 43,
+      "retention_playbook": 45,
+      "partner_architect": 53,
+      "crisis_planner": 49,
+      "competitive_intel": 41,
+      "craft_gtm_analyzer": 38,
+      "scale_paid_check": 112,
+      "segment_and_seat_cut_check": 72
+    },
+    "bySource": {
+      "hardening": 10,
+      "invalidFixture": 362,
+      "additionalInvalid": 30,
+      "wave": 6,
+      "missing": 21,
+      "booking": 1,
+      "routing": 4,
+      "regression": 97,
+      "segment": 1,
+      "paid": 19
+    },
+    "advertised": [
+      "ui://helix/results/v1.html"
+    ]
+  },
+  {
+    "profile": "wave",
+    "tools": 12,
+    "listBytes": 57150,
+    "listSHA256": "c20fedda2e401da46521feaa4d3f6100ff1cc08555874efe3f43c7d0203e4179",
+    "metaChanges": [],
+    "reads": 16,
+    "compared": 1237,
+    "textDifferences": [],
+    "resultDifferences": [],
+    "byTool": {
+      "pmf_scorecard": 44,
+      "launch_commander": 54,
+      "customer_interview_kit": 43,
+      "retention_playbook": 45,
+      "partner_architect": 53,
+      "crisis_planner": 49,
+      "competitive_intel": 41,
+      "craft_gtm_analyzer": 38,
+      "scale_paid_check": 112,
+      "segment_and_seat_cut_check": 72,
+      "gtm_motion_diagnostic": 240,
+      "event_portfolio_plan": 446
+    },
+    "bySource": {
+      "hardening": 12,
+      "invalidFixture": 465,
+      "additionalInvalid": 36,
+      "wave": 10,
+      "event": 8,
+      "missing": 21,
+      "booking": 1,
+      "routing": 4,
+      "regression": 97,
+      "segment": 1,
+      "paid": 19,
+      "waveMatrix": 563
+    },
+    "advertised": [
+      "ui://helix/event_portfolio_plan/v1.html",
+      "ui://helix/gtm_motion_diagnostic/v1.html",
+      "ui://helix/launch_commander/v1.html",
+      "ui://helix/partner_architect/v1.html",
+      "ui://helix/craft_gtm_analyzer/v1.html",
+      "ui://helix/results/v1.html"
+    ]
+  }
+]
