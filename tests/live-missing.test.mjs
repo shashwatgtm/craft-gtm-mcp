@@ -9,7 +9,7 @@ const args = {product:'Invoice software', target_market:'enterprise_saas', time_
 test('Blank product names the missing field', async () => {
   const result = await call('pmf_scorecard', {...args, product:'  ', current_metrics:'NPS 60'});
   assert.equal(result.isError, true);
-  assert.match(result.content[0].text, /^MISSING: product$/m);
+  assert.equal(result.content[0].text.split('\n')[0], 'Missing required input for PMF Scorecard: product. Provide it and call the tool again.');
 });
 
 test('Contract value asks for the amount with its currency', async () => {

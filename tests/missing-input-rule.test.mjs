@@ -59,10 +59,8 @@ for (const { tool, args, field, label, blank } of cases) {
     const result = await call(tool, incomplete);
     assert.equal(result.isError, true, answer(result));
     assert.equal(result.structuredContent, undefined);
-    const lines = answer(result).split('\n');
-    const marker = lines.indexOf('MISSING: ' + label);
-    assert.ok(marker !== -1, answer(result));
-    assert.match(lines[marker + 1], /^Supply \S.*\.$/);
+    const title = live.result.tools.find(t => t.name === tool).title;
+    assert.equal(answer(result), `Missing required input for ${title}: ${label}. Provide it and call the tool again.`);
     assert.doesNotMatch(answer(result), /[\u2013\u2014]/u);
   });
 }
@@ -133,8 +131,9 @@ test('required fields in a list identify the exact entry and preserve zero as a 
   args.segments[1].name = '   ';
   const result = await call(seed.tool, args);
   assert.equal(result.isError, true);
-  assert.match(answer(result), /^MISSING: segments entry 2 name\nSupply the segments entry 2 name\./);
-  assert.doesNotMatch(answer(result), /MISSING: segments entry 1/);
+  assert.equal(answer(result), 'Missing required input. Supply the missing evidence before continuing.\n\n' +
+    'Missing input: segments[1].name. These fields were not supplied. Provide the actual information before using the answer as fact.');
+  assert.doesNotMatch(answer(result), /segments\[0\]/);
   const { requiredInputMessages } = await import('../dist/missing-input.js');
   const schema = { required: ['value', 'confirmed'], properties: { value: { type: 'number' }, confirmed: { type: 'boolean' } } };
   assert.deepEqual(requiredInputMessages({ value: 0, confirmed: false }, schema), []);

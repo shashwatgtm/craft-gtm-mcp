@@ -1,0 +1,1196 @@
+{
+  "live": "e8a691d3db218bc2ee81a7acbd77a9c62dd359cf",
+  "commits": {
+    "5893b35": "5893b35ae386ec5b79e9cbc14cf8af25b84b5bad Validate string, boolean and container types before dispatch for all ten current tools",
+    "c73730f": "c73730f9b44b7a1d57e21d866de5351a9522ddd7 Flag impossible plan and assessment dates and read grouped euro metrics [skip netlify] [skip ci]",
+    "03b06f4": "03b06f41f8e76d86e6a169e576d01aaaaa679b8e Distinguish PMF evidence gaps from measured blockers and show replaceable defaults [skip netlify] [skip ci]",
+    "43ec458": "43ec458a80197dd09229ec315c939d747eeb4bcf Identify missing evidence and preserve live PMF scoring and currencies [skip netlify] [skip ci]",
+    "5f4c6ce": "5f4c6ced79db865c51b072a0f36271bf1d12e749 Compare PMF figures over stated periods and clarify survey thresholds [skip netlify] [skip ci]",
+    "1f87ffd": "1f87ffd52396b47bfb2e020a0eddb89ec0d071e8 Widen the region question to North America as in revenue-enablement-mcp ff574201 src/region-reader.ts line 4 [skip netlify] [skip ci]",
+    "94edac5": "94edac57f189b77646aefbabfb97d32bfb6f36a4 Reject scale_paid_check customer rows missing required identity, segment or fee",
+    "1e80649": "1e806490b72b16a4c4da2356e9a0c3f5f38df5dc Reject invalid scale_paid_check monthly activity before seasonal classification",
+    "fd6b40e": "fd6b40e8d49dfe0389d9aef8bbf15f9a83b25849 Require a name and finite value for scale_paid_check metrics"
+  },
+  "cases": {
+    "pmf_scorecard": {
+      "all missing": "e153e5b793523962cb48e1a4a04811c1bf365290f11918ecd510bab97490a08c",
+      "missing product": "751bbe4655d998960d9c84389aaac9fb22f694e58e053053bb643c7a6bfdf476",
+      "null product": "751bbe4655d998960d9c84389aaac9fb22f694e58e053053bb643c7a6bfdf476",
+      "blank product": "bf6a55e2f7a2a9d7a726d8118ab69b96ab64cd498327d0f65b783c8a47d8b095",
+      "wrong type product": {
+        "live": "e0b753484a3d9fb437e91b5d49f9b3e75a7cf023de9c965b593c41442141cd2e",
+        "expected": "d3eeba6a795df31d33e7e49bc170c0f591f95ccc6b6b851f6a2b18ca4f866d0e",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing target_market": "a34bf8340dacf12ff91099ff71b6a8d777eb6d519c8a103a18403ff80f9e9547",
+      "null target_market": "a34bf8340dacf12ff91099ff71b6a8d777eb6d519c8a103a18403ff80f9e9547",
+      "blank target_market": "18cca2487278de44bbf0f53406471203b53132bae0ca2dd90a2688e309601799",
+      "wrong type target_market": {
+        "live": "97a9e60cbe5d98c434dc2213fac3d8a4ec6328dc75aa42cdff593dc1649c9952",
+        "expected": "0f24fceb3e841f5e7c6b43426d6512a15c17aab1b8d29d4dcd0531f673ad9c1b",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice target_market": "18cca2487278de44bbf0f53406471203b53132bae0ca2dd90a2688e309601799",
+      "missing current_metrics": "1de54cac85d5844526ebfd7cb2637ce69692f8696e10a279a0886ac1eb02220e",
+      "null current_metrics": "1de54cac85d5844526ebfd7cb2637ce69692f8696e10a279a0886ac1eb02220e",
+      "blank current_metrics": "112666a085a764edfd69171ce048a1c1848785d4316740f040feab7e062fc61f",
+      "wrong type current_metrics": {
+        "live": "b69a77e7c54d3cbf44df3d059b426d9e093bca50b8646996bf00e71c0f566ed3",
+        "expected": "38aa678e56f54c2a05c6f5f40efbe680cf35e2d8ea571ac6d37fbaea2959db27",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type time_in_market": {
+        "live": "2116bb11465395d378cb94a238aefd90cae1607f478291bb0c4e9b082caec189",
+        "expected": "6d868ac18579d97832ef9ba4a18c8cfa4a4e317e07ceb295cce40028630a4e02",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice time_in_market": "03af6534aadc98d270ffa0244f14ba992e0206b969eb93c8b7ec19643702a32f",
+      "wrong type customer_feedback": {
+        "live": "e5ec7dc0c43f1578ece3ee2744b3e73d00630cff99c25e2160a4589ae55fe058",
+        "expected": "5df476a83c1e66438dc60157be2e004d25d6f1f7eb5ccd2347828a673c15aefb",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_model": {
+        "live": "30fb13d28746bbdcae3a26b7219d60e0454c4a436fdf124033860ea5c869fec1",
+        "expected": "76528160f2907b059ca68fa14a6294c169fabf8c8d61e73e6ab07dae23fb65c2",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "18abe6aeaa0ef641d19eeca7e8f70f47740637be08f0fbe0be1c74e5cef74585",
+      "wrong type your_sector": {
+        "live": "040290730a690c8ce4d69904df5823aa266f4061397b3b02ad9d0ef3393a2886",
+        "expected": "eadc291e6bc80ec00d43207ab0d7e3e5d38dc4ba307ac4ca45017458c18c5362",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "7b10ffa678b60e47f311e1d3befc0c9b7e4ffdce09b23799428756712143a027",
+      "bad date current_metrics": {
+        "live": "0dc37530ca0f75d663b23412af2deabdcc0b536485f40e37c062e1ca0713ceb7",
+        "expected": "1599b94dfc80564ab4a4de20648a2730de26e973654485e892f7cd01fa21e17b",
+        "commits": [
+          "c73730f",
+          "03b06f4",
+          "43ec458",
+          "5f4c6ce",
+          "1f87ffd"
+        ]
+      },
+      "empty entry product": {
+        "live": "e0b753484a3d9fb437e91b5d49f9b3e75a7cf023de9c965b593c41442141cd2e",
+        "expected": "d3eeba6a795df31d33e7e49bc170c0f591f95ccc6b6b851f6a2b18ca4f866d0e",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "launch_commander": {
+      "all missing": "3cd2d254580ca0f8370d6652ad4be7ec4ba155910cbe5011cbf198c14932c53b",
+      "missing product_feature": "05a6e41f7aa6c6d33cc56f8eb7e669a86157f5be98b43a6f2ad377c46ccca30c",
+      "null product_feature": "05a6e41f7aa6c6d33cc56f8eb7e669a86157f5be98b43a6f2ad377c46ccca30c",
+      "blank product_feature": "e97cd676f5b7651647b4ddac1f16b1839f7dd9f65c3a2b9b2428f782365c6c2d",
+      "wrong type product_feature": {
+        "live": "766e424d5ba67550ab94467a3636a3e54698766d9818cfff915d0c8b3a731f27",
+        "expected": "28e9f9539cc6dd1a61e39c3867d0307002304d25338c9d758b037788ba1226ed",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type launch_date": {
+        "live": "14a900f530c8b6b9bb4289cadee24b9401a0da6fba3f651d6ec5b093e52bd33e",
+        "expected": "cf3d69e59f7f76fcf754a2a26889b8c73c70e5f05e3fc1b6d790719581a44006",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "bad date launch_date": {
+        "live": "807eba8aa9b4580a5ddb6a962ee7a7a9488c0cfef92c0fb0d6532ee7d2f728a4",
+        "expected": "4008fcbdc2078dd13ceaf49b46046674a8069d52bf3afd7ed625aa6263656ed7",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "missing launch_type": "937a355f9a28be3c8f52628bacb06db420f71ab3819a422e9670917244a15f68",
+      "null launch_type": "937a355f9a28be3c8f52628bacb06db420f71ab3819a422e9670917244a15f68",
+      "blank launch_type": "fad8a67686934f43fdc6849c661f633148cb7fb748aca69a0408fd7ae7852b54",
+      "wrong type launch_type": {
+        "live": "bf4c0647e71697db85bed5a739453851b06f7efc8fea6de8d4d66ff8afe5cf63",
+        "expected": "1ccf3c5a251a66961455aa5c1b0303f19055a0183c4953c76d864eb6f4628a61",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice launch_type": "fad8a67686934f43fdc6849c661f633148cb7fb748aca69a0408fd7ae7852b54",
+      "missing target_segments": "cdc7a5f1274a4b9f76dd9d92c101df6a9ce9c748d2a12c4b5ce70d1894298909",
+      "null target_segments": "cdc7a5f1274a4b9f76dd9d92c101df6a9ce9c748d2a12c4b5ce70d1894298909",
+      "blank target_segments": "cbabba560119b58ab5e45462e3bc98e366d4baa7728a7b40aa241c22e81a54cf",
+      "wrong type target_segments": {
+        "live": "dd16d6fba8288cd5e8ece2844830157c6b01541c42d043c19085f897d1d43606",
+        "expected": "1ddf7ce00901c05088c99aa689ab6c77c6896fed5e679f08f1cbd0497f818e26",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing goals": "74c7d4155684e8d9a72622d6e970a043285d3a2795794d694a2b8bade0360060",
+      "null goals": "74c7d4155684e8d9a72622d6e970a043285d3a2795794d694a2b8bade0360060",
+      "blank goals": "910422e171b4ee77c32de81d85d20a6ece9e8e635e4e3cb0b58e48e532c5fa9e",
+      "wrong type goals": {
+        "live": "7b232fe522249459793fe4fe89c0427a402e6758736a3cde97ec30e8329a2015",
+        "expected": "c9ed4a36e3cde007acfc6ca378a5c1c2fa2a56d4b08c23aa7167dabfb9479f96",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type available_channels": {
+        "live": "6b720cb6e13c92d818740fd4eb8691b4a0d97df27ddc8d73b2158e7c7fed9f9b",
+        "expected": "1cf011c42ded48f352bfd1cf481535ce014a497be87bf6a9435ce0e1c1a91dab",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type team_size": {
+        "live": "c47ffacc3c9ec7189e7029646a0a1c8120e76bf896716b8ee407ab578a1cb918",
+        "expected": "a34763806a95c75348eb4a7a43f28747652a6d81cdcc6fba250c7d87f65a3182",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice team_size": "ed8770a20e5112f0216b97832d5d058053dea973e41d40fb289f0df8fbf76afc",
+      "wrong type budget_level": {
+        "live": "c47ffacc3c9ec7189e7029646a0a1c8120e76bf896716b8ee407ab578a1cb918",
+        "expected": "7ea8789e66b3beb8c26dfa97edde03f9e6cbf0e9dad221e639b3073eb7dc729c",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice budget_level": "6b5a499fd08fdb11876bca5cb571d9e69fdf0d2bb183a6b983a66d38f1d31b7d",
+      "wrong type business_model": {
+        "live": "b9b51889a9eec37d51188cae2e1366f7f6dd23da4eb86116e44b9793984dcc4e",
+        "expected": "11dcff08b067b3ff32d807f005e72479b48f6dcaddd99c3799ce2dffbbdea1b5",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "d8469b95e262db10e766fb727b36a1ac9ef7078bbf14e052b9b75ad7cba35a15",
+      "wrong type industry": {
+        "live": "bf4c0647e71697db85bed5a739453851b06f7efc8fea6de8d4d66ff8afe5cf63",
+        "expected": "44fff2cde081818b09f8e3380c4c6b5b0aac5eb0d6b9529daa95506eb250dc99",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "0f85a7753cb5a1a0e64dd11229884682a2635444096b1101e9ad2adf0f4eab65",
+      "wrong type your_sector": {
+        "live": "bf4c0647e71697db85bed5a739453851b06f7efc8fea6de8d4d66ff8afe5cf63",
+        "expected": "16db972796384f07351ebae27a53267fcbbbcddb8227f4f4c9f265340322f8fd",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "47bd24425ef498c31725c7ea3db4e8d8d18021aede1088ea563c742f76e5ec33",
+      "empty entry product_feature": {
+        "live": "766e424d5ba67550ab94467a3636a3e54698766d9818cfff915d0c8b3a731f27",
+        "expected": "28e9f9539cc6dd1a61e39c3867d0307002304d25338c9d758b037788ba1226ed",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "bad date goals": {
+        "live": "bf4c0647e71697db85bed5a739453851b06f7efc8fea6de8d4d66ff8afe5cf63",
+        "expected": "1e25cebe93ae174c9202588b86d30ce4919b0c26dc32d4aa796d5b0b3f58abb6",
+        "commits": [
+          "c73730f",
+          "1f87ffd"
+        ]
+      }
+    },
+    "customer_interview_kit": {
+      "all missing": "c85bc6194670e2bcf02f5fbac36bc58c368b53f8698fff14d3ec8a52871a2dfd",
+      "missing interview_type": "e2e2fb91d6b655be3b19e37e188d59507156fbb4c10156881847e8e608e11ce6",
+      "null interview_type": "e2e2fb91d6b655be3b19e37e188d59507156fbb4c10156881847e8e608e11ce6",
+      "blank interview_type": "08312561e9965b2f13261d7435ef3e68829f6fdc7a2e4ba9bbd0d0fa67f1c693",
+      "wrong type interview_type": {
+        "live": "5e327e3af2af3134d92655198e306b78b3c5afc9c20943077712444adacd5a6e",
+        "expected": "a1f6762e90b362c6b4e36250e372dd6a102c2e737da36036c1de23160e0e9ae5",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice interview_type": "08312561e9965b2f13261d7435ef3e68829f6fdc7a2e4ba9bbd0d0fa67f1c693",
+      "missing product_context": "fb462175823c2c8a77b451370d89992441d3fd1d4cc1ff4b33f3b440fa6751d3",
+      "null product_context": "fb462175823c2c8a77b451370d89992441d3fd1d4cc1ff4b33f3b440fa6751d3",
+      "blank product_context": "e166dda4e4f312b6c2e8fbf8486124766e30cb9ac7d354cd8e2abfda571af34a",
+      "wrong type product_context": {
+        "live": "988124259cdf7ca12f4c246324e384bf7de4064beb1d81f492d5e30f9223eb44",
+        "expected": "c45fff95f0a8ba181eb89a96909683fc2880d420540261b18a76ed573fe2c390",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type industry": {
+        "live": "5e327e3af2af3134d92655198e306b78b3c5afc9c20943077712444adacd5a6e",
+        "expected": "c89d4419e9c6c1dd6a4b928e96cc84a3144e6627d0ce33abc94330d4ebb4a0e5",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "267d99b301d81c50e0486279e1300764c912738d620ce2d31d1ee85d8e227689",
+      "wrong type product_complexity": {
+        "live": "5e327e3af2af3134d92655198e306b78b3c5afc9c20943077712444adacd5a6e",
+        "expected": "1de91c77e3838991d7518dd909937b4be6bb8f3f4c6374fcb298a9b779fc0df6",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice product_complexity": "0c43f4a832802146707594de019674f6ac41abb042fdbd244007cea678f053b4",
+      "missing target_persona": "0ab380e64dc7f1c2102335c8c1c5bc2c370e4d11268b48f3582bf3392adcbb53",
+      "null target_persona": "0ab380e64dc7f1c2102335c8c1c5bc2c370e4d11268b48f3582bf3392adcbb53",
+      "blank target_persona": "fa84489a3161edb69eb718513f3bcf42713b7216dabe123badb8818dc7cebbc7",
+      "wrong type target_persona": {
+        "live": "ba21a0e4497ae0da2d9162c39b390a8ca9a7073727b862a4d4227ad87f62df25",
+        "expected": "818edb998a819cd86b648ecdf8f4c6d5d1b4a80b680801dd826600623b938d6b",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type key_hypotheses": {
+        "live": "46f762683732ec7034817c001a2d2801b41bf6e350dafad30b5d2667b5d26dcd",
+        "expected": "f24665c9ab7cb406d8ca058decbb2a8dda2c71f33d422e1b36b22f5619b83695",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_model": {
+        "live": "7aa0e46ccb5b73913308311f95a83dadf2bf44de2f0f4a2b9141487149057442",
+        "expected": "5e141bab9f1c98caed2ac72563569243486bcd5ac30c1608c4403a3eb2ef9907",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "f59cd36c5c6d313a65a2566f8561abe968d0bddcdfddc094797b8c1885c4650c",
+      "wrong type your_sector": {
+        "live": "74df01c0d575a8f73035bc34f5e9e15f23ad5e11c9e40557ae63992397f83cd7",
+        "expected": "024eb8e6719af98f42060a74fdce508767da03bd2ddd997087a8b41ea93a4fd8",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "b5274fd51ff125cb8fcd86f414d267e48364140494badc04e20bbae42ccaae86",
+      "bad date product_context": {
+        "live": "1c3f1b2678e85aee6ab1e5fa1f8df20359a0e3d479953b3451a7e3b6584fc641",
+        "expected": "7ec174dc9d238a1e5f9612fde604e4fc06837067c960215ccdcd04bc24923fd5",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "empty entry interview_type": {
+        "live": "5e327e3af2af3134d92655198e306b78b3c5afc9c20943077712444adacd5a6e",
+        "expected": "a1f6762e90b362c6b4e36250e372dd6a102c2e737da36036c1de23160e0e9ae5",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "retention_playbook": {
+      "all missing": "7aeb2546892b0369012667f3b5d8cf4d043477d50d46332384b11ddfcf234c7d",
+      "missing customer_segment": "ec958c23e2fdbeaf49c2c93bd9381ccd9e414cf29e37e418835c00e0a7fab5ce",
+      "null customer_segment": "ec958c23e2fdbeaf49c2c93bd9381ccd9e414cf29e37e418835c00e0a7fab5ce",
+      "blank customer_segment": "35299aeb38a325bc3320c07fffe3ccc57d4d0d7836aafe9b2271c2840d3df106",
+      "wrong type customer_segment": {
+        "live": "4ef4fd4aa87e5ea78597fb59ec96191b07bc4d4c9356342214c071c39b2f632f",
+        "expected": "dd42f0a2c2d73357b77a5d57bb7d83886062280d50df093258dbaf86e87e52c8",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing business_model": "cc60dffd05c5a6da789f9daa580ba355b7a7420e2cbfdbe0f81356a05dedc557",
+      "null business_model": "cc60dffd05c5a6da789f9daa580ba355b7a7420e2cbfdbe0f81356a05dedc557",
+      "blank business_model": "8426556d00826979cd23d0256101bd04b920ba8358c19d355ba11a6b422a8da3",
+      "wrong type business_model": {
+        "live": "08ed53b44d0a73bfa5162cb59b9f0fddba486e5ab16222d30a005e9a45aab47b",
+        "expected": "ef1a5a1e81e0b4cdf2046f059b60cacef48ba0ac711c1c188103c982fb79898a",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "8426556d00826979cd23d0256101bd04b920ba8358c19d355ba11a6b422a8da3",
+      "missing current_churn_rate": "6725aba6b228e55837328b441a6bc0057c3d6d191953d4410f0a358b1937aff2",
+      "null current_churn_rate": "6725aba6b228e55837328b441a6bc0057c3d6d191953d4410f0a358b1937aff2",
+      "blank current_churn_rate": "9089f0c1ca0df10ec70ea8c819dc743a7514421fd2e676ca1a6aa5894de17858",
+      "wrong type current_churn_rate": {
+        "live": "987a18fde7e9923199394eea9d0f31803cdae0065940eb53fcdaa80a03bc14eb",
+        "expected": "bb09a8a1325b88db841ec50992e4b982fb73ba230584168163e7f07ec91cdaa2",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type churn_reasons": {
+        "live": "1650b55e95d11584ed67b238f92d0aafc2db3a50253203ed5a5685658106c304",
+        "expected": "a055b41d2728b3e40a4cd2d30739bf3dae072693b984f82b66ef531f2b666e43",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type available_data_signals": {
+        "live": "57e9745531486ff1fda7d1159487447dd56cdd4763dca1e1a63772644b97a3cd",
+        "expected": "86a42fc5dae6561bee9ed92883acfe67c5122a2afe67b5526a1aeb3070ad996d",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type cs_team_size": {
+        "live": "08ed53b44d0a73bfa5162cb59b9f0fddba486e5ab16222d30a005e9a45aab47b",
+        "expected": "6bc927f511a76750f511ab65dc9d957a74e2aa1547c10f07344ba6511896db05",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice cs_team_size": "52576bacc6bbba4d47bed8e19db7d394fe7c778a7ccd5647060596b0792c9683",
+      "wrong type current_interventions": {
+        "live": "57e9745531486ff1fda7d1159487447dd56cdd4763dca1e1a63772644b97a3cd",
+        "expected": "863f7d4ff81a865bd5d966ea50622201d9d3b0be1a9b50f2ee0ae4155651f344",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type product": {
+        "live": "17d97815dc749e473022aab1c7ab590598d0faa38cc56091c533e19d98a233e8",
+        "expected": "8b13604056256ed6e59a70670a2566c4f21996ecf319a7836c9ed7ac94654754",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type industry": {
+        "live": "748f88f6ae66d32e021efd60324887ec123375f4f28e52afeaa35e299b9059c9",
+        "expected": "e409969f5e0138788494866eb42803dc7be1d419092f117a1ffc97e03cfa89b0",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "97d63955efed656b70f633d4fb01a21f626a3ecb1bc2f7a019bf59542de192a1",
+      "wrong type your_sector": {
+        "live": "748f88f6ae66d32e021efd60324887ec123375f4f28e52afeaa35e299b9059c9",
+        "expected": "123357e0c446e05fd55de81a9da4bd9fd11ff0e7169719e33e6939711a8a2a2a",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "8fce1917e03dd26841657a25c0811c7f3932d67f6f86011108b22d5337378854",
+      "bad date churn_reasons": {
+        "live": "7123de8219b89660a6b3f02373175edddfdf237cd6fe2dd1cd715a81d3a63c71",
+        "expected": "ea6a43e31de3860d5626e3d37e16c52daf5d0909db4f23ea90413ece1b2023fc",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "empty entry customer_segment": {
+        "live": "4ef4fd4aa87e5ea78597fb59ec96191b07bc4d4c9356342214c071c39b2f632f",
+        "expected": "dd42f0a2c2d73357b77a5d57bb7d83886062280d50df093258dbaf86e87e52c8",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "partner_architect": {
+      "all missing": "70fb7b01d77cdda66fc53abdb36062bced031654186162850c9666afb260d2aa",
+      "missing company": "aa789c4bf5508c142ba0a29465de1c055da70797562da6a0a349ff16595143de",
+      "null company": "aa789c4bf5508c142ba0a29465de1c055da70797562da6a0a349ff16595143de",
+      "blank company": "2ed722932d48d95edd97157878c370e387fb23a704de0a6c53929cc6320ed055",
+      "wrong type company": {
+        "live": "b3a1cd58e78e5b013189bdf1302675c906ef5cb4e37da4991bffe3f023d28400",
+        "expected": "5cb6bd044b791fc402c377195d01749d76954aef5e07e8510798c8d098944bf3",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing product": "b27e0121bcb50b997292b75348ec9fa3afaf5965128f75d74ea7098510f0c922",
+      "null product": "b27e0121bcb50b997292b75348ec9fa3afaf5965128f75d74ea7098510f0c922",
+      "blank product": "5c57a40954690005e38bdd4f9b900f537afdabde24c90938de821ccc9c1b40ec",
+      "wrong type product": {
+        "live": "49ea32b4e02f80b23e03ad394cd4fd783fbc01f84d2ea3aaa30aa1920d643109",
+        "expected": "6c7d17f752b26201cc0e15d1c47e3bfaecd74ed66d3bb04ae29366ca8c4d6acb",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing partner_model": "87304d40333e6d6453bb546c795b4833812d1714bd1349811dc4e37175198714",
+      "null partner_model": "87304d40333e6d6453bb546c795b4833812d1714bd1349811dc4e37175198714",
+      "blank partner_model": "edf2b377d9209f2576237137e503aa8d636e3605ba102d64bf6c264558fe659c",
+      "wrong type partner_model": {
+        "live": "f49587cfabbe980f44debccd1e461bebf47b1dc1f97259230102b06a579a8794",
+        "expected": "9394c1e3d4084e54cb17ba6aeaff3ab10952d9cfc34c5bdd00e06ec85934a7de",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice partner_model": "edf2b377d9209f2576237137e503aa8d636e3605ba102d64bf6c264558fe659c",
+      "missing partner_goals": "95fa59e41830c9af3b6d79b324d8c943a25e8f3a75c2d49c617d91a4d8dd0e00",
+      "null partner_goals": "95fa59e41830c9af3b6d79b324d8c943a25e8f3a75c2d49c617d91a4d8dd0e00",
+      "blank partner_goals": "6b26e10d518d4a7689324a4e94c70f46835db93890ce02e5f8079736c67c14ea",
+      "wrong type partner_goals": {
+        "live": "2d466050c33d4808161b5d74efcdfce3e7c10bce7f1b1f0ced8f63a7b5b37f88",
+        "expected": "a487b0bd54a058ded6610ffcd46aee226c412d4a245de1391edb7b458793a085",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing your_deal_size": "826c34fac2ef22778e9fbf7d72ef6769dcd915ab1d162e8b9898568771908dc2",
+      "null your_deal_size": "826c34fac2ef22778e9fbf7d72ef6769dcd915ab1d162e8b9898568771908dc2",
+      "blank your_deal_size": "40569f2ac3c535c57c7d249f6d5ac1b45b4ca26d267bb1295652146444f8eeb3",
+      "wrong type your_deal_size": {
+        "live": "44985912433cf71ebed99aec67cb1cb98e37f1847527bd41c4d76ecfa10226f0",
+        "expected": "894f7643c9e3a76032f44be19e74d17267003e3a8f4df053e57dc146294a125e",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type partner_support_capacity": {
+        "live": "34dacf9e8899ab83311e47d2e038b71a2a92da96220282eb2149d95163097292",
+        "expected": "456481853e0b56089b67ce661303bffca427154d2c3eeb23e5bb5a1b01c9781a",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice partner_support_capacity": "3f66365aaa82bf694919909501f2822a97c053511847792f598e2f142754f85a",
+      "wrong type existing_partners": {
+        "live": "9675cec167d5d37648f6d4565da2cf962f13ff9cd942afdce9357692313e8fb1",
+        "expected": "55480662297fc4b2ee622f5104c8ab49794cd40b2561e4cb9c4b231439e0b7ba",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_model": {
+        "live": "9cec1718f34b0a06798eb56bb2a91c95440ac9c566035ed487c9ccf89e16d35d",
+        "expected": "8d292abaa054e9f54181a9877619ff9c749fa1a6af0eb2ad1acb89d286aafdcb",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "649bb69fbeda9f578f7e4da4f7e65d29d9310c11bada227fe9c609c4bf12732a",
+      "wrong type industry": {
+        "live": "f6bc0991c45b26872c78afa01e83b10ab37b67525f5fe752983eec540a649451",
+        "expected": "d49d356321803b3398c285cc91c55c19055484e3ccad6b2c73eca560cb7fbdc5",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "24fd1500246f90330c4293b3878bc4b3384e52ab5b95f396c355e45ace87326f",
+      "wrong type your_sector": {
+        "live": "f6bc0991c45b26872c78afa01e83b10ab37b67525f5fe752983eec540a649451",
+        "expected": "637f15678df4d0dc283ca40110e3016c0962a698f8227412cd367d023267bea2",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "5f6a4a467863ae2ef0deec0c1a38f88162c4d9b370c7de5db396d3a88862852c",
+      "bad date partner_goals": {
+        "live": "4ac7051565e21e9960619f5ab9a0559c65da32ed00068028cc472f03853199f0",
+        "expected": "c07b77f2c82befaee63239a8d0b4f80eb026f9d6d10fbb6a9622094ccf058dd4",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "empty entry company": {
+        "live": "b3a1cd58e78e5b013189bdf1302675c906ef5cb4e37da4991bffe3f023d28400",
+        "expected": "5cb6bd044b791fc402c377195d01749d76954aef5e07e8510798c8d098944bf3",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "crisis_planner": {
+      "all missing": "a235ba1e7d3a7abb8a8f736fa009958ceb0fe1d82b4366defbff82b3de49e96a",
+      "missing company": "af4af6d290ff83a578cd90a337b863c7c18aa47ae728f44a1c4626514ee90460",
+      "null company": "af4af6d290ff83a578cd90a337b863c7c18aa47ae728f44a1c4626514ee90460",
+      "blank company": "69be0d25bf761dfeefc0130e20380a636edb0cce38fda91b6e881d93af996ac0",
+      "wrong type company": {
+        "live": "6fde96054a0495b4c9c38f6ce4fa6cd04614192fe963c82f952499a24e19b938",
+        "expected": "4dc2e779500274d247907ca572b4065fc42cffd5a6196a0e2458dba7b6a2e981",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing industry": "bbd8bd97b52e76d14912150ab62d4073664ecac19754cde421c1bae9c2bf1081",
+      "null industry": "bbd8bd97b52e76d14912150ab62d4073664ecac19754cde421c1bae9c2bf1081",
+      "blank industry": "ed23f1e1b2ca802d661f43f16de123cb27154ced8dc8f86f7ecb69e6a78a92a4",
+      "wrong type industry": {
+        "live": "d54c599ab501b072cb3fb7206faddde50276eae55ad2073d4f03fbf42f202c77",
+        "expected": "193f3b561cd422b6f2dd9096c7748f9b2fef1cbc72ed0f749651a5a10539d6e2",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "ed23f1e1b2ca802d661f43f16de123cb27154ced8dc8f86f7ecb69e6a78a92a4",
+      "missing customer_base": "468ab0f93660d0631aee640673d4ac3b36164e947f3be70f1e84b03afa6ccd94",
+      "null customer_base": "468ab0f93660d0631aee640673d4ac3b36164e947f3be70f1e84b03afa6ccd94",
+      "blank customer_base": "34df380b077a6cdfbe185a71c5727e5624d5b27cd830fda3c989b8cf7409a0fe",
+      "wrong type customer_base": {
+        "live": "dbc782ddb625ffa7d46e8f117deb049f2ec776c488b98e906cec8e560edd0d5a",
+        "expected": "19901cf1e4ed3f8a3008afd8664a759cec1ecd707d01091bbf539fb34a1288ae",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice customer_base": "34df380b077a6cdfbe185a71c5727e5624d5b27cd830fda3c989b8cf7409a0fe",
+      "missing data_sensitivity": "3d6d6220b5b435538a3a4b06f5bd70a7c616cf1f414822ddb5a66e0d4bac52b6",
+      "null data_sensitivity": "3d6d6220b5b435538a3a4b06f5bd70a7c616cf1f414822ddb5a66e0d4bac52b6",
+      "blank data_sensitivity": "47f0bf3f588a80ae80d1f10fdc8df1ea4992eaa127b4a67ec9887dbbd08e33ab",
+      "wrong type data_sensitivity": {
+        "live": "dbc782ddb625ffa7d46e8f117deb049f2ec776c488b98e906cec8e560edd0d5a",
+        "expected": "002ae14af4ac5e21169d0919cf82849cdb0ec09a8c8ad46756a55aca8cfdc3bd",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice data_sensitivity": "47f0bf3f588a80ae80d1f10fdc8df1ea4992eaa127b4a67ec9887dbbd08e33ab",
+      "wrong type potential_crises": {
+        "live": "d8a30c98e5c54c6ed255100a22724f016dd46f10f4c811abcf050c4da9b52026",
+        "expected": "b57e0d2e69fc142271301a0e6177ebca5cfa07fac6416cd4e688ff29a10bdb86",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type company_size": {
+        "live": "dbc782ddb625ffa7d46e8f117deb049f2ec776c488b98e906cec8e560edd0d5a",
+        "expected": "4a5b6aaad5a9d935eb6f43886ba3642128d8cebcb572ef4964653eb2f93ffcde",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice company_size": "6c545cfb1b4e8281b53ae3dce6b76c726803d7df20a6c17dbca805a03ccb354b",
+      "wrong type compliance_requirements": {
+        "live": "9526fde14bf0d35f38a96b2af696997ffbce24f20e37f1f14d7ca1072f3ca4d4",
+        "expected": "3cdf594448682e64c5bd8ef2b5452cd0539603745b28ebd7871652be4fd983a7",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_model": {
+        "live": "341e2e940f4814ea9d8adbbb949309650bf763f61386ec98b4b2d9938dc00f02",
+        "expected": "72909e1de2c4f1e9ac6b1c9b241ca881d0ccf8163160f4a0cddb951f9541a258",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "6ba8a7d5f79df5e5f3e7a637a7f50693b59098915f22fbfa4351db8c5a885e1a",
+      "wrong type your_sector": {
+        "live": "d54c599ab501b072cb3fb7206faddde50276eae55ad2073d4f03fbf42f202c77",
+        "expected": "fab09e1f06dacf097a67e7e57687a4cb6081f696cc13a9526180f5ef05ececb9",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "38c8c87461aef6c6aac56e4fbc0d8da981ece55a80f38fa624a69b6935b6a897",
+      "bad date potential_crises": {
+        "live": "7a6be1ae2af377a594b4e2076a91adf88aa567673560161e73301860924c5a50",
+        "expected": "8a2785434945e8e50f1b1cc63e4143dd4a5d9f0e87d72984d01a56bd802ba40a",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "empty entry company": {
+        "live": "6fde96054a0495b4c9c38f6ce4fa6cd04614192fe963c82f952499a24e19b938",
+        "expected": "4dc2e779500274d247907ca572b4065fc42cffd5a6196a0e2458dba7b6a2e981",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "competitive_intel": {
+      "all missing": "307d21d22553965d2240152f048a36664474bb51182e81060fd58ac846b7a1e0",
+      "missing your_product": "3e3fe317ddd7ae6792bf8a280b5f5d91516ee36d330b4fe272251a63c71a7439",
+      "null your_product": "3e3fe317ddd7ae6792bf8a280b5f5d91516ee36d330b4fe272251a63c71a7439",
+      "blank your_product": "2c08125763ea003be1d6d5b61827048a2274dbcf03d9bc0f23be87a00905fcf7",
+      "wrong type your_product": {
+        "live": "e32f77a008b36fbf27e411f74e3142ab361dfd231d6068c552191e390f153178",
+        "expected": "70f9050b9cc5402a0a6e4a37398269c898e4c136566520e74f778d24b78fc990",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing competitors": "3a40f5afe2bfc1b7fd123ac5ee26ae1c145c70fca84e120e4b09d12bcbd3ac0b",
+      "null competitors": "3a40f5afe2bfc1b7fd123ac5ee26ae1c145c70fca84e120e4b09d12bcbd3ac0b",
+      "blank competitors": "e1adcb7ecf3fa50b50a4de2696a97c50df3bd6ff91131942b0d1ef0ed057626b",
+      "wrong type competitors": {
+        "live": "c597aa56321037bfda2fba05d6f54d6e25f098da281656b408f95200959ebc03",
+        "expected": "04cd79f4f25735658d5b12ee97c365a20005e8e2c1b9430c48f144bb1648b20a",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type your_strengths": {
+        "live": "9a8c5c0606068e7606e1758bac4c48de6958c4be275fe95fe103cda24e20516b",
+        "expected": "ca72d6d3eb835bf5b28324d42a258f767173959ae750b5801a5207cde656dbb4",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type your_weaknesses": {
+        "live": "21da96996bd107b67af7b167947f7123b472925cab47c3f47c84cdc1e852ad2b",
+        "expected": "40864c0fe815d839b205ac8bd510375cc0d792b3d755be3609c043560a992ba2",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type competitor_details": {
+        "live": "c2570e23790e076900b4b8bc17866e28f3ede3aab064de79ad2784ca80db8c08",
+        "expected": "a13fccf718c6fd5d223424fc167cc277fa619e7a9e91ea64b8558d0372aadb19",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type common_objections": {
+        "live": "2e9502ed083f91ca05786b9b5553f9618b74d7e579de1206caf9f95aaddc066a",
+        "expected": "c04b1580d0de4d5260a25d997665fd5d02f7e82bbe9553d5fb5dce82bc4d6700",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type recent_wins": {
+        "live": "019ffa53c13bfab29495ba845a9cd89cdffa8b9f15132505ca924615a16ba478",
+        "expected": "2546fca5483c500047395cdecee08c8c6371d1293a4c1c0ce4c7e7c16d996037",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type recent_losses": {
+        "live": "59ad2205306a999c8a58b0449f68f2c6cae9bd64b137983aae3afde326f8aee6",
+        "expected": "0ef47391be1cf406708cf5fbafea500d77b1687cd59e3bda15c352891e9d5a44",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_model": {
+        "live": "f33ba6bd714b81bc1925b797daae254f28c619517098dc2795b08a3a4e59bec8",
+        "expected": "77b531a0ed69335f6e5a43034c42bc3fba3491c28d3dd69755350b03813f568b",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "69706bc55e4bc098a0ae0dfcf5a6f63dbcc1c9efd40f27f21ebb8692cb1710b8",
+      "wrong type industry": {
+        "live": "78208fb90da0169f8cc4ab68f2edc736b7dcec783caad7bedd60d87097f90662",
+        "expected": "7aa6d0463a9573f48c3f552458115365a3385f7a1cdee53b01f233cdab57cf13",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "f723cf8fb364a357f35559cdade4803a923888260cdc7856dafe012de0e0e0d2",
+      "wrong type your_sector": {
+        "live": "78208fb90da0169f8cc4ab68f2edc736b7dcec783caad7bedd60d87097f90662",
+        "expected": "57f8b934b80f68cdc2955b5564980a34e0d3e1d2f7ec2dcbb1a43681b43796ea",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "c9c3da796425467fc66f8cb3fe0c7d1485da3fa47e6d552555b355a3616941b4",
+      "bad date competitor_details": {
+        "live": "8143032ce291a3338551bc4e1bfe057ba041e3eb8cdffe3574131b5ec9d75642",
+        "expected": "b2a89a6ef85b6793253480312519a24c0fc921320a2cd36e5fd927a2b4e2e972",
+        "commits": [
+          "1f87ffd"
+        ]
+      },
+      "empty entry your_product": {
+        "live": "e32f77a008b36fbf27e411f74e3142ab361dfd231d6068c552191e390f153178",
+        "expected": "70f9050b9cc5402a0a6e4a37398269c898e4c136566520e74f778d24b78fc990",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "craft_gtm_analyzer": {
+      "all missing": "2519a0574dd274e856c4de77717883bbb18b62b24fd5f7b4a18444cab28e9818",
+      "missing document_content": "3bc2a28d2ed42b3e4b25a4c0bedef2a985dabcd7f0710244adcef1fa94d47ee9",
+      "null document_content": "3bc2a28d2ed42b3e4b25a4c0bedef2a985dabcd7f0710244adcef1fa94d47ee9",
+      "blank document_content": "3ae66558fbca3d1126bbbaa7681d6fbc849d6124196cd61a904c027b0d85f7cd",
+      "wrong type document_content": {
+        "live": "f363721fbc6acac1c6b213207c1c20dc05936abc59c0295e91d477ebc6393a8c",
+        "expected": "7cdb9d00b8fe54177f411ebd981c0cdee53566befdbffa54fa6a68a61b069328",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing document_type": "0d0fedc2385419dd7931f3f9a920dce2d9b979446cd5026a4ee4f8ee3ae89269",
+      "null document_type": "0d0fedc2385419dd7931f3f9a920dce2d9b979446cd5026a4ee4f8ee3ae89269",
+      "blank document_type": "1e666765b65012b9d817e1f405c14e399fe5806b37320860f77485c6a5ab2ab1",
+      "wrong type document_type": {
+        "live": "84e0ae52e6c71ecc612102132621fdd5c9ff8ea066c71bc7acaf07ad11e69aae",
+        "expected": "b6e32ce4585c9744861b5c89d344c3d24fee6ac3837f159dd9e5af5354443073",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice document_type": "1e666765b65012b9d817e1f405c14e399fe5806b37320860f77485c6a5ab2ab1",
+      "wrong type intended_audience": {
+        "live": "27eb906735794acdd8b2dc70641b49a4d91f549f50855462ea292afac9762cad",
+        "expected": "5fea39d1ebcf10d8356337ed79c97c92a77d880a00b66472a1464bb44bbfa4cb",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type desired_outcome": {
+        "live": "07f271456e7d22e171ee94e254a84482e42ccd7be25ab4d284fafebee819a063",
+        "expected": "190cb0bcc4fda1cfe4b94a01307b439695301dd2f92e499f787114fa33b27474",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type industry": {
+        "live": "200a37ecb449e48f09be99f85581510a9b3d430daf4810532038a8d23e8a1588",
+        "expected": "aa63eca13a1417d375e4c4d188c1a63fba89c95d8617d0aa6317347f67a288a5",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice industry": "b6a28d60e0905a0c82d49c828509a8c554086111e230297ddc3b86b4d261452f",
+      "wrong type your_sector": {
+        "live": "200a37ecb449e48f09be99f85581510a9b3d430daf4810532038a8d23e8a1588",
+        "expected": "5e43881bd56cf6aba8a9ba3ef690a937bf673f1529429192c12931c20d3664bf",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice your_sector": "b30015177f81564b10dfea083845a5398a0cca723bbfcb45722dd28b8fcc49a7",
+      "bad date document_content": {
+        "live": "44d49e0e1bcf12b7af193e633b990c3c4b7bd3d18d0a053b9bdb157125521be5",
+        "expected": "244e561dd5487cb0795b0ca9d03d5ea06e02e71cf052dfaa6eb6831156c7cf09",
+        "commits": [
+          "c73730f",
+          "1f87ffd"
+        ]
+      },
+      "empty entry document_content": {
+        "live": "f363721fbc6acac1c6b213207c1c20dc05936abc59c0295e91d477ebc6393a8c",
+        "expected": "7cdb9d00b8fe54177f411ebd981c0cdee53566befdbffa54fa6a68a61b069328",
+        "commits": [
+          "5893b35"
+        ]
+      }
+    },
+    "scale_paid_check": {
+      "all missing": "01a9acaf6662ccfff52eb49f10fe605440506febe6b739c90f2767df2597aa4a",
+      "missing product": "b103ba64c739325d4a6c02991cd4d1c6ac74cc59500b532516a5b3e1e31646c8",
+      "null product": "b103ba64c739325d4a6c02991cd4d1c6ac74cc59500b532516a5b3e1e31646c8",
+      "blank product": "94fc728e3fcc91e4e0acb7f17e58ce954a0d94906962eab81cb9765be723a6a7",
+      "wrong type product": {
+        "live": "724ec7b4f124220a2d6db34bc663c754290595b6a5931077bc185645bd352a3a",
+        "expected": "bf44a8b147fe06edb8305814937520f53655f993e8675e5a244d5196d00ac7ab",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing business_model": "10148acabb677bfe48b1519953873294d139f8ffe01c6437c70ff93aa2d3d5f2",
+      "null business_model": "10148acabb677bfe48b1519953873294d139f8ffe01c6437c70ff93aa2d3d5f2",
+      "blank business_model": "521b28195f133ef33ce9baaae8c26dd504d4aca0235b14c1cba6e5ae6c440198",
+      "wrong type business_model": {
+        "live": "4adc01e4b25821bad7d58099e8f7737088e43bc1fbde48c7eccf179ebc4a752b",
+        "expected": "4ee7155d0489b31d7dfa07af050b0c4ad9c0bf26f23d7105be64edc9b56840df",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice business_model": "521b28195f133ef33ce9baaae8c26dd504d4aca0235b14c1cba6e5ae6c440198",
+      "missing billing_term": "ee870dbff7a1e358ae73250f3a84291e4e576544f2e79a26c98b8df0a63ff8eb",
+      "null billing_term": "ee870dbff7a1e358ae73250f3a84291e4e576544f2e79a26c98b8df0a63ff8eb",
+      "blank billing_term": "b5384ce1d6c97a6b3cf209d0c69b512f6fcf704c84b20304f7c769806d3c0676",
+      "wrong type billing_term": {
+        "live": "96fd76d73d0aa2be35fc0d91600403bd6b140cb5c8e126ff8c4b7773a9eaee67",
+        "expected": "ff98cf78b947e4aa0e6b9e996cf46d8b97136a86550dbda7a11376e857671c47",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice billing_term": "b5384ce1d6c97a6b3cf209d0c69b512f6fcf704c84b20304f7c769806d3c0676",
+      "missing as_of": "bb76157d74d4a10a45d818761dcd6c8f157559e8ca3fa9a3ba76390b102b508f",
+      "null as_of": "bb76157d74d4a10a45d818761dcd6c8f157559e8ca3fa9a3ba76390b102b508f",
+      "blank as_of": "99f848697fcfa6ecf278213e00d5356797608d4f0277985424b328b3e8942a62",
+      "wrong type as_of": "f2ee9562b72311db0b72ad58cd047519803ab0b136c2af376ea7d1457ea2a7e9",
+      "bad date as_of": "f2ee9562b72311db0b72ad58cd047519803ab0b136c2af376ea7d1457ea2a7e9",
+      "missing customers": "4033eb658ec054a4015e1309539c239e756090c05885453f566b5b766a79c508",
+      "null customers": "4033eb658ec054a4015e1309539c239e756090c05885453f566b5b766a79c508",
+      "wrong type customers": "eeffcf1be24ee93945a4f7e7e49b51ff4fa4061318f0c89fad98d75bfb143ec2",
+      "empty list customers": "eeffcf1be24ee93945a4f7e7e49b51ff4fa4061318f0c89fad98d75bfb143ec2",
+      "empty entry customers": {
+        "live": "fceec203b3f3b096419bdefce39c359a3f22340c2dc3f7baa98574f67e50d78f",
+        "expected": "ec9853d0d379205de0f8fd05eaebb0d106c8937a53c4f7fd5901bf99f416404b",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "null entry customers": {
+        "live": "fceec203b3f3b096419bdefce39c359a3f22340c2dc3f7baa98574f67e50d78f",
+        "expected": "ec9853d0d379205de0f8fd05eaebb0d106c8937a53c4f7fd5901bf99f416404b",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "wrong type customers.0": {
+        "live": "dc19d1367891d49d443d89fa33905e7b4dbc79833bbf1a16fcc49411539a21ce",
+        "expected": "86a76d977f8df5378d1a8272f3993e0bf445ef0d5bed6baf20ed743532311046",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "missing customers.0.id": {
+        "live": "9a9f4c338cc25b5a1420cf6f4c726039a4f9cb2c9d2235f4607627645fa08594",
+        "expected": "86a76d977f8df5378d1a8272f3993e0bf445ef0d5bed6baf20ed743532311046",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "null customers.0.id": {
+        "live": "9a9f4c338cc25b5a1420cf6f4c726039a4f9cb2c9d2235f4607627645fa08594",
+        "expected": "86a76d977f8df5378d1a8272f3993e0bf445ef0d5bed6baf20ed743532311046",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "blank customers.0.id": "f1084de02eea4cb6098f87452d5de7d02bda42c979ab4fa45de4215ed09a8cfa",
+      "wrong type customers.0.id": {
+        "live": "74eb1fb867541c3e4ed52205601676fce8020eba17fbf57898b0266e01514118",
+        "expected": "86a76d977f8df5378d1a8272f3993e0bf445ef0d5bed6baf20ed743532311046",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "missing customers.0.signed": "64616b67f160a81629edc0f8ad80fc505dbc39164edbd05bd497ec56efe045b8",
+      "null customers.0.signed": "64616b67f160a81629edc0f8ad80fc505dbc39164edbd05bd497ec56efe045b8",
+      "blank customers.0.signed": "9695b9a7b8c5137884a0b0cb6e6ce5de85f6496bede50fef6dd0f35118d841a7",
+      "wrong type customers.0.signed": "2d863dec3988fc774a0708f1043ef93210da171dafb07504131f7889918c4ae9",
+      "bad date customers.0.signed": "0b5c98197030de70e5afb298ba18d16d598c5528639d75b7f7659d88db6e37df",
+      "missing customers.0.segment": {
+        "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
+        "expected": "1b82a0fd0462e524f89fa3b6ef6ff570708fe075ce9d69bc85e25ced2a44908f",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "null customers.0.segment": {
+        "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
+        "expected": "1b82a0fd0462e524f89fa3b6ef6ff570708fe075ce9d69bc85e25ced2a44908f",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "blank customers.0.segment": "8cbc018059c080c2b8351ad6234344769f65c6f7405c3a82640ef7827051ba4d",
+      "wrong type customers.0.segment": {
+        "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
+        "expected": "1b82a0fd0462e524f89fa3b6ef6ff570708fe075ce9d69bc85e25ced2a44908f",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "missing customers.0.monthly_fee": {
+        "live": "68eeb11dd379cb313c60750131acd2c63006f3943a15a71fe49a41a2a2783a9f",
+        "expected": "4b08abc673ac66a169700ff1ff2a97c2d943b486ed95e1eb15bf18dc0c3033a6",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "null customers.0.monthly_fee": {
+        "live": "ff4d2463fdd269887e10cdeb348f71b96db620bd0fcaae1803f54ec2ab10bff7",
+        "expected": "4b08abc673ac66a169700ff1ff2a97c2d943b486ed95e1eb15bf18dc0c3033a6",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "wrong type customers.0.monthly_fee": {
+        "live": "dd2744f31266172b4cf0f51e38e2a671c3f5bbf4eefd2f44d78351e29bc17226",
+        "expected": "4b08abc673ac66a169700ff1ff2a97c2d943b486ed95e1eb15bf18dc0c3033a6",
+        "commits": [
+          "94edac5"
+        ]
+      },
+      "wrong type customers.0.stopped": "b63a4d68548f5f33880f49e153a0d6c0748223df9d543150857dffe317574102",
+      "bad date customers.0.stopped": "406d5635ad65eb28a4c48238c83622f87c91ad72899ee7ad5c3199eda5572a90",
+      "wrong type customers.0.resumed": "fcf8350d04384016de9dad74dae656d06cc534d32ae3dd1cae8735ce74d643ed",
+      "bad date customers.0.resumed": "0680091f5a1c386d19ee3f2da9fcb8e1c924f9a9931f9cd0667ecdfc67573bcf",
+      "wrong type customers.0.monthly_starts": {
+        "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
+        "expected": "7356e9aac5f0f15851039e0995b3a997fc9165ee12f1de8d5876862581e4fced",
+        "commits": [
+          "1e80649"
+        ]
+      },
+      "empty list customers.0.monthly_starts": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
+      "empty entry customers.0.monthly_starts": {
+        "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
+        "expected": "7356e9aac5f0f15851039e0995b3a997fc9165ee12f1de8d5876862581e4fced",
+        "commits": [
+          "1e80649"
+        ]
+      },
+      "null entry customers.0.monthly_starts": {
+        "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
+        "expected": "7356e9aac5f0f15851039e0995b3a997fc9165ee12f1de8d5876862581e4fced",
+        "commits": [
+          "1e80649"
+        ]
+      },
+      "wrong type customers.0.monthly_starts.0": {
+        "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
+        "expected": "7356e9aac5f0f15851039e0995b3a997fc9165ee12f1de8d5876862581e4fced",
+        "commits": [
+          "1e80649"
+        ]
+      },
+      "wrong type metrics": {
+        "live": "cbffe6d07ef6589941a06fac7e07f227f73620f99352bf39f01bca343dd63b15",
+        "expected": "302bfcbe1dc7b969cc58ef769ec3619b15257513852b0e8d27004a09c499f546",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "empty list metrics": "cbffe6d07ef6589941a06fac7e07f227f73620f99352bf39f01bca343dd63b15",
+      "empty entry metrics": {
+        "live": "4cff038f0742dd69be198b6c25be1e34eb789e1d4670e6e19fb31719ac052fea",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "null entry metrics": {
+        "live": "adc64c8737f6039a140b343e39235f3e1610a939bb13a4eb7cfe585e58c38f56",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "wrong type metrics.0": {
+        "live": "4cff038f0742dd69be198b6c25be1e34eb789e1d4670e6e19fb31719ac052fea",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "missing metrics.0.name": {
+        "live": "8d6e1469febbfefb08e4c51fc97a08969176ec143523656c95c491863c97ba7e",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "null metrics.0.name": {
+        "live": "9fe03e71f2b0960afdc241608567f43c775b6ac861463410a13c487ead0b2f53",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "blank metrics.0.name": "28f07fddf64a48877e9ca914c91470e2d0ea2779775186a4056f016657b67a3a",
+      "wrong type metrics.0.name": {
+        "live": "b4a1115a6f40a282813a2a9efbcd0a497c4c057cfeeddcb464ef8241816b053e",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "missing metrics.0.value": {
+        "live": "c4aa107ab745601c3ec7c9ca0c0746e9878a91c392275738951dba699655be8f",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "null metrics.0.value": {
+        "live": "f37c1bce30282b64e19bfc26f24827bd00327bb7e2440cc7663a10524627572e",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "wrong type metrics.0.value": {
+        "live": "edc88d20ae3def640fcbd5a0721911a099cf57e78d8b726f922452812e882de1",
+        "expected": "920f55d581967c9cf1a61c76dcc53f3164b172d0299a4de7e8c27a77d7a5aa23",
+        "commits": [
+          "fd6b40e"
+        ]
+      },
+      "wrong type metrics.0.counts": "d5bca6e2d74ed51de416e9142aa9d9d4a8a59bf9bca0da63f9028edae8e2b9a4",
+      "unknown choice metrics.0.counts": "48623c24055d9c953bc096b7b81669a37a4399ba1a3533e1131a04b72b67957d",
+      "wrong type metrics.0.period": "2347ae819ff4b7774b21262d4cd0ee19d07ef8269838b481a966a650a6560f74",
+      "unknown choice metrics.0.period": "5d3166c3611e8b9689cd845230da94868cbac67bc4728f7e69882386241a54cb",
+      "wrong type stop_line": "8fc07e14ce4aa9544c5219c5d25b9e235c883b9eb52ca6db23e25ae5a1a13ac0",
+      "wrong type payback_line_months": "20584f0c4134c765b0c9b558f30bdf79f090d6e746317558f48cd67811f1f2c2",
+      "wrong type gross_margin": "8364ef00e38a9fc9c6ebe47b5515dd4944870921bd21ec4d2ed6f5f2b295cfc2",
+      "wrong type paid_cac": "74a0b9a945512df3801a3dd607c9d24083ee44bd5bf44ba88aaab659da796aaf",
+      "wrong type blended_cac": "3e56aa0db9ca60372a9463648a24a8eea552590f019dc06980bfe7bc203981cf",
+      "wrong type test_cap": "6d6807ed59f43858f2c7f3599b38616435431e7e519ef0c1374c992dbd787ead",
+      "wrong type win_rate_floor": "e255e0acf3259528705f0da7e6e11497202aeb2d2c01dbaae67b6f04accedc07",
+      "wrong type win_rate_target": "da67293672a8ee9a01c07601eb84c172a494ebe864af1a209553e8ad2cf1bfc3",
+      "missing churn_reasons": "645efd2956d64f24afd6cfe0057c1c5cb6fb1ed4ba470522d0f76aece664abd5",
+      "null churn_reasons": "645efd2956d64f24afd6cfe0057c1c5cb6fb1ed4ba470522d0f76aece664abd5",
+      "blank churn_reasons": "1ed2e23b8dbbc122d1c3680f4bcbb4811afb70e63049cd859125540088b36f31",
+      "wrong type churn_reasons": {
+        "live": "4882586b1beeddf483d2e209b61a801304cd0c708b67bbf52de117300ee953e1",
+        "expected": "34f1d095257a8af861e56ac86950cb7a0c45a5083abfb5f0e646ba99c3d4d009",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing interview_persona": "ce939c1fd2ea72fa1c988669f3cbb53b76069ac024b6bf3f9499c25adf87f51c",
+      "null interview_persona": "ce939c1fd2ea72fa1c988669f3cbb53b76069ac024b6bf3f9499c25adf87f51c",
+      "blank interview_persona": "72644ca614d3aa4582511ec21b1ddb6ee4511102d0ee10b12b3ed42101ef16ba",
+      "wrong type interview_persona": {
+        "live": "fb4f3fa1290500e3093bb7a7e1b9a80121dd89182ecbe2afb003b841b7c4918e",
+        "expected": "bc1d35ce811a6481bb27e9e4cc4911dbe3c258c4b915b648ef759f0cced6e75e",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "bad date with incomplete rows": "f2ee9562b72311db0b72ad58cd047519803ab0b136c2af376ea7d1457ea2a7e9",
+      "schema sample": "f2ee9562b72311db0b72ad58cd047519803ab0b136c2af376ea7d1457ea2a7e9"
+    },
+    "segment_and_seat_cut_check": {
+      "all missing": "a94d35a5ca19f009af9753ec55a50df89204419f9eb38024318f7f3220bc6e7a",
+      "missing product": "8eba0d34870ef5a5b3d2ee629474081d9521e4815cd912f9cf3c43892a6e18db",
+      "null product": "8eba0d34870ef5a5b3d2ee629474081d9521e4815cd912f9cf3c43892a6e18db",
+      "blank product": "d605da50ead82769e14e447a6f4042934f940795bf85195e6879d63f3308d9c9",
+      "wrong type product": {
+        "live": "ef5cfba5cd3f5b5af0a91ef591d376cedc143d0689eb6275d6b35c8a6bd25915",
+        "expected": "3603347711792bc6ffee82d127799f84187b219ece9340d112120354d052bb73",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type gross_margin_percent": "e7ad43380186188704c265069e2966f63ea9c8a8583af1566aca257e37ec7087",
+      "wrong type tracks_expansion": {
+        "live": "e59e384af9cda6b4e066b1668de5066423ee4e980a4b765241a9f3d1e4321cd7",
+        "expected": "c6cc48d085cf0780532e4e71eb22cc57aa31a6ca8566488e1960fbc0a12ec746",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type business_stage": {
+        "live": "30112edbe226a2c86b4cf2fe513915e3926eacb6fc44989100ef8b05c71f62a4",
+        "expected": "5d75a9fc7b518848d9ba33306fc282cc620138b3007365a8b8203c564c7ad060",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type industry": {
+        "live": "bcddeab7b0ea0160b5a8e5be18f24dec6b363c99bad06f3d533187b5d92a6ea3",
+        "expected": "29a052550289c57f1e6092db7538a947c64b3fa98039a4aaf915d975db09a701",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "missing segments": "a6c498b4649dfdf3ea8028f899dcbb6564920729485643e4226022daa4eef001",
+      "null segments": "a6c498b4649dfdf3ea8028f899dcbb6564920729485643e4226022daa4eef001",
+      "wrong type segments": "378b16a8055b44a6b019c8dad2d0c67101874080187be68809a77aca337f06f3",
+      "empty list segments": "378b16a8055b44a6b019c8dad2d0c67101874080187be68809a77aca337f06f3",
+      "empty entry segments": "4a0063219eb3d9970c66904860d359e157a1c744d26a2f28ecd1707292bb8f07",
+      "null entry segments": "5e1f514cc92f762901ea0c86774d5ff02c3e975bb3cd4e2d290bfb2fe8d68919",
+      "wrong type segments.0": "5e1f514cc92f762901ea0c86774d5ff02c3e975bb3cd4e2d290bfb2fe8d68919",
+      "missing segments.0.name": "4a0063219eb3d9970c66904860d359e157a1c744d26a2f28ecd1707292bb8f07",
+      "null segments.0.name": "4a0063219eb3d9970c66904860d359e157a1c744d26a2f28ecd1707292bb8f07",
+      "blank segments.0.name": "78812b506781e8fab735b0ba3b9bdb32f1a461ee792dec3a8a4c94c645ce280e",
+      "wrong type segments.0.name": "4a0063219eb3d9970c66904860d359e157a1c744d26a2f28ecd1707292bb8f07",
+      "wrong type segments.0.acv": "905313bc77475383ee3f5e54c53ffeb99737957ab7e4f37b73d96f8e1c6381b5",
+      "wrong type segments.0.sales_cycle_days": "65e72292c8925f2c3283a7bc70b0cd6fa075f601a543b5c231644d57808e00f6",
+      "wrong type segments.0.accounts": "a880cf98d79b8fd49ca2f9dfc775cf90056f143e945e194971388121288239e3",
+      "wrong type segments.0.deal_source": {
+        "live": "f03a5863d4537b435c5f8b5fe41502b5438bf11cba5a3bfd1ec3f243a8d0ce89",
+        "expected": "017dfd87980234cfc17714601f2e1d9a83d5a94e30bd10b97988fa08d3d767d8",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.cac": "3ddc264f0fe080b7c35127c5fc56104cac154c24ba22ce29caf25e8cb992de09",
+      "wrong type segments.0.logo_retention_percent": "6712aac7aa2686bb72d4871ef12124e1fa49a6e73aebc503096f4248986e2680",
+      "wrong type segments.0.gross_retention_percent": "6e3ec09a1ad2ea23d03ee76d5fd3a6829f5907e863c45d6b34357d903ce584df",
+      "wrong type segments.0.net_retention_percent": "ce9c55b8012797547321b2096130611e82aa4aefeefb9751069389ecb0f44a87",
+      "wrong type segments.0.monthly_logo_churn_percent": "3ea381095c5780ed98823f2238fa7eb202d606fed7deedffdb087be9e2cecf82",
+      "wrong type segments.0.pricing_unit_in_writing": {
+        "live": "fdd40af0704a2b7f856b1adac0248422e52d56e47058e9e07b8c1dea075dc8f2",
+        "expected": "04fc18523dae20f8ea4c0bf3dc58cf3b95a66340723dfc89938dfe25a775f490",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.pricing_unit": {
+        "live": "8159ff0eecc55b8b31a917bb0eac3f2b2154ac58a6396f0c4b5210e76dbba78f",
+        "expected": "e0a83980f935559d93c88b135e90ccc9b524ebda9d0018be74ec55a87e74bc3d",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "unknown choice segments.0.pricing_unit": "8e3fe79822237e01f88313cb581e07d7e42b642632e3194b01d639181e883199",
+      "wrong type segments.0.seat_share_of_acv_percent": "a7953fb1eed320e2ef186d3edf259a6d67eeef90c1a40d6afb679170b6716771",
+      "wrong type segments.0.what_customers_can_cut": {
+        "live": "242d4aea881b98157e322124abfbc9bff9179b6c8cc159b821bc89d11ed15f1a",
+        "expected": "607dd85b55a0cd7eae7db3954aa95d70e16f99897bf916930cbc9d6bd4be8254",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.icp_match_percent": "c3b24d938eee1743c8812503429b35e80c378d42fbb7bee79c927042221181d1",
+      "wrong type segments.0.year_one_share_percent": "74038ddd677ce078d17ab4668b2e081349851673ec083e1696add7f04c62d76c",
+      "wrong type segments.0.win_rate_percent": "ccda3730994a31c5fe2d853afdbfc7972b8f921f7aaf70f013830fdd7e69ec41",
+      "wrong type segments.0.year_one_customer_target": "d638beb0b6f1facbe7270a2c8830176a5b9b1cae176469ac5b55e1dde1cc2352",
+      "wrong type segments.0.seller_ramp_months": "6f763c699bf331929261ad5af9e7529457c893b1fc1c828b68e5a5cfa8d1ddad",
+      "wrong type segments.0.seller_loaded_cost_per_year": "5518916130068ab73b8ce9c2015f49610c79da8f7078814bca678df7d05abb82",
+      "wrong type segments.0.ramped_deals_per_seller_per_year": "324eef07f50d93c2e8de90d0f15ff4cb81d337ce69e1d8f87c8fdc71640142d7",
+      "wrong type segments.0.monthly_qualified_demand": "daedb35b4a3aa3ab126e30be20ce00799089388be9bc3fe6f3c7e637aad80b1e",
+      "wrong type segments.0.seat_cut_percent": "c809085852d3a9d0fa3c30c037438d172030935660fc76818829be762b3e524d",
+      "wrong type segments.0.arr_share_cutting_percent": "884bebea1c30800b0d25043a15066486565225b9a83d3ea45b8d46edff9e405e",
+      "wrong type segments.0.seats_per_account": "9f826162f1cb4ec51172e74e910d7e9ca07d75e085938b9db7c11717a8818e00",
+      "wrong type segments.0.work_units_per_seat_per_year": "a8db006625f272ee751237094cb96fd26c1cbcaf6f07c13d0c3024575307af8f",
+      "wrong type segments.0.buyer_cost_per_seat_per_year": "4546a6b7d08a73551655c3a4b86d2c549a6de3ba403cccdd8fd02124ab7e01ab",
+      "wrong type segments.0.usage_price_per_unit": "3be5478c593db765fd47f38ea944ed7143b06478d73ca40d5ce75efdc67e26c3",
+      "wrong type segments.0.run_cost_per_unit": "b2c112a9061af7fe71de9701fc632f453e971ab2419f5ec99467df20bb430da0",
+      "wrong type segments.0.gross_retention_gate_percent": "5bcf1b2308801d26ee3a7c9c9c2dca17ee6d6731f297ccf87f292a3664ee1f09",
+      "wrong type segments.0.net_retention_gate_percent": "947f50ce35e53f84285776c140aa7d4d7e2c03829d8b6169b3efeed17feb74ef",
+      "wrong type segments.0.logo_retention_gate_percent": "96957a7bbfc2cb2275f9467e91d10623542bfe16fa106ff6b449c3be80e02fe1",
+      "wrong type segments.0.churn_reasons": {
+        "live": "40fd4ba04b130abc55ff451b9d916ec4ea282eb2ec8abd3b22ede3373ab6ff65",
+        "expected": "b59b4c255b2b01bb4148e9f9b9544c3144fab133af92a207e0606adf90a45dea",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.motion_lead": {
+        "live": "8e3c7a7f96d82b3ab3faba79853ad6be5c5cdee6897f54a052ee0a542e2adf1c",
+        "expected": "49f7818d992368db138e84c4c1d76e78f7cf3d7936d0fcd07f24e9f85f920880",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.motion_score": "96bf4a97af5182d5edb61ae5749c0271b78f6b9acee126426445b26250347918",
+      "wrong type segments.0.motion_reason": {
+        "live": "5f5eb4567d5f8f4e15ca174ca3fc970a2bd74391d7cb1dd68be454e8927c961c",
+        "expected": "8f6936069b64f5f81e844c2a795e9ba08a07f07c6f8f79817bb398c8e3834918",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type segments.0.sizing_tam": "0698181ff1b4ba31cd5dec6b844a8222895b3394389b0d029ed3d75643caf663",
+      "wrong type segments.0.sizing_sam": "2d9419c63d8ec98c50e1218e626c49e929fb802d09910bf19567e25b5c5c1f00",
+      "wrong type segments.0.sizing_som": "214dca037c233fa8251cd536902e887b283c0140addb8c1e4e5bb2eebca91e8e",
+      "wrong type segments.0.sizing_year_one_customers": "96732e417d0e013d648bd84981ae93d2530139fa6a0ea89d75bbd9a4c24c4f54",
+      "wrong type confirmed": {
+        "live": "1025fce8bd8c730520ea705ef347d614efe90b3f6ba97653701b1f95518b2196",
+        "expected": "a592c5ddfee2f53da6bd8da801aa11eb54c2310c37771cab87835547de442c68",
+        "commits": [
+          "5893b35"
+        ]
+      },
+      "wrong type confirmed.segment_split": "b5ed3c15becf1b3268787529ab0fb0a8c6aa8d522579fde8131ca2ab5bb2f6db",
+      "wrong type confirmed.win_rate": "cd142f4336a9d0d9b245495e2c8b8e23254de2e867bfff98bb4ed6b7b34f710a",
+      "wrong type confirmed.seat_cut": "b7a304d22f7ff27b7ba40c61ab6bd5d8d7c18b7799fe40ad71cdbbc8b2e67e3a",
+      "bad date product": "c5eeb9eefab425506a086998b54eb6dde7477beebb87dc687d5ee4440d3ab736"
+    }
+  }
+}
