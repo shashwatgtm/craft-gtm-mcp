@@ -1,4 +1,3 @@
-import { requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { pricingLines } from './pricing-lines.js';
 import { regionNotes } from "./region-reader.js";
@@ -76,6 +75,10 @@ function checkValue(schema, holder, key, path, problems) {
         (schema.type === "boolean" && typeof value !== "boolean") ||
         (schema.type === "array" && !Array.isArray(value)) ||
         (schema.type === "object" && (typeof value !== "object" || Array.isArray(value)))) {
+        // These fields already have dedicated refusals in generateScalePaidCheck
+        // and generateSegmentCheck. Preserve their wording and result envelopes.
+        if (path === "as_of" || /^segments(?:\[\d+\](?:\.name)?)?$/.test(path))
+            return;
         problems.push(`${path} must be ${schema.type === "string" ? "text" : schema.type === "boolean" ? "true or false" : schema.type === "array" ? "a list" : "an object"}`);
         return;
     }
@@ -123,9 +126,15 @@ function checkRequiredInputs(name, args) {
     if (!tool) {
         return `Unknown tool: ${escapeText(String(name))}. Available tools: ${tools.map((t) => t.name).join(", ")}.`;
     }
-    const missing = requiredInputMessages(args, tool.inputSchema);
-    if (missing.length)
-        return missing.join('\n\n');
+    // Only the top level is shared. The tools validate individual rows in
+    // order, after checking the date and other prerequisites.
+    const { required = [], properties = {} } = tool.inputSchema;
+    // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
+    const blankText = (key) => typeof args?.[key] === "string" && args[key].trim() === "" && properties[key]?.type === "string" && !Array.isArray(properties[key]?.enum);
+    const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
+    if (missing.length > 0) {
+        return `Missing required input for ${readerLabel(name)}: ${missing.map(readerLabel).join(", ")}. Provide ${missing.length === 1 ? "it" : "them"} and call the tool again.`;
+    }
     // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
     const problems = [];
     if (args) {
@@ -135,8 +144,8 @@ function checkRequiredInputs(name, args) {
             }
         }
         // Bypass checkValue on customers and metrics for scale_paid_check so row-level and metric-level checks in spec sections 2 and 10 handle bad rows without rejecting the whole call.
-        for (const [k, p] of Object.entries(tool.inputSchema.properties ?? {})) {
-            if (name === "scale_paid_check" && (k === "customers" || k === "metrics") && Array.isArray(args[k]))
+        for (const [k, p] of Object.entries(properties)) {
+            if (name === "scale_paid_check" && (k === "customers" || (k === "metrics" && Array.isArray(args[k]))))
                 continue;
             checkValue(p, args, k, k, problems);
         }
