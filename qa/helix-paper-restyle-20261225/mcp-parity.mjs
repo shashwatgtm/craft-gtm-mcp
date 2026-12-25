@@ -178,6 +178,7 @@ async function compare(profile) {
       const fixed = await read(`ui://helix/${name}/v1.html`);
       assert.ok(await read(alias) === fixed);
       assert.ok(await read(`ui://helix-wave3-2a5175a92f30/${name}.html`) === fixed);
+      assert.ok(await read(`ui://helix-wave3-4b162043a627/${name}.html`) === fixed);
     }
     const seen = new Set();
     const names = new Set(tools.map(t => t.name));

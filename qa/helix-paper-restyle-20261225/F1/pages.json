@@ -1,0 +1,716 @@
+{
+  "home-375": {
+    "page": "/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 283,
+      "visible": 244,
+      "links": 80,
+      "headings": 19,
+      "sections": 18,
+      "notices": 0
+    },
+    "digests": {
+      "text": "658e8a8cf1b22141e2218522556906f5ce6fd15ed1d32127b322618dea16ac20",
+      "visible": "8713efcbfb35eaea8554013a41887f8994f830daba26d9c40ad88730d8412106",
+      "links": "0478a7c0fc972cc650396a6fb82934b4dee492ad4050271a27b3fbcce51f6bb8",
+      "headings": "07b611802ca9f5a49c5626db3c6d789ad4731fac5abc3ba676148573d3ce3bb5",
+      "sections": "6e4668e3eca179e1bc96dd5ff4497c10403793db1bdf4af2bd8168c961bb34d7",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "home-1440": {
+    "page": "/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 283,
+      "visible": 250,
+      "links": 80,
+      "headings": 19,
+      "sections": 18,
+      "notices": 0
+    },
+    "digests": {
+      "text": "658e8a8cf1b22141e2218522556906f5ce6fd15ed1d32127b322618dea16ac20",
+      "visible": "2a0dc3dfa54476cf099797f9446d71591dea7cc82380288fce86de1701ab2c94",
+      "links": "0478a7c0fc972cc650396a6fb82934b4dee492ad4050271a27b3fbcce51f6bb8",
+      "headings": "07b611802ca9f5a49c5626db3c6d789ad4731fac5abc3ba676148573d3ce3bb5",
+      "sections": "6e4668e3eca179e1bc96dd5ff4497c10403793db1bdf4af2bd8168c961bb34d7",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "404-375": {
+    "page": "/404.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 84,
+      "visible": 56,
+      "links": 58,
+      "headings": 2,
+      "sections": 10,
+      "notices": 0
+    },
+    "digests": {
+      "text": "f11dd7cb4af2805f6c4470e5b25963deb7f58c623155892e9a13d0cafd8c4807",
+      "visible": "d4a3d61c9b004848aff1fd289842e42e329af03b7d148a69910c2307350837f2",
+      "links": "2be3964aac128fdb94dfabe87451f1cb47e9e5a0a3343977d3650bc6f72f0d24",
+      "headings": "75f38582de28b1e550c988ff17cb2fe57103e0b251e8a6d6a21819e4bf6273d4",
+      "sections": "6b39e3f738b17f5797a254116f7c268d64b6cb1ab589c53986e5732aaed454b1",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "404-1440": {
+    "page": "/404.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 84,
+      "visible": 71,
+      "links": 58,
+      "headings": 2,
+      "sections": 10,
+      "notices": 0
+    },
+    "digests": {
+      "text": "f11dd7cb4af2805f6c4470e5b25963deb7f58c623155892e9a13d0cafd8c4807",
+      "visible": "97cb6844cc5999326279fa020a818553a4ead2893e133de369a82dd9b577721a",
+      "links": "2be3964aac128fdb94dfabe87451f1cb47e9e5a0a3343977d3650bc6f72f0d24",
+      "headings": "75f38582de28b1e550c988ff17cb2fe57103e0b251e8a6d6a21819e4bf6273d4",
+      "sections": "6b39e3f738b17f5797a254116f7c268d64b6cb1ab589c53986e5732aaed454b1",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "connect-375": {
+    "page": "/connect/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 296,
+      "visible": 262,
+      "links": 75,
+      "headings": 24,
+      "sections": 24,
+      "notices": 0
+    },
+    "digests": {
+      "text": "afcfca609c743e840b423a33347715c57f5d07e4fc4778a0c8c8552acdd9f675",
+      "visible": "7db255aeb32557d798a4ed9e161117506224f3833c7ed57eee9acb4d1295ce4a",
+      "links": "c5994c16e86f55b01dff098c4bfb182f816c1ae2a411c778700e03fabad184a1",
+      "headings": "68d87cad5405728251d4a1e03ca1c80f854f1bdbc49f5a49bcc348a28625ce30",
+      "sections": "6d0a64bbb5afa6ad5ec095ecd85713d1b95be4b44696b0e7c822cd8bbad7433d",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "connect-1440": {
+    "page": "/connect/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 296,
+      "visible": 277,
+      "links": 75,
+      "headings": 24,
+      "sections": 24,
+      "notices": 0
+    },
+    "digests": {
+      "text": "afcfca609c743e840b423a33347715c57f5d07e4fc4778a0c8c8552acdd9f675",
+      "visible": "abd8b35c58c4d9c22e557561bdcc0b6951f80451eeb91aac62ab6d6496c5752d",
+      "links": "c5994c16e86f55b01dff098c4bfb182f816c1ae2a411c778700e03fabad184a1",
+      "headings": "68d87cad5405728251d4a1e03ca1c80f854f1bdbc49f5a49bcc348a28625ce30",
+      "sections": "6d0a64bbb5afa6ad5ec095ecd85713d1b95be4b44696b0e7c822cd8bbad7433d",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "docs-375": {
+    "page": "/docs/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 595,
+      "visible": 567,
+      "links": 68,
+      "headings": 24,
+      "sections": 24,
+      "notices": 0
+    },
+    "digests": {
+      "text": "2465116cef5be5e7496f77adfdbcb220c07949110b93e1ff3940e4282cecdc8f",
+      "visible": "f1dbb87c806f6ed8d813969b4c0256767fc97c2678c062a991a5151325e5a86a",
+      "links": "13155d35712cd62032af13c470b4b1460186b7bced25aa63f6bbc5c23eb8783e",
+      "headings": "24c33d5746f80712226cd032ee61e7c8957fe594ca51cae2b206a53dc1ae8a9f",
+      "sections": "d125a03db521771fd2249e3dc9127af05bba79b7fcb8098682c981dc98b5edb7",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "docs-1440": {
+    "page": "/docs/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 595,
+      "visible": 582,
+      "links": 68,
+      "headings": 24,
+      "sections": 24,
+      "notices": 0
+    },
+    "digests": {
+      "text": "2465116cef5be5e7496f77adfdbcb220c07949110b93e1ff3940e4282cecdc8f",
+      "visible": "1d2b56193a2e3be87d042afd835f404fc2c06d2cb84710ccd693eb9270b164d3",
+      "links": "13155d35712cd62032af13c470b4b1460186b7bced25aa63f6bbc5c23eb8783e",
+      "headings": "24c33d5746f80712226cd032ee61e7c8957fe594ca51cae2b206a53dc1ae8a9f",
+      "sections": "d125a03db521771fd2249e3dc9127af05bba79b7fcb8098682c981dc98b5edb7",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "faq-375": {
+    "page": "/faq/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 176,
+      "visible": 148,
+      "links": 69,
+      "headings": 12,
+      "sections": 14,
+      "notices": 0
+    },
+    "digests": {
+      "text": "462e2bc3e56ef8ff29e125b0dbf0c180bcb050a1dfd5a9a389e83b07fb536131",
+      "visible": "7bbc99b4672692f09c709c58fabc871990b8777708d0d4df0b37667857ee1a94",
+      "links": "5c51753719272ed849eb2596d0001512d39a4a3ae5ad42682ccc271fb044959b",
+      "headings": "3d194857e1c6ef2ee567e0ea9b98079648c4f0bb2a018b3e76682481b799fe92",
+      "sections": "b3c89e6e9a32fb7f9dbbd8cf9c362fca023c59b88ebef79df0dc92b594b423c1",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "faq-1440": {
+    "page": "/faq/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 176,
+      "visible": 163,
+      "links": 69,
+      "headings": 12,
+      "sections": 14,
+      "notices": 0
+    },
+    "digests": {
+      "text": "462e2bc3e56ef8ff29e125b0dbf0c180bcb050a1dfd5a9a389e83b07fb536131",
+      "visible": "f8dd85d755ff4447dfd89fb3b72aad74f6368a732fd2c541fce32710588a38d5",
+      "links": "5c51753719272ed849eb2596d0001512d39a4a3ae5ad42682ccc271fb044959b",
+      "headings": "3d194857e1c6ef2ee567e0ea9b98079648c4f0bb2a018b3e76682481b799fe92",
+      "sections": "b3c89e6e9a32fb7f9dbbd8cf9c362fca023c59b88ebef79df0dc92b594b423c1",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "privacy-375": {
+    "page": "/privacy/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 144,
+      "visible": 118,
+      "links": 58,
+      "headings": 12,
+      "sections": 11,
+      "notices": 0
+    },
+    "digests": {
+      "text": "a0f07060956d4920e56cbde097d319cee34ce111f1d88e798202bc3a04c465fb",
+      "visible": "dae8c9bd1d58fdea6fb1f3ec57a8e55e9549c8d01302813ff5a6efdab5ffb3a9",
+      "links": "b5c4929bc38cab519bab015dbbfd79cd63d9e46eb1cda80e4312d80692f1d34c",
+      "headings": "b2fa9602c9ff1b98a164c8b279974a627e8e8939c321e74c47e6e78ef829dad7",
+      "sections": "e14b85758af7dda8f1be9611c8234c098997eae1d5109dac13435651e8b53833",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "privacy-1440": {
+    "page": "/privacy/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 144,
+      "visible": 132,
+      "links": 58,
+      "headings": 12,
+      "sections": 11,
+      "notices": 0
+    },
+    "digests": {
+      "text": "a0f07060956d4920e56cbde097d319cee34ce111f1d88e798202bc3a04c465fb",
+      "visible": "8bea005cffd3c72fe38665865facf8827fd187dab9c980b47dc95e8d6c4b465e",
+      "links": "b5c4929bc38cab519bab015dbbfd79cd63d9e46eb1cda80e4312d80692f1d34c",
+      "headings": "b2fa9602c9ff1b98a164c8b279974a627e8e8939c321e74c47e6e78ef829dad7",
+      "sections": "e14b85758af7dda8f1be9611c8234c098997eae1d5109dac13435651e8b53833",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "terms-375": {
+    "page": "/terms/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 120,
+      "visible": 94,
+      "links": 57,
+      "headings": 16,
+      "sections": 10,
+      "notices": 0
+    },
+    "digests": {
+      "text": "be9a900caecde11075e9e0b7eb97a40dd219db62e31e36b22d93527cf1ae1631",
+      "visible": "d6413fa9622283c0998451b50e985e4792b216d5c5524f28443ece2647854611",
+      "links": "c7dcc6116c966d3d3a35baf9787cd51f2730449d8c263d434be8a6a287a61af2",
+      "headings": "ef764ddf287fb7b87fc59b8d06fbe27058c36970b5fdb9ba158a56a42d978cb6",
+      "sections": "9f605d039162155356ab08fe6adef09eea3861db13ef17ce96f1ed6f60deddfb",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "terms-1440": {
+    "page": "/terms/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 120,
+      "visible": 108,
+      "links": 57,
+      "headings": 16,
+      "sections": 10,
+      "notices": 0
+    },
+    "digests": {
+      "text": "be9a900caecde11075e9e0b7eb97a40dd219db62e31e36b22d93527cf1ae1631",
+      "visible": "6cb35e9687c9a294a80f570e08715a6a6b635f523021dc2c420edd765292e5fc",
+      "links": "c7dcc6116c966d3d3a35baf9787cd51f2730449d8c263d434be8a6a287a61af2",
+      "headings": "ef764ddf287fb7b87fc59b8d06fbe27058c36970b5fdb9ba158a56a42d978cb6",
+      "sections": "9f605d039162155356ab08fe6adef09eea3861db13ef17ce96f1ed6f60deddfb",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-competitive-intel-375": {
+    "page": "/tools/competitive-intel/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 381,
+      "visible": 321,
+      "links": 87,
+      "headings": 34,
+      "sections": 28,
+      "notices": 0
+    },
+    "digests": {
+      "text": "91036cfce8d98c5e69d68c641eda5b19c9d179fd2e9b44bc975c1aba471e7c0f",
+      "visible": "38a4bacb50e05a34ceb425cc42bcfc1235694dcdb93aa9c0d6a8f009c9cf9ce9",
+      "links": "df86e0634fbc1bd1a4c58b6f0940f300399dd69b167c9ca0530a727198f1f654",
+      "headings": "ea0a82898faef363ee1eda7ed677f558d1ec6440d5eddbaa78f040b0c62e2b46",
+      "sections": "685998b62760b5d37201d09bf05ccde497f9b4223428fe06a79b7a1ccca04f6b",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-competitive-intel-1440": {
+    "page": "/tools/competitive-intel/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 381,
+      "visible": 336,
+      "links": 87,
+      "headings": 34,
+      "sections": 28,
+      "notices": 0
+    },
+    "digests": {
+      "text": "91036cfce8d98c5e69d68c641eda5b19c9d179fd2e9b44bc975c1aba471e7c0f",
+      "visible": "b3f0f2edc1902d5cb3d9808997f3b1310295cd45fa292c7a2ea596bfeb6eb07b",
+      "links": "df86e0634fbc1bd1a4c58b6f0940f300399dd69b167c9ca0530a727198f1f654",
+      "headings": "ea0a82898faef363ee1eda7ed677f558d1ec6440d5eddbaa78f040b0c62e2b46",
+      "sections": "685998b62760b5d37201d09bf05ccde497f9b4223428fe06a79b7a1ccca04f6b",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-craft-gtm-analyzer-375": {
+    "page": "/tools/craft-gtm-analyzer/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 424,
+      "visible": 357,
+      "links": 86,
+      "headings": 34,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "7ed4ff7134ac58435fb7ff12b95bd20637a82c1b749c8e62d87ae9591a6fe10f",
+      "visible": "910ed77887929ab3ded0c90e18ddc373e0131541a8e3072f893743a43d8b6f15",
+      "links": "9dafc477c928245961996915ae7440da812315819ac10ab77775fcc98aa7d417",
+      "headings": "8ebfa3de11350eab7da123986eb768230e965d83aa8e7654477d7550e2012813",
+      "sections": "83ee64d2b76d9aefe57e69fabaa954ab9069cdc56530704d1aeea04da9bc9cb6",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-craft-gtm-analyzer-1440": {
+    "page": "/tools/craft-gtm-analyzer/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 424,
+      "visible": 372,
+      "links": 86,
+      "headings": 34,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "7ed4ff7134ac58435fb7ff12b95bd20637a82c1b749c8e62d87ae9591a6fe10f",
+      "visible": "9d8baa4c68c01fd323115121022497a2d5189a5a39af1cfd7684d35c86b5887f",
+      "links": "9dafc477c928245961996915ae7440da812315819ac10ab77775fcc98aa7d417",
+      "headings": "8ebfa3de11350eab7da123986eb768230e965d83aa8e7654477d7550e2012813",
+      "sections": "83ee64d2b76d9aefe57e69fabaa954ab9069cdc56530704d1aeea04da9bc9cb6",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-crisis-planner-375": {
+    "page": "/tools/crisis-planner/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 475,
+      "visible": 387,
+      "links": 87,
+      "headings": 35,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "e06c21c47c0778c6e5e8c62b2cf3ad7e3252722580862b110c06e3033d0b2707",
+      "visible": "a0b6ea06215740a06cb36b8d8b561f7774acbe7ca52c250210156c6b049422cf",
+      "links": "304758316942c2d2e90ece9b396bbcf535ae1221fce3c277617b069b7d44bf0e",
+      "headings": "8313d891b89be198d1e6b329267d81b1f7ac541a5e38d9fa95b91cfb3ba3d184",
+      "sections": "c6a318c5df62b81150f75f5292e125301f18ee931a738988fef3cde0e91abf08",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-crisis-planner-1440": {
+    "page": "/tools/crisis-planner/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 475,
+      "visible": 402,
+      "links": 87,
+      "headings": 35,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "e06c21c47c0778c6e5e8c62b2cf3ad7e3252722580862b110c06e3033d0b2707",
+      "visible": "96d5f1802aadd4b179be711728e13ef6580942e17b336f537fc662a4da3b275e",
+      "links": "304758316942c2d2e90ece9b396bbcf535ae1221fce3c277617b069b7d44bf0e",
+      "headings": "8313d891b89be198d1e6b329267d81b1f7ac541a5e38d9fa95b91cfb3ba3d184",
+      "sections": "c6a318c5df62b81150f75f5292e125301f18ee931a738988fef3cde0e91abf08",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-customer-interview-kit-375": {
+    "page": "/tools/customer-interview-kit/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 502,
+      "visible": 415,
+      "links": 87,
+      "headings": 44,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "e6b092af4cf579f546dc27ab212cf477bf9c1b6c0fe22fe6f2199addbce25c82",
+      "visible": "f25c3f38a14794c1e118e619e5e79931bfb202f796e4456bb9e0e66f9a1c5117",
+      "links": "8c260d27cabd7413aa235215cb4bbbd820cf0300aa168acd6ee4013b08505580",
+      "headings": "d45a5dbf7f2a27c3addc63194c631ab5230a8c9dad4b06676536ea04e8bc2e33",
+      "sections": "3a17e6b24843bdae9f9a502998c24f2d492cafc854a0203b284d985440cbd683",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-customer-interview-kit-1440": {
+    "page": "/tools/customer-interview-kit/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 502,
+      "visible": 430,
+      "links": 87,
+      "headings": 44,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "e6b092af4cf579f546dc27ab212cf477bf9c1b6c0fe22fe6f2199addbce25c82",
+      "visible": "be072b162147abc3fc05877d41b9016c81098d026b3ec06d09afa012836ee953",
+      "links": "8c260d27cabd7413aa235215cb4bbbd820cf0300aa168acd6ee4013b08505580",
+      "headings": "d45a5dbf7f2a27c3addc63194c631ab5230a8c9dad4b06676536ea04e8bc2e33",
+      "sections": "3a17e6b24843bdae9f9a502998c24f2d492cafc854a0203b284d985440cbd683",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-launch-commander-375": {
+    "page": "/tools/launch-commander/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 477,
+      "visible": 402,
+      "links": 88,
+      "headings": 41,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "d6a6f3253a27503da549757b576e7321029e7f3cc34df53c1d7c3b6c08741e00",
+      "visible": "6a4811ccf4854ae159973619057a60c103f99608c94b63ed2b2f3a89dd16bd58",
+      "links": "05b999aa1744bb275382c69287101945b13e4581cc701a67f3d5105a503f97a7",
+      "headings": "f40f6079677039f230613f8daa2f5e52edc97d48c7be4264192df31513c0dc4f",
+      "sections": "0df44fa1b1b6f3703afc74181fb7f620ba49c5598bf76740548c3b37b9c6a6bd",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-launch-commander-1440": {
+    "page": "/tools/launch-commander/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 477,
+      "visible": 417,
+      "links": 88,
+      "headings": 41,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "d6a6f3253a27503da549757b576e7321029e7f3cc34df53c1d7c3b6c08741e00",
+      "visible": "b1d00159bd35018c5fbb3cdfe978086bb89517b1f9ad0091b5691961b890f161",
+      "links": "05b999aa1744bb275382c69287101945b13e4581cc701a67f3d5105a503f97a7",
+      "headings": "f40f6079677039f230613f8daa2f5e52edc97d48c7be4264192df31513c0dc4f",
+      "sections": "0df44fa1b1b6f3703afc74181fb7f620ba49c5598bf76740548c3b37b9c6a6bd",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-partner-architect-375": {
+    "page": "/tools/partner-architect/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 414,
+      "visible": 343,
+      "links": 87,
+      "headings": 38,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "ad92255ce45df7f194ae542f0df92a67bcbc97d285d45e80930f1b0ff6cd48c0",
+      "visible": "1b98a085bbfd54dd820f23069ff52ddafa072c883ce14a40406989bc3dc9c02b",
+      "links": "77d63bcabb40c0b702fde4e43b0c9925ec0761c03761c95b7b45694952f3b04f",
+      "headings": "f90c30fd2298e574d2bbfe1df883e752437ea84e81ecffacfb63080836c2006a",
+      "sections": "f20216d4cebd318906692d8549cf81dce6aea1c9cb704d2aa79e446d502d8ee5",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-partner-architect-1440": {
+    "page": "/tools/partner-architect/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 414,
+      "visible": 358,
+      "links": 87,
+      "headings": 38,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "ad92255ce45df7f194ae542f0df92a67bcbc97d285d45e80930f1b0ff6cd48c0",
+      "visible": "747021cfc339fc8dde1e811203faadda2177baaa856ff534602b0007cac11a81",
+      "links": "77d63bcabb40c0b702fde4e43b0c9925ec0761c03761c95b7b45694952f3b04f",
+      "headings": "f90c30fd2298e574d2bbfe1df883e752437ea84e81ecffacfb63080836c2006a",
+      "sections": "f20216d4cebd318906692d8549cf81dce6aea1c9cb704d2aa79e446d502d8ee5",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-pmf-scorecard-375": {
+    "page": "/tools/pmf-scorecard/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 457,
+      "visible": 377,
+      "links": 86,
+      "headings": 40,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "25a613eb9d20d78a1e143acd4c72e1fbb32b2c7ae25cbbada842227dfbd9ea0c",
+      "visible": "9fc9728078c3bf0c5f03793aa11f200edf8942d7168b6c4772bcedc4f1ba71c7",
+      "links": "d5985cbca4a2d58ed4ad4a674cfca83f2b062d34b03ca961f95d3eb1648a06a9",
+      "headings": "a12b7a7cecab031cd0802e356568e6baa03037ca5ac569cf6df4045d3f0c9fe2",
+      "sections": "9c967b65e43ca7370ed5d9f6110616f22cf88103050458ee3bee654af49ed7eb",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-pmf-scorecard-1440": {
+    "page": "/tools/pmf-scorecard/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 457,
+      "visible": 392,
+      "links": 86,
+      "headings": 40,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "25a613eb9d20d78a1e143acd4c72e1fbb32b2c7ae25cbbada842227dfbd9ea0c",
+      "visible": "ce5f242e89c85f75411a719416b4790c41a051baf2ff7bce1a4a0b6cca84dc3f",
+      "links": "d5985cbca4a2d58ed4ad4a674cfca83f2b062d34b03ca961f95d3eb1648a06a9",
+      "headings": "a12b7a7cecab031cd0802e356568e6baa03037ca5ac569cf6df4045d3f0c9fe2",
+      "sections": "9c967b65e43ca7370ed5d9f6110616f22cf88103050458ee3bee654af49ed7eb",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-retention-playbook-375": {
+    "page": "/tools/retention-playbook/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 441,
+      "visible": 369,
+      "links": 87,
+      "headings": 33,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "f4c745e285f5f087d7fbe3b8381cdf284a4c6b5fb512316876b73d9bed06be44",
+      "visible": "92d88c9a39c0d5448cbac22d51cf0accf13e16a09b2ab54300987eb419e111cb",
+      "links": "130d9fd8c1b44148f6bac4b736ed8b107eb97f4e332add27e3fad74687de9821",
+      "headings": "76bf3c557d4c4d55f485e7f4f92c1f1a87459447f89b75d3b4b6f99c61689036",
+      "sections": "b3785ecec2b6fa8ea1d43ea0ee9d4daaee09ff6b8c0479edd50533f587993b1a",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-retention-playbook-1440": {
+    "page": "/tools/retention-playbook/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 441,
+      "visible": 384,
+      "links": 87,
+      "headings": 33,
+      "sections": 29,
+      "notices": 0
+    },
+    "digests": {
+      "text": "f4c745e285f5f087d7fbe3b8381cdf284a4c6b5fb512316876b73d9bed06be44",
+      "visible": "9c37b4b65a93c34f4c51290e5cf7abdbce73286b8a0f5895fdd0b2db63177633",
+      "links": "130d9fd8c1b44148f6bac4b736ed8b107eb97f4e332add27e3fad74687de9821",
+      "headings": "76bf3c557d4c4d55f485e7f4f92c1f1a87459447f89b75d3b4b6f99c61689036",
+      "sections": "b3785ecec2b6fa8ea1d43ea0ee9d4daaee09ff6b8c0479edd50533f587993b1a",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-scale-paid-check-375": {
+    "page": "/tools/scale-paid-check/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 166,
+      "visible": 138,
+      "links": 74,
+      "headings": 8,
+      "sections": 15,
+      "notices": 0
+    },
+    "digests": {
+      "text": "3b80fac6748d8907359dad5ad5509f4b4ef6b7ddaaa206f88e5a5663426b676e",
+      "visible": "4a1504103d6fd4d0513017a73be32482ec5c35d761ac5ebcfc84d9e556ccd125",
+      "links": "cd00d37bad5ca56c7f41499f25f60f62d978394d11beafde8435bbd05967b568",
+      "headings": "5546cac90e955d7188379ad19de1cfec4a7b28edd1b89a3f555518bc6fb546b1",
+      "sections": "da7629d1c7e54c790571481ed64c7d47f5b46904e790a6e34579b2365deacf1f",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-scale-paid-check-1440": {
+    "page": "/tools/scale-paid-check/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 166,
+      "visible": 153,
+      "links": 74,
+      "headings": 8,
+      "sections": 15,
+      "notices": 0
+    },
+    "digests": {
+      "text": "3b80fac6748d8907359dad5ad5509f4b4ef6b7ddaaa206f88e5a5663426b676e",
+      "visible": "ceee29be8b84abc2ec2490055254d2eab16513e75a9742510373c07439f3e311",
+      "links": "cd00d37bad5ca56c7f41499f25f60f62d978394d11beafde8435bbd05967b568",
+      "headings": "5546cac90e955d7188379ad19de1cfec4a7b28edd1b89a3f555518bc6fb546b1",
+      "sections": "da7629d1c7e54c790571481ed64c7d47f5b46904e790a6e34579b2365deacf1f",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-segment-and-seat-cut-check-375": {
+    "page": "/tools/segment-and-seat-cut-check/",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 175,
+      "visible": 147,
+      "links": 74,
+      "headings": 20,
+      "sections": 16,
+      "notices": 0
+    },
+    "digests": {
+      "text": "c68db414b57a36d98db073fb68e6bc0acde635dd01b4edae90bd0f6106c84b79",
+      "visible": "12845efe557bbbf59233ff0695377534a893672dee8712f87b7fc5d78e179f4c",
+      "links": "3621f242d1b820e75cb791c62dc1ff5f95035a49a35f461c514e9aebdd503145",
+      "headings": "da6248fc8bdd25d8cf499531392d75fda9f86e9cd9a24619d0c151d3e280935e",
+      "sections": "792af7afb8af6314bbb9edfd053d5f325902a88769b859edee96c7c21bf6d15f",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "tools-segment-and-seat-cut-check-1440": {
+    "page": "/tools/segment-and-seat-cut-check/",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 175,
+      "visible": 162,
+      "links": 74,
+      "headings": 20,
+      "sections": 16,
+      "notices": 0
+    },
+    "digests": {
+      "text": "c68db414b57a36d98db073fb68e6bc0acde635dd01b4edae90bd0f6106c84b79",
+      "visible": "dc7df269187b72373f9b2cc5d338ffb026aa04e17749cffcf14bdbbdd0bf41fa",
+      "links": "3621f242d1b820e75cb791c62dc1ff5f95035a49a35f461c514e9aebdd503145",
+      "headings": "da6248fc8bdd25d8cf499531392d75fda9f86e9cd9a24619d0c151d3e280935e",
+      "sections": "792af7afb8af6314bbb9edfd053d5f325902a88769b859edee96c7c21bf6d15f",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  }
+}

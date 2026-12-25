@@ -1,5 +1,7 @@
 # CRAFT GTM Helix Paper review
 
+> See the [F1 review and screenshots](F1/README.md) for the current mark, widget navigation, font notice and contrast checks. The report below records the original review of `c446e5ee`.
+
 The starting commit was `e3ef6294e8965b3a7756b5e54c8372ec301c2610`. The remote release matched it and the new branch did not exist. All work is on `codex/helix-paper-restyle-20261225`. The local package files, public security headers, routing, resource handlers and tool logic are unchanged.
 
 The [palette and contrast review](palette.md) records every shipped colour, font family, role and replacement. The official mark request returned HTTP 403. The original h markup and graphic files remain. The text mark uses the page font and cream foreground. No links or calls to action were added to the widgets.

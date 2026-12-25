@@ -1,0 +1,338 @@
+{
+  "results-pmf-scorecard-375": {
+    "page": "ui://helix/results/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 176,
+      "visible": 171,
+      "links": 4,
+      "headings": 20,
+      "sections": 23,
+      "notices": 0
+    },
+    "digests": {
+      "text": "dde2eaada18040f126f7dc01ea2ec9345bfbc039d40efbde8f167e6cfc93acaf",
+      "visible": "d157800226cfa547b96dfb362ae7cdb06298d3b60059f52940f3a98d2e613bcd",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "3d650ee1f47f25317f9b38c26af0ed724a78c8c5c92fc64d4f72a7b43644d409",
+      "sections": "a46c8ccf96218a1dcd52436291722e08089d65af21bc0bdf5a2183fe3774b930",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "results-pmf-scorecard-1440": {
+    "page": "ui://helix/results/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 176,
+      "visible": 171,
+      "links": 4,
+      "headings": 20,
+      "sections": 23,
+      "notices": 0
+    },
+    "digests": {
+      "text": "dde2eaada18040f126f7dc01ea2ec9345bfbc039d40efbde8f167e6cfc93acaf",
+      "visible": "d157800226cfa547b96dfb362ae7cdb06298d3b60059f52940f3a98d2e613bcd",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "3d650ee1f47f25317f9b38c26af0ed724a78c8c5c92fc64d4f72a7b43644d409",
+      "sections": "a46c8ccf96218a1dcd52436291722e08089d65af21bc0bdf5a2183fe3774b930",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "wave-event-portfolio-plan-375": {
+    "page": "ui://helix/event_portfolio_plan/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 289,
+      "visible": 150,
+      "links": 3,
+      "headings": 14,
+      "sections": 11,
+      "notices": 1
+    },
+    "digests": {
+      "text": "bd52c2090dfc210c9f2d7111429511fef33e9cc081a997c05b4b901cdf8d4e56",
+      "visible": "2c5fc7e9775e32bcd26e168e43f7e1c03b6802ff1ab9f08af80515109128c509",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "87f0d2db17b8f39035f450e2830b47af5ad63d999529e0a411e848595b9786a2",
+      "sections": "3e55a12a3862e51d29345c0c52effaaa9935fac963af18160ed765b3c7cfebc0",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-event-portfolio-plan-1440": {
+    "page": "ui://helix/event_portfolio_plan/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 289,
+      "visible": 150,
+      "links": 3,
+      "headings": 14,
+      "sections": 11,
+      "notices": 1
+    },
+    "digests": {
+      "text": "bd52c2090dfc210c9f2d7111429511fef33e9cc081a997c05b4b901cdf8d4e56",
+      "visible": "2c5fc7e9775e32bcd26e168e43f7e1c03b6802ff1ab9f08af80515109128c509",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "87f0d2db17b8f39035f450e2830b47af5ad63d999529e0a411e848595b9786a2",
+      "sections": "3e55a12a3862e51d29345c0c52effaaa9935fac963af18160ed765b3c7cfebc0",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "results-launch-commander-375": {
+    "page": "ui://helix/results/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 111,
+      "visible": 102,
+      "links": 4,
+      "headings": 20,
+      "sections": 23,
+      "notices": 0
+    },
+    "digests": {
+      "text": "4297391bda4e8b8169635c943169797d14529ca0fd3be208c00e8b310af1a6c9",
+      "visible": "c8611525e6fd1656b44b941f816399053304cb07c477c56f955516f9d14d5b5d",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "e88208199b31c41a04cd33e1d35732edcd04932936b0449ae90bce5a823433ae",
+      "sections": "960e9d33e321851615cbd7a3eb0b7669ec3573ff3fa2ac504bbafddbd137d1f0",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "results-launch-commander-1440": {
+    "page": "ui://helix/results/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 111,
+      "visible": 102,
+      "links": 4,
+      "headings": 20,
+      "sections": 23,
+      "notices": 0
+    },
+    "digests": {
+      "text": "4297391bda4e8b8169635c943169797d14529ca0fd3be208c00e8b310af1a6c9",
+      "visible": "c8611525e6fd1656b44b941f816399053304cb07c477c56f955516f9d14d5b5d",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "e88208199b31c41a04cd33e1d35732edcd04932936b0449ae90bce5a823433ae",
+      "sections": "960e9d33e321851615cbd7a3eb0b7669ec3573ff3fa2ac504bbafddbd137d1f0",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "results-competitive-intel-375": {
+    "page": "ui://helix/results/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 86,
+      "visible": 77,
+      "links": 4,
+      "headings": 13,
+      "sections": 16,
+      "notices": 0
+    },
+    "digests": {
+      "text": "cd4ef8e92ff41abe2b7ff6965f287f0ea5320a09b8628d7145da5a417604bcec",
+      "visible": "76806efd164db89a961390169d3dfc58b97c46592fc6e0f11ae7ea6624c98e72",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "8eb5bb1d55882a0702039fba68328ed22e44849faf37a411a0fc962c0781bb24",
+      "sections": "cf41a10c8c8c7fc005b6b72977c0167b8d6fce32c7f6014328613e5cd44e689a",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "results-competitive-intel-1440": {
+    "page": "ui://helix/results/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 86,
+      "visible": 77,
+      "links": 4,
+      "headings": 13,
+      "sections": 16,
+      "notices": 0
+    },
+    "digests": {
+      "text": "cd4ef8e92ff41abe2b7ff6965f287f0ea5320a09b8628d7145da5a417604bcec",
+      "visible": "76806efd164db89a961390169d3dfc58b97c46592fc6e0f11ae7ea6624c98e72",
+      "links": "242151153168118e626191f9dffe48aa99c5803d60004b6b84ceca2d63410273",
+      "headings": "8eb5bb1d55882a0702039fba68328ed22e44849faf37a411a0fc962c0781bb24",
+      "sections": "cf41a10c8c8c7fc005b6b72977c0167b8d6fce32c7f6014328613e5cd44e689a",
+      "notices": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795"
+    }
+  },
+  "wave-launch-commander-375": {
+    "page": "ui://helix/launch_commander/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 226,
+      "visible": 119,
+      "links": 3,
+      "headings": 35,
+      "sections": 22,
+      "notices": 1
+    },
+    "digests": {
+      "text": "d79efa2d0a201ea9a6948f2b66c28b974d6e1bbc046beb78c457809d5d5bcc26",
+      "visible": "eae58cfe6415ef285c86a5332266a713e6a83a9eda81adf257e19a84a795ff7c",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "a28026cfef889356b79cedf40c86a7a009b297fae70f4a066ae1bfd32f42c48b",
+      "sections": "61bbcd30f66138475b4b1b77bbe5fc3d0afe8a65cd3656509e8dcd1724b5e44e",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-launch-commander-1440": {
+    "page": "ui://helix/launch_commander/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 226,
+      "visible": 119,
+      "links": 3,
+      "headings": 35,
+      "sections": 22,
+      "notices": 1
+    },
+    "digests": {
+      "text": "d79efa2d0a201ea9a6948f2b66c28b974d6e1bbc046beb78c457809d5d5bcc26",
+      "visible": "eae58cfe6415ef285c86a5332266a713e6a83a9eda81adf257e19a84a795ff7c",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "a28026cfef889356b79cedf40c86a7a009b297fae70f4a066ae1bfd32f42c48b",
+      "sections": "61bbcd30f66138475b4b1b77bbe5fc3d0afe8a65cd3656509e8dcd1724b5e44e",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-partner-architect-375": {
+    "page": "ui://helix/partner_architect/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 166,
+      "visible": 88,
+      "links": 3,
+      "headings": 26,
+      "sections": 17,
+      "notices": 1
+    },
+    "digests": {
+      "text": "ebdfebee304a414b47bdb3fe179b209265f8246494e99529e7927fb4680a2cd7",
+      "visible": "78d8557f397a636381ce4089585ffbb260c2292b312ce818fef39bc2de278c70",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "b5558accdfa33a6789ba7a677d53420203d7095d8cbc2dec04a5eadf98f1e5ed",
+      "sections": "0f49f48c024021f7d757434f00eee26a53e78c6a69c935a1f828b4d3390341ac",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-partner-architect-1440": {
+    "page": "ui://helix/partner_architect/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 166,
+      "visible": 88,
+      "links": 3,
+      "headings": 26,
+      "sections": 17,
+      "notices": 1
+    },
+    "digests": {
+      "text": "ebdfebee304a414b47bdb3fe179b209265f8246494e99529e7927fb4680a2cd7",
+      "visible": "78d8557f397a636381ce4089585ffbb260c2292b312ce818fef39bc2de278c70",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "b5558accdfa33a6789ba7a677d53420203d7095d8cbc2dec04a5eadf98f1e5ed",
+      "sections": "0f49f48c024021f7d757434f00eee26a53e78c6a69c935a1f828b4d3390341ac",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-craft-gtm-analyzer-375": {
+    "page": "ui://helix/craft_gtm_analyzer/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 228,
+      "visible": 119,
+      "links": 3,
+      "headings": 26,
+      "sections": 17,
+      "notices": 1
+    },
+    "digests": {
+      "text": "426d59d4b9a027cf08f54292fc65638cba3fee385b2a86fdd97bd059b0460a9f",
+      "visible": "e89b5b7dd280010a6133f722e983826c18a5d0a043e23783d98e804e098cd731",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "cf973951e68f8aca9de3e86cad4759f690df127d787668431e9e4fe466aa583c",
+      "sections": "44c6883381f5ab7a4dd11f5fb40aa672b9e7e22d85c5b65deeed106a387c2802",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-craft-gtm-analyzer-1440": {
+    "page": "ui://helix/craft_gtm_analyzer/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 228,
+      "visible": 119,
+      "links": 3,
+      "headings": 26,
+      "sections": 17,
+      "notices": 1
+    },
+    "digests": {
+      "text": "426d59d4b9a027cf08f54292fc65638cba3fee385b2a86fdd97bd059b0460a9f",
+      "visible": "e89b5b7dd280010a6133f722e983826c18a5d0a043e23783d98e804e098cd731",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "cf973951e68f8aca9de3e86cad4759f690df127d787668431e9e4fe466aa583c",
+      "sections": "44c6883381f5ab7a4dd11f5fb40aa672b9e7e22d85c5b65deeed106a387c2802",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-gtm-motion-diagnostic-375": {
+    "page": "ui://helix/gtm_motion_diagnostic/v1.html",
+    "width": 375,
+    "changed": [],
+    "counts": {
+      "text": 213,
+      "visible": 119,
+      "links": 3,
+      "headings": 14,
+      "sections": 12,
+      "notices": 1
+    },
+    "digests": {
+      "text": "2314686b1b57836ee5e2b1be536fafc9cb4231072f6ef6b4438ce01dfcd0a211",
+      "visible": "3a0bc80c37a04ede4c5451347cd72ed4585c3e170ea4271d2b5d979addf7e086",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "8fa0d3adaf024ff508186ecdb33345fda06667c9f52d3bcec51e73bd65c15224",
+      "sections": "05637ff41423b2d4b665f2684105b8ac2b3c569a98b6920874b17b07804c992d",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  },
+  "wave-gtm-motion-diagnostic-1440": {
+    "page": "ui://helix/gtm_motion_diagnostic/v1.html",
+    "width": 1440,
+    "changed": [],
+    "counts": {
+      "text": 213,
+      "visible": 119,
+      "links": 3,
+      "headings": 14,
+      "sections": 12,
+      "notices": 1
+    },
+    "digests": {
+      "text": "2314686b1b57836ee5e2b1be536fafc9cb4231072f6ef6b4438ce01dfcd0a211",
+      "visible": "3a0bc80c37a04ede4c5451347cd72ed4585c3e170ea4271d2b5d979addf7e086",
+      "links": "66e0f9e19a6aaee96923280b5af6e00aa295ddb800d8ce861cc254654b7bc003",
+      "headings": "8fa0d3adaf024ff508186ecdb33345fda06667c9f52d3bcec51e73bd65c15224",
+      "sections": "05637ff41423b2d4b665f2684105b8ac2b3c569a98b6920874b17b07804c992d",
+      "notices": "d0a4d27cbc5484314b5d3db9255557501101ea06404360a8535db92129f9fa5c"
+    }
+  }
+}
