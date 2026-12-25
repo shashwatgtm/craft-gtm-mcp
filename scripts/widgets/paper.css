@@ -1,0 +1,179 @@
+/* The build inlines the same WOFF2 files used by the public pages. */
+@font-face {
+  font-family: "Fraunces";
+  src: url(fraunces-normal-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(instrumentsans-normal-latin.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #FBF7F1;
+  --sand: #F3EADF;
+  --cream: #FFFDF9;
+  --ink: #1D1416;
+  --muted: #5A4B4E;
+  --ox: #641220;
+  --hover: #4D0D18;
+  --line: #EADFD6;
+  --rule: #E3D3CA;
+  --space: clamp(16px, 3vw, 28px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  max-width: 1040px;
+  margin: auto;
+  padding: 0 var(--space);
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 "Instrument Sans", sans-serif;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+header, footer {
+  margin-inline: calc(-1 * var(--space));
+  padding: var(--space);
+}
+header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+header p {
+  margin: 0;
+  color: var(--ox);
+  font-size: .9rem;
+  font-weight: 600;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-block: 1.25em .5em;
+}
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+header h1 { margin: .25em 0 0; line-height: 1.15; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); }
+h3 { font-size: 1.16rem; }
+p, ul, ol { margin: .8em 0; }
+ul, ol { padding-inline-start: 1.4em; }
+li + li { margin-top: .4em; }
+li::marker { color: var(--ox); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 20px 0; }
+blockquote {
+  margin: 16px 0;
+  padding: 4px 16px;
+  border-left: 3px solid var(--ox);
+}
+pre, code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: "Instrument Sans", sans-serif;
+}
+pre { line-height: 1.7; }
+footer {
+  margin-top: var(--space);
+  background: var(--sand);
+  color: var(--muted);
+  font-size: .9rem;
+  border-top: 1px solid var(--rule);
+}
+footer p { margin: 0; }
+footer p + p { margin-top: .6em; }
+footer a { display: inline-flex; align-items: center; min-height: 40px; }
+
+section, details, #full:not(pre), .market-card, .result-metric {
+  min-width: 0;
+  margin-block: 16px;
+  padding: var(--space);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(29,20,22,.06);
+}
+:is(section, details, #full, .market-card, .result-metric) > :first-child,
+#role-controls h2 { margin-top: 0; }
+:is(section, details, #full, .market-card, .result-metric) > :last-child { margin-bottom: 0; }
+summary { color: var(--ox); cursor: pointer; font-weight: 700; }
+summary:hover { color: var(--hover); }
+details section { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 16px 0 0; }
+#status:empty, #filter-status:empty { margin: 0; }
+#status, #filter-status { color: var(--muted); }
+:focus-visible { outline: 3px solid #C1121F; outline-offset: 3px; }
+label, dt { display: block; font-weight: 650; }
+dd { margin: 0 0 12px; }
+input, select, button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 14px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font: inherit;
+  line-height: 1.4;
+}
+input { width: 100%; }
+input, select { margin-top: 6px; }
+button {
+  background: var(--ox);
+  color: var(--cream);
+  border-color: var(--ox);
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+}
+button:hover { background: var(--hover); border-color: var(--hover); }
+button:disabled { background: var(--sand); color: var(--muted); border-color: var(--line); cursor: default; }
+#clear-filter { background: transparent; border-color: transparent; }
+a, #clear-filter { color: var(--ox); text-decoration: underline; text-underline-offset: .2em; }
+a:hover, #clear-filter:hover { color: var(--hover); }
+.controls { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.controls > div { flex: 1 1 220px; min-width: 0; }
+#market-recalculate { margin-top: 16px; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--cream); }
+caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+td, th { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--sand); }
+.market-cards, .result-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.market-card, .result-metric { padding: 14px; margin: 0; }
+.market-value, .result-metric dd {
+  margin: 8px 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.market-summary svg { display: block; width: min(100%, 300px); height: auto; margin: 20px auto; }
+.example-label { font-size: .9rem; font-weight: 600; color: var(--ox); }
+
+@media (max-width: 600px) {
+  .controls > div { flex-basis: 100%; }
+  button, select { width: 100%; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  table, tbody, tr, td, th, caption { display: block; width: 100%; }
+  tbody tr { border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; }
+  tbody tr > :last-child { border-bottom: 0; }
+  [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ox);
+    font-size: .88rem;
+    font-weight: 650;
+    margin-bottom: 4px;
+  }
+}
+@media print {
+  #controls, #viewer-controls, button, select, label { display: none; }
+  section, details { box-shadow: none; }
+}

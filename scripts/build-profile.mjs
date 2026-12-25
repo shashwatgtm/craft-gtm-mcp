@@ -3,7 +3,9 @@ import { writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { buildWidgets } from './build-widgets.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+buildWidgets();
 // Only build code reads environment variables. Runtime code imports literal constants.
 const requested = process.env.HELIX_PROFILE;
 const profile = requested === 'slice' || requested === 'wave' ? requested : 'current';
