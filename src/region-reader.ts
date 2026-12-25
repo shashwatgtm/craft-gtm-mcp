@@ -1,7 +1,7 @@
 import {REGION_CHOICES,REGION_DATA,REGION_SOURCES,REGION_TAXONOMY,type RegionId,type RegionNote,type RegionContext,type ContextField} from './regions.ts';
 import {explainSector} from './verticals.ts';
 
-export const NO_REGION_SUFFIX='\n\nRegion context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.';
+export const NO_REGION_SUFFIX='\n\nRegion context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or North America? Add it to your description and rerun.';
 export interface RegionMatch {region_id:RegionId;countries:string[];jurisdictions:string[];evidence:string[];vertical_id:string|null;subtype_id:string|null}
 export interface RegionReading {regions:RegionMatch[];unresolved_hints:string[]}
 interface Clue {region:RegionId|'outside';country?:string;jurisdiction?:string;value:string;kind:'region'|'country'|'city'|'currency'|'regulator'|'state'}
