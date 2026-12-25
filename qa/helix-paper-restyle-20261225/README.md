@@ -1,6 +1,6 @@
 # CRAFT GTM Helix Paper review
 
-> See the [F1 review and screenshots](F1/README.md) for the current mark, widget navigation, font notice and contrast checks. The report below records the original review of `c446e5ee`.
+> See the [M2 palette review and home screenshots](M2/README.md) for current colours and the [F1 review](F1/README.md) for the mark, widget navigation, font notice and contrast checks. The report below records the original review of `c446e5ee`.
 
 The starting commit was `e3ef6294e8965b3a7756b5e54c8372ec301c2610`. The remote release matched it and the new branch did not exist. All work is on `codex/helix-paper-restyle-20261225`. The local package files, public security headers, routing, resource handlers and tool logic are unchanged.
 

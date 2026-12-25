@@ -1,6 +1,6 @@
 # Helix Paper style review
 
-> See the [F1 review and screenshots](F1/README.md) for the current mark, widget navigation, font notice and contrast checks. The report below records the original review of `c446e5ee`.
+> See the [M2 palette review and home screenshots](M2/README.md) for current colours and the [F1 review](F1/README.md) for the mark, widget navigation, font notice and contrast checks. The report below records the original review of `c446e5ee`.
 
 The scan covers every CSS file, HTML page and JavaScript file under `public/`, including the assistant shadow root, injected styles, canvas colours and SVG presentation attributes. The two HTML strings loaded from `dist/` match their TypeScript sources and emitted declarations. Reading the resource handlers returns these strings unchanged.
 
