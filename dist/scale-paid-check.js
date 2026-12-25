@@ -1,4 +1,4 @@
-import { counted } from "./utils.js";
+import { counted, pct } from "./utils.js";
 import { checkMoney } from "./check-money.js";
 import { missingInput } from './missing-input.js';
 import { generateRetentionPlaybook } from "./retention-playbook.js";
@@ -722,7 +722,7 @@ export function generateScalePaidCheck(input, { useExampleLines = true, readGrou
     const serverLossSharePct = wholeBase > 0 ? (wholeLost / wholeBase) * 100 : null;
     const currentChurnRateString = serverLossSharePct === null
         ? "MISSING: no customers at the start of the annual window"
-        : `${serverLossSharePct}% annual customer churn`;
+        : `${pct(serverLossSharePct)}% annual customer churn`;
     const availableDataSignalsString = "monthly starts, stop dates, monthly fee";
     const churnReasonsWordForWord = input.churn_reasons;
     const individualReasons = splitChurnReasons(churnReasonsWordForWord);
