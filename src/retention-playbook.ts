@@ -13,6 +13,6 @@ export function generateRetentionPlaybook(args: {
   billing_term?: "annual" | "monthly";
   industry?: string;
   your_sector?: string;
-}): string {
-  return writeRetentionPlaybook(args);
+}, annualLossShare?: number): string {
+  return writeRetentionPlaybook(args, annualLossShare);
 }

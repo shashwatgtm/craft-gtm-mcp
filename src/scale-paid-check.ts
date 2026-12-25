@@ -928,9 +928,10 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
     largestSegment = sortedSegments[0].name;
   }
 
-  // Pass the observed annual customer loss directly. Compounding a rounded
-  // monthly equivalent back into a year changes the measured share.
-  const serverLossSharePct = wholeBase > 0 ? (wholeLost / wholeBase) * 100 : null;
+  // The displayed rate is rounded. Severity must use the measured fraction,
+  // including a genuine zero loss, only when the window has a starting base.
+  const annualLossShare = wholeBase > 0 ? wholeLossShare : undefined;
+  const serverLossSharePct = annualLossShare === undefined ? null : annualLossShare * 100;
   const currentChurnRateString = serverLossSharePct === null
     ? "MISSING: no customers at the start of the annual window"
     : `${pct(serverLossSharePct)}% annual customer churn`;
@@ -947,7 +948,7 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
     churn_reasons: playbookChurnReasons,
     available_data_signals: availableDataSignalsString,
   };
-  const rawPlaybookText = generateRetentionPlaybook(playbookArgs);
+  const rawPlaybookText = generateRetentionPlaybook(playbookArgs, annualLossShare);
   const playbookText = stripDashes(rawPlaybookText);
 
   // customer_interview_kit

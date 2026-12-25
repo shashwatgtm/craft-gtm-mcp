@@ -10,5 +10,5 @@ export declare function generateRetentionPlaybook(args: {
     billing_term?: "annual" | "monthly";
     industry?: string;
     your_sector?: string;
-}): string;
+}, annualLossShare?: number): string;
 //# sourceMappingURL=retention-playbook.d.ts.map

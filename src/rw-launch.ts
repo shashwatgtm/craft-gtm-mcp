@@ -1034,6 +1034,12 @@ const INTERVENTION_HELPS: Array<[RegExp, ReasonKind[]]> = [
   [/champion|sponsor|relationship|exec|account manager|csm/i, ['person', 'competitor']],
 ];
 
+function annualChurn(lossShare: number) {
+  const annual = lossShare * 100;
+  const monthly = 100 * (1 - Math.pow(1 - lossShare, 1 / 12));
+  return { n: annual, period: 'year' as const, monthly, annual };
+}
+
 function parseChurn(text: string): { n: number | null; period: 'month' | 'year' | 'quarter' | 'unstated'; monthly: number; annual: number } {
   const empty = { n: null, period: 'unstated' as const, monthly: 0, annual: 0 };
   // A count, fraction or denied figure is not a percentage. Keep one explicit
@@ -1055,7 +1061,8 @@ function parseChurn(text: string): { n: number | null; period: 'month' | 'year' 
   // 28 Oct 2026 (owner): churn compounds. Each month's loss applies only to the customers still left, so a monthly rate m
   // loses 1 - (1 - m)^12 of today's base in a year, and an annual or quarterly rate converts to the monthly rate that compounds to it.
   const share = (r: number) => Math.min(Math.max(r, 0), 100) / 100;
-  const monthly = period === 'year' ? 100 * (1 - Math.pow(1 - share(n), 1 / 12)) : period === 'quarter' ? 100 * (1 - Math.pow(1 - share(n), 1 / 3)) : n;
+  if (period === 'year') return annualChurn(share(n));
+  const monthly = period === 'quarter' ? 100 * (1 - Math.pow(1 - share(n), 1 / 3)) : n;
   return { n, period, monthly, annual: 100 * (1 - Math.pow(1 - share(monthly), 12)) };
 }
 
@@ -1063,7 +1070,7 @@ export function writeRetentionPlaybook(args: {
   billing_term?: "annual" | "monthly";
   customer_segment: string; business_model: string; current_churn_rate: string; churn_reasons?: string; available_data_signals?: string;
   cs_team_size?: string; current_interventions?: string; product?: string; industry?: string; your_sector?: string;
-}): string {
+}, annualLossShare?: number): string {
   const choice = args.business_model;
   const csTeamSize = args.cs_team_size || 'unknown';
   const capacity = CAPACITY[csTeamSize] || {highTouch:0,scaledTouch:0,automated:0};
@@ -1107,7 +1114,7 @@ export function writeRetentionPlaybook(args: {
     + (billingNotes.length ? `\nBilling details you supplied: ${[...new Set(billingNotes)].map(quoted).join('; ')}.` : args.billing_term ? '' : '\nBilling cadence: not supplied.');
   // AI native without a kind read is written for case-by-case decision AI (cost per case, human review); other AI products get the reasons as questions
   const caseAI = ctx.v?.id === 'ai-native' && !ctx.v.subtype && !/investment/i.test(ctx.v.name);
-  const churn = parseChurn(args.current_churn_rate);
+  const churn = annualLossShare === undefined ? parseChurn(args.current_churn_rate) : annualChurn(annualLossShare);
   const severity = churn.monthly > 8 ? 'CRITICAL' : churn.monthly > 5 ? 'HIGH' : churn.monthly > 3 ? 'MODERATE' : 'LOW';
   const typedRate = roundTypedPercents(args.current_churn_rate).trim();
   const pb = ctx.v ? playbookFor(ctx.v) : null;

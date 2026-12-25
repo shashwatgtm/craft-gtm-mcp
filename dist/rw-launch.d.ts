@@ -37,7 +37,7 @@ export declare function writeRetentionPlaybook(args: {
     product?: string;
     industry?: string;
     your_sector?: string;
-}): string;
+}, annualLossShare?: number): string;
 export declare function writeCrisisPlan(args: {
     company: string;
     industry: string;
