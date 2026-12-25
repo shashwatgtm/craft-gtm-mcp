@@ -6,6 +6,7 @@ import { HELIX_RESULTS_HTML } from '../dist/helix-results-html.js';
 import { WIDGET_HTML } from '../dist/widget-document.js';
 
 import { createHash } from 'node:crypto';
+import { parseHTML } from 'linkedom';
 
 // Official header from gtmhelix-main b53242a2. Only this literal rule may use white and the logo type.
 const mark = '<span class="hx9-mark" aria-hidden="true">h</span>';
@@ -98,9 +99,10 @@ test('B1 official h in every page header and footer at both sizes', () => {
   assert.ok(read('public/assets/helix-look.css').includes('.hx-look .hx9-mark { border-radius: 9px; }'));
   for (const path of readdirSync('public', {recursive:true}).filter(p => p.endsWith('.html'))) {
     const page = read('public/' + path);
-    for (const section of ['header','footer']) {
-      const area = page.match(new RegExp('<' + section + '\\b[\\s\\S]*?</' + section + '>'))?.[0];
-      assert.ok(area?.includes(mark), path + ' ' + section);
+    const { document } = parseHTML(page);
+    for (const selector of ['header.hx9-gh', 'footer.hx-footer']) {
+      const area = document.querySelector(selector);
+      assert.ok(area?.innerHTML.includes(mark), path + ' ' + selector);
     }
     assert.equal(page.split(mark).length, 3, path);
   }

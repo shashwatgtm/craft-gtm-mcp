@@ -5,3 +5,6 @@ dist/partner-architect.js -text
 dist/pmf-scorecard.js -text
 dist/resource-handlers.js -text
 dist/rw-launch.js -text
+
+# Preserve the tools hub mark including its original line endings.
+public/favicon.svg -text whitespace=cr-at-eol
