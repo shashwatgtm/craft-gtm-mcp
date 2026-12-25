@@ -1,6 +1,6 @@
 import { REGION_CHOICES, REGION_DATA, REGION_SOURCES, REGION_TAXONOMY } from "./regions.js";
 import { explainSector } from "./verticals.js";
-export const NO_REGION_SUFFIX = '\n\nRegion context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.';
+export const NO_REGION_SUFFIX = '\n\nRegion context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or North America? Add it to your description and rerun.';
 // Claims and proof list offices, partners and customers. They are never read as a market, not even by the last resort reading.
 // The seller prose keys below are read by the adapters sentence by sentence (a customer quote must not count), so they are not read whole here.
 const CLAIMS = new Set(['your_take', 'content', 'source_content', 'unique_capability']);
