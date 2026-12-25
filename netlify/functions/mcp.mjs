@@ -57,13 +57,14 @@ function toolError(id, text) {
 
 // The input schema of every tool, read once from the server's own tools/list (the same answer clients get).
 let schemasPromise = null;
+const workflowSchemas = new Map();
 function toolSchemas() {
   if (!schemasPromise) {
     schemasPromise = (async () => {
       const server = createServer();
       const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
       await server.connect(transport);
-      const list = { jsonrpc: "2.0", id: 1, method: "tools/list" };
+      const list = { jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: { "gtmhelix.com/workflows": true } } };
       const res = await transport.handleRequest(
         new Request("http://localhost/mcp", {
           method: "POST",
@@ -73,7 +74,12 @@ function toolSchemas() {
         { parsedBody: list }
       );
       const tools = (await res.json()).result.tools;
-      return new Map(tools.map((t) => [t.name, t.inputSchema || {}]));
+      const primary = new Map();
+      for (const t of tools) {
+        const registry = t._meta?.["gtmhelix.com/workflows"] ? workflowSchemas : primary;
+        registry.set(t.name, t.inputSchema || {});
+      }
+      return primary;
     })().catch((error) => {
       schemasPromise = null;
       throw error;
@@ -176,8 +182,9 @@ export default async (req, context) => {
     if (body && body.id !== undefined) id = body.id;
     if (body && body.method === "tools/call" && body.id !== undefined) {
       const params = body.params && typeof body.params === "object" ? body.params : {};
-      const schemas = await toolSchemas();
+      const primary = await toolSchemas();
       const name = params.name;
+      const schemas = workflowSchemas.has(name) ? workflowSchemas : primary;
       if (typeof name !== "string" || name.length > MAX_NAME) {
         return toolError(body.id, "Unknown tool. Available tools: " + [...schemas.keys()].map(readerLabel).join(", ") + ".");
       }

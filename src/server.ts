@@ -1,3 +1,4 @@
+import { extension, renewalWorkflow, reviewRenewal } from './crisis-renewal.js';
 import { requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { pricingLines } from './pricing-lines.js';
@@ -180,8 +181,12 @@ export function createServer(): Server {
 
   attachWidgets(server);
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => {
-    return { tools: [...listedTools, ...(BUILD_PROFILE.profile === "wave" ? waveTools : []), ...(BUILD_PROFILE.profile === "wave" ? reserveTools() : [])] };
+  server.registerCapabilities({ experimental: { [extension]: {
+    tools: [renewalWorkflow.name], listTools: { _meta: { [extension]: true } },
+  } } });
+  server.setRequestHandler(ListToolsRequestSchema, async request => {
+    const enabled = request.params?._meta?.[extension] === true || server.getClientCapabilities()?.experimental?.[extension] !== undefined;
+    return { tools: [...listedTools, ...(BUILD_PROFILE.profile === "wave" ? waveTools : []), ...(BUILD_PROFILE.profile === "wave" ? reserveTools() : []), ...(enabled ? [renewalWorkflow] : [])] };
   });
 
   // Call tool handler
@@ -189,6 +194,7 @@ export function createServer(): Server {
     if (BUILD_PROFILE.profile === "wave" && isReserveTool(request.params.name)) return callReserveTool(request.params.name,request.params.arguments);
     if (BUILD_PROFILE.profile === "wave" && isWaveTool(request.params.name)) return callWaveTool(request.params.name, request.params.arguments);
     const { name } = request.params;
+    if (name === renewalWorkflow.name) return reviewRenewal(request.params.arguments);
     // Bypass sectorChoiceNotice, withReadingGuide and holdBuyerCopy for scale_paid_check so customers/metrics arrays are not rewritten by copy wrappers and spec section 13 text order holds; keep guardInputs and softwareAdvice. Region does not affect this calculation.
     if (name === "scale_paid_check") {
       let typed = cleanDeep(request.params.arguments);
