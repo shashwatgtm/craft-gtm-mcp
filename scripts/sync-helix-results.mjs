@@ -34,6 +34,7 @@ const result = html.replace('<head>', '<head><meta name="googlebot-news" content
 
 // Keep the verified script and its CSP pin. The local build owns the style hash.
 const template = result
+  .replace('<header><p>Helix GTM Consulting</p>', '<header>{{siteBar}}')
   .replace(/style-src 'sha256-[^']+'/, "style-src 'sha256-{{styleHash}}'")
   .replace(/<style>[\s\S]+?<\/style>/, '<style>{{style}}</style>');
 writeFileSync(new URL('widgets/results.html', import.meta.url), template);
