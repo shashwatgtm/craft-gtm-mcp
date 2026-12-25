@@ -845,7 +845,7 @@
             },
             "currency": {
               "type": "string",
-              "description": "Optional: your own currency for all amounts. Supply its three letter code or currency symbol as text. No amounts are converted."
+              "description": "Optional: your own currency for all amounts. Give its name, code, abbreviation or symbol as text. No amounts are converted."
             },
             "as_of": {
               "type": "string",
@@ -913,7 +913,7 @@
                   },
                   "value": {
                     "type": "number",
-                    "description": "Metric value in the stated unit. Give rates as percentages. Format is a JSON number."
+                    "description": "Metric value as a JSON number. Give rates as percentages. Use counts to specify customers or revenue and period to specify month or year."
                   },
                   "counts": {
                     "type": "string",
@@ -1016,7 +1016,7 @@
             },
             "currency": {
               "type": "string",
-              "description": "Optional: your own currency for all amounts. Supply its three letter code or currency symbol as text. No amounts are converted."
+              "description": "Optional: your own currency for all amounts. Give its name, code, abbreviation or symbol as text. No amounts are converted."
             },
             "gross_margin_percent": {
               "type": "number",
@@ -1297,5 +1297,5 @@
       }
     ]
   },
-  "description_update": "d92b693b62f8f474d9de0cd3c582a33fc3359b78 (docs: clarify Glama tool descriptions and input formats). Reviewed production definitions before panel metadata is attached.; A2 QA23, A3 QA8 and A4 QA26 on e3ef6294"
+  "description_update": "d92b693b62f8f474d9de0cd3c582a33fc3359b78 (docs: clarify Glama tool descriptions and input formats). Reviewed production definitions before panel metadata is attached.; A2 QA23, A3 QA8 and A4 QA26 on e3ef6294; F5 currency labels and F8 metric units on 47b654ae"
 }

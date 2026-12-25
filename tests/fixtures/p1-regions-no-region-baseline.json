@@ -1636,7 +1636,7 @@
         "product": "Logistics dispatch planning software",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "5fe56b915dcbdb1fa8cf25f00dac64097122a06950b398f0b2fe2091f7ec1f2a"
+      "sha256": "844cb135d47efe8ad08fddf65d16e06870c92cb0003d2ebb6666e79e191dfd4e"
     },
     {
       "tool": "retention_playbook",
@@ -1648,7 +1648,7 @@
         "product": "Fintech payment reconciliation",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "52e917f18611c6f66646b159aebc119f375d95062aedec55e787a084545605a3"
+      "sha256": "7d30ca789722bc63160b0ad93c212f0a11c5288fccd6b89399173b31f6e557ed"
     },
     {
       "tool": "retention_playbook",
@@ -1660,7 +1660,7 @@
         "product": "SaaS subscription management platform",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "31690eca1ac9488f854c3baa822b3001feb88cb43f3ba8f84a705ddc3c103ea1"
+      "sha256": "bcefd897c56abe2a32d7d16aa83211adea72ac6cc5f5a595558c6a234e169647"
     },
     {
       "tool": "retention_playbook",
@@ -1672,7 +1672,7 @@
         "product": "Vertical SaaS retail execution software",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "961b0700f4c9999778390d9392983233ecd1ed9c4e010df239d82b956ce37eae"
+      "sha256": "887ff98b974303677a9914713d3dc0af6f190f225d402241dbc214f91a456317"
     },
     {
       "tool": "retention_playbook",
@@ -1684,7 +1684,7 @@
         "product": "AI native document review agents",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "eb1cb3f33d098c945d89be56abfd2c418493b172c6ac379b2cb830b8b9b160fb"
+      "sha256": "759d6790d8341cb1909d74a9b8aeafe5221172808c1385816b5f46a9cada4c13"
     },
     {
       "tool": "retention_playbook",
@@ -1696,7 +1696,7 @@
         "product": "ITeS business process outsourcing services",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "58d0506a013261934a97c4b42fea6041302ecf6e5f6feef5189d1a6014c37a64"
+      "sha256": "6b7d5ea2904da6072c12b5990db1af84ba39717387c56d10f8bcb98a1fc194f5"
     },
     {
       "tool": "retention_playbook",
@@ -1708,7 +1708,7 @@
         "product": "Telecom network connectivity services",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "9f7032692e9edf4a957f1e2fa6e4bf40775312451d1624caa985731cc8bae108"
+      "sha256": "37c6c0bad37a1ce2869035961e87de98fae933d438c027db891cb7ee272f795b"
     },
     {
       "tool": "retention_playbook",
@@ -1720,7 +1720,7 @@
         "product": "API testing and monitoring tool for backend developers",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "6a48df60acaacc2fc4bb3c1390200c63d86c6f04aeac25ce770676cd3bbc9519"
+      "sha256": "ea86de6adf5d4d28e4549cb877c61f1e9edc8e27129866d9b6af7b0011b550bd"
     },
     {
       "tool": "retention_playbook",
@@ -1732,7 +1732,7 @@
         "product": "Cybersecurity threat detection software",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "429a0eda48b8c98f42e4170f05ccfdd1a1348d34ce7dbbf95c3a6477c8905e7a"
+      "sha256": "485a0a5885fd899d6e54230d58f52eadba157a750125367514c0b122aca45da6"
     },
     {
       "tool": "partner_architect",

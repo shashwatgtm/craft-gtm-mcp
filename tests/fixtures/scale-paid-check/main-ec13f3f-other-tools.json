@@ -110,7 +110,7 @@
       "product": "Dispatch planning software",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "58969fbe79bb49caac39415e89f058e35cb8589310521b0e8a161328ab3080bc"
+    "sha256": "3ee3f26c46372e6c977dcb1cf1c46ea53f5a5600f976cc763494468a794290b4"
   },
   {
     "tool": "retention_playbook",
@@ -121,7 +121,7 @@
       "product": "Dispatch planning software We sell in India.",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "ecb6e9cbc4fa5175735c13f69a27b480106781eb6a228d339a9275da7ba67202"
+    "sha256": "6a4fe69428c63009e9cefb948d7367d0ad7d49e9562afeffb6f4694d143746f1"
   },
   {
     "tool": "retention_playbook",
@@ -132,7 +132,7 @@
       "product": "Dispatch planning software We do not sell in India.",
       "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
     },
-    "sha256": "cbb674d15f304a330211199c79c38ab7561129fbb2cdc62afb0a8f3b2b43b0b9"
+    "sha256": "80ca3d5f543c74ef6b69641c71452a296d31e9439b851f65469464f5eb822006"
   },
   {
     "tool": "partner_architect",

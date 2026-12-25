@@ -44,7 +44,7 @@
         "product": "Dispatch planning software",
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; another said the price is too high. No price change experiment has run."
       },
-      "sha256": "58969fbe79bb49caac39415e89f058e35cb8589310521b0e8a161328ab3080bc"
+      "sha256": "3ee3f26c46372e6c977dcb1cf1c46ea53f5a5600f976cc763494468a794290b4"
     },
     {
       "tool": "partner_architect",
@@ -144,7 +144,7 @@
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; one customer said route imports took too long.",
         "interview_persona": "Fleet operations manager"
       },
-      "sha256": "37f5131a3a661b41437a2632705e1d34e81f9c4e1a82bb33f78832f8342f3d65"
+      "sha256": "72276462fa8edda89fbf1b1fd0daa6d150050a3b616f619b98a9b49aaeee3250"
     }
   ]
 }

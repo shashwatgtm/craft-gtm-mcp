@@ -309,7 +309,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "Regional carriers",
-        "product": "Helix Fleet Dispatch, route optimization for regional carriers",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -629,7 +628,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "3PL warehouses",
-        "product": "Helix Warehouse Pulse, shift scheduling for fulfillment centers",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -930,10 +928,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "Mid-market SaaS finance",
-        "product": "Helix Ledger Sync, automated reconciliation for B2B SaaS finance teams",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
-        "current_churn_rate": "13.333333333333334% annual customer churn",
+        "current_churn_rate": "13.3% annual customer churn",
         "churn_reasons": "controller migrated ERP and paused reconciliation\ncompany was acquired",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 13.333333333333334,
@@ -1227,10 +1224,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "Five-customer segment",
-        "product": "Helix Procurement Guard, vendor risk checks for finance teams",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
-        "current_churn_rate": "11.11111111111111% annual customer churn",
+        "current_churn_rate": "11.1% annual customer churn",
         "churn_reasons": "security review took too long\nprocurement team consolidated vendors",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 11.11111111111111,
@@ -1473,7 +1469,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "Platform teams",
-        "product": "Helix Cloud Cost Radar, Kubernetes spend alerts for platform teams",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -1739,10 +1734,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "Regulated banks",
-        "product": "Helix Compliance Vault, audit evidence collection for banks",
         "billing_term": "annual",
         "business_model": "enterprise_contract",
-        "current_churn_rate": "9.090909090909092% annual customer churn",
+        "current_churn_rate": "9.1% annual customer churn",
         "churn_reasons": "annual renewal stalled in procurement\nbank merged with another institution",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 9.090909090909092,
@@ -1964,7 +1958,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "core",
-        "product": "RedTeam Case 07: Monthly Fee Zero and Negative",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -2185,7 +2178,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "mid_market",
-        "product": "RedTeam Case 08: Duplicate Customer IDs",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -2426,7 +2418,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "core",
-        "product": "RedTeam Case 09: Invalid Date Formats and Ordering",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -2631,7 +2622,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "regional_3pl",
-        "product": "RedTeam Case 10: Churn Reasons with Embedded Commas in Numbers, Semicolons, and Newlines",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -2837,10 +2827,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "growth_saas",
-        "product": "RedTeam Case 11: Blended CAC Passes Payback Line While Paid CAC Fails",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
-        "current_churn_rate": "8.333333333333332% annual customer churn",
+        "current_churn_rate": "8.3% annual customer churn",
         "churn_reasons": "paid search leads had lower intent than founder referrals\nlong security review",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 8.333333333333332,
@@ -3041,7 +3030,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "mid_bank",
-        "product": "RedTeam Case 12: Test Cap Smaller Than One Customer CAC",
         "billing_term": "monthly",
         "business_model": "enterprise_contract",
         "current_churn_rate": "0% annual customer churn",
@@ -3245,10 +3233,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "core",
-        "product": "RedTeam Case 13: Shape Test Tie Between Months 1 to 6 and Months 7 to 12",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
-        "current_churn_rate": "11.11111111111111% annual customer churn",
+        "current_churn_rate": "11.1% annual customer churn",
         "churn_reasons": "late renewal pushback\nsecond-half champion turnover",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 11.11111111111111,
@@ -3563,7 +3550,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "warehouse",
-        "product": "RedTeam Case 14: Seasonal Tag Boundary at Exactly Half of Max Monthly Starts",
         "billing_term": "monthly",
         "business_model": "usage_based",
         "current_churn_rate": "0% annual customer churn",
@@ -3768,7 +3754,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "enterprise",
-        "product": "RedTeam Case 15: Zero Window Churn Where Kept Equals Base and c Equals Zero",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -3972,10 +3957,9 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "mixed",
-        "product": "RedTeam Case 16: Revenue Kept at Month 12 Diverges From Logo Retention",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
-        "current_churn_rate": "14.285714285714285% annual customer churn",
+        "current_churn_rate": "14.3% annual customer churn",
         "churn_reasons": "small accounts churned after starter trial\nenterprise accounts stayed",
         "available_data_signals": "monthly starts, stop dates, monthly fee",
         "server_loss_share_pct": 14.285714285714285,
@@ -4195,7 +4179,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "plant_ops",
-        "product": "RedTeam Case 17: Customers Stopped Before Month 6 and Resumed Before Month 9",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",
@@ -4440,7 +4423,6 @@
     "handoff": {
       "retention_playbook": {
         "customer_segment": "core",
-        "product": "RedTeam Case 18: Metrics With Missing Fields and Disagreement Over Two Points",
         "billing_term": "monthly",
         "business_model": "saas_subscription",
         "current_churn_rate": "0% annual customer churn",

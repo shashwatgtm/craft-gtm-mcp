@@ -92,25 +92,27 @@ const shown = (res) => {
   return x || textOf(res);
 };
 
-// value and twin (the same layout, every marker character made "x"): from the 40S auditors' findings and generators
+// Each marker has a harmless twin with the same layout. Use middle dots for
+// punctuation alone. Turning it into letters would add a reason or hypothesis
+// to the control and change the tool's own headings and lists (F6 and F7).
 const NL = S(10), CR = S(13);
 const CASES = [
-  ["alpha,-,+,#,##,1.,1),beta", "alpha,x,x,x,xx,xx,xx,beta"],                      // IMPACT F1: a marker before the split comma
-  ["alpha;-;+;#;12.;beta", "alpha;x;x;x;xxx;beta"],
-  ["Acme Example cut churn 20%" + NL + "-.", "Acme Example cut churn 20%" + NL + "x."],     // IMPACT F4: a marker kept by a cut "."
-  ["Acme Example cut churn 20%" + NL + "##.", "Acme Example cut churn 20%" + NL + "xx."],
+  ["alpha,-,+,#,##,1.,1),beta", "alpha,·,·,·,··,xx,xx,beta"],                      // IMPACT F1: a marker before the split comma
+  ["alpha;-;+;#;12.;beta", "alpha;·;·;·;xxx;beta"],
+  ["Acme Example cut churn 20%" + NL + "-.", "Acme Example cut churn 20%" + NL + "·."],     // IMPACT F4: a marker kept by a cut "."
+  ["Acme Example cut churn 20%" + NL + "##.", "Acme Example cut churn 20%" + NL + "··."],
   ["Acme Example cut churn 20%" + NL + "1).", "Acme Example cut churn 20%" + NL + "xx."],
-  ["Regional distributors (fleet" + NL + "-)", "Regional distributors (fleet" + NL + "x)"],  // IMPACT F6: a marker before ")" or "("
-  ["Regional distributors (fleet" + NL + "#)", "Regional distributors (fleet" + NL + "x)"],
+  ["Regional distributors (fleet" + NL + "-)", "Regional distributors (fleet" + NL + "·)"],  // IMPACT F6: a marker before ")" or "("
+  ["Regional distributors (fleet" + NL + "#)", "Regional distributors (fleet" + NL + "·)"],
   ["Regional distributors" + NL + "-(fleet)", "Regional distributors" + NL + "x(fleet)"],
   ["on-time delivery" + NL + "2024 ", "on-time delivery" + NL + "xxxx "],                // IMPACT F5: digits, then white space
   ["fleet managers" + CR + NL + "12" + CR + NL, "fleet managers" + CR + NL + "xx" + CR + NL],
   ["Acme Example" + NL + "12", "Acme Example" + NL + "xx"],                             // IMPACT F3, ICP F1: the digit tail
   ["notes" + NL + "1", "notes" + NL + "x"],                                              // Revenue F4
   ["x" + NL + "123456789", "x" + NL + "xxxxxxxxx"],
-  ["cut churn 20% at Acme Example" + NL + "--:", "cut churn 20% at Acme Example" + NL + "xxx"], // IMPACT F7: a delimiter row
-  ["cut churn 20% at Acme Example" + NL + "-:", "cut churn 20% at Acme Example" + NL + "xx"],
-  ["cut churn 20% at Acme Example" + NL + ":-", "cut churn 20% at Acme Example" + NL + "xx"],
+  ["cut churn 20% at Acme Example" + NL + "--:", "cut churn 20% at Acme Example" + NL + "···"], // IMPACT F7: a delimiter row
+  ["cut churn 20% at Acme Example" + NL + "-:", "cut churn 20% at Acme Example" + NL + "··"],
+  ["cut churn 20% at Acme Example" + NL + ":-", "cut churn 20% at Acme Example" + NL + "··"],
   ["Routeco helps_ab_helps fleets", "Routeco helpsxabxhelps fleets"],                   // IMPACT F2 (b): a cut at a word
   ["Teams ship faster now!" + NL + "-! Onboarding is done.", "Teams ship faster now!" + NL + "xx Onboarding is done."],
   ["ab" + S(92), "abx"],                                                                  // ICP F2: a value ending in a backslash

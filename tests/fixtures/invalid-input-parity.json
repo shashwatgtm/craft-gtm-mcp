@@ -13,7 +13,9 @@
     "0024cdb": "0024cdb202009df515b6c04fe660e58c71bffc49 A1 QA10 Show all PMF score bands and effective limits [skip netlify] [skip ci]",
     "fd58e94": "fd58e943312ef71ba51dc66acb08dd1f233e2315 A2 QA23 Keep the supplied currency in paid and segment checks [skip netlify] [skip ci]",
     "170a580": "170a5806234a5d0065d0e4558d27c718636d0ec4 A5 QA33 Pass billing, product and measured losses to retention [skip netlify] [skip ci]",
-    "0428e22": "0428e22014bbeecaa7686292497f388bc95b2d2f A6 QA32 QA29 Match count nouns, spell out ranges and label unscored cells [skip netlify] [skip ci]"
+    "0428e22": "0428e22014bbeecaa7686292497f388bc95b2d2f A6 QA32 QA29 Match count nouns, spell out ranges and label unscored cells [skip netlify] [skip ci]",
+    "0939293": "093929333df8402aadf4921835a19a433ca58536 F2 Keep billing cadence without changing the nested retention product [skip netlify] [skip ci]",
+    "7efa351": "7efa35194a8fb649ae66db2278509559165d9f81 F4 F5 F6 F7 F8 F9 Keep supplied currencies, filter list fragments and clarify wording [skip netlify] [skip ci]"
   },
   "cases": {
     "pmf_scorecard": {
@@ -396,9 +398,10 @@
       "unknown choice your_sector": "8fce1917e03dd26841657a25c0811c7f3932d67f6f86011108b22d5337378854",
       "bad date churn_reasons": {
         "live": "7123de8219b89660a6b3f02373175edddfdf237cd6fe2dd1cd715a81d3a63c71",
-        "expected": "ea6a43e31de3860d5626e3d37e16c52daf5d0909db4f23ea90413ece1b2023fc",
+        "expected": "bd865a8d529a1d9dd4ee69755dfbb3b89ecbcf576770c04b25f6f6744d362c13",
         "commits": [
-          "1f87ffd"
+          "1f87ffd",
+          "7efa351"
         ]
       },
       "empty entry customer_segment": {
@@ -831,246 +834,294 @@
       "empty list customers": "eeffcf1be24ee93945a4f7e7e49b51ff4fa4061318f0c89fad98d75bfb143ec2",
       "empty entry customers": {
         "live": "fceec203b3f3b096419bdefce39c359a3f22340c2dc3f7baa98574f67e50d78f",
-        "expected": "0071e42789cbe7addecfc34bcfbddc72889da9c6213a153764f1974c51d8fbff",
+        "expected": "58208dee50e2a1b5a4b9c852b92ab67bfbc770f22334d162b9366109afb488ce",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293"
         ]
       },
       "null entry customers": {
         "live": "fceec203b3f3b096419bdefce39c359a3f22340c2dc3f7baa98574f67e50d78f",
-        "expected": "0071e42789cbe7addecfc34bcfbddc72889da9c6213a153764f1974c51d8fbff",
+        "expected": "58208dee50e2a1b5a4b9c852b92ab67bfbc770f22334d162b9366109afb488ce",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293"
         ]
       },
       "wrong type customers.0": {
         "live": "dc19d1367891d49d443d89fa33905e7b4dbc79833bbf1a16fcc49411539a21ce",
-        "expected": "454965fd9ef1c13b466e5058b2b8c22ddc3c009677d66de9f456f50584e59cd8",
+        "expected": "937336c4942d79d0668094daba813582db9731ceaedefea465af6f2ee80536a3",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "missing customers.0.id": {
         "live": "9a9f4c338cc25b5a1420cf6f4c726039a4f9cb2c9d2235f4607627645fa08594",
-        "expected": "454965fd9ef1c13b466e5058b2b8c22ddc3c009677d66de9f456f50584e59cd8",
+        "expected": "937336c4942d79d0668094daba813582db9731ceaedefea465af6f2ee80536a3",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "null customers.0.id": {
         "live": "9a9f4c338cc25b5a1420cf6f4c726039a4f9cb2c9d2235f4607627645fa08594",
-        "expected": "454965fd9ef1c13b466e5058b2b8c22ddc3c009677d66de9f456f50584e59cd8",
+        "expected": "937336c4942d79d0668094daba813582db9731ceaedefea465af6f2ee80536a3",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "blank customers.0.id": "f1084de02eea4cb6098f87452d5de7d02bda42c979ab4fa45de4215ed09a8cfa",
       "wrong type customers.0.id": {
         "live": "74eb1fb867541c3e4ed52205601676fce8020eba17fbf57898b0266e01514118",
-        "expected": "454965fd9ef1c13b466e5058b2b8c22ddc3c009677d66de9f456f50584e59cd8",
+        "expected": "937336c4942d79d0668094daba813582db9731ceaedefea465af6f2ee80536a3",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "missing customers.0.signed": {
         "live": "64616b67f160a81629edc0f8ad80fc505dbc39164edbd05bd497ec56efe045b8",
-        "expected": "da270cd0b924099f2798a098e3cb4d4f1e268af14aaf912786df3550b714b01b",
+        "expected": "3917091f84aa6f11aeef6bd3dba57cfbeef9a6b050864e7d7332f81209ef91c9",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "null customers.0.signed": {
         "live": "64616b67f160a81629edc0f8ad80fc505dbc39164edbd05bd497ec56efe045b8",
-        "expected": "da270cd0b924099f2798a098e3cb4d4f1e268af14aaf912786df3550b714b01b",
+        "expected": "3917091f84aa6f11aeef6bd3dba57cfbeef9a6b050864e7d7332f81209ef91c9",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "blank customers.0.signed": "9695b9a7b8c5137884a0b0cb6e6ce5de85f6496bede50fef6dd0f35118d841a7",
       "wrong type customers.0.signed": {
         "live": "2d863dec3988fc774a0708f1043ef93210da171dafb07504131f7889918c4ae9",
-        "expected": "0e6e09f2acd0c2f41a25a3840d6ec9b1fcecf2a9bc8b8121c5d587ebb34a5c78",
+        "expected": "799e7822f0f126f74e1f17b9887adb5dd5a87def9286f9abfb2f622bdf02ef87",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "bad date customers.0.signed": {
         "live": "0b5c98197030de70e5afb298ba18d16d598c5528639d75b7f7659d88db6e37df",
-        "expected": "ecfd112b0c4291bf8fa3316ddf5d3c87527b108a827176c0fcb22dd14fa28501",
+        "expected": "6cc0dec14c46dac467acf0683cdcba78f9f1c344a6d620f818856936fd51c6aa",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "missing customers.0.segment": {
         "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
-        "expected": "5c8616378a6ee0d2b31002648c611d9d2c35eb5ee8b5a43bbd603cca369d5bd3",
+        "expected": "068c4dff9b6a0ef0cfd64c1a474bf789c93697f73cf6693bc11f191b43e06356",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "null customers.0.segment": {
         "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
-        "expected": "5c8616378a6ee0d2b31002648c611d9d2c35eb5ee8b5a43bbd603cca369d5bd3",
+        "expected": "068c4dff9b6a0ef0cfd64c1a474bf789c93697f73cf6693bc11f191b43e06356",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "blank customers.0.segment": "8cbc018059c080c2b8351ad6234344769f65c6f7405c3a82640ef7827051ba4d",
       "wrong type customers.0.segment": {
         "live": "008720a80497a48861b95abe8773eaececa8511142a6a09f692febf11fdb8ccb",
-        "expected": "5c8616378a6ee0d2b31002648c611d9d2c35eb5ee8b5a43bbd603cca369d5bd3",
+        "expected": "068c4dff9b6a0ef0cfd64c1a474bf789c93697f73cf6693bc11f191b43e06356",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "missing customers.0.monthly_fee": {
         "live": "68eeb11dd379cb313c60750131acd2c63006f3943a15a71fe49a41a2a2783a9f",
-        "expected": "55355630092814a931fc44ab8b2b4e779ad0ca197700cd86b348d3cdc57fc69d",
+        "expected": "1f0f2a8c3abeb2243c15e331b27c7a4773912971c93386f5bbd0d7288ce38c85",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "null customers.0.monthly_fee": {
         "live": "ff4d2463fdd269887e10cdeb348f71b96db620bd0fcaae1803f54ec2ab10bff7",
-        "expected": "55355630092814a931fc44ab8b2b4e779ad0ca197700cd86b348d3cdc57fc69d",
+        "expected": "1f0f2a8c3abeb2243c15e331b27c7a4773912971c93386f5bbd0d7288ce38c85",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type customers.0.monthly_fee": {
         "live": "dd2744f31266172b4cf0f51e38e2a671c3f5bbf4eefd2f44d78351e29bc17226",
-        "expected": "55355630092814a931fc44ab8b2b4e779ad0ca197700cd86b348d3cdc57fc69d",
+        "expected": "1f0f2a8c3abeb2243c15e331b27c7a4773912971c93386f5bbd0d7288ce38c85",
         "commits": [
           "94edac5",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type customers.0.stopped": {
         "live": "b63a4d68548f5f33880f49e153a0d6c0748223df9d543150857dffe317574102",
-        "expected": "86e30b97bc8a1b14d064f8bc76e62da77b8229e9cf52cee6fd1ddc62811cf198",
+        "expected": "2dee5a25b4cb5733de064675daad14b39c6a7820195df9a4c4b5b89258dfc2e7",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "bad date customers.0.stopped": {
         "live": "406d5635ad65eb28a4c48238c83622f87c91ad72899ee7ad5c3199eda5572a90",
-        "expected": "b7a241d18436dd04c419aabaa6fed8ae4db6541472e04f58908a36075aeae330",
+        "expected": "9b51d1189b5e7b6c2f8cbca664148cd3bdfaf2a4de9f347c94de3647abe414d5",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type customers.0.resumed": {
         "live": "fcf8350d04384016de9dad74dae656d06cc534d32ae3dd1cae8735ce74d643ed",
-        "expected": "60c2a06dd10b59397ea91e586772b3fb83cd100cbc5fb78d35ebf629e1b203a0",
+        "expected": "b6ed38a71a18ec43d6556176229784b012c226299cbfdcbfc09f555b4f1f568c",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "bad date customers.0.resumed": {
         "live": "0680091f5a1c386d19ee3f2da9fcb8e1c924f9a9931f9cd0667ecdfc67573bcf",
-        "expected": "b2c63bdd3a66af9b23ef408f4d0c9a28b0470ceb11faf4b682b18a84386deffc",
+        "expected": "123f61044df2aa56fbdfffd28a9ce979e8d7cc0ae2e48f7ee5e6b4d9904923c5",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type customers.0.monthly_starts": {
         "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
-        "expected": "505bf6522d4230e4ac87829c3fa645e600d7d3158ed8b05706eb4059e53c3a61",
+        "expected": "ae285e00e70bc58052ad69719459e197cfba42b07af675e3cc348e385e596c15",
         "commits": [
           "1e80649",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "empty list customers.0.monthly_starts": {
         "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
-        "expected": "f09c795b71bcc658e68be0d01da9a0e9a17176efb902d4a993ed53df8202a97c",
+        "expected": "c2cacd1e30f357ed840542eb63c8c2f95ca54e73a92351f021986d0164585497",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "empty entry customers.0.monthly_starts": {
         "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
-        "expected": "505bf6522d4230e4ac87829c3fa645e600d7d3158ed8b05706eb4059e53c3a61",
+        "expected": "ae285e00e70bc58052ad69719459e197cfba42b07af675e3cc348e385e596c15",
         "commits": [
           "1e80649",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "null entry customers.0.monthly_starts": {
         "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
-        "expected": "505bf6522d4230e4ac87829c3fa645e600d7d3158ed8b05706eb4059e53c3a61",
+        "expected": "ae285e00e70bc58052ad69719459e197cfba42b07af675e3cc348e385e596c15",
         "commits": [
           "1e80649",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type customers.0.monthly_starts.0": {
         "live": "143a8ec67530fa7e19fd140ac504d990f0d528e1b2f8313143031975c2bba813",
-        "expected": "505bf6522d4230e4ac87829c3fa645e600d7d3158ed8b05706eb4059e53c3a61",
+        "expected": "ae285e00e70bc58052ad69719459e197cfba42b07af675e3cc348e385e596c15",
         "commits": [
           "1e80649",
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type metrics": {
@@ -1082,11 +1133,13 @@
       },
       "empty list metrics": {
         "live": "cbffe6d07ef6589941a06fac7e07f227f73620f99352bf39f01bca343dd63b15",
-        "expected": "ea6352058339ca0d80d0b43fe4ddc77ac8fff081b62dde1d2e2042db9815e4f2",
+        "expected": "ddcdce2d3a59420460ec0d4fccf5909267df36c5975f6a5801fe15d521063ed1",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "empty entry metrics": {
@@ -1155,38 +1208,46 @@
       },
       "wrong type metrics.0.counts": {
         "live": "d5bca6e2d74ed51de416e9142aa9d9d4a8a59bf9bca0da63f9028edae8e2b9a4",
-        "expected": "10a1068ecd30c3db612a10755f2790f215a292cb0554a8397e444938eaf63cf4",
+        "expected": "87da212eba655f05ed35fdcccafab9d194f2d1220c771ee9bf7056b50ee2ea1b",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "unknown choice metrics.0.counts": {
         "live": "48623c24055d9c953bc096b7b81669a37a4399ba1a3533e1131a04b72b67957d",
-        "expected": "58f2463324be65819e9ad2d1784943cdf756c741d4304f301ecd207caf23dc47",
+        "expected": "75293c5bb1b44ecd7a35d10eea9b361b22dc6e32a1186bd1f62931a25e17ab74",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type metrics.0.period": {
         "live": "2347ae819ff4b7774b21262d4cd0ee19d07ef8269838b481a966a650a6560f74",
-        "expected": "15bea08a630da9b28c5830f484681ac3255a00d5a6eccf44fb7e6bc9348e0fb5",
+        "expected": "a949cb9e00fcb1185caab72885db99e8ecf14559f2cdaba00ccd6ba7351250e3",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "unknown choice metrics.0.period": {
         "live": "5d3166c3611e8b9689cd845230da94868cbac67bc4728f7e69882386241a54cb",
-        "expected": "b830077cca4e2430ddad8d5e21504e021ec0e081d72a0c183187698d29212356",
+        "expected": "c0d041bc524bb7516feaa21eea286474219f0246c9fc061fdca34eb46e6aba0f",
         "commits": [
           "fd58e94",
           "170a580",
-          "0428e22"
+          "0428e22",
+          "0939293",
+          "7efa351"
         ]
       },
       "wrong type stop_line": "8fc07e14ce4aa9544c5219c5d25b9e235c883b9eb52ca6db23e25ae5a1a13ac0",
