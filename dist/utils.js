@@ -443,7 +443,10 @@ const CHARACTER_GROUPS = [
     { label: 'a RACI', optional: true, patterns: [/\braci\b/gi] },
 ];
 const RESULT_GROUPS = [
-    { label: 'a KPI, metric or goal', patterns: [/\b(kpi|metric|goal|target|objective|outcome|okr|success\s*criteria)\b/gi, /\bwe (?:need|aim for|plan to win) \d+[\d,]*(?: [a-z]+){0,3} (?:customers|deals|meetings|accounts|pilots)\b/gi, /\b(?:sign|win|close|land|acquire|reach)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred)\s+(?:[a-z-]+\s+){0,3}(?:customers?|deals?|meetings?|accounts?|pilots?|subscriptions?|logos?)\b/gi] },
+    { label: 'a KPI, metric or goal', patterns: [
+            /^\s*(?:goals|targets|kpis)\s*:(?=\s*\d)/gim,
+            /\b(kpi|metric|goal|target|objective|outcome|okr|success\s*criteria)\b/gi, /\bwe (?:need|aim for|plan to win) \d+[\d,]*(?: [a-z]+){0,3} (?:customers|deals|meetings|accounts|pilots)\b/gi, /\b(?:sign|win|close|land|acquire|reach)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred)\s+(?:[a-z-]+\s+){0,3}(?:customers?|deals?|meetings?|accounts?|pilots?|subscriptions?|logos?)\b/gi
+        ] },
     { label: 'a target with a number', patterns: [
             /\bwe (?:need|aim for|plan to win) \d+[\d,]*(?: [a-z]+){0,3} (?:customers|deals|meetings|accounts|pilots)\b/gi,
             /\b(?:sign|win|close|land|acquire|reach)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred)\s+(?:[a-z-]+\s+){0,3}(?:customers?|deals?|meetings?|accounts?|pilots?|subscriptions?|logos?)\b/gi,

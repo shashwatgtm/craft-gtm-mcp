@@ -87,7 +87,11 @@ export function generateCustomerInterviewKit(args) {
         const isObjectionLine = /^objections?\s+to\s+test\s*:/i.test(piece);
         if (isObjectionLine)
             objectionRun = true;
-        const notClaim = !objectionRun && hypotheses.length > 0 && !/^objections?\b/i.test(hypotheses[hypotheses.length - 1] ?? '') && (/^(?:the\s+)?(?:about\s+|home\s+)?page\s+(?:says|states|calls|notes)/i.test(piece) || (piece.split(/\s+/).length <= 6 && !/\b(is|are|was|were|has|have|means?|causes?|caused|breaks?|drift\w*|runs?|rely|relies|fails?|needs?|lose|loses|takes?|struggles?|can|will|do|does)\b/i.test(piece)));
+        // Respect explicit separators even for short claims. Only attach a source
+        // note or an audience list that continues the preceding statement.
+        const sourceNote = /^(?:the\s+)?(?:about\s+|home\s+)?page\s+(?:says|states|calls|notes)/i.test(piece);
+        const audienceList = /^\w+(?:\s+\w+)?\s+and\s+\w+\s+(?:teams|directors|managers|leaders|buyers)$/i.test(piece);
+        const notClaim = !objectionRun && hypotheses.length > 0 && (sourceNote || audienceList);
         if (notClaim)
             hypotheses[hypotheses.length - 1] += `; ${piece}`;
         else
