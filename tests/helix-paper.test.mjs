@@ -18,13 +18,11 @@ const noticeHash = 'da1801631e95cdd2a678a85c847e112508ec7c636522b91265f4ce26b1c4
 
 const palette = new Set([
   '#fbf7f1', '#f3eadf', '#fffdf9', '#1d1416', '#5a4b4e',
-  '#641220', '#4d0d18', '#eadfd6', '#e3d3ca', '#f6e1dd',
+  '#641220', '#4d0d18', '#eadfd6', '#e3d3ca',
   '#c1121f', // signal, error and focus
-  'rgba(29,20,22,.06)', // ink shadow
 ]);
 const sky = new Set([
   '#f2c6bf', '#f8e1da', '#f3f0eb', '#d8e8ee',
-  'rgba(176,52,44,.42)', 'rgba(60,38,34,.22)',
 ]);
 
 function review(file, source) {
@@ -55,6 +53,9 @@ function review(file, source) {
   for (const match of css.matchAll(/#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|oklch|lch|oklab|lab|color|color-mix|light-dark)\([^)]*\)/gi)) {
     const colour = match[0].replace(/\s/g, '').toLowerCase();
     if (palette.has(colour)) continue;
+    // Only a shadow can use the ink token at six percent opacity.
+    if (colour === 'rgba(29,20,22,.06)' &&
+        /(?:box-shadow|--shadow)\s*:[^;{}]*$/i.test(css.slice(0, match.index))) continue;
     const rule = css.slice(css.lastIndexOf('}', match.index) + 1, css.lastIndexOf('{', match.index));
     if (sky.has(colour) && rule.split(',').every(selector => /\.(?:hx-)?hero(?:\s|$|:)/.test(selector))) continue;
     problems.add(match[0]);
@@ -68,6 +69,19 @@ function review(file, source) {
   }
   return [...problems].map(issue => file + ' ' + issue);
 }
+
+test('M2 preserves the four hero stops and rejects unapproved dots and label fills', () => {
+  for (const path of ['public/assets/helix.css', 'public/assets/segment-check-page.css']) {
+    const css = read(path);
+    assert.match(css, /linear-gradient\([^)]*#F2C6BF[^)]*#F8E1DA[^)]*#F3F0EB[^)]*#D8E8EE/);
+    assert.match(css, /radial-gradient\((?:circle,\s*)?var\(--ox\)/);
+    assert.match(css, /radial-gradient\((?:circle,\s*)?var\(--ink\)/);
+  }
+  for (const value of ['rgba(176,52,44,.42)', 'rgba(60,38,34,.22)', '#F6E1DD', 'rgba(29,20,22,.06)']) {
+    assert.deepEqual(review('probe', `.hero::before { background: ${value}; }`), ['probe ' + value]);
+  }
+  assert.deepEqual(review('probe', '.chip { background: #F6E1DD; }'), ['probe #F6E1DD']);
+});
 
 test('Helix Paper covers all shipped styles, script colours and both generated views', () => {
   const problems = [];
