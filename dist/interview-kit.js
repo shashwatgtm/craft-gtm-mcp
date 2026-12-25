@@ -1,6 +1,6 @@
 import { readSignal } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
-import { describeChoice, readableChoice, SUGGESTION_FOOTER } from './utils.js';
+import { describeChoice, hasListContent, readableChoice, SUGGESTION_FOOTER } from './utils.js';
 import { readContext, splitItems, q, andList, shortName, capEcho } from './context.js';
 import { playbookFor, MODEL_LANGUAGE, kindsNote } from './sector-playbooks.js';
 // Run 20 (quality round 1): questions for the person you interview, by the kind of role. A role is read from its title; the questions
@@ -83,7 +83,9 @@ export function generateCustomerInterviewKit(args) {
     // A piece that is not a claim (a short list of audiences, "the about page says ...") belongs to the claim before it; it is not a hypothesis of its own.
     const hypotheses = [];
     let objectionRun = false;
-    for (const piece of splitItems(args.key_hypotheses)) {
+    for (const piece of splitItems(args.key_hypotheses, { splitCommas: false })) {
+        if (!hasListContent(piece))
+            continue;
         const isObjectionLine = /^objections?\s+to\s+test\s*:/i.test(piece);
         if (isObjectionLine)
             objectionRun = true;

@@ -1,9 +1,11 @@
 // A unit belongs to one call. Neither location nor amount identifies a currency.
 export function checkMoney(input) {
-    // escapeDeep protects a standalone dollar sign before the amount is known.
+    // The input guard handles missing evidence. Keep names, abbreviations and
+    // local symbols as supplied. Restore escaped dollars in currency labels
+    // such as US$ without undoing escaping on arbitrary markup.
     const unit = typeof input === "string" ? input.trim() : "";
-    const label = unit === "\\$" ? "$" : unit;
-    const currency = label && /^(?:[a-z]{3}|\p{Sc})$/iu.test(label) ? label : null;
+    const currency = /^[\p{L}\p{M}\p{Sc}. ]*\\\$[\p{L}\p{M}\p{Sc}. ]*$/u.test(unit)
+        ? unit.replace("\\$", "$") : unit || null;
     // Apply the label after formatting. Handoff values, amounts and unit
     // prices each keep their original display precision.
     const labelValue = (value) => currency ? `${currency} ${value}` : `${value} (currency not supplied)`;

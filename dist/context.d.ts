@@ -10,7 +10,9 @@ export declare const SECTOR_CHOICES: Record<string, VerticalId>;
  * starts in lower case and the last piece is "<word> and <word> <preposition> ...", so the pieces are not separate items.
  */
 export declare function isOnePhrase(pieces: string[]): boolean;
-export declare function splitItems(s: unknown): string[];
+export declare function splitItems(s: unknown, { splitCommas }?: {
+    splitCommas?: boolean | undefined;
+}): string[];
 /** Text typed by the user, quoted when it sits inside one of the tool's own sentences, so a clause never breaks the grammar. */
 export declare function q(s: string): string;
 export interface Context {

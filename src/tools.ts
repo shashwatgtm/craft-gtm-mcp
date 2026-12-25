@@ -24,7 +24,7 @@ const industryProp = {
 
 const currencyProp = {
   type: "string",
-  description: "Optional: your own currency for all amounts. Supply its three letter code or currency symbol as text. No amounts are converted."
+  description: "Optional: your own currency for all amounts. Give its name, code, abbreviation or symbol as text. No amounts are converted."
 };
 
 export const tools: Tool[] = [
@@ -336,7 +336,7 @@ export const tools: Tool[] = [
             type: "object",
             properties: {
               name: { type: "string", description: "Name of the measure as text. Specify churn or retention when applicable." },
-              value: { type: "number", description: "Metric value in the stated unit. Give rates as percentages. Format is a JSON number." },
+              value: { type: "number", description: "Metric value as a JSON number. Give rates as percentages. Use counts to specify customers or revenue and period to specify month or year." },
               counts: {
                 type: "string",
                 description: "Optional: whether the metric counts customers or revenue. Format is text using one of the listed labels. For example, \"customers\".",

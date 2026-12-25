@@ -393,6 +393,11 @@ export function counted(value: string | number, singular: string, plural = singu
   return `${value} ${Number(value) === 1 ? singular : plural}`;
 }
 
+// Escaped punctuation and list markers alone are not reasons or claims.
+export function hasListContent(item: string): boolean {
+  return /[\p{L}\p{N}]/u.test(item);
+}
+
 export function pct(n: number): string {
   if (!Number.isFinite(n)) return String(n);
   const r = Number(n.toFixed(1));

@@ -358,6 +358,10 @@ export function parseMetrics(metricsText) {
 export function counted(value, singular, plural = singular + 's') {
     return `${value} ${Number(value) === 1 ? singular : plural}`;
 }
+// Escaped punctuation and list markers alone are not reasons or claims.
+export function hasListContent(item) {
+    return /[\p{L}\p{N}]/u.test(item);
+}
 export function pct(n) {
     if (!Number.isFinite(n))
         return String(n);

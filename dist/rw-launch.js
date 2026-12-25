@@ -5,7 +5,7 @@ import { sizeReading, hasSignal, readSignal, SIGNALS, launchGoalReading, securit
 // (no figure, customer, date or promise that was not given), and what was not given is named once at the end ("To sharpen this, give: ...").
 // The business model decides the wording (a services firm has no free trial, a connectivity seller has no per seat price).
 // Sector knowledge comes only from the shared data files (src/verticals.ts and src/sector-playbooks.ts); this file adds none.
-import { formatDate, addDays, readableChoice, pct, roundTypedPercents, EXAMPLE_FIGURE } from './utils.js';
+import { formatDate, addDays, hasListContent, readableChoice, pct, roundTypedPercents, EXAMPLE_FIGURE } from './utils.js';
 import { readContext, q, andList, splitTopLevel, splitPhrases, isOnePhrase, lcFirst, cleanCompanyName, answerFor } from './context.js';
 import { playbookFor, MODEL_LANGUAGE, segmentNotes, segmentKinds, SUBTYPE_PLAYBOOKS } from './sector-playbooks.js';
 import { SUBTYPES, SECTOR_MODEL } from './verticals.js';
@@ -19,7 +19,7 @@ const upper1 = (t) => (t ? escapePiece(t.charAt(0).toUpperCase() + t.slice(1)) :
 const stripEnd = (t) => escapePiece(t.trim().replace(/[\s.;:,]+$/, ''));
 /** A sentence: first letter capital, one full stop at the end. */
 const sentence = (t) => { const x = stripEnd(t); return x ? `${upper1(x)}.` : ''; };
-const aAn = (word) => (/^[aeiou]/i.test(word.trim()) ? 'an' : 'a');
+const aAn = (word) => (/^(?!usage\b)[aeiou]/i.test(word.trim()) ? 'an' : 'a');
 const plural = (n, one, many) => (n === 1 ? one : many);
 const initials = (role) => role.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('');
 const cell = (t) => escapePiece(unescapeMd(t).replace(/\|/g, '/'));
@@ -1205,7 +1205,7 @@ export function writeRetentionPlaybook(args) {
             return parts;
         const items = splitTopLevel(note);
         return items.length > 1 ? items : [note];
-    });
+    }).filter(hasListContent);
     const unresolved = reasonNotes.filter(x => /\b(?:unknown|unconfirmed|not (?:yet )?(?:known|confirmed|established)|no evidence)\b/i.test(x) || readSignal(x, /\b(?:training gaps?|training problems?|training issues?)\b/i).state === 'negated');
     const reasons = reasonNotes.filter(x => !unresolved.includes(x));
     const trainingObserved = reasons.some(x => hasSignal(x, /\b(?:training gaps?|training problems?|training issues?|lack of training|insufficient training)\b/i));
@@ -1280,7 +1280,7 @@ export function writeRetentionPlaybook(args) {
         stand.push(`You report ${typedRate}, but no period is established, so no severity is shown. Confirm the period before using an annual figure. Illustration only: if this were a monthly rate, it would imply about ${pct(churn.annual)}% of ${lossUnit} lost in a year if that monthly rate persisted. This conditional example is not your annual churn or a forecast.`);
     }
     else {
-        stand.push(`You report churn of ${typedRate}.`);
+        stand.push(/\bchurn\b/i.test(typedRate) ? `You report ${typedRate}.` : `You report churn of ${typedRate}.`);
         if (churn.period === 'year')
             stand.push(`That is about ${pct(churn.monthly)}% a month, compounded (the monthly rate that, applied each month to the customers still left, adds up to your annual rate).`);
         else if (churn.period === 'quarter')

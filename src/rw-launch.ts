@@ -5,7 +5,7 @@ import { sizeReading, hasSignal, readSignal, SIGNALS, launchGoalReading, securit
 // (no figure, customer, date or promise that was not given), and what was not given is named once at the end ("To sharpen this, give: ...").
 // The business model decides the wording (a services firm has no free trial, a connectivity seller has no per seat price).
 // Sector knowledge comes only from the shared data files (src/verticals.ts and src/sector-playbooks.ts); this file adds none.
-import { formatDate, addDays, readableChoice, pct, roundTypedPercents, EXAMPLE_FIGURE, EXAMPLE_FIGURES } from './utils.js';
+import { formatDate, addDays, hasListContent, readableChoice, pct, roundTypedPercents, EXAMPLE_FIGURE, EXAMPLE_FIGURES } from './utils.js';
 import { readContext, q, andList, splitTopLevel, splitPhrases, isOnePhrase, lcFirst, cleanCompanyName, answerFor, type Context, type BusinessModel } from './context.js';
 import { playbookFor, MODEL_LANGUAGE, segmentNotes, segmentKinds, SUBTYPE_PLAYBOOKS, type PlaybookOverlay } from './sector-playbooks.js';
 import { SUBTYPES, SECTOR_MODEL, MODEL_NAME } from './verticals.js';
@@ -20,7 +20,7 @@ const upper1 = (t: string): string => (t ? escapePiece(t.charAt(0).toUpperCase()
 const stripEnd = (t: string): string => escapePiece(t.trim().replace(/[\s.;:,]+$/, ''));
 /** A sentence: first letter capital, one full stop at the end. */
 const sentence = (t: string): string => { const x = stripEnd(t); return x ? `${upper1(x)}.` : ''; };
-const aAn = (word: string): string => (/^[aeiou]/i.test(word.trim()) ? 'an' : 'a');
+const aAn = (word: string): string => (/^(?!usage\b)[aeiou]/i.test(word.trim()) ? 'an' : 'a');
 const plural = (n: number, one: string, many: string): string => (n === 1 ? one : many);
 const initials = (role: string): string => role.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('');
 const cell = (t: string): string => escapePiece(unescapeMd(t).replace(/\|/g, '/'));
@@ -1077,7 +1077,7 @@ export function writeRetentionPlaybook(args: {
     if (kinds.every(k => k !== 'other') && new Set(kinds).size === parts.length) return parts;
     const items = splitTopLevel(note);
     return items.length > 1 ? items : [note];
-  });
+  }).filter(hasListContent);
   const unresolved = reasonNotes.filter(x=>/\b(?:unknown|unconfirmed|not (?:yet )?(?:known|confirmed|established)|no evidence)\b/i.test(x) || readSignal(x,/\b(?:training gaps?|training problems?|training issues?)\b/i).state === 'negated');
   const reasons = reasonNotes.filter(x=>!unresolved.includes(x));
   const trainingObserved = reasons.some(x=>hasSignal(x,/\b(?:training gaps?|training problems?|training issues?|lack of training|insufficient training)\b/i));
@@ -1149,7 +1149,7 @@ export function writeRetentionPlaybook(args: {
   else if (churn.period === 'unstated') {
     stand.push(`You report ${typedRate}, but no period is established, so no severity is shown. Confirm the period before using an annual figure. Illustration only: if this were a monthly rate, it would imply about ${pct(churn.annual)}% of ${lossUnit} lost in a year if that monthly rate persisted. This conditional example is not your annual churn or a forecast.`);
   } else {
-    stand.push(`You report churn of ${typedRate}.`);
+    stand.push(/\bchurn\b/i.test(typedRate) ? `You report ${typedRate}.` : `You report churn of ${typedRate}.`);
     if (churn.period === 'year') stand.push(`That is about ${pct(churn.monthly)}% a month, compounded (the monthly rate that, applied each month to the customers still left, adds up to your annual rate).`);
     else if (churn.period === 'quarter') stand.push(`That is about ${pct(churn.monthly)}% a month and about ${pct(churn.annual)}% a year, compounded (each period's loss applies only to the customers still left).`);
     else stand.push(`If it holds, that is about ${pct(churn.annual)}% of ${lossUnit} lost in a year, compounded (each month's loss applies only to the ${lossUnit} still left, so it is lower than the monthly rate times twelve, ${pct(churn.monthly * 12)}%).`);

@@ -36,10 +36,10 @@ export function isOnePhrase(pieces: string[]): boolean {
   const last = pieces[pieces.length - 1].replace(/\s*\((?:page )?claims?\)\s*$/i, '');
   return /^[\w-]+ (?:and|or) [\w-]+ (?:in|on|with|across|for|at|within|without|of|to|from|between) \S/.test(last) && pieces.slice(0, -1).every((x) => x.split(/\s+/).length <= 3);
 }
-export function splitItems(s: unknown): string[] {
+export function splitItems(s: unknown, { splitCommas = true } = {}): string[] {
   if (typeof s !== 'string') return [];
   const parts = s.split(/\n|;/).map((x) => x.trim().replace(/^[-*•]\s*/, '')).filter(Boolean);
-  if (parts.length === 1 && /,/.test(parts[0])) {
+  if (splitCommas && parts.length === 1 && /,/.test(parts[0])) {
     const c = parts[0].split(/,(?!\d{3}(?!\d))/).map((x) => x.trim()).filter(Boolean);
     if (isOnePhrase(c)) return [escapePiece(parts[0])];
     if (c.length > 1 && c.every((x) => x.split(/\s+/).length <= 6) && !c.some((x) => /^(not|but|and|or|so|which|that)\b/i.test(x))) return c.map((x) => escapePiece(x));

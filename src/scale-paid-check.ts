@@ -1,4 +1,4 @@
-import { counted, pct } from "./utils.js";
+import { counted, hasListContent, pct } from "./utils.js";
 import { checkMoney } from "./check-money.js";
 import { missingInput } from './missing-input.js';
 import { generateRetentionPlaybook } from "./retention-playbook.js";
@@ -270,7 +270,7 @@ function splitChurnReasons(raw: string): string[] {
   return trimmed
     .split(/(?:\r?\n|;|,(?!\d))+/)
     .map((x) => x.trim())
-    .filter(Boolean);
+    .filter(hasListContent);
 }
 
 interface ValidatedCustomer {

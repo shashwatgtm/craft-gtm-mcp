@@ -1,6 +1,6 @@
 import { readSignal } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
-import { describeChoice, readableChoice, EXAMPLE_FIGURES, SUGGESTION_FOOTER } from './utils.js';
+import { describeChoice, hasListContent, readableChoice, EXAMPLE_FIGURES, SUGGESTION_FOOTER } from './utils.js';
 import { readContext, splitItems, q, andList, shortName, capEcho } from './context.js';
 import { playbookFor, MODEL_LANGUAGE, kindsNote } from './sector-playbooks.js';
 
@@ -81,7 +81,8 @@ export function generateCustomerInterviewKit(args: {
   // A piece that is not a claim (a short list of audiences, "the about page says ...") belongs to the claim before it; it is not a hypothesis of its own.
   const hypotheses: string[] = [];
   let objectionRun = false;
-  for (const piece of splitItems(args.key_hypotheses)) {
+  for (const piece of splitItems(args.key_hypotheses, { splitCommas: false })) {
+    if (!hasListContent(piece)) continue;
     const isObjectionLine = /^objections?\s+to\s+test\s*:/i.test(piece);
     if (isObjectionLine) objectionRun = true;
     // Respect explicit separators even for short claims. Only attach a source
