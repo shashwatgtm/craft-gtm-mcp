@@ -62,6 +62,25 @@ def expected_header(snapshot):
     snapshot['sections'].insert(1, ['NAV', '', 'Helix GTM Consulting', None])
 
 
+def check_home_palette(page):
+    gradient, dots, fills = page.evaluate("""() => {
+      const hero = document.querySelector('.hero.hx-apphome');
+      const dots = ['::before', '::after'].map(pseudo => {
+        const style = getComputedStyle(hero, pseudo);
+        return [style.backgroundImage, style.opacity];
+      });
+      const labels = document.querySelectorAll('.hx-viz-tag, .chip');
+      return [getComputedStyle(hero).backgroundImage, dots,
+              [...labels].map(el => getComputedStyle(el).backgroundColor)];
+    }""")
+    stops = ['rgb(242, 198, 191)', 'rgb(248, 225, 218)', 'rgb(243, 240, 235)', 'rgb(216, 232, 238)']
+    positions = [gradient.index(stop) for stop in stops]
+    assert positions == sorted(positions), gradient
+    assert 'rgb(100, 18, 32)' in dots[0][0] and dots[0][1] == '0.42', dots
+    assert 'rgb(29, 20, 22)' in dots[1][0] and dots[1][1] == '0.22', dots
+    assert fills == ['rgb(243, 234, 223)'] * 4, fills
+
+
 def check_parts(page, panel, width):
     marks = page.locator('.hx9-mark').evaluate_all("""els => els.map(el => {
         const s = getComputedStyle(el);
@@ -142,6 +161,8 @@ def capture(page, root, name, url, panel, width, filename):
         layout = page.evaluate("() => document.documentElement.scrollWidth")
         if filename:
             check_parts(page, panel, width)
+            if name == 'home':
+                check_home_palette(page)
             filename.parent.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=filename, full_page=True, animations='disabled', timeout=300000)
         if errors or (filename and layout > width):
