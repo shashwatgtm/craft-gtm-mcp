@@ -729,7 +729,6 @@ export function generateScalePaidCheck(input, { useExampleLines = true, readGrou
     const playbookChurnReasons = individualReasons.join("\n");
     const playbookArgs = {
         customer_segment: largestSegment,
-        product: input.product,
         billing_term: input.billing_term,
         business_model: input.business_model,
         current_churn_rate: currentChurnRateString,

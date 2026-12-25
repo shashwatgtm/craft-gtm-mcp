@@ -941,7 +941,6 @@ export function generateScalePaidCheck(input: ScalePaidCheckInput, {
 
   const playbookArgs = {
     customer_segment: largestSegment,
-    product: input.product,
     billing_term: input.billing_term,
     business_model: input.business_model,
     current_churn_rate: currentChurnRateString,

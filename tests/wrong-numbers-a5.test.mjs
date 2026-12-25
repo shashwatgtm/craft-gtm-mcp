@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answer, paid } from './helpers/numbers.mjs';
 
-test('QA33 paid retention receives product and billing separately from churn', async () => {
+test('QA33 paid retention receives billing separately from churn without a product override', async () => {
   for (const billing_term of ['annual','monthly']) {
     const {text,data} = await answer('scale_paid_check',{...paid,billing_term});
     const args = data.handoff.retention_playbook;
     assert.equal(args.billing_term,billing_term);
-    assert.equal(args.product,paid.product);
+    assert.ok(!Object.hasOwn(args,'product'));
     assert.ok(text.includes('Billing cadence: ' + billing_term));
     assert.doesNotMatch(text,/Billing cadence: not supplied/);
     // One of five lost over the year, irrespective of invoice frequency.
