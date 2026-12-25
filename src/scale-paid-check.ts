@@ -268,7 +268,8 @@ function splitChurnReasons(raw: string): string[] {
   const trimmed = (raw ?? "").trim();
   if (!trimmed) return [];
   return trimmed
-    .split(/(?:\r?\n|;|,(?!\d))+/)
+    // Keep a comma only between a digit and a group of three digits.
+    .split(/[;\n]|(?<!\d),|,(?!\d{3}(?!\d))/)
     .map((x) => x.trim())
     .filter(hasListContent);
 }

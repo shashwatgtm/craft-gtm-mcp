@@ -360,7 +360,8 @@ export function counted(value, singular, plural = singular + 's') {
 }
 // Escaped punctuation and list markers alone are not reasons or claims.
 export function hasListContent(item) {
-    return /[\p{L}\p{N}]/u.test(item);
+    // The MCP input pass can escape the period or closing parenthesis.
+    return /[\p{L}\p{N}]/u.test(item) && !/^\d+\\?[.)]$/u.test(item.trim());
 }
 export function pct(n) {
     if (!Number.isFinite(n))

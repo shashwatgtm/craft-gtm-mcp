@@ -97,8 +97,8 @@ const shown = (res) => {
 // to the control and change the tool's own headings and lists (F6 and F7).
 const NL = S(10), CR = S(13);
 const CASES = [
-  ["alpha,-,+,#,##,1.,1),beta", "alpha,·,·,·,··,xx,xx,beta"],                      // IMPACT F1: a marker before the split comma
-  ["alpha;-;+;#;12.;beta", "alpha;·;·;·;xxx;beta"],
+  ["alpha,-,+,#,##,1.,1),beta", "alpha,·,·,·,··,··,··,beta"],                      // IMPACT F1: a marker before the split comma
+  ["alpha;-;+;#;12.;beta", "alpha;·;·;·;···;beta"],
   ["Acme Example cut churn 20%" + NL + "-.", "Acme Example cut churn 20%" + NL + "·."],     // IMPACT F4: a marker kept by a cut "."
   ["Acme Example cut churn 20%" + NL + "##.", "Acme Example cut churn 20%" + NL + "··."],
   ["Acme Example cut churn 20%" + NL + "1).", "Acme Example cut churn 20%" + NL + "xx."],
