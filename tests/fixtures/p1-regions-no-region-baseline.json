@@ -1302,7 +1302,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "92941da40b57a448571808f2d5b996af0b69bc621a67efe257a9c4f7de2b6293"
+      "sha256": "c69395c70fb7f119c3162d4961658be6266c6f2a6a53e485020c528527068339"
     },
     {
       "tool": "pmf_scorecard",
@@ -1313,7 +1313,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "e00a31c5da4e79d894c74db4c4cf7a50517048db75b7490a846b1cb174cd9343"
+      "sha256": "935639b0e3afa0f2568a10a403cac24579b6559b998c0ba2a88b276dd1cc25f5"
     },
     {
       "tool": "pmf_scorecard",
@@ -1324,7 +1324,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "35212de9f7497625b045af3dd588472550f569073ac875e6f0ac923d511e8b16"
+      "sha256": "3d1b6b49da8bea4d1e8249200895a3f0380896c1ab55974344a8441e0036eadd"
     },
     {
       "tool": "pmf_scorecard",
@@ -1335,7 +1335,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "ae4bf2910a1d8f016bd27d4970bde330a4d47e7f4e5eb9af53ff3731638e1617"
+      "sha256": "9c66f0819f770dbcff6890519626ff3d15040aacf90004b7b632ca9af2873c53"
     },
     {
       "tool": "pmf_scorecard",
@@ -1346,7 +1346,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "eeabbf7172796de4fe650aa444bc31773ad782b6c072243b519cc33d7f0a9cf4"
+      "sha256": "d640c8363da84aa5ca21814055673913d2f74eb4767943bd63673f06e68e5c21"
     },
     {
       "tool": "pmf_scorecard",
@@ -1357,7 +1357,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "3b936ff5f9e777a6ce19fd1033387d3812e23a072ec0eef118a61cc9052b044e"
+      "sha256": "6cfe84a3a66807272bb2acb438885aa860a01efad659e3eac234c6f03dcb1853"
     },
     {
       "tool": "pmf_scorecard",
@@ -1368,7 +1368,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "196dafcfee7a9b562e917e65e86a8f2ef51389627ab377025c1bc6a4cc931f77"
+      "sha256": "34ad22d83184fc1d4ce0095babf8c9938dc8bff68c2f0118d8ee764556b0e44a"
     },
     {
       "tool": "pmf_scorecard",
@@ -1379,7 +1379,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "f37797823775ce5d7027e324ffee7ffbd32859483d410575911bb5b748670853"
+      "sha256": "3b9940b425e299bbb8e5b233481eacd875c422763b6da751ff769a8155e1003c"
     },
     {
       "tool": "pmf_scorecard",
@@ -1390,7 +1390,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "70e5d4d7700c0f93ebb9ef5b4670e4558bd368e1c4722aa4a1e16cbee76c9912"
+      "sha256": "b68c0055f3bb51fe84c24b8e2ae8a41854484871ab0df8bc123ac060e0f46b9d"
     },
     {
       "tool": "launch_commander",
@@ -1544,7 +1544,7 @@
         "product_context": "Logistics dispatch planning software",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "e63a9405dda1cc7471aa841f015dc62bea577bb61938b20b6427cff5b7a95f8a"
+      "sha256": "ab67deedf474147b519052f7cc0fce1a8dc74fb545545246917bf50178ef55b8"
     },
     {
       "tool": "customer_interview_kit",
@@ -1554,7 +1554,7 @@
         "product_context": "Fintech payment reconciliation",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "a743a3eff4629548da31ce3f0711f1d693fad6dc10159f4486b2e9cef23e2535"
+      "sha256": "9a99864b817aaf44621f67801e330e05f8511cf8aeb6738bb971a632e365ec50"
     },
     {
       "tool": "customer_interview_kit",
@@ -1564,7 +1564,7 @@
         "product_context": "SaaS subscription management platform",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "2feb6cbba6c4b6908c206908c64150b3f055de6f1802542d6557c2b3b631f787"
+      "sha256": "9e19b72a2f48752b559c6671c997e07104218e63c85dd6c2ba0bd469f1378b39"
     },
     {
       "tool": "customer_interview_kit",
@@ -1574,7 +1574,7 @@
         "product_context": "Vertical SaaS retail execution software",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "8b7af79ced62683803ad8b344b5de971541b9304b5b76ab7ade7d534e8792da1"
+      "sha256": "ec14aa5711f63c2630db62352adcaf15f27ecbb3d7de593390bdcea1f3fcf134"
     },
     {
       "tool": "customer_interview_kit",
@@ -1584,7 +1584,7 @@
         "product_context": "AI native document review agents",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "9bb9c1a1c94819a1fac92730f426df5c5663eb42fd0e6fc58c3a858951ea97e5"
+      "sha256": "e4292e656681017e507ba7cb4f98c10c321c556941d703388f3e129fa5f95cd4"
     },
     {
       "tool": "customer_interview_kit",
@@ -1594,7 +1594,7 @@
         "product_context": "ITeS business process outsourcing services",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "b94ded30fa13aa6ad83c074ed8d5ee1e0ebddc571111cc2e4ad8a4dc4b8e6443"
+      "sha256": "7c22687e947fd2c8d490662fdc80dedbdfa00b2cab97863f8bf8b5f65ee3396d"
     },
     {
       "tool": "customer_interview_kit",
@@ -1604,7 +1604,7 @@
         "product_context": "Telecom network connectivity services",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "5274ebda087abf3f9a44240e1445c0060faa07ef7893eb4f14cdae8de4556526"
+      "sha256": "835356599bbcfe3007acc381b9e366f110049828292f4a9897a217af90d45875"
     },
     {
       "tool": "customer_interview_kit",
@@ -1614,7 +1614,7 @@
         "product_context": "API testing and monitoring tool for backend developers",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "b47362d2b7e0c3bd74f06edfcb5696b252120adb0abab9ca2131b66adfbcf09d"
+      "sha256": "df8d6392881818d1bc836a76cc67f5dc6436b7d6885c5916e4aca18a69ce5de8"
     },
     {
       "tool": "customer_interview_kit",
@@ -1624,7 +1624,7 @@
         "product_context": "Cybersecurity threat detection software",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "f96ecd8661b2fbd2fd27610320fb39d208c0553454d1bb93a71fd300152d568c"
+      "sha256": "b1ec95397b5ce16042871db51afa64ac8dd183f53f3911f5b30d65231263285f"
     },
     {
       "tool": "retention_playbook",

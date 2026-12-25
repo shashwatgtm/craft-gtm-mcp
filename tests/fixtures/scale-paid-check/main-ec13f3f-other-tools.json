@@ -7,7 +7,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "b499e84abe344c351a1faf684b7c737ec97dfcab0147ad567716bef4411225d0"
+    "sha256": "4fd41af4aac46b929c6b8744f0b4828fd6b871947a94b638cd37ef861c08a667"
   },
   {
     "tool": "pmf_scorecard",
@@ -17,7 +17,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "292fce2d3a4f407cdbbb6b78b212662dcbdafa86dcee61f88f6aebe148687955"
+    "sha256": "d21e9b3d4631e8a34707cfe135d722cd3ae4511c3201975b663fcb8a8cae4d20"
   },
   {
     "tool": "pmf_scorecard",
@@ -27,7 +27,7 @@
       "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
       "business_model": "saas"
     },
-    "sha256": "a5bd0436e2df2ecf36325c3a594866f5e1be046f24b3b1bd7add345df9cda6b4"
+    "sha256": "067693cbdbaa3064ba7039d71a0a1d8dc24282d3e3fa8084937dabab642661ef"
   },
   {
     "tool": "launch_commander",
@@ -81,7 +81,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "b57e0a213994357db6f212ba2622f728333e2a48e287051082b7be2bc2d7fa90"
+    "sha256": "d31d2805245715fb36adf6a9f2ba9c6b28b13f7521395b27a142a6347d34bf81"
   },
   {
     "tool": "customer_interview_kit",
@@ -90,7 +90,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "f7e8e14a1f09556a96bcf24ad80621b5bbd7e63d565c48182f8f3d4af6e87967"
+    "sha256": "69de5fb46eacdf68077116313db00c7e2038ca3eab577587b305ff2aea17dffb"
   },
   {
     "tool": "customer_interview_kit",
@@ -99,7 +99,7 @@
       "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews. We do not sell in India.",
       "target_persona": "Accounts payable head"
     },
-    "sha256": "48cf98b9065289ed5f282027f0c4fd360b083475c3d1d1247cb047c3a4eeb2de"
+    "sha256": "2a58b47999e4dfa2fc2961507d02bf69c7f3a7cc9a34d547cd541ab6febbd9a4"
   },
   {
     "tool": "retention_playbook",

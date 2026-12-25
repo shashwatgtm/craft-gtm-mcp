@@ -266,18 +266,18 @@ test("Spec Section 2 (Fix 2): a resume date after as_of and a stop date after as
 
 test("Spec Section 8 (Fix 3): a test cap below one customer's cost prints the new warning and not '0 or fewer: stop'", () => {
   // Hand-worked figures:
-  // - 5 customers signed "2025-01-15", segment "core", monthly_fee = $2,000, 0 stopped, as_of = "2026-06-30".
+  // - 5 customers signed "2025-01-15", segment "core", monthly_fee = 2,000, 0 stopped, as_of = "2026-06-30".
   // - Window start = "2025-06-30": base = 5, lost = 0, kept = 5.
-  // - gross_margin = 0.75 -> monthly_margin = $2,000 * 0.75 = $1,500.
-  // - payback_line_months = 12 -> required_paid_cac = $1,500 * 12 = $18,000.
+  // - gross_margin = 0.75 -> monthly_margin = 2,000 * 0.75 = 1,500.
+  // - payback_line_months = 12 -> required_paid_cac = 1,500 * 12 = 18,000.
   // - win_rate_floor = 0.15, win_rate_target = 0.25 (25%).
-  // - Cost of 1 opportunity at target win rate = $18,000 * 0.25 = $4,500.
-  // - Cost of 1 opportunity at floor win rate = $18,000 * 0.15 = $2,700.
-  // - With test_cap = $3,000 (< $4,500):
+  // - Cost of 1 opportunity at target win rate = 18,000 * 0.25 = 4,500.
+  // - Cost of 1 opportunity at floor win rate = 18,000 * 0.15 = 2,700.
+  // - With test_cap = 3,000 (< 4,500):
   //   go_count = ceil(3000 / 2700) = 2,
   //   stop_count = floor(3000 / 4500) = 0.
   // - Because stop_count === 0, the capped test line prints:
-  //   "Your test cap of $3,000 is too small to read: it pays for fewer than one opportunity at the required paid CAC of $18,000 and the 25% target win rate. Raise the cap to at least $4,500 or skip the test."
+  //   "Your test cap of 3,000 (currency not supplied) is too small to read: it pays for fewer than one opportunity at the required paid CAC of 18,000 (currency not supplied) and the 25% target win rate. Raise the cap to at least 4,500 (currency not supplied) or skip the test."
   //   and never prints "0 or fewer: stop".
   const res = generateScalePaidCheck({
     product: "Dispatch workflow tool",
@@ -306,7 +306,7 @@ test("Spec Section 8 (Fix 3): a test cap below one customer's cost prints the ne
   assert.equal(res.structuredContent.money.whole_base.stop_count, 0);
 
   const expectedWarning =
-    "Your test cap of $3,000 is too small to read: it pays for fewer than one opportunity at the required paid CAC of $18,000 and the 25% target win rate. Raise the cap to at least $4,500 or skip the test.";
+    "Your test cap of 3,000 (currency not supplied) is too small to read: it pays for fewer than one opportunity at the required paid CAC of 18,000 (currency not supplied) and the 25% target win rate. Raise the cap to at least 4,500 (currency not supplied) or skip the test.";
   assert.ok(res.text.includes(expectedWarning));
   assert.doesNotMatch(res.text, /0 or fewer: stop/);
 });

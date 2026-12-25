@@ -1,15 +1,15 @@
 {
   "base": "57690795e55f5064655dc99b88846cc4df7314b2",
   "tools": {
-    "pmf_scorecard": "51199da001df003267ed37b7330856bf7300ca0488cbcb03e6c4032841b43867",
-    "launch_commander": "1913012c989ccbe25acf49c140ad1ba92f4c3d6e1f719880e5e02b2b5164e515",
+    "pmf_scorecard": "559d51d82d111b18c497726942ce16c3dcad9f03189c73392d9fdf0033a16c04",
+    "launch_commander": "db48c6d7fdb84b16f04f3e6fbedb9a5d442c427fdd1e996839a24e3aec3ac7fa",
     "customer_interview_kit": "832b1791eb6068b3c041df398cc467c1e1506c08b4e0e85a18c5fa41f9b6a52c",
-    "retention_playbook": "a1580166eb68c512341f21f22ceb77ab95e9831181ba605518e5309d9fbfe450",
-    "partner_architect": "5cb302a51dc65147229dfbdcfb84e542891a8bc17da1326ee67e9b4b20547fa0",
-    "crisis_planner": "1fd2b2f1732b58d076973712f2a30a91cefa812eda96b3a5538835b968de5761",
-    "competitive_intel": "f138c4dbcf5b8b9dffb1b4d0ac6e5dbd55c5ee8324019c34cafd4a1700fac27b",
-    "craft_gtm_analyzer": "571c01dd2b11a03022fff1f46f4f43a781656f90c9da4053a82933e5679d0d4c",
-    "scale_paid_check": "825b7bdd6d44b84479167a390426979d40ce75cd79598fd80e9c12d755a7c709",
-    "segment_and_seat_cut_check": "5107e6338ea4abb1de2cbef77870e783bab5db6cd332cd507f9969ba5a0a8804"
+    "retention_playbook": "6bcfea13295e0aff77fad634b28553193f68a315abfa08f6f472d85ca67b00c4",
+    "partner_architect": "a750c67553924117495a68b6205e9cbdd6ee4075340b85fea271d21acadfee40",
+    "crisis_planner": "230b8cf7360d8e2ef61c3081e4a26250ea0b685ca8831927f6b862503c595584",
+    "competitive_intel": "077827cf92999ca77dc39c18ca72affaffadbd068630aee53d28b8504a916683",
+    "craft_gtm_analyzer": "569243a57fc71d7024dd5a20708a10a524963ca65a9b5f5090730132b208e182",
+    "scale_paid_check": "c5cae1b89c57c79866decd81dc58bae3700945bb4cf64d118f3a3f5f8f6108b6",
+    "segment_and_seat_cut_check": "f7cde77cb520cfcd2aca7157d076ceaedc940c8bc086ae470096a27283b24c46"
   }
 }

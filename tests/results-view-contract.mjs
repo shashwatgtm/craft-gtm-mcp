@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
 
+import {readFileSync} from 'node:fs';
+
+// Keep the archived live metadata. Pin the reviewed QA8, QA23 and QA26
+// descriptions and input schemas to the shared release fixture.
+const definitions = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url))).tools_list.tools;
+
 const additionalTitles = {
   launch_commander: 'Launch Commander',
   competitive_intel: 'Competitive Intel',
@@ -7,7 +13,9 @@ const additionalTitles = {
 export const resultsViewUri = 'ui://helix/results/v1.html';
 
 export function withAdditionalResultsViews(tools, profile = 'current') {
-  return tools.map(tool => {
+  return tools.map(live => {
+    const {description, inputSchema} = definitions.find(t => t.name === live.name);
+    const tool = {...live, description, inputSchema};
     if (!Object.hasOwn(additionalTitles, tool.name)) return tool;
     if (profile === 'wave' && tool.name === 'launch_commander') return tool;
     return {

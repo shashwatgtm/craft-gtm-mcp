@@ -9,7 +9,7 @@
         "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
         "business_model": "saas"
       },
-      "sha256": "b499e84abe344c351a1faf684b7c737ec97dfcab0147ad567716bef4411225d0"
+      "sha256": "4fd41af4aac46b929c6b8744f0b4828fd6b871947a94b638cd37ef861c08a667"
     },
     {
       "tool": "launch_commander",
@@ -33,7 +33,7 @@
         "product_context": "Invoice processing service for regional insurers; we think exception approvals are the bottleneck but have only two interviews.",
         "target_persona": "Accounts payable head"
       },
-      "sha256": "b57e0a213994357db6f212ba2622f728333e2a48e287051082b7be2bc2d7fa90"
+      "sha256": "d31d2805245715fb36adf6a9f2ba9c6b28b13f7521395b27a142a6347d34bf81"
     },
     {
       "tool": "retention_playbook",
@@ -144,7 +144,7 @@
         "churn_reasons": "Two customers said dispatchers bypass the tool during peak hours; one customer said route imports took too long.",
         "interview_persona": "Fleet operations manager"
       },
-      "sha256": "ea705fd21848909c996cb97a12e66bc720febcb1f20d912476b62dfad0dc9b27"
+      "sha256": "37f5131a3a661b41437a2632705e1d34e81f9c4e1a82bb33f78832f8342f3d65"
     }
   ]
 }
