@@ -416,10 +416,10 @@ Inputs used for the retention draft and interview guide:
 ## Your next action
 
 Founder: By 2026-10-07, put the cohort table and the 80% month-12 stop line in front of everyone who approves budget, and check why customers stayed.
-CEO: Hold paid expansion on any group below the stop line, require a named executive signature at 2026-12-29 to keep or lift any hold, and approve paid scale only where the group passes (no group passes paid payback today).
+CEO: Hold paid expansion on any group below the stop line, require a named executive signature at 2026-12-29 to keep or lift any hold, and approve paid scale only where a group passes every check. No group does today. Too few customers to read: Operations, seasonal, steady, untagged.
 CMO: Keep paid acquisition off groups that fail the stop line, and if a group runs a capped test at 2026-11-04, judge it on cost per sales-accepted opportunity rather than top-line lead volume.
 CRO: Have sales acceptance check every opportunity against the passing group profile, review why customers stayed, and keep seasonal or failing-group deals out of the capped test count.
-Demand generation head: Build the targeting list for the passing group only from pre-signup signals before 2026-11-04, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.
+Demand generation head: No group is ready for a paid test. Build no targeting list yet, and repeat the check at 2026-12-29.
 
 ## Reading the answer
 
