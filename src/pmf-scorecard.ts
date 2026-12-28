@@ -6,7 +6,7 @@ import { readAssessmentDate } from './supplied-date.js';
 import { explainSector } from './verticals.js';
 import { pmfBenchmarkNotice, frictionReading, readSignal } from './text-signals.js';
 import { exampleDefaults, PMF_RULES, pmfCall, surveyIsBorderline, yearlyLoss } from './pmf-rules.js';
-import { readPMFMetrics, retentionConflict } from './pmf-metrics.js';
+import { normalizeDecimalCommas, readPMFMetrics, retentionConflict } from './pmf-metrics.js';
 import { parseMetrics, pct, scoreMetric, describeChoice, readableChoice, cap, unscoredFigures, EXAMPLE_FIGURES, SUGGESTION_FOOTER } from './utils.js';
 import { readContext, sectorNotes, answerFor, splitItems, q, andList, capEcho, lcFirst, type BusinessModel } from './context.js';
 import { MODEL_MEASURES } from './sector-playbooks.js';
@@ -21,7 +21,8 @@ export function generatePMFScorecard(args: {
 }): string {
   const benchmarkNotice = pmfBenchmarkNotice(args, text => { const r = explainSector({ seller: [text] }); return { id: r.vertical?.id, name: r.vertical?.name, source: r.source }; });
   const assessment = readAssessmentDate(args.current_metrics);
-  const metrics = parseMetrics(args.current_metrics);
+  const metricText = normalizeDecimalCommas(args.current_metrics);
+  const metrics = parseMetrics(metricText);
   const reading = readPMFMetrics(args.current_metrics, args.product);
   const scoringEvidence = reading.evidence.filter(line => !/^(?:mrr|monthly recurring revenue|arr|annual recurring revenue|acv|annual contract value|average contract value):/i.test(line));
   const metricNames: Record<string, string> = {
@@ -118,7 +119,7 @@ export function generatePMFScorecard(args: {
   // Activation measures the first use of a software subscription: it is not scored for services, connectivity or investment.
   const activationModel = !args.business_model && (marketType === 'ites' || marketType === 'telecom') ? hint : ctx.model;
   const activationApplies = !(activationModel === 'services' || activationModel === 'connectivity' || activationModel === 'investment');
-  const satisfaction = satisfactionEvidence(args.current_metrics);
+  const satisfaction = satisfactionEvidence(metricText);
   const conflict = retentionConflict(reading, args.time_in_market === 'pre_launch' || readSignal(args.current_metrics, /\bpre[ -]?launch\b/i).state === 'affirmed');
   const readerIssues = [...reading.issues, ...(satisfaction.issue ? [satisfaction.issue] : [])];
   if (readerIssues.length && !conflict) {
@@ -313,7 +314,7 @@ export function generatePMFScorecard(args: {
     recommendations.push(`FEEDBACK: fix the friction you named first: ${q(capEcho(frictionItems[0], 140).short)}`);
   if (proofItems.length)
     recommendations.push(`PROOF: you gave ${proofItems.length === 1 ? 'one customer result' : proofItems.length + ' customer results or recognitions'}. Check each is yours to quote and put the strongest in your sales story${ctx.v ? `; the form of proof that lands in ${ctx.v.name} is ${lcFirst(ctx.v.proofShape)}` : ''}`);
-  const unscored = [...new Set([...reading.unread, ...unscoredFigures(args.current_metrics).filter(item => !/very\s+disappointed|payback|paid(?:[ -]channel| search)|\b(?:n|customers?)\s*=|\b(?:customers?|accounts?)\b|\bgrr\b/i.test(item)
+  const unscored = [...new Set([...reading.unread, ...unscoredFigures(metricText).filter(item => !/very\s+disappointed|payback|paid(?:[ -]channel| search)|\b(?:n|customers?)\s*=|\b(?:customers?|accounts?)\b|\bgrr\b/i.test(item)
         && !(reading.values.churn !== undefined && /^\d[\d.]*%\s+a month/i.test(item))
         && !/\bassessment date\b/i.test(item) && readCustomerCountFrom(item) === undefined
         && !reading.segments.some(segment => item.toLowerCase().includes(segment.name.toLowerCase())))])];

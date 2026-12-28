@@ -24,6 +24,7 @@ function normalizePMFText(raw0: string) {
     .replace(/\bis\s+not\s+(?:above|below|over|under|more\s+than|less\s+than)\s+[^()]*\(\s*(?:it\s+is|actual\s+is|actually)\s+([^()]+)\)/gi, 'is $1')
     .replace(/\bis\s+not\s+(?:bad|low|poor|weak)\s+at\s+/gi, 'is ')
     .replace(/\b(?:lifetime value|ltv)\s+is\s+\w+\s+times\s+(?:customer acquisition cost|cac)\s*\(\s*([^()\s]+)\s+vs\.?\s+([^()\s]+)\s*\)/gi, 'lifetime value is $1; customer acquisition cost is $2');
+  s = normalizeDecimalCommas(s);
   s = s.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\s+point\s+(zero|one|two|three|four|five|six|seven|eight|nine)\s+percent\b/gi, (_, a, b) => `${WORD_NUM[a.toLowerCase()] ?? 0}.${WORD_NUM[b.toLowerCase()] ?? 0}%`);
   s = s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s]+(one|two|three|four|five|six|seven|eight|nine))?\s+percent\b/gi, (_, tens, ones) => `${(WORD_NUM[tens.toLowerCase()] ?? 0) + (ones ? (WORD_NUM[ones.toLowerCase()] ?? 0) : 0)}%`);
   s = s.replace(/\b(net promoter score|nps)\s+is\s+(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s]+(one|two|three|four|five|six|seven|eight|nine))?\b/gi, (_, lbl, tens, ones) => `${lbl} is ${(WORD_NUM[tens.toLowerCase()] ?? 0) + (ones ? (WORD_NUM[ones.toLowerCase()] ?? 0) : 0)}`);
@@ -43,6 +44,44 @@ const MONEY_SUFFIX = 'k|thousand|l|lakhs?|lacs?|m|million|cr|crores?|b|billion';
 const RATIO_LABEL = '(?:ltv|(?:customer )?lifetime value)\\s*(?::|/|to|-to-)\\s*(?:cac|(?:customer )?acquisition cost)';
 const SCALAR = '[+-]?\\d[\\d,]*(?:\\.\\d+)?';
 const NON_FACT = /\b(?:target|goal|forecast|projected|projection|assumed|assumption|illustrative|hypothetical|expected|incorrect|invalid|withdrawn|retracted|not(?: an?| the)? (?:actual|measured|observed)|not achieved|actual is|was wrong)\b/i;
+const currencies = '(?:\\b(?:USD|INR|SGD|EUR|GBP|AED|SAR|CAD|AUD|NZD|HKD|JPY|CNY|CHF|ZAR|BRL|MXN|KRW|SEK|NOK|DKK|PLN|TRY|IDR|MYR|THB|PHP|VND|Rs|rupees?)\\b|US\\$|HK\\$|NZ\\$|S\\$|A\\$|C\\$|₹|€|£|¥|\\$)';
+const definitions: [string, string, number, number][] = [
+  ['churn', '(?:(?:monthly|annual|yearly|quarterly)\\s+)?(?:logo\\s+)?churn(?:\\s+rates?)?', 0, 100],
+  ['nps', '(?:nps|net promoter score)', -100, 100],
+  ['ltv', '(?:ltv|(?:customer )?lifetime value)', 0, Infinity], ['cac', '(?:cac|customer acquisition cost)', 0, Infinity],
+  ['mrr', '(?:mrr|monthly recurring revenue)', 0, Infinity],
+  ['arr', '(?:arr|annual recurring revenue)', 0, Infinity],
+  ['acv', '(?:acv|annual contract value|average contract value)', 0, Infinity],
+  ['nrr', '(?:nrr|net(?: revenue)? retention)(?:\\s+rates?)?', 0, Infinity],
+  ['grr', '(?:grr|gross(?: revenue)? retention)(?:\\s+rates?)?', 0, 100],
+  ['retentionRate', '(?:(?:monthly|quarterly|annual|annually|yearly)\\s+)?(?:(?:customer|logo)\\s+)?retention(?:\\s+rates?)?', 0, 100],
+  ['activationRate', 'activation(?:\\s+rates?)?', 0, 100],
+  ['payback', '(?:cac|customer acquisition cost)\\s+payback(?:\\s+period)?|payback(?:\\s+period)?', 0, Infinity],
+];
+
+const isMoney = (key: string) => ['ltv', 'cac', 'mrr', 'arr', 'acv'].includes(key);
+const moneyLabels = definitions.filter(([key]) => isMoney(key)).map(([, label]) => label).join('|');
+const amountBefore = new RegExp(String.raw`\b(?:${moneyLabels})\b\s*(?::|=|is|of|was)?\s*(?:${currencies})?\s*[+-]?$`, 'i');
+const amountAfter = new RegExp(String.raw`^(?:\s*(?:${MONEY_SUFFIX})\b)?\s*(?:${currencies})?\s+(?:in\s+)?(?:${moneyLabels})\b`, 'i');
+const ratioBefore = new RegExp(String.raw`\b${RATIO_LABEL}\s*(?:ratio\s*)?(?::|=|is|of|was)?\s*[+-]?$`, 'i');
+const scalarLabels = definitions.filter(([key]) => !isMoney(key)).map(([, label]) => label).join('|');
+const scalarBefore = new RegExp(String.raw`\b(?:${scalarLabels}|(?:revenue\s*)?growth|referral(?:\s+rates?)?|trial\s*(?:conversion|to\s*paid)|expansion)\b\s*(?::|=|is|of|was)?\s*\$?\s*[+−-]?\s*$`, 'i');
+const ratioAfter = new RegExp(String.raw`^\s*(?:x|times)?\s+${RATIO_LABEL}\b`, 'i');
+
+// Match a complete number so a group or the tail of a mixed separator amount
+// cannot become a decimal. A comma between facts is outside the number.
+export function normalizeDecimalCommas(text: string): string {
+  return text.replace(/(?<![\p{L}\p{N}.]|\d,)(\d+),(\d{1,2})(?!\d|[.,]\d)/gu, (token, whole, part, index) => {
+    const before = text.slice(0, index);
+    const after = text.slice(index + token.length);
+    const percentage = /^\s*(?:%|percent\b|per cent\b)/i.test(after);
+    const scalar = percentage || scalarBefore.test(before) || ratioBefore.test(before) || ratioAfter.test(after);
+    // LTV and CAC in a ratio are not money labels.
+    const decimal = scalar ? whole.length <= 3 : amountBefore.test(before) || amountAfter.test(after);
+    return decimal ? whole + '.' + part : token;
+  });
+}
+
 function segmentGrr(raw: string, result: MetricReading) {
   // One retention observation per named cohort. A second cohort may inherit the explicitly named GRR measure.
   const name = '(?!(?:grr|nrr|annual|yearly|monthly|gross|net|logo|customer|total|overall|blended|target|goal)\\b)[a-z][a-z0-9]*(?:[- ][a-z][a-z0-9]*){0,4}?';
@@ -97,7 +136,6 @@ function readCohort(text: string, result: MetricReading) {
 export function readPMFMetrics(rawInput: string, product = ''): MetricReading {
   const result: MetricReading = { values: {}, currencies: {}, evidence: [], issues: [], unread: [], segments: [] };
   let raw = segmentGrr(normalizePMFText(rawInput), result);
-  const currencies = '(?:\\b(?:USD|INR|SGD|EUR|GBP|AED|SAR|CAD|AUD|NZD|HKD|JPY|CNY|CHF|ZAR|BRL|MXN|KRW|SEK|NOK|DKK|PLN|TRY|IDR|MYR|THB|PHP|VND|Rs|rupees?)\\b|US\\$|HK\\$|NZ\\$|S\\$|A\\$|C\\$|₹|€|£|¥|\\$)';
   const currencyName = (value: string) => ({ '₹': 'INR', 'RS': 'INR', 'RUPEES': 'INR', 'RUPEE': 'INR', '€': 'EUR', '£': 'GBP', 'US$': 'USD', 'S$': 'SGD', 'A$': 'AUD', 'C$': 'CAD', 'HK$': 'HKD', 'NZ$': 'NZD' } as Record<string,string>)[value.toUpperCase()] || value.toUpperCase();
   readCohort(raw, result);
   if (result.customerCount === undefined)
@@ -135,22 +173,9 @@ export function readPMFMetrics(rawInput: string, product = ''): MetricReading {
     result.issues.push('Unsupported numeric unit or interval: "' + unsupported[0] + '". Supply one confirmed scalar in ordinary currency units or percent, with its measurement period. No numeric prefix has been scored.');
     return result;
   }
-  const definitions: [string, string, number, number][] = [
-    ['churn', '(?:(?:monthly|annual|yearly|quarterly)\\s+)?(?:logo\\s+)?churn(?:\\s+rates?)?', 0, 100],
-    ['nps', '(?:nps|net promoter score)', -100, 100],
-    ['ltv', '(?:ltv|(?:customer )?lifetime value)', 0, Infinity], ['cac', '(?:cac|customer acquisition cost)', 0, Infinity],
-    ['mrr', '(?:mrr|monthly recurring revenue)', 0, Infinity],
-    ['arr', '(?:arr|annual recurring revenue)', 0, Infinity],
-    ['acv', '(?:acv|annual contract value|average contract value)', 0, Infinity],
-    ['nrr', '(?:nrr|net(?: revenue)? retention)(?:\\s+rates?)?', 0, Infinity],
-    ['grr', '(?:grr|gross(?: revenue)? retention)(?:\\s+rates?)?', 0, 100],
-    ['retentionRate', '(?:(?:monthly|quarterly|annual|annually|yearly)\\s+)?(?:(?:customer|logo)\\s+)?retention(?:\\s+rates?)?', 0, 100],
-    ['activationRate', 'activation(?:\\s+rates?)?', 0, 100],
-    ['payback', '(?:cac|customer acquisition cost)\\s+payback(?:\\s+period)?|payback(?:\\s+period)?', 0, Infinity],
-  ];
   const nextMeasure = new RegExp('\\b(?:' + definitions.map(([, label]) => label).join('|') + ')\\b', 'i');
   for (const [key, label, min, max] of definitions) {
-    const money = ['ltv', 'cac', 'mrr', 'arr', 'acv'].includes(key);
+    const money = isMoney(key);
     // Read the complete monetary amount before interpreting currency specific separators.
     const number = money ? '[+-]?\\d+(?:[.,]\\d+)*' : SCALAR;
     const unit = money ? '(?:' + currencies + ')?' : '\\$?';

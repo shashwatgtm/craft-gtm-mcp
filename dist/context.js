@@ -8,7 +8,7 @@ import { hasSignal, signal } from './text-signals.js';
 // that keep typed text out of broken sentences. The sector knowledge itself is in src/verticals.ts (rule B82).
 // splitItems, q, readContext, sectorNotes and answerFor follow the helpers of Revenue Enablement (the lead's version).
 import { escapePiece } from './escape-inputs.js';
-import { BILLING_NOTES } from './sector-playbooks.js';
+import { BILLING_NOTES, PAYABLES_NAME, PAYABLES_NOTES } from './sector-playbooks.js';
 import { subIndustryFor, applySubIndustry } from './sub-industry.js';
 import { detectModel, explainSector, profileFor, MODEL_NAME, BUSINESS_MODELS, SECTOR_MODEL, SUBTYPES, VERTICALS } from './verticals.js';
 export { BUSINESS_MODELS, VERTICALS };
@@ -161,16 +161,21 @@ function neutralWording(v) {
     const fix = (t) => t.replace(/higher than the national operator/gi, 'higher than another provider\'s').replace(/than an offshore-only firm/gi, 'than another provider\'s').replace(/\bnational operator\b/gi, 'larger provider').replace(/\boffshore-only firm\b/gi, 'lower-cost provider');
     return { ...v, objections: v.objections.map((o) => ({ objection: fix(o.objection), response: fix(o.response) })) };
 }
-// A SaaS-sector seller whose own words are billing words is sold to finance and revenue operations (see BILLING_NOTES in src/sector-playbooks.ts).
-function overlayBilling(v, sellerTexts, contextTexts) {
-    if (!v || v.id !== 'saas')
+// Only supplier, vendor or purchase invoicing consumes a billing word.
+// A separate billing term still takes priority over any payables work.
+function overlayBilling(v, sellerTexts, invoiceSoftware) {
+    if (!v || v.subtype || (v.id !== 'saas' && !invoiceSoftware))
         return v;
-    const t = sellerTexts.join(' ');
-    const strong = (t.match(/\b(billing|invoic\w*|dunning|proration|prorat\w*|revenue recogni\w*|quote-to-cash|subscription management)\b/gi) ?? []).length;
-    const anyW = (`${t} ${contextTexts.join(' ')}`.match(/\b(billing|invoic\w*|dunning|proration|revenue recogni\w*|quote-to-cash|collections|payments?)\b/gi) ?? []).length;
-    if (strong >= 1 || anyW >= 3)
-        return { ...v, ...BILLING_NOTES, name: 'SaaS, billing and revenue operations' };
-    return v;
+    const text = sellerTexts.join(' ');
+    const rest = text.replace(/\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoicing|invoicing (?:from|by) (?:suppliers?|vendors?))\b/gi, ' ');
+    if (/\b(?:billing|invoicing|dunning|proration|revenue recognition|quote-to-cash|subscription management|recurring invoices)\b/i.test(rest))
+        return v.id === 'saas' ? { ...v, ...BILLING_NOTES, name: 'SaaS, billing and revenue operations' } : v;
+    const source = /\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoices?|invoices? from (?:suppliers?|vendors?))\b/i;
+    const work = /\b(?:match|matching|matches|exceptions?|approvals?|capture|coding|processing)[ -]+invoices?\b|\binvoices?[ -]+(?:match|matching|matches|exceptions?|approvals?|capture|coding|processing)\b/i;
+    if (rest !== text || source.test(text) || work.test(text) || /\b(?:accounts payable|payables|(?:two|three)[ -]way match)\b/i.test(text))
+        return { ...v, id: 'saas', ...PAYABLES_NOTES, name: PAYABLES_NAME };
+    // The shared reader also uses broader pricing terms for its billing profile.
+    return v.name === 'SaaS, billing and revenue operations' ? VERTICALS.find(item => item.id === 'saas') : v;
 }
 // Run 42 (job B): the seller's own category and product description decide the sector. Two readings the shared reader gives from the seller's words are
 // too thin to decide it alone: AI as an adjective of how a product is built ("an AI-native platform for ..."), and one lone keyword that another
@@ -321,7 +326,12 @@ export function readContext(opts, rawInput) {
     const buyerSide = buyerV ? ` (name it with the industry input for sector notes)` : '';
     // A seller that manages money (the investment model) is not sold to like the sector the shared reader named (support-automation buyers for "AI native",
     // finance-function buyers for "fintech"): the committee, roles, measures and discovery questions are those of an investment decision.
-    const vAdj0 = applySubIndustry(overlayBilling(profileFor(v, model, input), sellerTexts, (input.context ?? []).filter((x) => typeof x === 'string')), sellerTexts);
+    const profile = applySubIndustry(profileFor(v, model, input), sellerTexts);
+    // With no industry supplied, "invoice" alone can put software in generic
+    // fintech. Keep explicit sectors and more specific products with their reader.
+    const invoiceSoftware = !chosen && profile?.id === 'fintech' && read.source === 'seller'
+        && read.strong.length === 1 && /^invoices?$/i.test(read.strong[0]) && /\bsoftware\b/i.test(sellerTexts.join(' '));
+    const vAdj0 = overlayBilling(profile, sellerTexts, invoiceSoftware);
     // "Seats" is a software subscription word: a sector sentence that holds it is reworded for a model that is not a subscription.
     const vSeats = vAdj0 && model && model !== 'saas' ? { ...vAdj0, committee: vAdj0.committee.replace(/\bseats\b/gi, 'licences') } : vAdj0;
     // Run 42B (addendum 8): ONE rule decides the sub industry (src/sub-industry.ts): its notes only when the seller's own words name it, else the sector's general notes. your_sector fixes the sector, not the kind.

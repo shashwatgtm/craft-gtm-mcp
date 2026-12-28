@@ -302,6 +302,77 @@ export const BILLING_PLAYBOOK = {
     renewal: 'Renewals follow the budget and audit cycle: bring billing errors, failed-payment recovery and time to close for the period.',
     checklist: ['Integration with the buyer\'s CRM and ERP confirmed', 'Revenue recognition and audit pack ready', 'Parallel run for one cycle planned', 'Claims about standards and certifications match what you hold'],
 };
+export const PAYABLES_NAME = 'SaaS, accounts payable and invoice matching';
+export const PAYABLES_NOTES = {
+    vocabulary: ['supplier invoice', 'purchase order', 'goods receipt', 'two way and three way match', 'match exception', 'approval routing', 'duplicate invoice', 'payment run', 'ERP posting'],
+    buyerRoles: ['Chief Financial Officer', 'Finance Controller', 'Head of Accounts Payable', 'Head of Procurement', 'Head of IT'],
+    committee: 'The CFO or the Finance Controller signs; the Head of Accounts Payable champions, and that team uses it daily; procurement owns the purchase orders and the supplier data; IT checks the ERP link and access rights.',
+    objections: [
+        { objection: 'Our ERP already matches invoices', response: 'Ask the team to show where a match stops in the ERP and what checks it repeats outside the system.' },
+        { objection: 'Receipts often arrive after the invoice', response: 'Trace a late receipt with procurement and agree who holds the invoice, checks the receipt and releases the hold.' },
+        { objection: 'A partial delivery can look like a mismatch', response: 'Test a split delivery against its order and receipts. Ask the controller which differences need approval.' },
+        { objection: 'Who can override a match?', response: 'Prepare an access review with IT and show what evidence the controller would need to verify an override.' },
+    ],
+    salesMotion: 'Plan a pilot with accounts payable and procurement. Agree the sample, ERP access and acceptance criteria with the finance controller.',
+    metrics: ['share of invoices matched without a person', 'match exceptions per 100 invoices', 'invoice approval time', 'duplicate or wrong payments found', 'cost per invoice handled', 'days to close the books'],
+    proofShape: "Match exceptions, approval time or cost per invoice before and after for one entity, on the buyer's own supplier invoices, signed off by the finance controller.",
+    discovery: [
+        'How many supplier invoices arrive in a month, and what share needs a person before it can be paid?',
+        'What are the three most frequent reasons for a match exception?',
+        'How long does an invoice wait for approval, and with whom?',
+        'Which ERP holds the purchase orders and the goods receipts, and who owns that link?',
+        'How are duplicate and wrong payments found today?',
+    ],
+};
+export const PAYABLES_PLAYBOOK = {
+    pains: ['invoices waiting for missing goods receipts', 'price or quantity differences passed between purchasing and finance', 'duplicate invoices found only after a payment run'],
+    cta: "Agree a pilot on one entity, with a month of the buyer's own supplier invoices as the test",
+    launchTasks: [
+        'Write the integration guide for the ERP that holds the purchase orders and goods receipts of the first accounts',
+        "Prepare a test on one month of the buyer's own supplier invoices: matched, exceptions and the reason for each",
+        'Agree the approval rules and the limits with the finance controller before the first live invoices',
+    ],
+    channels: ['direct email to finance controllers and heads of accounts payable', 'a workshop on disputed matches', 'a procurement and finance roundtable', 'referrals from ERP implementers'],
+    adoption: { measure: 'share of supplier invoices checked against an order and receipts, and the share needing review', source: 'invoice logs and ERP records' },
+    partners: {
+        refer: ['finance process advisers', 'procurement consultants', 'accounting firms that review payables controls'],
+        resell: ['accounting software resellers', 'ERP resellers with a procurement practice'],
+        integrate: ['purchase order and receiving systems', 'accounting and ERP systems'],
+        implement: ['ERP implementation teams', 'accounts payable process specialists'],
+    },
+    partnerWhy: 'Ask the ERP implementer to trace orders and receipts, the procurement adviser to check supplier records and the controller to confirm who can release an invoice.',
+    deepQuestions: [
+        'What happens when an invoice covers several deliveries?',
+        'Who decides whether a price difference is acceptable?',
+        'How do you check for duplicates when a supplier changes the invoice reference?',
+        'What evidence does the controller review before releasing a payment run?',
+    ],
+    crises: [
+        {
+            key: 'wrong_match', title: 'An invoice matched to the wrong purchase order', what: 'an incorrect match puts an invoice in line for payment',
+            first: ['Ask finance to hold the affected invoices', 'Trace the order, receipt and supplier on each match', 'Check which payments have already left the bank', 'Agree corrections and release authority with the controller'],
+            tell: [
+                { who: 'Finance controller and accounts payable lead', how: 'Call directly and send the affected invoice list securely', focus: 'Which invoices to hold, which payments to trace and who can release them' },
+                { who: 'Procurement lead', how: 'Review the order history together', focus: 'Which supplier records and receipts need correction and who will contact suppliers' },
+            ],
+        },
+        {
+            key: 'missing_posting', title: 'Approved invoices missing from the ERP', what: 'an interruption leaves approved invoices out of the ledger',
+            first: ['Pause repeat submissions', 'Compare approvals with ERP posting references', 'Separate missing entries from delayed acknowledgements', 'Ask the controller to verify the ledger after correction'],
+            tell: [{ who: 'ERP owner and finance controller', how: 'Call together and share a reconciliation report', focus: 'Missing entries, duplicate risk and the effect on the close' }],
+        },
+    ],
+    outage: 'an outage leaves supplier invoices waiting for approval and puts the next payment run at risk',
+    breach: 'exposure of supplier bank details, invoice amounts, purchase orders or approval records',
+    churnReasons: [
+        { reason: 'Too many matches needed manual review', signal: 'The same price differences return to the queue', action: 'Review the disputed matches with procurement and agree which tolerances the controller permits' },
+        { reason: 'Receipts stopped reaching accounts payable', signal: 'Staff ask warehouses for copies of receipts already in the ERP', action: 'Trace missing receipts with the ERP owner and test the link against recent deliveries' },
+        { reason: 'Approvers went back to email', signal: 'Decisions appear in inboxes while invoices wait in the queue', action: 'Follow an overdue invoice and agree who takes over when an approver is absent' },
+        { reason: 'Finance lost confidence in duplicate checks', signal: 'The controller asks staff to check every payment again', action: 'Review missed and disputed duplicates and document the checks required before payment' },
+    ],
+    renewal: 'Before the budget review, show the controller changes in match exceptions, approval time and handling cost for comparable invoices.',
+    checklist: ['Confirm access to purchase orders and receipts', 'Prepare examples of matched and disputed invoices', 'Check approval limits with the controller', 'Agree who reviews duplicate warnings before payment'],
+};
 // A seller that manages money or sells research and signals to investors (the investment model): the buyers are investment committees, consultants and trustees.
 export const INVESTMENT_PLAYBOOK = {
     ...PLAYBOOKS['ai-native'],
@@ -539,7 +610,7 @@ export function playbookFor(v) {
         return { ...PLAYBOOKS['ai-native'], ...AI_GENERAL_PLAYBOOK_FIELDS };
     if (v.generalOnly && v.id === 'software' && !v.subtype && v.name === 'software')
         return { ...PLAYBOOKS.software, ...SOFTWARE_GENERAL_PLAYBOOK_FIELDS };
-    const base = /billing/i.test(v.name) ? BILLING_PLAYBOOK : /investment management/i.test(v.name) ? INVESTMENT_PLAYBOOK : PLAYBOOKS[v.id];
+    const base = v.name === PAYABLES_NAME ? PAYABLES_PLAYBOOK : /billing/i.test(v.name) ? BILLING_PLAYBOOK : /investment management/i.test(v.name) ? INVESTMENT_PLAYBOOK : PLAYBOOKS[v.id];
     const own = v.subtype ? SUBTYPE_PLAYBOOKS[v.subtype] : undefined;
     return own && base === PLAYBOOKS[v.id] ? { ...base, ...own } : base;
 }
@@ -549,7 +620,7 @@ export function playbookFor(v) {
 export const LAUNCH_FIELDS = ['pains', 'cta', 'launchTasks', 'channels', 'adoption', 'checklist'];
 const OTHER_FIELDS = ['crises', 'outage', 'breach', 'churnReasons', 'renewal', 'deepQuestions', 'partners', 'partnerWhy'];
 export function kindsNote(v, who, field, uses = OTHER_FIELDS) {
-    if (!v || v.subtype || /billing|investment management/i.test(v.name))
+    if (!v || v.subtype || v.name === PAYABLES_NAME || /billing|investment management/i.test(v.name))
         return '';
     // Only the kinds that have lines of their own in the fields this tool prints (launch_commander prints the launch lines, the others the rest).
     const kinds = SUBTYPES.filter((st) => st.vertical === v.id && SUBTYPE_PLAYBOOKS[st.id] && uses.some((f) => SUBTYPE_PLAYBOOKS[st.id][f] !== undefined)).map((st) => st.name);

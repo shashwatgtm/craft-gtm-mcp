@@ -77,6 +77,9 @@ export declare const MODEL_MEASURES: Partial<Record<BusinessModel, string[]>>;
 import type { SectorNotes } from './verticals.js';
 export declare const BILLING_NOTES: SectorNotes;
 export declare const BILLING_PLAYBOOK: Playbook;
+export declare const PAYABLES_NAME = "SaaS, accounts payable and invoice matching";
+export declare const PAYABLES_NOTES: SectorNotes;
+export declare const PAYABLES_PLAYBOOK: Playbook;
 export declare const INVESTMENT_PLAYBOOK: Playbook;
 /** Run 21b step 2 (stock text): lines written for one kind of company. The entries of PLAYBOOKS above hold only lines true for every company in
  * the vertical; the lines of one kind sit here, under the sub-type id of src/verticals.ts, and replace the neutral field when the seller's own words

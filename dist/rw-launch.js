@@ -1,3 +1,4 @@
+import { normalizeDecimalCommas } from './pmf-metrics.js';
 import { exactCalendarDate, monthIndex, readAssessmentDate } from './supplied-date.js';
 import { sizeReading, hasSignal, readSignal, SIGNALS, launchGoalReading, securityIncident, statedGoalCount, launchFollowup, launchAcquisitionPaused } from './text-signals.js';
 // Run 22 (writer cg-w2): the rewritten launch_commander, retention_playbook and crisis_planner.
@@ -7,7 +8,7 @@ import { sizeReading, hasSignal, readSignal, SIGNALS, launchGoalReading, securit
 // Sector knowledge comes only from the shared data files (src/verticals.ts and src/sector-playbooks.ts); this file adds none.
 import { formatDate, addDays, hasListContent, readableChoice, pct, roundTypedPercents, EXAMPLE_FIGURE } from './utils.js';
 import { readContext, q, andList, splitTopLevel, splitPhrases, isOnePhrase, lcFirst, cleanCompanyName, answerFor } from './context.js';
-import { playbookFor, MODEL_LANGUAGE, segmentNotes, segmentKinds, SUBTYPE_PLAYBOOKS } from './sector-playbooks.js';
+import { PAYABLES_NAME, playbookFor, MODEL_LANGUAGE, segmentNotes, segmentKinds, SUBTYPE_PLAYBOOKS } from './sector-playbooks.js';
 import { SUBTYPES, SECTOR_MODEL } from './verticals.js';
 import { escapePiece } from './escape-inputs.js';
 const unescapeMd = (t) => t.replace(/\\([!-/:-@[-`{-~])/g, '$1');
@@ -71,7 +72,7 @@ function readLine(ctx, model, neutralConnectivity = false) {
 /** The kinds of company in the sector that have lines of their own in the given fields, when the sector was read without a kind. */
 function kindsWithLines(ctx, fields) {
     const v = ctx.v;
-    if (!v || v.subtype || /billing|investment management/i.test(v.name))
+    if (!v || v.subtype || v.name === PAYABLES_NAME || /billing|investment management/i.test(v.name))
         return [];
     return SUBTYPES.filter((st) => st.vertical === v.id && SUBTYPE_PLAYBOOKS[st.id] && fields.some((f) => SUBTYPE_PLAYBOOKS[st.id][f] !== undefined)).map((st) => st.name);
 }
@@ -1169,6 +1170,7 @@ function parseChurn(text) {
     const empty = { n: null, period: 'unstated', monthly: 0, annual: 0 };
     // A count, fraction or denied figure is not a percentage. Keep one explicit
     // rate and one period before converting or applying illustrative thresholds.
+    text = normalizeDecimalCommas(text);
     const rate = readSignal(text, /[-+]?\d+(?:\.\d+)?\s*(?:%|percent\b|per cent\b)/gi);
     if (rate.state !== 'affirmed' || /percent(?:age)? points?|per cent points?/i.test(text))
         return empty;
@@ -1669,7 +1671,7 @@ export function writeCrisisPlan(args) {
     const pb = ctx.v ? playbookFor(ctx.v) : null;
     const sectorWords = !!ctx.v && (ctx.v.id !== 'saas' || /billing/i.test(ctx.v.name));
     // sector words are printed when the kind of company was read, or when the vertical's own words are distinctive (not for the broad software verticals)
-    const sectorVocab = !!ctx.v && (!!ctx.v.subtype || /billing/i.test(ctx.v.name) || !['saas', 'vertical-saas', 'software'].includes(ctx.v.id));
+    const sectorVocab = !!ctx.v && (!!ctx.v.subtype || ctx.v.name === PAYABLES_NAME || /billing/i.test(ctx.v.name) || !['saas', 'vertical-saas', 'software'].includes(ctx.v.id));
     // a per-site connectivity business or a people-delivered services firm is assumed only when the user's words or the sector (ITeS) say so
     const modelRead = ctx.how === 'input' || ctx.how === 'read' || !!args.business_model;
     const kindModel = model === 'connectivity' && modelRead ? 'connectivity' : model === 'services' && (modelRead || ctx.v?.id === 'ites') ? 'services' : null;

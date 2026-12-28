@@ -2,7 +2,7 @@ import { readSignal } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
 import { describeChoice, hasListContent, readableChoice, SUGGESTION_FOOTER } from './utils.js';
 import { readContext, splitItems, q, andList, shortName, capEcho } from './context.js';
-import { playbookFor, MODEL_LANGUAGE, kindsNote } from './sector-playbooks.js';
+import { BILLING_PLAYBOOK, PAYABLES_PLAYBOOK, playbookFor, MODEL_LANGUAGE, kindsNote } from './sector-playbooks.js';
 // Run 20 (quality round 1): questions for the person you interview, by the kind of role. A role is read from its title; the questions
 // are about that person's own work and measures (no figure, no claim about their company).
 const ROLE_FOCUS = [
@@ -183,7 +183,7 @@ export function generateCustomerInterviewKit(args) {
     // (src/sector-playbooks.ts), cut to the complexity chosen.
     const softwareLike = ctx.model === null || ctx.model === 'saas' || ctx.model === 'hardware_software' || ctx.model === 'transactions';
     const depth = { simple: 2, moderate: 3, complex: 4, highly_technical: 4 }[complexity] ?? 3;
-    const techQuestions = pb && !(softwareLike && v && (v.id === 'software' || v.id === 'saas') && complexity !== 'simple' && !/billing/i.test(v.name))
+    const techQuestions = pb && !(softwareLike && v && (v.id === 'software' || v.id === 'saas') && complexity !== 'simple' && pb !== BILLING_PLAYBOOK && pb !== PAYABLES_PLAYBOOK)
         ? [...pb.deepQuestions.slice(0, depth), ...(softwareLike && (complexity === 'complex' || complexity === 'highly_technical') ? ['What security and compliance requirements affect your decision, and who reviews them?'] : [])]
         : (technicalQuestions[complexity] || technicalQuestions.moderate);
     // Interview type-specific question sets (no fill-in brackets: where the interviewer must use the interviewee's own words, the line says so)
@@ -417,7 +417,10 @@ ${(() => {
     // Topic questions from the words of the product and the hypotheses (a billing platform, an API platform): about the buyer's own work, never about the product.
     const topicText = `${args.product_context} ${args.key_hypotheses ?? ''}`;
     const topicQs = [];
-    if (/\b(billing|invoic\w*|proration|dunning|revenue recogni\w*)\b/i.test(topicText))
+    // Software interviews follow the selected playbook. A hypothesis about
+    // invoices is not enough to add subscription questions to that playbook.
+    const software = v && ['saas', 'vertical-saas', 'software'].includes(v.id);
+    if ((!software || pb === BILLING_PLAYBOOK) && /\b(billing|invoic\w*|proration|dunning|revenue recogni\w*)\b/i.test(topicText))
         topicQs.push('How are plan and price changes turned into invoices today, and who checks them before they go out?', 'Where do invoice disputes and failed payments get handled, and how long do they stay open?', 'How long after month end is revenue closed, and what holds it up: reconciliation, usage data or approvals?', 'Which systems must billing connect to: CRM, ERP, tax, payment gateway?');
     if (/\b(apis?|openapi|api lifecycle)\b/i.test(topicText) && /\b(specs?|collections?|governance|catalog|mock servers?)\b/i.test(topicText) && !/\bbilling\b/i.test(topicText))
         topicQs.push('Where do your API specs, collections and docs live today, and who keeps them in step when an API changes?', 'How does another team find out that an API exists, and how do they know it is the current one?', 'Which governance rules are checked automatically, and which only in a review that comes late?');
