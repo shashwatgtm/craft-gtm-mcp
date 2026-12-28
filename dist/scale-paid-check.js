@@ -806,31 +806,56 @@ export function generateScalePaidCheck(input, { useExampleLines = true, readGrou
                 : "You did not set a payback line, so this uses an example line: 12 month payback.";
         lines.push(`${explanation} These are examples, not benchmarks. Give your own lines and run it again.`);
     }
-    for (const g of groups) {
-        if (g.too_few_customers) {
-            lines.push(`- **${g.name}: ${g.verdict}.** ${g.base} ${g.base === 1 ? "customer" : "customers"} with a full year of history. Too few customers to read.`);
-            continue;
-        }
-        const money = groupMoneyMap[g.name];
-        let reason;
+    // Insertion order is the order of the reasons in the CEO instruction.
+    const reasons = {
+        few: "Too few customers to read",
+        keepLine: "Waiting for your keep line",
+        paybackLine: "Waiting for your payback line",
+        hold: "Below your keep line",
+        lead: "A lead, not proof",
+        baseHold: "Held back because the whole base is on hold",
+        history: "Waiting for two signing quarters past month 12",
+        above: "Paid payback above your line",
+        unknown: "Paid payback not known",
+    };
+    function groupReason(g) {
+        if (g.too_few_customers)
+            return { key: "few", card: "Too few customers to read." };
         if (g.verdict === "NO_VERDICT")
-            reason = g.verdict_note[0].toUpperCase() + g.verdict_note.slice(1) + ".";
-        else if (g.verdict === "HOLD" && stopLine !== null)
-            reason = `Below your ${Math.round(stopLine * 100)}% keep line.`;
-        else if (g.lead_not_proof)
-            reason = g.base < 15
-                ? "Fewer than 15 customers, a lead, not proof."
-                : `A lead, not proof: ${g.losses_to_fail} more ${g.losses_to_fail === 1 ? "loss would" : "losses would"} fail your line.`;
-        else if (baseVerdict === "HOLD")
-            reason = "The base is on hold, so keep this to a small capped test.";
-        else if (baseVerdict === "NOT_ENOUGH_HISTORY")
-            reason = "The base needs two signing quarters past month 12.";
-        else if (money?.payback_months !== null && money?.payback_months !== undefined)
-            reason =
-                `Paid payback is ${counted(money.payback_months.toFixed(1), "month")}, ${g.verdict === "SCALE" ? "within" : "above"} your ${paybackLineMonths} month line.`;
-        else
-            reason = "Add paid acquisition cost and gross margin to check payback.";
-        lines.push(`- **${g.name}: ${g.verdict}.** ${g.kept} of ${g.base} still paying (${keptPercent(g.kept_share, stopLine)}%). ${reason}`);
+            return {
+                key: stopLine === null ? "keepLine" : "paybackLine",
+                card: g.verdict_note[0].toUpperCase() + g.verdict_note.slice(1) + ".",
+            };
+        if (g.verdict === "HOLD" && stopLine !== null)
+            return { key: "hold", card: `Below your ${Math.round(stopLine * 100)}% keep line.` };
+        if (g.lead_not_proof)
+            return {
+                key: "lead",
+                card: g.base < 15
+                    ? "Fewer than 15 customers, a lead, not proof."
+                    : `A lead, not proof: ${g.losses_to_fail} more ${g.losses_to_fail === 1 ? "loss would" : "losses would"} fail your line.`,
+            };
+        if (baseVerdict === "HOLD")
+            return { key: "baseHold", card: "The base is on hold, so keep this to a small capped test." };
+        if (baseVerdict === "NOT_ENOUGH_HISTORY")
+            return { key: "history", card: "The base needs two signing quarters past month 12." };
+        const payback = groupMoneyMap[g.name]?.payback_months;
+        if (payback != null)
+            return {
+                key: g.verdict === "SCALE" ? null : "above",
+                card: `Paid payback is ${counted(payback.toFixed(1), "month")}, ${g.verdict === "SCALE" ? "within" : "above"} your ${paybackLineMonths} month line.`,
+            };
+        return { key: "unknown", card: "Add paid acquisition cost and gross margin to check payback." };
+    }
+    const namesByReason = {};
+    for (const g of groups) {
+        const { key, card } = groupReason(g);
+        if (key)
+            (namesByReason[key] ??= []).push(g.name);
+        const history = key === "few"
+            ? `${g.base} ${g.base === 1 ? "customer" : "customers"} with a full year of history.`
+            : `${g.kept} of ${g.base} still paying (${keptPercent(g.kept_share, stopLine)}%).`;
+        lines.push(`- **${g.name}: ${g.verdict}.** ${history} ${card}`);
     }
     lines.push(...returnLines);
     lines.push("");
@@ -1071,12 +1096,20 @@ export function generateScalePaidCheck(input, { useExampleLines = true, readGrou
     lines.push("## Your next action");
     lines.push("");
     lines.push(`Founder: By ${day7}, put the cohort table${stopLine === null ? " and your agreed keep line" : ` and the ${Math.round(stopLine * 100)}% month-12 stop line`} in front of everyone who approves budget, ${wholeLost > 0 ? `and book the ${counted(wholeLost, "churn and pause interview")} yourself before ${day28}` : "and check why customers stayed"}.`);
-    lines.push(`CEO: Hold paid expansion on ${holdGroups.length > 0 ? holdGroups.join(", ") : "any group below the stop line"}, require a named executive signature at ${day90} to keep or lift any hold, and approve paid scale only where the group passes (${scaleGroups.length > 0 ? scaleGroups.join(", ") : "no group passes paid payback today"}).`);
+    const scaleDecision = scaleGroups.length > 0
+        ? `the group passes (${scaleGroups.join(", ")}).`
+        : "a group passes every check. No group does today. " + (groups.length === 0
+            ? "There is no group to read yet."
+            : Object.keys(reasons).filter(key => namesByReason[key])
+                .map(key => `${reasons[key]}: ${namesByReason[key].join(", ")}.`).join(" "));
+    lines.push(`CEO: Hold paid expansion on ${holdGroups.length > 0 ? holdGroups.join(", ") : "any group below the stop line"}, require a named executive signature at ${day90} to keep or lift any hold, and approve paid scale only where ${scaleDecision}`);
     lines.push(`CMO: Keep paid acquisition off ${holdGroups.length > 0 ? holdGroups.join(", ") : "groups that fail the stop line"}, and if ${cappedTestGroups.length > 0 ? cappedTestGroups.join(", ") : "a group"} runs a capped test at ${day35}, judge it on cost per sales-accepted opportunity rather than top-line lead volume.`);
     lines.push(`CRO: Have sales acceptance check every opportunity against the passing group profile, ${wholeLost > 0 ? `log why ${wholeLost === 1 ? "the lost window account" : `each of the ${wholeLost} lost window accounts`} left by ${day28},` : "review why customers stayed,"} and keep seasonal or failing-group deals out of the capped test count.`);
     lines.push(linesMissing
         ? `Demand generation head: Confirm both spending limits before ${day35} and repeat the check before selecting a group.`
-        : `Demand generation head: Build the targeting list for ${cappedTestGroups.length > 0 ? cappedTestGroups.join(", ") : scaleGroups.length > 0 ? scaleGroups.join(", ") : "the passing group only"} from pre-signup signals before ${day35}, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.`);
+        : cappedTestGroups.length === 0 && scaleGroups.length === 0
+            ? `Demand generation head: No group is ready for a paid test. Build no targeting list yet, and repeat the check at ${day90}.`
+            : `Demand generation head: Build the targeting list for ${(cappedTestGroups.length > 0 ? cappedTestGroups : scaleGroups).join(", ")} from pre-signup signals before ${day35}, track all-in cost per opportunity against the payback line, and stop the test if opportunity counts land at or below the stop count.`);
     lines.push("");
     lines.push("## Reading the answer");
     lines.push("");
