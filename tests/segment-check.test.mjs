@@ -396,7 +396,7 @@ test("buyer text: no dashes, no exclamation marks, no code words, no software na
 
 test("a question about which software to buy goes to the booking, not into the sums", async () => {
   const res = await call({ ...guide29(), product: "Which CRM should we buy to track renewals?" });
-  assert.match(res.content[0].text, /calendly\.com\/shashwat-gtmhelix\/45min/);
+  assert.match(res.content[0].text, /https:\/\/gtmhelix\.com\/book\//);
   assert.equal(res.structuredContent, undefined);
 });
 

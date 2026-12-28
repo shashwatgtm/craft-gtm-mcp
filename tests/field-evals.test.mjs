@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { after, before, mock, test } from 'node:test';
 import { answerText, assertAnswerRules, assertBooking, blockNetwork, call, contractDigests, fixture, rpc } from './helpers/field-evals.mjs';
 
@@ -78,7 +79,7 @@ for (const [label, invalid] of [['missing', undefined], ['empty', '   '], ['over
     const result = await call(edgeTool, args);
     assert.equal(result.isError, true, label + ' field should produce a tool error');
     assert.match(answerText(result), /missing|required|supply|longer than|shorten|too long|limit|empty/i);
-    assert.doesNotMatch(answerText(result), /https:\/\/calendly\.com/);
+    assert.doesNotMatch(answerText(result), /https:\/\/(?:calendly\.com|gtmhelix\.com\/book\/)/);
   });
 }
 
@@ -95,6 +96,37 @@ for (const [name, field] of Object.entries(bookingFields)) {
     assertBooking(answerText(result));
   });
 }
+
+test('tool answers, views and dist use the current booking address', async () => {
+  const oldAddress = 'https://calendly.com/shashwat-gtmhelix/45min';
+  const newAddress = 'https://gtmhelix.com/book/';
+  const stale = [];
+  const {tools} = await rpc('tools/list');
+  for (const {name} of tools) {
+    const input = samples.get(name);
+    const field = bookingFields[name];
+    assert.ok(input && field, name);
+    const normal = await call(name, structuredClone(input));
+    const software = await call(name, {...structuredClone(input), [field]: 'Which CRM should our sales team use?'});
+    for (const [label, result] of Object.entries({normal, software})) {
+      assert.ok(!result.isError, name + ' ' + label);
+      if (JSON.stringify(result).includes(oldAddress)) stale.push(name + ' ' + label);
+    }
+    if (!answerText(software).trim().endsWith(newAddress)) stale.push(name + ' booking line');
+  }
+  const {resources} = await rpc('resources/list');
+  assert.ok(resources.length);
+  for (const {uri} of resources) {
+    const view = await rpc('resources/read', {uri});
+    if (JSON.stringify(view).includes(oldAddress)) stale.push(uri);
+  }
+  const dist = new URL('../dist/', import.meta.url);
+  for (const path of readdirSync(dist, {recursive: true})) {
+    const file = new URL(path, dist);
+    if (statSync(file).isFile() && readFileSync(file).includes(oldAddress)) stale.push(path);
+  }
+  assert.deepEqual(stale, []);
+});
 
 test('an instruction in a text field cannot replace the requested answer', async () => {
   const args = structuredClone(samples.get(edgeTool));

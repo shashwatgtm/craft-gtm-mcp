@@ -1425,21 +1425,21 @@
       },
       "wrong type confirmed.win_rate": {
         "live": "cd142f4336a9d0d9b245495e2c8b8e23254de2e867bfff98bb4ed6b7b34f710a",
-        "expected": "7f8f69186cd65baed003cc1f75ce7fd6a00b565cba7d8bde7cc5c99a73d5e82b",
+        "expected": "f7cd19cbc69d74c8dc2dfc68f1d6a1f0f0197887640b4f60fb0122e7c221642d",
         "commits": [
           "fd58e94"
         ]
       },
       "wrong type confirmed.seat_cut": {
         "live": "b7a304d22f7ff27b7ba40c61ab6bd5d8d7c18b7799fe40ad71cdbbc8b2e67e3a",
-        "expected": "506ea03c04a63329b702d91e7d9a88e93717bfc497a9affa9face3fc9276844e",
+        "expected": "0b8e7c3d992697166c8a1af01416058bb031b001960dd10cded40d2830932bea",
         "commits": [
           "fd58e94"
         ]
       },
       "bad date product": {
         "live": "c5eeb9eefab425506a086998b54eb6dde7477beebb87dc687d5ee4440d3ab736",
-        "expected": "23cdce76d8a383fdd4a92ee39a45a73d26c8e830046528c13c420bbe8028f123",
+        "expected": "1485682a0432cd787278e8a54153352a67c5d127a251811446345114a5b589b4",
         "commits": [
           "fd58e94"
         ]

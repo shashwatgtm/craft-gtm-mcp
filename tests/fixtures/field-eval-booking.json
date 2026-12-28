@@ -1,6 +1,6 @@
 {
   "base": "57690795e55f5064655dc99b88846cc4df7314b2",
-  "source": "In process MCP response on the base revision, with internet sockets blocked.",
+  "source": "In process MCP response on the base revision, with internet sockets blocked. Only the booking address in text was updated for the current assertion.",
   "tool": "pmf_scorecard",
   "arguments": {
     "product": "Which CRM should our sales team use?",
@@ -8,6 +8,6 @@
     "current_metrics": "MRR: $50000; ACV: $24000; monthly logo churn: 2%; NPS: 35 from 12 replies; CAC: $18000; LTV: unknown; activation: 60%; annual logo retention: 78%",
     "business_model": "saas"
   },
-  "text": "Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min",
+  "text": "Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://gtmhelix.com/book/",
   "returnedBookingLine": true
 }
