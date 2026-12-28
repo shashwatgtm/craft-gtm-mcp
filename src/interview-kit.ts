@@ -1,7 +1,7 @@
 import { readSignal } from './text-signals.js';
 import { escapePiece } from './escape-inputs.js';
 import { describeChoice, hasListContent, readableChoice, EXAMPLE_FIGURES, SUGGESTION_FOOTER } from './utils.js';
-import { readContext, splitItems, q, andList, shortName, capEcho } from './context.js';
+import { BILLING_TERMS, readContext, receivablesOnly, splitItems, q, andList, shortName, capEcho } from './context.js';
 import { BILLING_PLAYBOOK, PAYABLES_PLAYBOOK, playbookFor, MODEL_LANGUAGE, kindsNote } from './sector-playbooks.js';
 
 // Run 20 (quality round 1): questions for the person you interview, by the kind of role. A role is read from its title; the questions
@@ -411,10 +411,13 @@ ${(() => { let inObjections = false; return hypotheses.map((raw, i) => {
   // Topic questions from the words of the product and the hypotheses (a billing platform, an API platform): about the buyer's own work, never about the product.
   const topicText = `${args.product_context} ${args.key_hypotheses ?? ''}`;
   const topicQs: string[] = [];
-  // Software interviews follow the selected playbook. A hypothesis about
-  // invoices is not enough to add subscription questions to that playbook.
+  // An invoice noun alone does not establish a software billing topic.
+  // Keep independent billing questions from either the product or the hypothesis.
   const software = v && ['saas', 'vertical-saas', 'software'].includes(v.id);
-  if ((!software || pb === BILLING_PLAYBOOK) && /\b(billing|invoic\w*|proration|dunning|revenue recogni\w*)\b/i.test(topicText)) topicQs.push('How are plan and price changes turned into invoices today, and who checks them before they go out?', 'Where do invoice disputes and failed payments get handled, and how long do they stay open?', 'How long after month end is revenue closed, and what holds it up: reconciliation, usage data or approvals?', 'Which systems must billing connect to: CRM, ERP, tax, payment gateway?');
+  const ignoreInvoiceNouns = software && pb !== BILLING_PLAYBOOK
+    && !BILLING_TERMS.test(topicText) && !receivablesOnly(args.product_context);
+  const billingText = ignoreInvoiceNouns ? topicText.replace(/\binvoices?\b/gi, ' ') : topicText;
+  if (pb !== PAYABLES_PLAYBOOK && /\b(billing|invoic\w*|proration|dunning|revenue recogni\w*)\b/i.test(billingText)) topicQs.push('How are plan and price changes turned into invoices today, and who checks them before they go out?', 'Where do invoice disputes and failed payments get handled, and how long do they stay open?', 'How long after month end is revenue closed, and what holds it up: reconciliation, usage data or approvals?', 'Which systems must billing connect to: CRM, ERP, tax, payment gateway?');
   if (/\b(apis?|openapi|api lifecycle)\b/i.test(topicText) && /\b(specs?|collections?|governance|catalog|mock servers?)\b/i.test(topicText) && !/\bbilling\b/i.test(topicText)) topicQs.push('Where do your API specs, collections and docs live today, and who keeps them in step when an API changes?', 'How does another team find out that an API exists, and how do they know it is the current one?', 'Which governance rules are checked automatically, and which only in a review that comes late?');
   const coreList = fresh([...questions.core]);
   const techList = fresh([...techQuestions, ...topicQs]);

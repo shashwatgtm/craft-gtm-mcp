@@ -161,21 +161,33 @@ function neutralWording(v) {
     const fix = (t) => t.replace(/higher than the national operator/gi, 'higher than another provider\'s').replace(/than an offshore-only firm/gi, 'than another provider\'s').replace(/\bnational operator\b/gi, 'larger provider').replace(/\boffshore-only firm\b/gi, 'lower-cost provider');
     return { ...v, objections: v.objections.map((o) => ({ objection: fix(o.objection), response: fix(o.response) })) };
 }
-// Only supplier, vendor or purchase invoicing consumes a billing word.
-// A separate billing term still takes priority over any payables work.
-function overlayBilling(v, sellerTexts, invoiceSoftware) {
-    if (!v || v.subtype || (v.id !== 'saas' && !invoiceSoftware))
+export const BILLING_TERMS = /\b(?:billing|invoicing|dunning|prorat\w*|revenue recognition|quote-to-cash|subscription management|recurring invoices)\b/i;
+const supplierInvoice = /\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoices?|invoices? from (?:suppliers?|vendors?))\b/i;
+const supplierInvoicing = /\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoicing|invoicing (?:from|by) (?:suppliers?|vendors?))\b/gi;
+const receivables = /\b(?:accounts receivable|receivables|cash application|customer (?:invoices?|payments?)|incoming payments?|outgoing invoices?)\b/i;
+const automation = /\b(?:(?:invoice|AP) automation|(?:two|three)[ -]way matching)\b/i;
+const invoiceWork = /\b(?:match(?:ing|es)?(?:[ -]+\w+){0,2}|exceptions?|approvals?|approving|capture|coding|processing)[ -]+invoices?\b|\binvoices?[ -]+(?:match|matching|matches|exceptions?|(?:for )?approvals?|capture|coding|processing)\b/i;
+function supplierSide(text) {
+    return supplierInvoice.test(text) || /\baccounts payable\b/i.test(text) || text.search(supplierInvoicing) >= 0;
+}
+export function receivablesOnly(text) {
+    return receivables.test(text) && !supplierSide(text);
+}
+// A separate billing term takes priority even when the seller names another kind of software.
+function overlayBilling(v, text, invoiceSoftware) {
+    if (!v || (v.id !== 'saas' && !invoiceSoftware))
         return v;
-    const text = sellerTexts.join(' ');
-    const rest = text.replace(/\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoicing|invoicing (?:from|by) (?:suppliers?|vendors?))\b/gi, ' ');
-    if (/\b(?:billing|invoicing|dunning|proration|revenue recognition|quote-to-cash|subscription management|recurring invoices)\b/i.test(rest))
+    const rest = text.replace(supplierInvoicing, ' ');
+    const customerSide = receivablesOnly(text);
+    const invoice = /\binvoices?\b/i.test(text);
+    if (BILLING_TERMS.test(rest) || (customerSide && invoice))
         return v.id === 'saas' ? { ...v, ...BILLING_NOTES, name: 'SaaS, billing and revenue operations' } : v;
-    const source = /\b(?:(?:supplier|vendor|purchase(?: order)?)[ -]+invoices?|invoices? from (?:suppliers?|vendors?))\b/i;
-    const work = /\b(?:match|matching|matches|exceptions?|approvals?|capture|coding|processing)[ -]+invoices?\b|\binvoices?[ -]+(?:match|matching|matches|exceptions?|approvals?|capture|coding|processing)\b/i;
-    if (rest !== text || source.test(text) || work.test(text) || /\b(?:accounts payable|payables|(?:two|three)[ -]way match)\b/i.test(text))
+    if (v.subtype || customerSide)
+        return v;
+    if (supplierSide(text) || invoiceWork.test(text) || automation.test(text) || /\b(?:payables|(?:two|three)[ -]way match)\b/i.test(text))
         return { ...v, id: 'saas', ...PAYABLES_NOTES, name: PAYABLES_NAME };
-    // The shared reader also uses broader pricing terms for its billing profile.
-    return v.name === 'SaaS, billing and revenue operations' ? VERTICALS.find(item => item.id === 'saas') : v;
+    // Keep the shared pricing profile unless an incidental invoice needs neutral guidance.
+    return invoice && v.name === 'SaaS, billing and revenue operations' ? VERTICALS.find(item => item.id === 'saas') : v;
 }
 // Run 42 (job B): the seller's own category and product description decide the sector. Two readings the shared reader gives from the seller's words are
 // too thin to decide it alone: AI as an adjective of how a product is built ("an AI-native platform for ..."), and one lone keyword that another
@@ -327,11 +339,18 @@ export function readContext(opts, rawInput) {
     // A seller that manages money (the investment model) is not sold to like the sector the shared reader named (support-automation buyers for "AI native",
     // finance-function buyers for "fintech"): the committee, roles, measures and discovery questions are those of an investment decision.
     const profile = applySubIndustry(profileFor(v, model, input), sellerTexts);
-    // With no industry supplied, "invoice" alone can put software in generic
-    // fintech. Keep explicit sectors and more specific products with their reader.
-    const invoiceSoftware = !chosen && profile?.id === 'fintech' && read.source === 'seller'
-        && read.strong.length === 1 && /^invoices?$/i.test(read.strong[0]) && /\bsoftware\b/i.test(sellerTexts.join(' '));
-    const vAdj0 = overlayBilling(profile, sellerTexts, invoiceSoftware);
+    const seller = sellerTexts.join(' ');
+    const inferredSoftware = !chosen && !given && /\bsoftware\b/i.test(seller);
+    const invoiceSoftware = inferredSoftware && profile?.id === 'fintech' && read.source === 'seller'
+        && read.strong.length === 1 && /^invoices?$/i.test(read.strong[0]);
+    // Invoice automation alone can be read as spend management. Keep other
+    // spend products and explicit sectors, including a choice of "other".
+    const generic = !profile || (profile.id === 'software' && !profile.subtype);
+    const invoiceFinance = profile?.id === 'fintech' && (!profile.subtype || profile.subtype === 'spend-expense')
+        && read.source === 'seller' && read.strong.every(word => /^(?:invoices?|payments?|accounts payable|accounts receivable)$/i.test(word));
+    const namedPayables = receivables.test(seller) ? supplierSide(seller) : automation.test(seller);
+    const useSaas = inferredSoftware && (generic || invoiceFinance) && namedPayables;
+    const vAdj0 = overlayBilling(useSaas ? VERTICALS.find(item => item.id === 'saas') : profile, seller, invoiceSoftware);
     // "Seats" is a software subscription word: a sector sentence that holds it is reworded for a model that is not a subscription.
     const vSeats = vAdj0 && model && model !== 'saas' ? { ...vAdj0, committee: vAdj0.committee.replace(/\bseats\b/gi, 'licences') } : vAdj0;
     // Run 42B (addendum 8): ONE rule decides the sub industry (src/sub-industry.ts): its notes only when the seller's own words name it, else the sector's general notes. your_sector fixes the sector, not the kind.

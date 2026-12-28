@@ -23,6 +23,8 @@ export interface Context {
     line: string;
     buyerV: Vertical | null;
 }
+export declare const BILLING_TERMS: RegExp;
+export declare function receivablesOnly(text: string): boolean;
 export declare function statedCharge(text: string): BusinessModel | null;
 export declare function readContext(opts: {
     model?: unknown;

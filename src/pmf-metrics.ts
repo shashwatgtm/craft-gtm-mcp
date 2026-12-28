@@ -68,12 +68,21 @@ const scalarLabels = definitions.filter(([key]) => !isMoney(key)).map(([, label]
 const scalarBefore = new RegExp(String.raw`\b(?:${scalarLabels}|(?:revenue\s*)?growth|referral(?:\s+rates?)?|trial\s*(?:conversion|to\s*paid)|expansion)\b\s*(?::|=|is|of|was)?\s*\$?\s*[+−-]?\s*$`, 'i');
 const ratioAfter = new RegExp(String.raw`^\s*(?:x|times)?\s+${RATIO_LABEL}\b`, 'i');
 
+const wholeLabel = /\b(nps|customers|clients|accounts|logos|seats|users|days|cycle|team(?:\s+of)?|survey\s+of|n)\s*(?::|=|is|of|was)?\s*[+-]?$/i;
+const percentMeasure = /^\s*(?:%|percent\b|per cent\b)\s*(?:monthly|quarterly|annually|annual|yearly|churn|retention|logo|customer|gross|net|grr|nrr|activation|growth|revenue|trial|paid|very disappointed)\b/i;
+
 // Match a complete number so a group or the tail of a mixed separator amount
 // cannot become a decimal. A comma between facts is outside the number.
 export function normalizeDecimalCommas(text: string): string {
   return text.replace(/(?<![\p{L}\p{N}.]|\d,)(\d+),(\d{1,2})(?!\d|[.,]\d)/gu, (token, whole, part, index) => {
     const before = text.slice(0, index);
     const after = text.slice(index + token.length);
+    const label = percentMeasure.test(after) && wholeLabel.exec(before);
+    if (label) {
+      // NPS also accepts grouped digits. Separate the next fact so its
+      // percentage cannot be consumed as part of the score.
+      return /^nps$/i.test(label[1]) ? whole + ', ' + part : token;
+    }
     const percentage = /^\s*(?:%|percent\b|per cent\b)/i.test(after);
     const scalar = percentage || scalarBefore.test(before) || ratioBefore.test(before) || ratioAfter.test(after);
     // LTV and CAC in a ratio are not money labels.
