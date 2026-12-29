@@ -167,7 +167,7 @@ function payablesWork(text: string): boolean {
 function overlayBilling(v: Vertical | null, text: string, invoiceSoftware: boolean, plan?: string): Vertical | null {
   if (!v || (v.id !== 'saas' && !invoiceSoftware)) return v;
   // Without a seller description, only the analyzer can use the plan itself as evidence.
-  const billingPlan = !text && plan && !payablesWork(plan)
+  const billingPlan = !text && plan && (BILLING_TERMS.test(plan.replace(supplierInvoicing, ' ')) || receivablesOnly(plan) || !payablesWork(plan))
     && (plan.match(/\b(?:billing|invoic\w*|dunning|proration|revenue recogni\w*|quote-to-cash|collections|payments?)\b/gi) ?? []).length >= 3;
   const rest = text.replace(supplierInvoicing, ' ');
   const customerSide = receivablesOnly(text);
