@@ -91,3 +91,21 @@ test('Usage volume tracks both supplier invoice shares each month', async () => 
   const result = await answer('retention_playbook', retention(payables[0]));
   assert.ok(result.includes('| usage volume | 40% | to add: you did not name a matching data signal | Each month, record what share of supplier invoices were checked against purchase orders and goods receipts and what share needed review. |'));
 });
+
+const billingWithInvoiceWork = [
+  ['We sell a SaaS billing platform. It raises customer invoices, matches payments to invoices and runs dunning. We target finance leaders at software companies with webinars and email.', billingSector],
+  ['Our SaaS billing platform offers invoice automation, dunning and payment retries for subscription companies.', 'fintech'],
+  ['SaaS billing software for usage based pricing. Finance can set invoice approval before an invoice goes to the customer.', 'fintech'],
+  ['Our SaaS platform covers billing, invoice processing and collections for software vendors.', 'fintech'],
+  ['We sell SaaS for subscription billing, dunning and revenue recognition. It is not an accounts payable tool: it bills your customers.', 'fintech'],
+];
+
+for (const [index, [text, inferred]] of billingWithInvoiceWork.entries()) {
+  for (const industry of [undefined, 'saas']) {
+    test(`Billing and invoice work plan ${index + 1} with ${industry || 'inferred sector'}`, async () => {
+      const result = await answer('craft_gtm_analyzer', plan(text, industry));
+      const expected = industry ? `${billingSector} (from your choice)` : `read from your inputs as ${inferred}`;
+      assert.ok(result.includes(`*Sector: ${expected}. This is not part of the score.*`), expected);
+    });
+  }
+}
