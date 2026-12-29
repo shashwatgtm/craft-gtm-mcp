@@ -173,18 +173,24 @@ function supplierSide(text) {
 export function receivablesOnly(text) {
     return receivables.test(text) && !supplierSide(text);
 }
+function payablesWork(text) {
+    return supplierSide(text) || invoiceWork.test(text) || automation.test(text) || /\b(?:payables|(?:two|three)[ -]way match)\b/i.test(text);
+}
 // A separate billing term takes priority even when the seller names another kind of software.
-function overlayBilling(v, text, invoiceSoftware) {
+function overlayBilling(v, text, invoiceSoftware, plan) {
     if (!v || (v.id !== 'saas' && !invoiceSoftware))
         return v;
+    // Without a seller description, only the analyzer can use the plan itself as evidence.
+    const billingPlan = !text && plan && !payablesWork(plan)
+        && (plan.match(/\b(?:billing|invoic\w*|dunning|proration|revenue recogni\w*|quote-to-cash|collections|payments?)\b/gi) ?? []).length >= 3;
     const rest = text.replace(supplierInvoicing, ' ');
     const customerSide = receivablesOnly(text);
     const invoice = /\binvoices?\b/i.test(text);
-    if (BILLING_TERMS.test(rest) || (customerSide && invoice))
+    if (billingPlan || BILLING_TERMS.test(rest) || (customerSide && invoice))
         return v.id === 'saas' ? { ...v, ...BILLING_NOTES, name: 'SaaS, billing and revenue operations' } : v;
     if (v.subtype || customerSide)
         return v;
-    if (supplierSide(text) || invoiceWork.test(text) || automation.test(text) || /\b(?:payables|(?:two|three)[ -]way match)\b/i.test(text))
+    if (payablesWork(text))
         return { ...v, id: 'saas', ...PAYABLES_NOTES, name: PAYABLES_NAME };
     // Keep the shared pricing profile unless an incidental invoice needs neutral guidance.
     return invoice && v.name === 'SaaS, billing and revenue operations' ? VERTICALS.find(item => item.id === 'saas') : v;
@@ -350,7 +356,7 @@ export function readContext(opts, rawInput) {
         && read.source === 'seller' && read.strong.every(word => /^(?:invoices?|payments?|accounts payable|accounts receivable)$/i.test(word));
     const namedPayables = receivables.test(seller) ? supplierSide(seller) : automation.test(seller);
     const useSaas = inferredSoftware && (generic || invoiceFinance) && namedPayables;
-    const vAdj0 = overlayBilling(useSaas ? VERTICALS.find(item => item.id === 'saas') : profile, seller, invoiceSoftware);
+    const vAdj0 = overlayBilling(useSaas ? VERTICALS.find(item => item.id === 'saas') : profile, seller, invoiceSoftware, opts.analyzerPlan);
     // "Seats" is a software subscription word: a sector sentence that holds it is reworded for a model that is not a subscription.
     const vSeats = vAdj0 && model && model !== 'saas' ? { ...vAdj0, committee: vAdj0.committee.replace(/\bseats\b/gi, 'licences') } : vAdj0;
     // Run 42B (addendum 8): ONE rule decides the sub industry (src/sub-industry.ts): its notes only when the seller's own words name it, else the sector's general notes. your_sector fixes the sector, not the kind.

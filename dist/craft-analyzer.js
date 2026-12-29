@@ -27,7 +27,7 @@ export function generateCRAFTAnalyzer(args) {
     const readInput = sellerSectorLabel(content).id ? { seller: [content] } : sellerLines.length || planAudience
         ? { seller: [content.split('\n')[0], ...sellerLines], context: byLabel(/^buyer(?:s| roles?)?$|^personas?$/i), role: byLabel(/^buyer(?:s| roles?)?$|^personas?$/i), buyer: [args.intended_audience, planAudience?.text] }
         : { context: [content, args.desired_outcome], buyer: [args.intended_audience] };
-    const sectorCtx = readContext({ vertical: args.industry, sector: args.your_sector }, readInput);
+    const sectorCtx = readContext({ vertical: args.industry, sector: args.your_sector, analyzerPlan: content }, readInput);
     const sectorCtx0 = sectorCtx;
     // Perform CRAFT analysis
     const analysis = analyzeCRAFTDimensions(parts.join('\n'));

@@ -609,7 +609,7 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
         committeeParts[0] = `The ${buyer} ${/ and /.test(buyer) ? 'sign' : 'signs'}`;
     const committeeText = committeeParts.join(';');
     const model = wordingModel(ctx, !!args.business_model);
-    const salesLed = committeeBuyer || (model !== null && model !== 'saas' && model !== 'marketplace') || (ctx.v !== null && ctx.v.id !== 'saas' && ctx.v.id !== 'software');
+    const salesLed = ctx.v?.name === PAYABLES_NAME || committeeBuyer || (model !== null && model !== 'saas' && model !== 'marketplace') || (ctx.v !== null && ctx.v.id !== 'saas' && ctx.v.id !== 'software');
     const subscription = model === 'saas' || model === null;
     const contractSale = salesLed && !subscription && model !== 'transactions';
     const mode = contractSale ? 'contract' : salesLed ? 'committee' : 'self';
@@ -1419,7 +1419,10 @@ export function writeRetentionPlaybook(args, annualLossShare) {
     const READ = {
         login_frequency: 'how often the people who do the daily work sign in, by role', feature_adoption: adoptionPhrase, support_tickets: 'tickets and escalations, and whether the same problem returns', billing_health: 'late or disputed invoices and requests to downgrade',
         engagement_trend: m0 ? `the trend in ${m0}${m1 ? ` and ${m1}` : ''}, as the customer reports it` : 'the trend in the results the customer reports',
-        usage_volume: `how much of ${adoptionPhrase} is in use each month`, usage_trend: 'the month on month change in use, per customer', feature_breadth: 'how many parts of the product each customer uses', transaction_frequency: 'how often each participant transacts', gmv_trend: 'the trend in value traded, per participant',
+        usage_volume: ctx.v?.name === PAYABLES_NAME
+            ? 'Each month, record what share of supplier invoices were checked against purchase orders and goods receipts and what share needed review.'
+            : `how much of ${adoptionPhrase} is in use each month`,
+        usage_trend: 'the month on month change in use, per customer', feature_breadth: 'how many parts of the product each customer uses', transaction_frequency: 'how often each participant transacts', gmv_trend: 'the trend in value traded, per participant',
         seller_buyer_ratio: 'the balance between the two sides', review_score: 'ratings and complaints about the participants', purchase_frequency: 'how often each customer sends volume', aov_trend: 'the trend in value per transaction', category_breadth: 'how many kinds of use each customer has', engagement: 'how often each customer comes back',
         support: 'contacts about failed or late transactions', feature_engagement: 'which parts of the free plan are used', upgrade_signals: 'limits reached and upgrades started', viral_actions: 'invitations and shares', time_in_product: 'time spent in the product',
         executive_engagement: `contact with ${sponsorRole} and the people who signed`, support_nps: 'satisfaction after support contacts', expansion_signals: 'requests for more sites, teams or parts', renewal_sentiment: 'what the sponsor says about renewing',

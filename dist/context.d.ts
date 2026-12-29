@@ -31,6 +31,7 @@ export declare function readContext(opts: {
     hintModel?: BusinessModel | null;
     vertical?: string | null;
     sector?: string | null;
+    analyzerPlan?: string;
 }, rawInput: ReaderInput): Context;
 /** Sector notes: the buying committee, what the sector measures and its usual objections (no figures, rule B82). */
 export declare function sectorNotes(v: Vertical | null, what?: 'committee' | 'metrics' | 'objections' | 'all'): string;
