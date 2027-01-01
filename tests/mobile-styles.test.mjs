@@ -19,12 +19,22 @@ test('The breadcrumb can wrap the current page name on small screens', () => {
   assert.match(narrow, /\.hx9-crumbs \[aria-current\]\s*\{[^}]*overflow-wrap:\s*anywhere;/);
 });
 
-test('The mobile launcher stays in flow with its label and the dialog stays fixed', () => {
+test('The mobile launcher stays fixed with a 44px button and a screen-reader-only label', () => {
   const sheet = css('assistant/launcher.css');
   const mobile = sheet.match(/@media\s*\(max-width:\s*767px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1];
   assert.ok(mobile);
-  assert.match(mobile, /:host\(:not\(\[hidden\]\)\)\s*\{[^}]*position:\s*static;[^}]*transform:\s*none;/);
-  assert.match(mobile, /button\.launcher\s*\{[^}]*width:\s*auto;[^}]*min-width:\s*44px;/);
-  assert.doesNotMatch(mobile, /clip(?:-path)?:|border-right:\s*0|border-radius:\s*10px 0/);
-  assert.match(mobile, /\.panel\s*\{[^}]*position:\s*fixed;[^}]*var\(--helix-bottom/);
+  assert.doesNotMatch(mobile, /:host[^{]*\{[^}]*(?:position:\s*static|transform:\s*none)\b/i);
+
+  const button = mobile.match(/button\.launcher\s*\{([^}]*)\}/)?.[1];
+  assert.ok(button);
+  assert.match(button, /(?:^|;)\s*width:\s*44px;/);
+  assert.match(button, /(?:^|;)\s*height:\s*44px;/);
+
+  const label = mobile.match(/button\.launcher span\s*\{([^}]*)\}/)?.[1];
+  assert.ok(label);
+  assert.match(label, /position:\s*absolute;/);
+  assert.match(label, /width:\s*1px;\s*height:\s*1px;/);
+  assert.match(label, /overflow:\s*hidden;/);
+  assert.match(label, /clip:\s*rect\(0 0 0 0\);/);
+  assert.doesNotMatch(label, /display:\s*none|visibility:\s*hidden/);
 });
