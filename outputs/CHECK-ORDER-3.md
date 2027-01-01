@@ -39,3 +39,7 @@ Both locked installs succeeded on retry with a writable cache. Comparing names a
 Under public, LIVE to NEW changed 404.html, index.html, assets/{helix,helix-look}.css and index.html in {connect,docs,faq,privacy,terms} and tools/{competitive-intel,craft-gtm-analyzer,crisis-planner,customer-interview-kit,launch-commander,partner-architect,pmf-scorecard,retention-playbook,scale-paid-check,segment-and-seat-cut-check}. Additions are tests/mobile-styles.test.mjs and qa/shared-style-repairs-20261228/{connect,privacy}-{1440-after,1440-before,375-after-button,375-after,375-before}.png. No other files changed.
 
 NEXT to NEW under public has only assistant/launcher.css.
+
+**Visitor review** covered the homepage and all ten tools at 390 and 1440 pixels. No content disappeared or looked worse in 22 comparisons. At 390, five full breadcrumbs take an extra row and move the page down 23 or 24 pixels. At 1440, only the hero label color changed.
+
+**Model** Codex based on GPT-6. On `codex/check-3-20270101`, `git rev-parse HEAD` gives the final commit ID. A commit cannot include its own ID in its content. Against NEW, `git diff --name-status f0fe5a47 HEAD` shows only `A outputs/CHECK-ORDER-3.md`.
