@@ -1,6 +1,6 @@
 HOLDS WITH FAULTS
 
-All requested commands ran. All seven checks hold with no new test failure. Missing external fixtures prevented 21 checks on both commits. The private inputs could not be compared.
+All requested commands ran. All seven checks hold with no new test failure. Missing external fixtures prevented 21 checks on both commits. The unavailable inputs could not be compared.
 
 **Existing faults**
 
@@ -24,7 +24,7 @@ Both locked installs succeeded on retry with a writable cache. Comparing names a
 | 1 | Merge plus one repair, exact scope | 525 reachable commits. LIVE then NEXT are the merge parents. One repair above it. 19 public files, one test, ten PNGs. No source, distribution, script or Netlify changes. | Holds |
 | 2 | Only launcher CSS differs from NEXT under public | `assistant/launcher.css` alone. Identical to LIVE and supplied SHA256. | Holds |
 | 3 | Only matching CSS versions | 17 pages, 34 correct ten character SHA256 prefixes. All other bytes identical. | Holds |
-| 4 | Contrast ≥4.5 and full breadcrumb | Across 11 pages at 375, 390 and 1440 pixels, minimum contrast rose from 4.60 to 5.47. At 375, eight clipped trails became zero. The long breadcrumb moved to a new line. | Holds |
+| 4 | Contrast ≥4.5 and full breadcrumb | Across 11 pages at 375, 390 and 1440 pixels, minimum contrast rose from 4.60 to 5.47. At 375, clipped breadcrumbs fell from eight to zero. The long breadcrumb moved to a new line. | Holds |
 | 5 | Identical tool lists and answers | All three lists matched. All 5,950 answers matched byte for byte after deduplication within each profile. Current 4,158, Slice 553, Wave 1,239. | Holds |
 | 6a | Fixed at top, middle and end | Home and Segment and Seat Cut Check at 375×812 and 390×844. NEXT visible at 4/12 positions, NEW 12/12 with zero drift. | Holds |
 | 6b | Same as LIVE within 1 px | Zero difference. Fully inside, 44×44 at (331,384) and (346,400), named “ChatGPT assistant”. | Holds |
