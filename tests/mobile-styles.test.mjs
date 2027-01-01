@@ -38,3 +38,22 @@ test('The mobile launcher stays fixed with a 44px button and a screen-reader-onl
   assert.match(label, /clip:\s*rect\(0 0 0 0\);/);
   assert.doesNotMatch(label, /display:\s*none|visibility:\s*hidden/);
 });
+
+test('The open assistant panel stays fixed on phone screens', () => {
+  // Opening reveals the dialog inside the fixed shadow host. The launcher is its sibling.
+  const panel = readFileSync(new URL('../public/assistant/panel.mjs', import.meta.url), 'utf8');
+  assert.match(panel, /root\s*=\s*host\.attachShadow\(/);
+  assert.match(panel, /root\.append\(panel,\s*row\)/);
+  assert.match(panel, /panel\.hidden\s*=\s*!value/);
+
+  const sheet = css('assistant/launcher.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const base = sheet.split('@media')[0];
+  assert.match(base, /(?:^|})\s*:host\s*\{[^}]*\bposition\s*:\s*fixed\b/);
+  // Include narrower phone rules and selectors that apply only when the dialog is visible.
+  for (const [, selector, body] of sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/:host\b|\.panel(?![\w-])|#helix-panel\b/.test(selector)) continue;
+    for (const [, position] of body.matchAll(/(?:^|;)\s*position\s*:\s*([\w-]+)/gi)) {
+      assert.equal(position, 'fixed', selector.trim());
+    }
+  }
+});
