@@ -75,6 +75,12 @@ const NOT_WORK = "(?![- ](?:resolution|resolved|completed|conversation|task|run|
 const LEAD = "(?:per|each|every|number of|by the|(?:pay|pays|paid|charge|charges|charged|bill|bills|billed|price|priced|prices|license|licensed)\\s+(?:for|on|by)(?:\\s+the)?)";
 const BILLING = /\b(?:pay|pays|paid|charge|charges|charged|bill|bills|billed|billing|price|priced|prices|pricing|fee|fees|licen[cs]e|licen[cs]es|licen[cs]ed|cost|costs|subscription)\b/i;
 const SEAT_WORDS = new RegExp("\\b" + LEAD + "[- ](?:named[- ])?" + SEAT_NOUN + "\\b" + NOT_WORK + "|\\b(?:seat|user|headcount)[- ](?:based|pricing|billing|fees?|count)\\b", "i");
+// A paid entitlement must be tied to an individual, in either order. A seat mention alone is insufficient.
+const ROLE = "(?:[a-z]+[- ]){0,2}(?:" + SEAT_NOUN + "|admin(?:istrator)?|editor|reviewer|manager|supervisor|contributor|designer|viewer|owner)";
+const PAID_ACCESS = "(?:a|one) paid (?:seat|licen[cs]e)";
+const ACCESS_REQUIRED = new RegExp("\\b(?:each|every) " + ROLE + " (?:needs|requires|must have|is assigned) " + PAID_ACCESS + "\\b", "i");
+const ACCESS_PER_ROLE = new RegExp("\\b" + PAID_ACCESS + " (?:is required )?(?:for )?(?:each|every|per) " + ROLE + "\\b" + NOT_WORK, "i");
+const PRICED_USER = new RegExp("\\b" + LEAD + "[- ](?:active|paid|licen[cs]ed)[- ]users?\\b" + NOT_WORK, "i");
 const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE_NOUN + "\\b|\\b" + USAGE_NOUN + "[- ](?:based|volume)\\b|\\b(?:volume|outcome)[- ]based\\b", "i");
 const NEGATORS = /\b(?:not|no|never|neither|nor|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
 /** A conservative current billing reader. Mentions, questions and future plans are not a pricing contract. */
@@ -100,7 +106,8 @@ export function readPricingUnit(sentence) {
             continue;
         const bills = BILLING.test(clause);
         const agentIsSoftware = /\b(?:ai|software|autonomous) agents?\b/i.test(clause) && !/\b(?:resolution|resolved|task|action|outcome|conversation)\b/i.test(clause);
-        if (!agentIsSoftware && (SEAT_WORDS.test(clause) || (bills && /\b(?:(?:users?|seats?|named|personal|employees?|agents?|developers?|analysts?) licen[cs]es?|(?:bill(?:ing|ed)?|pric(?:ing|ed|e)|charge[sd]?|pay[sd]?) (?:follows? |on |by )?(?:the )?(?:seats?|headcount))\b/i.test(clause))))
+        const paidAccess = ACCESS_REQUIRED.test(clause) || ACCESS_PER_ROLE.test(clause) || PRICED_USER.test(clause);
+        if (!agentIsSoftware && (paidAccess || SEAT_WORDS.test(clause) || (bills && /\b(?:(?:users?|seats?|named|personal|employees?|agents?|developers?|analysts?) licen[cs]es?|(?:bill(?:ing|ed)?|pric(?:ing|ed|e)|charge[sd]?|pay[sd]?) (?:follows? |on |by )?(?:the )?(?:seats?|headcount))\b/i.test(clause))))
             seat = true;
         const billingClause = clause.replace(/\busage (?:analytics|reporting|dashboard|management|monitoring)\b/gi, "");
         if (USAGE_WORDS.test(billingClause) || (bills && /\b(?:usage|consumption|consumed|metered|pay as you go|volume of)\b/i.test(billingClause)))

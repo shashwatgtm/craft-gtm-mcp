@@ -154,9 +154,7 @@ test('the booking grader replays the base observation and rejects a changed answ
 
 for (const row of sectors) {
   for (const [variant, expectedUnit] of [['exact', 'seat'], ['paraphrase', 'seat'], ['opposite', 'usage']]) {
-    // Known fault (27 Nov 2026, also on live): 'Every administrator needs a paid seat' reads as unclear, not seat. Kept as a todo so it stays visible until the classifier is fixed.
-    const knownFault = row.sector === 'SaaS' && variant === 'paraphrase' ? {todo: 'paid seat paraphrase reads as unclear; classifier fix pending'} : {};
-    test(row.sector + ' billing contract, ' + variant, knownFault, async () => {
+    test(row.sector + ' billing contract, ' + variant, async () => {
       const r = await call('segment_and_seat_cut_check', segmentInput(row, row[variant]));
       assert.ok(!r.isError);
       const [segment] = r.structuredContent.segments;
@@ -166,6 +164,42 @@ for (const row of sectors) {
       assertAnswerRules(answerText(r));
     });
   }
+}
+
+for (const [contract, expectedUnit] of [
+  ['Each editor needs a paid seat.', 'seat'],
+  ['Every reviewer requires one paid seat.', 'seat'],
+  ['Each team member must have a paid seat.', 'seat'],
+  ['Every account manager is assigned a paid seat.', 'seat'],
+  ['We buy one paid seat for each supervisor.', 'seat'],
+  ['A paid seat is required for every contributor.', 'seat'],
+  ['We purchase one paid seat per designer.', 'seat'],
+  ['Each administrator needs a paid licence.', 'seat'],
+  ['The subscription costs $24 per active user.', 'seat'],
+  ['We are billed for every licensed user.', 'seat'],
+  ['The rate is $15 per paid user per month.', 'seat'],
+  ['We pay for each active user.', 'seat'],
+  ['We pay per order.', 'usage'],
+  ['We pay a monthly fee per site.', 'unclear'],
+  ['The processor charges per transaction.', 'usage'],
+  ['Our annual subscription is a flat fee.', 'unclear'],
+  ['The training room has 40 seats.', 'unclear'],
+  ['Each editor gets a free seat.', 'unclear'],
+  ['No reviewer needs a paid seat.', 'unclear'],
+  ['Every administrator needs a login, but we pay per invoice.', 'usage'],
+  ['Next year every editor will need a paid seat.', 'unclear'],
+  ['Does each reviewer need a paid seat?', 'unclear'],
+  ['A paid seat at the conference includes lunch.', 'unclear'],
+  ['We charge per API call, with unlimited seats included.', 'usage'],
+]) {
+  test('Pricing in writing: ' + contract, async () => {
+    const r = await call('segment_and_seat_cut_check', segmentInput(sectors[0], contract));
+    assert.ok(!r.isError);
+    const [segment] = r.structuredContent.segments;
+    assert.equal(segment.pricing_unit.read_as, expectedUnit);
+    if (expectedUnit === 'seat') assert.equal(segment.seat_cut.gross_retention_after_percent, 78);
+    assertAnswerRules(answerText(r));
+  });
 }
 
 for (const [metrics, comparable] of [
