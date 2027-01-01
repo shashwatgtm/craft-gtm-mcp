@@ -9,8 +9,30 @@
 /* Shadow root styles are loaded from this same origin stylesheet. */
 button.launcher{display:inline-flex;align-items:center;gap:8px;background:#641220;border:1px solid #641220;color:#FFFDF9;font-weight:600;box-shadow:0 4px 16px rgba(29,20,22,.06)}button.launcher:hover{background:#4D0D18}button.launcher .hx-gpt{width:18px;height:18px;flex:none;color:currentColor}@media (max-width:600px){button.launcher{padding:9px 14px;font-size:13px;gap:6px}button.launcher .hx-gpt{width:16px;height:16px}}:host{font-family:"Instrument Sans",sans-serif;color:#1D1416}.panel{background:#FFFDF9;border:1px solid #E3D3CA;border-radius:16px;box-shadow:0 18px 50px rgba(29,20,22,.06)}.heading{padding:14px 16px;border-bottom:1px solid #EADFD6}h2{font-family:"Fraunces",serif;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#1D1416}.close{border-radius:10px;border:1px solid #E3D3CA;background:#FFFDF9;color:#641220;font-weight:600;padding:6px 12px}.panel-body{padding:12px 16px}.roles{gap:6px}.roles button{border-radius:10px;border:1px solid #E3D3CA;background:#FFFDF9;color:#641220;font-weight:600;padding:5px 12px}.roles button[aria-pressed=true]{background:#641220;border-color:#641220;color:#FFFDF9}label{font-weight:600;color:#1D1416;font-size:13px}textarea,select{border-radius:12px;border:1px solid #5A4B4E;background:#FFFDF9;color:#1D1416;padding:10px 12px}.topics{gap:8px}.topics button{border-radius:12px;border:1px solid #E3D3CA;background:#F3EADF;color:#1D1416;font-weight:600;padding:8px 10px}.topics button:hover,.roles button:hover,.close:hover,.secondary:hover{background:#F3EADF}.roles button[aria-pressed=true]:hover{background:#4d0d18}.panel-actions{background:#F3EADF;border-top:1px solid #EADFD6;padding:12px 16px}.primary{border-radius:12px;background:#641220;border-color:#641220;color:#FFFDF9;font-weight:600;min-height:46px}.primary:hover{background:#4d0d18}.consult,.secondary{border-radius:10px;background:#FFFDF9;border-color:#E3D3CA;color:#641220}.note,.role-note{color:#5A4B4E}.text-link,.setup,.next a{color:#641220}.address,.command{background:#F3EADF;border-radius:8px}@media (max-width:480px){h2{font-size:19px}.heading{padding:10px 12px}.panel-body,.panel-actions{padding:10px 12px}}:host{width:min(440px,calc(100vw - 20px))}.panel{max-height:min(640px,calc(100dvh - 96px))}.heading{padding:10px 14px}h2{font-size:18px;line-height:1.2}.panel-body{min-height:200px;scrollbar-width:thin;scrollbar-color:#641220 #F3EADF;background:#FFFDF9}.panel-body::-webkit-scrollbar{width:8px}.panel-body::-webkit-scrollbar-thumb{background:#641220;border-radius:8px}.panel-body::-webkit-scrollbar-track{background:#F3EADF}.panel-actions{padding:8px 14px}.panel-actions .note{margin:4px 0;font-size:11.5px;line-height:1.35}.primary{min-height:42px}.extras{margin-top:2px}@media (max-height:760px){.panel-actions .note:first-child{display:none}}
 :host{top:50%;bottom:auto;transform:translateY(-50%)}.panel{max-height:min(590px,calc(100dvh - 96px))}.launcher{background:#641220;border:1px solid #641220;color:#FFFDF9;font-weight:600;box-shadow:0 4px 16px rgba(29,20,22,.06)}@media (max-width:600px){:host{right:8px}}
-/* phone-tab 20261112 */
-@media (max-width:767px){:host{right:0}.launcher-row button.launcher{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:10px 0 0 10px;border-right:0;gap:0}.launcher-row button.launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.launcher-row button.launcher .hx-gpt{width:20px;height:20px}}
+@media (max-width: 767px) {
+  :host(:not([hidden])) {
+    display: block;
+    position: static;
+    transform: none;
+    width: fit-content;
+    max-width: calc(100% - 20px);
+    margin: 16px 0 max(24px, var(--helix-bottom, 10px)) auto;
+  }
+  :host .launcher-row button.launcher {
+    width: auto;
+    min-width: 44px;
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+  .launcher-row button.launcher .hx-gpt { width: 20px; height: 20px; }
+  :host .panel {
+    position: fixed;
+    z-index: 9998;
+    inset: auto 10px var(--helix-bottom, 10px) auto;
+    width: min(440px, calc(100vw - 20px));
+    max-height: min(590px, calc(100dvh - 96px), var(--helix-panel-height, 100dvh));
+  }
+}
 
 h3{font-family:"Fraunces",serif}
 pre,code,.command,.address{font-family:"Instrument Sans",sans-serif}
