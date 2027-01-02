@@ -564,11 +564,10 @@ export function parseLaunchDate(input) {
         return { date: null, exact: false, label: '', correction: text + ' is not a real date. What launch date did you intend?' };
     return { date: null, exact: false, label: '', correction: 'I could not read the launch date. What launch date did you intend?' };
 }
-const weeksLabel = (days) => {
-    const w = Math.round(Math.abs(days) / 7);
-    // Post-launch phases start on day one. Rounding must not put them back in week zero.
-    if (days > 0 && w === 0)
-        return '1 week after launch';
+const weeksLabel = (days, phase) => {
+    // The major release's Post-Launch range begins in week one, even for a task on day one.
+    const firstWeek = phase.name === 'Post-Launch' ? 1 : 0;
+    const w = Math.max(firstWeek, Math.round(Math.abs(days) / 7));
     if (days < 0)
         return w === 0 ? 'launch week' : `${w} ${plural(w, 'week', 'weeks')} before launch`;
     return w === 0 ? 'launch week' : `${w} ${plural(w, 'week', 'weeks')} after launch`;
@@ -915,7 +914,7 @@ This is a readiness review, not an acquisition schedule. No new pilot commitment
         rows.forEach((row, i) => {
             const offset = phase.startOffset + Math.floor((i / rows.length) * (phase.endOffset - phase.startOffset));
             const dueDate = addDays(reference, offset);
-            const due = dated ? formatDate(dueDate) : weeksLabel(offset);
+            const due = dated ? formatDate(dueDate) : weeksLabel(offset, phase);
             const elapsed = dated && assessed && dueDate < assessed;
             const proposed = taskCapacity > 0 && assessed ? addDays(assessed, Math.floor(remainingIndex++ / taskCapacity)) : null;
             const capacityStatus = proposed ? ` If still open, proposed remaining date: ${formatDate(proposed)}.${dated && offset <= 0 && proposed > reference ? ' Capacity conflict: this falls after the fixed launch date; reduce scope or confirm more capacity.' : ''}` : '';
