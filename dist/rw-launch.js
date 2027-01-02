@@ -565,8 +565,8 @@ export function parseLaunchDate(input) {
     return { date: null, exact: false, label: '', correction: 'I could not read the launch date. What launch date did you intend?' };
 }
 const weeksLabel = (days, phase) => {
-    // The major release's Post-Launch range begins in week one, even for a task on day one.
-    const firstWeek = phase.name === 'Post-Launch' ? 1 : 0;
+    // Day 1 starts week 1 and day 15 starts week 3. Rounding must not move tasks before their phase.
+    const firstWeek = phase.startOffset > 0 ? Math.ceil(phase.startOffset / 7) : 0;
     const w = Math.max(firstWeek, Math.round(Math.abs(days) / 7));
     if (days < 0)
         return w === 0 ? 'launch week' : `${w} ${plural(w, 'week', 'weeks')} before launch`;
