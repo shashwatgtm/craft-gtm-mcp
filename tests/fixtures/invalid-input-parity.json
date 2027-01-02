@@ -15,7 +15,8 @@
     "170a580": "170a5806234a5d0065d0e4558d27c718636d0ec4 A5 QA33 Pass billing, product and measured losses to retention [skip netlify] [skip ci]",
     "0428e22": "0428e22014bbeecaa7686292497f388bc95b2d2f A6 QA32 QA29 Match count nouns, spell out ranges and label unscored cells [skip netlify] [skip ci]",
     "0939293": "093929333df8402aadf4921835a19a433ca58536 F2 Keep billing cadence without changing the nested retention product [skip netlify] [skip ci]",
-    "7efa351": "7efa35194a8fb649ae66db2278509559165d9f81 F4 F5 F6 F7 F8 F9 Keep supplied currencies, filter list fragments and clarify wording [skip netlify] [skip ci]"
+    "7efa351": "7efa35194a8fb649ae66db2278509559165d9f81 F4 F5 F6 F7 F8 F9 Keep supplied currencies, filter list fragments and clarify wording [skip netlify] [skip ci]",
+    "859719c": "859719c1ed1b8bb3d67acfb08f28ad1e90c00d0c Derive the earliest postlaunch week from each phase start day [skip netlify] [skip ci]"
   },
   "cases": {
     "pmf_scorecard": {
@@ -124,9 +125,10 @@
       },
       "bad date launch_date": {
         "live": "807eba8aa9b4580a5ddb6a962ee7a7a9488c0cfef92c0fb0d6532ee7d2f728a4",
-        "expected": "4008fcbdc2078dd13ceaf49b46046674a8069d52bf3afd7ed625aa6263656ed7",
+        "expected": "6b2aab7583f1220d1fea9f81420390913b76c2e868b30ca6d9d91ed3be9ef8a2",
         "commits": [
-          "1f87ffd"
+          "1f87ffd",
+          "859719c"
         ]
       },
       "missing launch_type": "937a355f9a28be3c8f52628bacb06db420f71ab3819a422e9670917244a15f68",
