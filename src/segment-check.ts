@@ -156,7 +156,8 @@ const ROLE = "(?:[a-z]+[- ]){0,2}(?:" + SEAT_NOUN + "|admin(?:istrator)?|editor|
 const PAID_ACCESS = "(?:a|one) paid (?:seat|licen[cs]e)";
 const ACCESS_REQUIRED = new RegExp("\\b(?:each|every) " + ROLE + " (?:needs|requires|must have|is assigned) " + PAID_ACCESS + "\\b", "i");
 const ACCESS_PER_ROLE = new RegExp("\\b" + PAID_ACCESS + " (?:is required )?(?:for )?(?:each|every|per) " + ROLE + "\\b" + NOT_WORK, "i");
-const PRICED_USER = new RegExp("\\b" + LEAD + "[- ](?:active|paid|licen[cs]ed)[- ]users?\\b" + NOT_WORK, "i");
+// In "per active user session" the user describes the unit of work, not a separate seat charge.
+const PRICED_USER = new RegExp("\\b" + LEAD + "[- ](?:active|paid|licen[cs]ed)[- ]users?\\b" + NOT_WORK + "(?![- ]" + USAGE_NOUN + "\\b)", "i");
 const USAGE_WORDS = new RegExp("\\b" + LEAD + "[- ](?:[a-z]+[- ]){0,2}?" + USAGE_NOUN + "\\b|\\b" + USAGE_NOUN + "[- ](?:based|volume)\\b|\\b(?:volume|outcome)[- ]based\\b", "i");
 const NEGATORS = /\b(?:not|no|never|neither|nor|unlimited|without|instead of|rather than|no longer|away from|stopped|dropped|ended|removed|scrapped|retired)\b|n't\b/i;
 
