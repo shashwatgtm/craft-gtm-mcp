@@ -566,6 +566,9 @@ export function parseLaunchDate(input) {
 }
 const weeksLabel = (days) => {
     const w = Math.round(Math.abs(days) / 7);
+    // Post-launch phases start on day one. Rounding must not put them back in week zero.
+    if (days > 0 && w === 0)
+        return '1 week after launch';
     if (days < 0)
         return w === 0 ? 'launch week' : `${w} ${plural(w, 'week', 'weeks')} before launch`;
     return w === 0 ? 'launch week' : `${w} ${plural(w, 'week', 'weeks')} after launch`;
