@@ -165,6 +165,10 @@ export function callReserveTool(name, args) {
         };
     try {
         const report = entry.run(args);
+        // Text and structured answers must expose the same populated sections.
+        if (report.sections) {
+            report.sections = report.sections.filter(({ body, table }) => body?.trim() || table?.rows.length);
+        }
         return {
             content: [{ type: "text", text: reportText(report) }],
             structuredContent: {

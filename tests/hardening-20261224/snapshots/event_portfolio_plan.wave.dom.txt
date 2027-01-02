@@ -149,7 +149,6 @@
 </table>
 <h2>Backwards plan</h2>
 <p>Events needed: 4. Contacts needed: 40. Relevant contacts needed: 40. First-stage leads needed: 20. Missing rates reused from Roundtable plan; explicit backward values take precedence.</p>
-<h2>Missing inputs</h2>
 <h2>Timeline from your dates</h2>
 <p>Item 1 / Task: Check attendance</p>
 <p>Item 1 / Owner: Coordinator</p>

@@ -30,9 +30,6 @@ Decision: 3 planned accepted opportunities against 10 required; gap 7\. 3 accept
 
 Events needed: 4\. Contacts needed: 40\. Relevant contacts needed: 40\. First\-stage leads needed: 20\. Missing rates reused from Roundtable plan; explicit backward values take precedence\.
 
-## Missing inputs
-
-
 ## Timeline from your dates
 
 Item 1 / Task: Check attendance

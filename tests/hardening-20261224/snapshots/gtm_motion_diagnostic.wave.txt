@@ -31,9 +31,6 @@ Next: test the motion against your own evidence
 
 Map the buying roles in your supplied target accounts\. Review which partner relationships already support those accounts\. Inspect your supplied pipeline conversion gaps by source\.
 
-## Warnings and missing inputs
-
-
 ## Existing work to review
 
 None supplied
