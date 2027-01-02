@@ -9,10 +9,16 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TAU = Math.PI * 2, OX = '#641220', INK = '#1D1416';
 
-  // header shadow once the page has moved
+  var menu = document.querySelector('.hx9-menu');
+  document.addEventListener('focusin', function (event) {
+    if (menu && menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+
+  // Only page movement closes the menu. Panel scrolling and viewport resizing do not.
   var sy = window.pageYOffset, push = 0;
   var onScroll = function () {
     var y = window.pageYOffset;
+    if (menu && menu.open && y !== sy) menu.open = false;
     root.classList.toggle('lk-scrolled', y > 8);
     push += Math.max(-60, Math.min(60, y - sy)) * 0.004; sy = y;
   };

@@ -913,3 +913,6 @@ html.hx-look .gd-hub .gd-filter.lk-shut:hover .gd-pills input:checked + label sp
 .hx-look a:not(.btn, .hx-btn, .hx9-logo, .trow, .hx-skip):hover { color: var(--ox-d); }
 .hx-look :is(input, textarea, select, button) { font-family: var(--display); accent-color: var(--ox); }
 .hx-look :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+.hx-look .hx9-menu-nav { overscroll-behavior-y: contain; }
+/* Keep a wrapped booking link in one tappable box. */
+.hx-look a[href^="https://calendly.com/"] { display: inline-block; max-width: 100%; }
