@@ -60,9 +60,10 @@ async function check(b,{url,size,double}) {
         if(point.dy>80) moved++;
         if(point.open || !point.ok || clicks.length!==1 || clicks[0]!==String(item.i)) misses.push({...item,...point,clicks});
       }
-      const heights=async page=>page.locator('.hx-notenough').evaluateAll(list=>list.map(a=>{
+      const heights=async page=>page.locator(booking).evaluateAll(list=>list.map(a=>{
         if(a.closest('#result')) a.closest('#result').hidden=false;
-        return a.getBoundingClientRect().height;
+          if(a.closest('details')) a.closest('details').open=true;
+        return (a.closest('p')||a.parentElement).getBoundingClientRect().height;
       }));
       let growth=[];
       if(process.argv[2] && consent==='open' && items.some(a=>a.book)) {

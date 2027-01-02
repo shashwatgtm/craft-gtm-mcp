@@ -140,7 +140,7 @@ const mutations=[
   [js,'bar ? bar.offsetHeight : 0','0'],
   [js,'if (!toggle.offsetWidth) return closeMenu();',''],
   [css,'(scripting: none)','(scripting: initial-only)'],
-  ['/assets/helix-look.css','.hx-look .hx-notenough a { display: inline-block;', '.hx-look .hx-notenough a { display: inline;']
+  ['/assets/helix-look.css','position-anchor: --booking;', 'display: none;']
 ];
 async function suite(b,{size,consent,double,touch,mutation}) {
   const label=[size[0],consent,double?200:100,touch?'touch':'keyboard'];
