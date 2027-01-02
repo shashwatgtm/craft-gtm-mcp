@@ -63,7 +63,8 @@
     var href = a.getAttribute("href") || "";
     var u = null; try { u = new URL(a.href, w.location.href); } catch (er) {}
     var connect = u && /(^|\.)gtmhelix\.com$/.test(u.hostname) && /\/(connect|integration)(\/|\.html)?$/.test(u.pathname);
-    var method = /^mailto:/i.test(href) ? "email" : /^https:\/\/(www\.)?calendly\.com\//i.test(href) ? "calendly" : connect ? "connect" : "";
+    var booking = /^https:\/\/(www\.)?calendly\.com\//i.test(href) || (u && u.origin === "https://gtmhelix.com" && /^\/book\/?$/.test(u.pathname));
+    var method = /^mailto:/i.test(href) ? "email" : booking ? "calendly" : connect ? "connect" : "";
     if (!method) return;
     // A Calendly link that opens in this tab waits for the event (at most 600 ms), so leaving the page does not lose it.
     var sameTab = method === "calendly" && (!a.target || a.target === "_self") && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;

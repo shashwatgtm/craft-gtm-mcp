@@ -10,15 +10,56 @@
   var TAU = Math.PI * 2, OX = '#641220', INK = '#1D1416';
 
   var menu = document.querySelector('.hx9-menu');
-  document.addEventListener('focusin', function (event) {
-    if (menu && menu.open && !menu.contains(event.target)) menu.open = false;
-  });
+  if (menu) {
+    var openedAt, scrolling = false, settling = false;
+    var toggle = menu.querySelector('summary'), header = menu.closest('header');
+    var panel = menu.querySelector('nav'), inside = false;
+    function closeMenu(escape) {
+      menu.open = false;
+      if (escape || inside) (toggle.offsetWidth ? toggle : header.querySelector('.hx9-logo')).focus({ preventScroll: true });
+    }
+    function fitMenu() {
+      if (!menu.open) return;
+      if (!toggle.offsetWidth) return closeMenu();
+      var bar = document.getElementById('hx-consent');
+      menu.style.setProperty('--menu-inset', header.offsetHeight + (bar ? bar.offsetHeight : 0) + 'px');
+      // Rotation can shrink the panel while the last link still has focus.
+      var link = document.activeElement;
+      if (panel.contains(link)) panel.scrollTop = link.offsetTop - (panel.clientHeight - link.offsetHeight) / 2;
+    }
+    var size = new ResizeObserver(fitMenu);
+    // Capture the opening position before the next scroll, even in the same frame.
+    new MutationObserver(function () {
+      size.disconnect();
+      if (!menu.open) return;
+      openedAt = window.scrollY;
+      settling = scrolling;
+      size.observe(header);
+      var bar = document.getElementById('hx-consent');
+      if (bar) size.observe(bar);
+      fitMenu();
+    }).observe(menu, { attributes: true, attributeFilter: ['open'] });
+    window.addEventListener('resize', fitMenu);
+    document.addEventListener('focusin', function (event) {
+      inside = menu.contains(event.target);
+      if (menu.open && !inside) menu.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (menu.open && event.key === 'Escape') closeMenu(true);
+    });
+    document.addEventListener('scroll', function () {
+      scrolling = 'onscrollend' in document;
+      if (menu.open && !settling && Math.abs(window.scrollY - openedAt) > 80) closeMenu();
+    }, { passive: true });
+    document.addEventListener('scrollend', function () {
+      if (settling) openedAt = window.scrollY;
+      scrolling = settling = false;
+    });
+  }
 
-  // Only page movement closes the menu. Panel scrolling and viewport resizing do not.
   var sy = window.pageYOffset, push = 0;
   var onScroll = function () {
     var y = window.pageYOffset;
-    if (menu && menu.open && y !== sy) menu.open = false;
     root.classList.toggle('lk-scrolled', y > 8);
     push += Math.max(-60, Math.min(60, y - sy)) * 0.004; sy = y;
   };
