@@ -47,7 +47,15 @@ for (const { tool, args, field, label, blank } of cases) {
   test(tool + ' preserves the bytes of a complete call', async () => {
     const result = await call(tool, args);
     assert.equal(result.isError, undefined, answer(result));
-    assert.equal(digest(result), baseline.answers[tool], answer(result));
+    // The 16 month LTV uses this power. V8 differs by one binary step
+    // between Node 22.24 and 24.19. Select exactly one complete byte hash
+    // from an independent probe, never from the response under test.
+    let expected = baseline.answers[tool];
+    if (tool === 'scale_paid_check' && Math.pow(0.9815765298737517, 16) === 0.7426542133780445) {
+      assert.equal(expected, '6968cb24aae78d3755fcc29999ef5dc96244a16c38284d66c75a9a8c9353c05d');
+      expected = 'cca37bf49bec747a63468e27696a40de8e006085238991959203550960357b79';
+    }
+    assert.equal(digest(result), expected, answer(result));
   });
 
   test(tool + ' names missing ' + field, async () => {

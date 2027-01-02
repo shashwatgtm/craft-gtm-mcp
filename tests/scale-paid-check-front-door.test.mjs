@@ -87,15 +87,36 @@ function stable(value){
  return value;
 }
 test('all eighteen fixtures retain main figures with only W2/W3 verdict changes',()=>{
- for(const [file,expectedRaw] of Object.entries(baseline)){
-  const raw=fixture(file);const actual=generateScalePaidCheck(raw.input??raw).structuredContent;
-  const expected=structuredClone(expectedRaw);
+ const texts=[];
+ for(const file of Object.keys(baseline).sort()){
+  const raw=fixture(file);
+  const {structuredContent:actual,text}=generateScalePaidCheck(raw.input??raw);
+  texts.push([file,text]);
+  const expected=structuredClone(baseline[file]);
+  // Probe V8 independently of the response. Node 22.24 and 24.19
+  // differ by one binary step for these powers. Keep exact comparisons
+  // for every field, including the original values in the fixtures.
+  if(file==='rt04-group-exactly-five-customers.json' && Math.pow(0.9902327594111194,17)===0.8463186795644477){
+   const whole=expected.money.whole_base;
+   assert.equal(whole.capped_ltv,47203.09253275978);
+   assert.equal(whole.ltv_to_paid_cac,1.9667955221983242);
+   whole.capped_ltv=47203.092532759816;
+   whole.ltv_to_paid_cac=1.9667955221983258;
+  }
+  if(file==='rt18-metrics-missing-fields-and-disagreement.json' && Math.pow(0.97,12)===0.6938423609954378){
+   assert.equal(expected.metrics_check.implied_annual_retention_pct,69.38423609954377);
+   expected.metrics_check.implied_annual_retention_pct=69.38423609954378;
+  }
   for(const g of expected.groups){
    if(g.line_pass&&g.base<15) g.lead_not_proof=true;
    if(g.verdict==='SCALE'&&(expected.stop_rule.base_verdict==='HOLD'||g.lead_not_proof)) g.verdict='CAPPED_TEST';
   }
   assert.deepEqual(stable(actual),stable(expected),file);
  }
+ // Both runtimes must produce exactly the same readable answers.
+ assert.equal(texts.length,18);
+ assert.equal(createHash('sha256').update(JSON.stringify(texts)).digest('hex'),
+  'bcdcfe7470dce137d5b067f586a298371900f7f586ba8e47ff08ab1130daa38b');
 });
 test('all 24 front-door fixtures preserve the original response bytes apart from the two approved results views',async()=>{
  const cases=fixture('main-ec13f3f-other-tools.json');
