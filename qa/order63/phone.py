@@ -58,11 +58,18 @@ MEASURE = """async () => {
       await frame();
       if (scrollY === y && document.documentElement.scrollHeight > innerHeight)
         throw Error('No scroll: '+label);
+      const moved = scrollY !== y;
+      // A short header scrolls off screen. Verify dismissal before returning to its action.
+      if (fixed && getComputedStyle(fixed).position !== 'sticky') {
+        if (mobile && menu.open) throw Error('Menu stayed open on page scroll');
+        scrollTo({top:0,behavior:'instant'});
+        await frame();
+      }
       const r = el.getBoundingClientRect();
       const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
       const blocker = el.contains(hit) ? '' : hit?.closest('.hx9-menu') ? '.hx9-menu'
         : hit?.closest('#hx-consent') ? '#hx-consent' : hit ? hit.tagName+'.'+hit.className : 'outside';
-      row[mode] = {blocker, open: mobile && menu.open, moved: scrollY !== y,
+      row[mode] = {blocker, open: mobile && menu.open, moved,
                    lines:el.getClientRects().length};
     }
     results.push(row);
