@@ -927,7 +927,9 @@ html.hx-look .gd-hub .gd-filter.lk-shut:hover .gd-pills input:checked + label sp
   }
 }
 @supports not (anchor-scope: --booking) {
-  .hx-look a:is([href^="https://calendly.com/"], [href="https://gtmhelix.com/book/"]) {
-    display: inline-block; max-width: calc(100% - .3em); padding-block: 10px; margin-block: -10px;
+  .hx-look [data-booking-center] { position: relative; }
+  .hx-look [data-booking-center]::after {
+    content: ""; position: absolute; left: var(--book-x); top: var(--book-y);
+    transform: translate(-50%, -50%); width: 1em; height: .5em;
   }
 }

@@ -57,6 +57,19 @@
     });
   }
 
+  // Without CSS anchors, position the same hit area from the first inline fragment.
+  if (!CSS.supports('anchor-scope: --booking')) {
+    document.querySelectorAll('a[href^="https://calendly.com/"], a[href="https://gtmhelix.com/book/"]').forEach(function (a) {
+      new ResizeObserver(function () {
+        var first = a.getClientRects()[0], box = a.getBoundingClientRect();
+        if (!first) return;
+        a.setAttribute('data-booking-center', '');
+        a.style.setProperty('--book-x', box.left + box.width / 2 - first.left + 'px');
+        a.style.setProperty('--book-y', box.top + box.height / 2 - first.top + 'px');
+      }).observe(a.parentElement);
+    });
+  }
+
   var sy = window.pageYOffset, push = 0;
   var onScroll = function () {
     var y = window.pageYOffset;
